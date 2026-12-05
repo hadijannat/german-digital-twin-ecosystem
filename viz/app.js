@@ -746,6 +746,7 @@
       <button type="button"
         class="core-hub-bay${!ok ? ' is-dimmed' : ''}${state.lockedEntityId === 'idta' ? ' is-selected' : ''}"
         data-entity-id="idta"
+        ${ok ? '' : 'data-filtered'}
         title="Inspect IDTA — Central Open AAS Governance Hub (${relCnt} relations)">
         <svg class="core-crystal-svg" viewBox="0 0 80 80" aria-hidden="true">
           <defs>
@@ -1053,7 +1054,10 @@
     if (edgeRaf) window.cancelAnimationFrame(edgeRaf);
     edgeRaf = window.requestAnimationFrame(() => {
       edgeRaf = null;
-      drawRelationArcs(state.hoveredEntityId || state.lockedEntityId);
+      const focused = document.activeElement;
+      const keyboardId = focused?.matches('#atlas-stage-wrap [data-entity-id]:focus-visible')
+        ? focused.dataset.entityId : null;
+      drawRelationArcs(keyboardId || state.hoveredEntityId || state.lockedEntityId);
     });
   }
 
@@ -1064,21 +1068,19 @@
     if (!svg || !stage) return;
 
     const allNodeEls = stage.querySelectorAll('[data-entity-id]');
-    if (!activeId) {
-      svg.innerHTML = '';
-      allNodeEls.forEach(el => {
-        el.classList.remove('is-dimmed', 'is-connected', 'is-selected');
-      });
-      if (hud) hud.hidden = true;
-      return;
-    }
-
     const nodeMap = new Map();
-    allNodeEls.forEach(el => nodeMap.set(el.dataset.entityId, el));
-
+    if (activeId) {
+      allNodeEls.forEach(el => {
+        if (!el.hasAttribute('data-filtered')) nodeMap.set(el.dataset.entityId, el);
+      });
+    }
     const anchorEl = nodeMap.get(activeId);
     if (!anchorEl) {
       svg.innerHTML = '';
+      allNodeEls.forEach(el => {
+        el.classList.toggle('is-dimmed', el.hasAttribute('data-filtered'));
+        el.classList.remove('is-connected', 'is-selected');
+      });
       if (hud) hud.hidden = true;
       return;
     }
@@ -1150,6 +1152,8 @@
     ];
 
     const labelParts = [];
+    const signals = [];
+    const signalCount = { in: 0, out: 0 };
     const placedBoxes = [];
     const overlaps = box =>
       placedBoxes.some(
@@ -1201,6 +1205,17 @@
       parts.push(
         `<path d="${d}" class="edge-path ${isOut ? 'edge-path-out' : 'edge-path-in'}${isDashed ? ' edge-path-dashed' : ''}" marker-end="url(#${isOut ? 'arrow-out' : 'arrow-in'})" opacity="${visibleEdges.length > 16 ? '0.68' : '0.9'}"/>`
       );
+      // Keep the graph legible at busy hubs. The curve already runs from the
+      // recorded source to the target, including when the selected node is a target.
+      if (signalCount[item.dir] < 3) {
+        const duration = Math.min(7, Math.max(2.4, dist / 145));
+        const phase = (signals.length + 0.5) / 6;
+        signals.push(
+          `<path d="${d}" pathLength="100" class="edge-signal edge-signal-${item.dir}"
+            style="--signal-duration:${duration.toFixed(2)}s;--signal-delay:-${(phase * duration).toFixed(2)}s"/>`
+        );
+        signalCount[item.dir]++;
+      }
 
       // Compute midpoint on cubic Bezier t = 0.5 for label pill (limit clutter, prevent overlap)
       if (labelParts.length < 10) {
@@ -1222,7 +1237,7 @@
       }
     });
 
-    svg.innerHTML = parts.join('') + labelParts.join('');
+    svg.innerHTML = parts.join('') + signals.join('') + labelParts.join('');
 
     // Relation HUD (shown when locked, so hover doesn't shift page layout!)
     if (hud) {
@@ -3518,6 +3533,11 @@
     // Atlas Hover Relation Arcs
     const stageWrap = document.getElementById('atlas-stage-wrap');
     if (stageWrap) {
+      stageWrap.addEventListener('focusin', scheduleEdgeRedraw);
+      stageWrap.addEventListener('focusout', scheduleEdgeRedraw);
+      const syncVisibility = () => stageWrap.toggleAttribute('data-page-hidden', document.hidden);
+      document.addEventListener('visibilitychange', syncVisibility);
+      syncVisibility();
       stageWrap.addEventListener('mouseover', e => {
         const node = e.target.closest('[data-entity-id]');
         const id = node ? node.dataset.entityId : null;

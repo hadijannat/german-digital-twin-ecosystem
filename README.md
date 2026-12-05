@@ -14,6 +14,7 @@
 
 | Artifact | Format / Resolution | Best For |
 | :--- | :--- | :--- |
+| **[Architecture in motion (MP4)](assets/german-digital-twin-architecture-motion.mp4)** | Silent, 16:9 video | Follow nine documented relationships across three routes |
 | **[Hero Poster (PNG)](assets/german-digital-twin-ecosystem-2026.png)** | 4K Raster (`3840 × 2160`) | LinkedIn, slide decks, quick sharing |
 | **[Hero Poster (SVG)](assets/german-digital-twin-ecosystem-2026.svg)** | Pure Scalable Vector | Infinite zoom, web embedding, remixing |
 | **[Hero Poster (PDF)](assets/german-digital-twin-ecosystem-2026.pdf)** | Single-page 16:9 vector PDF | Slide decks, zooming and scaled printing |
@@ -150,6 +151,8 @@ make self-test
 Run `python3 scripts/render_poster.py --no-browser` to regenerate the SVG and HTML from the canonical data. To export the PNGs and PDF as well, install Playwright and its Chromium browser in the same Python environment, then run `python3 scripts/render_poster.py`. The finished files are included in [assets](assets/).
 
 ### Viewing the Interactive Explorer (`viz/index.html`)
+
+The [animated architecture](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/#architecture-motion) traces three paths through the dataset. Choose AAS semantics, Factory connectivity or Manufacturing-X. Each arrow shows a documented relationship. Select a station to inspect the entity and its sources, or pause and step through each connection. The player starts paused when your device requests reduced motion.
 
 - **Offline (zero server, zero CORS issues):** Because `viz/index.html` loads the pre-bundled [`viz/data-bundle.js`](viz/data-bundle.js) (`window.ECOSYSTEM_DATA`), simply double-click `viz/index.html` or open it directly via `file://`.
 - **Local HTTP server (or GitHub Pages):**

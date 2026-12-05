@@ -6,6 +6,8 @@ Ready-to-publish copy, carousel outline, first-comment links, and accessibility 
 
 ---
 
+For a video post, attach the [animated architecture MP4](../assets/german-digital-twin-architecture-motion.mp4). It follows three routes through the same records as the [interactive animation](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/#architecture-motion).
+
 ## Option A — Full post
 
 ```text
