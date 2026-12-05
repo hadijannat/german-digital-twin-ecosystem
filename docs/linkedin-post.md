@@ -6,7 +6,9 @@ Ready-to-publish copy, carousel outline, first-comment links, and accessibility 
 
 ---
 
-For a video post, attach the [animated architecture MP4](../assets/german-digital-twin-architecture-motion.mp4). It follows three routes through the same records as the [interactive animation](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/#architecture-motion).
+For the LinkedIn post, attach the [animated full poster](../assets/german-digital-twin-full-poster-motion.mp4), a silent, 36-second, 1440 × 1440 MP4. All four architecture layers stay in view as the connections light up.
+
+The separate [three-route MP4](../assets/german-digital-twin-architecture-motion.mp4) follows the same nine relationships as the [interactive route player](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/#architecture-motion).
 
 ## Option A — Full post
 
@@ -19,7 +21,7 @@ Those questions changed the map. The open-source toolkit now has its own place i
 
 The repository contains 151 entities, 52 standards, specifications and EU laws, 25 selected IDTA submodel templates, and 16 open-source tools. The 194 numbered sources are available as BibTeX and CSL-JSON. In the explorer, you can select an entry and follow its references back to the publisher.
 
-For a quick overview, start with the 4K poster. For a presentation or paper, use the vector PDF and the bibliography. The feedback ledger shows what changed and the two questions I could only partly resolve.
+In the 36-second video, you can see all four layers together. Watch how ECLASS gives digital twin properties a shared meaning, how Eclipse Tractus-X uses the Asset Administration Shell registry interface, and where BMW Group fits into Catena-X. For a closer look, open the 4K poster or vector PDF. The feedback ledger shows what changed and the two questions I could only partly resolve.
 
 The repository and explorer links are in the first comment. If a project’s status has changed, I’d welcome a correction with a dated primary source.
 
@@ -49,7 +51,7 @@ Top 2025 → 2026 updates:
 • Software AG → Cumulocity MBO + dual-role Siemens & Bosch
 • Added ECLASS, HCDP, Furniture-X, Transfer-X & integrators
 
-4K PNG/SVG/PDF, explorer & BibTeX in the first comment 👇 (https://github.com/hadijannat/german-digital-twin-ecosystem)
+The attached video traces one path across all four layers of the poster in 36 seconds. The explorer, 4K poster and sources are in the first comment 👇
 
 #DigitalTwin #Industrie40 #ManufacturingX #IDTA #AssetAdministrationShell #CatenaX #OpenSource
 ```
@@ -76,12 +78,17 @@ Upload as a PDF carousel (`1920 × 2400` or `1080 × 1350`) or multi-image post 
 ```text
 All files are open-source and free to inspect, cite, and reuse (CC BY 4.0 for data/posters/docs; MIT for code/scripts/explorer):
 
+🎬 Watch the full poster in motion (36 seconds): https://hadijannat.github.io/german-digital-twin-ecosystem/assets/german-digital-twin-full-poster-motion.mp4
 🔗 GitHub Repository (4K PNG, SVG, Print PDF, JSON/CSL/BibTeX, CSVs): https://github.com/hadijannat/german-digital-twin-ecosystem
 🧭 Interactive Architecture Explorer (all 151 entities, works offline too): https://hadijannat.github.io/german-digital-twin-ecosystem/viz/
 📚 Full Numbered Bibliography (194 verified sources): https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/citations/REFERENCES.md
 📝 Detailed v1 → v2 Changelog: https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/CHANGELOG.md
 💬 Feedback ledger (all 54 comments and replies reviewed, with the sources behind the changes): https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/docs/feedback-resolution.md
+```
 
+### Optional citation reply
+
+```text
 Quick BibTeX citation:
 @misc{jannatabadi2026german_dt_ecosystem,
   author       = {Jannatabadi, Hadi},
@@ -94,6 +101,10 @@ Quick BibTeX citation:
 ```
 
 ---
+
+## Accessible description for the video
+
+> A four-layer poster stays in view. Moving arrows trace four relationships. ECLASS identifiers give properties in an Asset Administration Shell a shared meaning. The Eclipse Tractus-X Digital Twin Registry implements IDTA’s registry interface. Tractus-X provides open-source software for Catena-X, and BMW Group participates in Catena-X as a vehicle manufacturer.
 
 ## Accessibility Alt Text (for Hero Poster Upload)
 

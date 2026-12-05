@@ -14,7 +14,8 @@
 
 | Artifact | Format / Resolution | Best For |
 | :--- | :--- | :--- |
-| **[Architecture in motion (MP4)](assets/german-digital-twin-architecture-motion.mp4)** | Silent, 16:9 video | Follow nine documented relationships across three routes |
+| **[Animated full poster (MP4)](https://hadijannat.github.io/german-digital-twin-ecosystem/assets/german-digital-twin-full-poster-motion.mp4)** | Silent, 36 seconds, square (`1440 × 1440`) | See all four layers together and follow the connections among ECLASS, IDTA, Eclipse Tractus-X, Catena-X and BMW Group |
+| **[Three interactive atlas routes (MP4)](assets/german-digital-twin-architecture-motion.mp4)** | Silent, 16:9 video | Follow nine documented relationships across three routes |
 | **[Hero Poster (PNG)](assets/german-digital-twin-ecosystem-2026.png)** | 4K Raster (`3840 × 2160`) | LinkedIn, slide decks, quick sharing |
 | **[Hero Poster (SVG)](assets/german-digital-twin-ecosystem-2026.svg)** | Pure Scalable Vector | Infinite zoom, web embedding, remixing |
 | **[Hero Poster (PDF)](assets/german-digital-twin-ecosystem-2026.pdf)** | Single-page 16:9 vector PDF | Slide decks, zooming and scaled printing |
@@ -81,6 +82,8 @@ german-digital-twin-ecosystem/
 ├── CODE_OF_CONDUCT.md                 # Contributor Covenant v2.1 summary
 ├── Makefile                           # Targets: all, validate, build, check-urls, self-test, compile
 ├── assets/
+│   ├── german-digital-twin-full-poster-motion.mp4  # Four-layer poster video for LinkedIn
+│   ├── german-digital-twin-architecture-motion.mp4 # Three routes through the interactive atlas
 │   ├── german-digital-twin-ecosystem-2026.png   # 4K static hero poster (3840×2160)
 │   ├── german-digital-twin-ecosystem-2026.svg   # Pure scalable vector poster
 │   ├── german-digital-twin-ecosystem-2026.pdf   # Print-ready PDF poster
@@ -95,10 +98,11 @@ german-digital-twin-ecosystem/
 │   ├── citations.json                 # 194 unique verified citations (222 unique dataset URLs)
 │   └── feedback.json                  # LinkedIn community feedback ledger (FB-01..FB-22)
 ├── schemas/                           # JSON Schema Draft 2020-12 contracts for all 6 datasets
-├── scripts/                           # Zero-dependency pure Python 3 stdlib automation
+├── scripts/                           # Dataset automation and visual renderers
 │   ├── validate.py                    # Schema + integrity + citation + --check-urls + --self-test
 │   ├── generate_citations.py          # Deterministic BibTeX, CSL-JSON & REFERENCES.md builder
 │   ├── export_csv.py                  # Flat RFC 4180 CSV exporter for Excel/pandas/R
+│   ├── render_poster_motion.py        # Full-poster animation renderer (Pillow and FFmpeg)
 │   └── build_viz_data.py              # Offline-safe window.ECOSYSTEM_DATA JS bundler
 ├── citations/                         # Auto-generated bibliography (do not hand-edit)
 │   ├── REFERENCES.md                  # Numbered [1]–[194] table + IEEE + APA 7th lists
@@ -127,7 +131,7 @@ german-digital-twin-ecosystem/
 
 ## Quickstart & Reproducibility
 
-All pipeline scripts run on **pure Python 3 standard library** (tested on Python `3.12.3`) — no `pip install` is required. If `jsonschema` is installed, Draft 2020-12 validation runs automatically alongside the built-in validator.
+The data validation and export pipeline runs on the **Python 3 standard library** (tested on Python `3.12.3`). If `jsonschema` is installed, Draft 2020-12 validation runs automatically alongside the built-in validator.
 
 ```bash
 # Validate all 6 data/*.json files + regenerate citations, CSVs, and viz/data-bundle.js
@@ -149,6 +153,14 @@ make self-test
 ### Rebuilding the poster
 
 Run `python3 scripts/render_poster.py --no-browser` to regenerate the SVG and HTML from the canonical data. To export the PNGs and PDF as well, install Playwright and its Chromium browser in the same Python environment, then run `python3 scripts/render_poster.py`. The finished files are included in [assets](assets/).
+
+To render the 36-second LinkedIn video from the full poster, make sure `ffmpeg` is on your `PATH` and run the following command from the repository root.
+
+```bash
+uv run --with pillow python scripts/render_poster_motion.py
+```
+
+If your Python environment already has Pillow, use `python scripts/render_poster_motion.py`. Both commands write the [square full-poster MP4](assets/german-digital-twin-full-poster-motion.mp4).
 
 ### Viewing the Interactive Explorer (`viz/index.html`)
 
