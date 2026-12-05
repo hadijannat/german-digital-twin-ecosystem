@@ -18,7 +18,7 @@
 | **[Hero Poster (SVG)](assets/german-digital-twin-ecosystem-2026.svg)** | Pure Scalable Vector | Infinite zoom, web embedding, remixing |
 | **[Hero Poster (PDF)](assets/german-digital-twin-ecosystem-2026.pdf)** | Single-page 16:9 vector PDF | Slide decks, zooming and scaled printing |
 | **[v1 → v2 Delta Card](assets/v1-to-v2-delta-card.png)** | Portrait (`1920 × 2400`) | LinkedIn carousel slide / executive summary of changes |
-| **[Interactive Explorer](viz/index.html)** | Offline-ready HTML/JS (`file://` & HTTP) | Searching all 151 entities, graph relations, AAS v3.2 anatomy, 194 citations |
+| **[Interactive Explorer](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/)** | Offline-ready HTML/JS (`file://` & HTTP) | Searching all 151 entities, graph relations, AAS v3.2 anatomy, 194 citations |
 | **[Original v1 Graphic (2025)](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg)** | Archived JPEG (`1024 × 558`) | Historical provenance of the Dec 2025 graphic |
 
 ---
@@ -180,16 +180,17 @@ GitHub exposes a native **"Cite this repository"** button via [`CITATION.cff`](C
   year         = {2026},
   month        = {12},
   version      = {2.0.0},
-  howpublished = {Open-source repository, dataset, and technical infographic (replace with canonical repository URL / DOI)},
+  howpublished = {Open dataset and technical infographic},
+  url          = {https://github.com/hadijannat/german-digital-twin-ecosystem},
   note         = {Dataset licensed under CC BY 4.0; code licensed under MIT. Released 2026-12-05. 151 entities, 52 standards/regulations, 25 curated IDTA submodels, 16 OSS repos, 194 verified citations.}
 }
 ```
 
 ### APA 7th
-> Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization* (Version 2.0.0) [Data set]. (Insert canonical repository URL or DOI).
+> Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization* (Version 2.0.0) [Data set]. [https://github.com/hadijannat/german-digital-twin-ecosystem](https://github.com/hadijannat/german-digital-twin-ecosystem).
 
 ### IEEE
-> H. Jannatabadi, *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.0.0, Dec. 5, 2026. [Online]. Available: `<repository-url>`
+> H. Jannatabadi, *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.0.0, Dec. 5, 2026. [Online]. Available: [https://github.com/hadijannat/german-digital-twin-ecosystem](https://github.com/hadijannat/german-digital-twin-ecosystem)
 
 ---
 

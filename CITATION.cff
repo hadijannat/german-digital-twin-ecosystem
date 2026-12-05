@@ -18,13 +18,8 @@ authors:
     # TODO: Uncomment and populate verified ORCID & affiliation before public release:
     # orcid: "https://orcid.org/0000-0000-0000-0000"
     # affiliation: "RWTH Aachen University"
-# TODO: Uncomment and replace with the canonical published repository URL & DOI:
-# repository-code: "https://github.com/OWNER/german-digital-twin-ecosystem"
-# url: "https://OWNER.github.io/german-digital-twin-ecosystem/viz/"
-# identifiers:
-#   - type: doi
-#     value: "10.5281/zenodo.XXXXXXX"
-#     description: "Concept/version DOI assigned upon Zenodo archival"
+repository-code: "https://github.com/hadijannat/german-digital-twin-ecosystem"
+url: "https://hadijannat.github.io/german-digital-twin-ecosystem/viz/"
 keywords:
   - Digital Twin
   - Asset Administration Shell

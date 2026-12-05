@@ -58,4 +58,4 @@ python3 scripts/validate.py --stdlib-only --strict-unused-citations --require-ve
 make check-urls
 ```
 
-The [LinkedIn release draft](../docs/linkedin-post.md) includes space for the public repository and hosted explorer URLs. This verification covers the local release and its files.
+The [LinkedIn release draft](../docs/linkedin-post.md) includes the public repository and hosted explorer URLs. The checks above apply to the local release files.

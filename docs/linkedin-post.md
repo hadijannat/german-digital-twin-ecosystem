@@ -2,7 +2,6 @@
 
 Ready-to-publish copy, carousel outline, first-comment links, and accessibility alt text for sharing **The German Digital Twin Ecosystem — v2.0** on LinkedIn.
 
-> **Before publishing:** Replace `<REPO_URL>` and `<EXPLORER_URL>` with your live GitHub repository and GitHub Pages URLs.  
 > The figures describe the 5 December 2026 dataset. All 54 comments and replies on the original post were reviewed.
 
 ---
@@ -48,7 +47,7 @@ Top 2025 → 2026 updates:
 • Software AG → Cumulocity MBO + dual-role Siemens & Bosch
 • Added ECLASS, HCDP, Furniture-X, Transfer-X & integrators
 
-4K PNG/SVG/PDF, explorer & BibTeX in the first comment 👇 (<REPO_URL>)
+4K PNG/SVG/PDF, explorer & BibTeX in the first comment 👇 (https://github.com/hadijannat/german-digital-twin-ecosystem)
 
 #DigitalTwin #Industrie40 #ManufacturingX #IDTA #AssetAdministrationShell #CatenaX #OpenSource
 ```
@@ -66,7 +65,7 @@ Upload as a PDF carousel (`1920 × 2400` or `1080 × 1350`) or multi-image post 
 | **3** | **Inside AAS v3.2 (`IDTA-01001..01005`)** | Screenshot of Interactive Explorer → *AAS v3.2 Anatomy* tab | Goodbye legacy `Header / Body`. Show normative `Environment` (`AssetAdministrationShell`, `Submodel` refs, `semanticId` IRDI via ECLASS 17.0 / IEC CDD, `ConceptDescription`), `AssetKind` (`Role` v3.1, **`Batch` v3.2**), plus `IDTA 02006` / `02023` / `02035` / `02099-1` & `02027` AIMC fix. |
 | **4** | **Dataspace Maturity Reality Check** | Screenshot of Interactive Explorer → *Dataspace Maturity Matrix* tab | Stop mixing PoCs with production (`C-02`!): **Live Production** (`Catena-X`: `182 → 1,069` companies, `MDS`, `Eona-X`, `HCDP`, `FAIRagro`) vs. **Active R&D** (`Construct-X`, `Wind-X`, `RoX`) vs. **Initial Phase Completed 2026** (`Factory-X`, `Aerospace-X`, `Semiconductor-X`, `Chem-X`). |
 | **5** | **The Elevated Open-Source Spine** | Screenshot of Interactive Explorer → *OSS Toolkit Pipeline* tab | Following a public comment (`C-03`): **Eclipse Digital Twin** is infrastructure, not a sidebox. 16 verified repos across **`Create → SDK → Validate → Host → View → Exchange`** (`Validate` before `Host`!). |
-| **6** | **Cite, Fork & Verify It Yourself** | Clean call-to-action card + QR code pointing to `<REPO_URL>` | Dual-licensed (`MIT` code + `CC BY 4.0` data/visuals). Native `CITATION.cff`, `references.bib`, CSL-JSON, Excel-ready CSVs, offline `viz/index.html`, and zero-dependency `make all` validation. |
+| **6** | **Cite, Fork & Verify It Yourself** | Clean call-to-action card + QR code pointing to `https://github.com/hadijannat/german-digital-twin-ecosystem` | Dual-licensed (`MIT` code + `CC BY 4.0` data/visuals). Native `CITATION.cff`, `references.bib`, CSL-JSON, Excel-ready CSVs, offline `viz/index.html`, and zero-dependency `make all` validation. |
 
 ---
 
@@ -75,11 +74,11 @@ Upload as a PDF carousel (`1920 × 2400` or `1080 × 1350`) or multi-image post 
 ```text
 All files are open-source and free to inspect, cite, and reuse (CC BY 4.0 for data/posters/docs; MIT for code/scripts/explorer):
 
-🔗 GitHub Repository (4K PNG, SVG, Print PDF, JSON/CSL/BibTeX, CSVs): <REPO_URL>
-🧭 Interactive Architecture Explorer (all 151 entities, works offline too): <EXPLORER_URL>
-📚 Full Numbered Bibliography (194 verified sources): <REPO_URL>/blob/main/citations/REFERENCES.md
-📝 Detailed v1 → v2 Changelog: <REPO_URL>/blob/main/CHANGELOG.md
-💬 Feedback ledger (all 54 comments and replies reviewed, with the sources behind the changes): <REPO_URL>/blob/main/docs/feedback-resolution.md
+🔗 GitHub Repository (4K PNG, SVG, Print PDF, JSON/CSL/BibTeX, CSVs): https://github.com/hadijannat/german-digital-twin-ecosystem
+🧭 Interactive Architecture Explorer (all 151 entities, works offline too): https://hadijannat.github.io/german-digital-twin-ecosystem/viz/
+📚 Full Numbered Bibliography (194 verified sources): https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/citations/REFERENCES.md
+📝 Detailed v1 → v2 Changelog: https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/CHANGELOG.md
+💬 Feedback ledger (all 54 comments and replies reviewed, with the sources behind the changes): https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/docs/feedback-resolution.md
 
 Quick BibTeX citation:
 @misc{jannatabadi2026german_dt_ecosystem,
@@ -88,7 +87,7 @@ Quick BibTeX citation:
   year         = {2026},
   month        = {12},
   version      = {2.0.0},
-  url          = {<REPO_URL>}
+  url          = {https://github.com/hadijannat/german-digital-twin-ecosystem}
 }
 ```
 
