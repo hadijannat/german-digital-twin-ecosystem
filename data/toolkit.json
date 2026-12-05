@@ -1,0 +1,611 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_version": "2.0.0",
+  "last_updated": "2026-12-05",
+  "description": "16 canonical verified open-source tools across 6 developer workflow stages, anchored by the Eclipse Digital Twin Top-Level Project and IDTA (admin-shell-io). Corrects v1 Panel A ordering by positioning Validate BEFORE/ALONGSIDE Host (and in CI/CD).",
+  "stages": [
+    {
+      "id": "create",
+      "order": 1,
+      "label": "1. Create / Author",
+      "description": "Desktop & GUI authoring of AAS environments and .aasx packages."
+    },
+    {
+      "id": "sdk",
+      "order": 2,
+      "label": "2. SDKs / Core",
+      "description": "Code generators, metamodel libraries, serializers, and semantic aspect SDKs."
+    },
+    {
+      "id": "validate",
+      "order": 3,
+      "label": "3. Validate / Test",
+      "description": "Conformance checking of files, submodel templates, and APIs BEFORE & alongside hosting (CI/CD)."
+    },
+    {
+      "id": "host",
+      "order": 4,
+      "label": "4. Host / Server",
+      "description": "AAS/Submodel repositories, registries, discovery services, and live OT asset bridges."
+    },
+    {
+      "id": "view",
+      "order": 5,
+      "label": "5. View / Visualize",
+      "description": "Web browsers and DPP UIs inspecting live repositories and templates."
+    },
+    {
+      "id": "exchange",
+      "order": 6,
+      "label": "6. Share / Exchange",
+      "description": "Sovereign peer-to-peer dataspace connectors (DSP/DCP) and decentralized registries."
+    }
+  ],
+  "tools": [
+    {
+      "id": "eclipse-aasx-package-explorer",
+      "name": "Eclipse AASX Package Explorer (AASPE)",
+      "short_name": "Eclipse AASPE",
+      "stage": "create",
+      "secondary_stages": [
+        "view"
+      ],
+      "maintainer": "Eclipse Foundation (Eclipse Digital Twin)",
+      "maintainer_entity_id": "eclipse-digital-twin",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "C#"
+      ],
+      "summary": "Desktop GUI editor, viewer, and .aasx package authoring tool migrated from legacy admin-shell-io/aasx-package-explorer.",
+      "aas_spec_support": "AAS v3.0 (tag v2025-10-21; pushed 2026-10-19)",
+      "url": "https://github.com/eclipse-aaspe/package-explorer",
+      "repo_url": "https://github.com/eclipse-aaspe/package-explorer",
+      "v1_status": "renamed",
+      "v1_note": "v1 omitted the 'Eclipse' prefix (listed as 'AASX Package Explorer').",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": true,
+      "tags": [
+        "eclipse-dt",
+        "editor",
+        "aasx",
+        "dotnet"
+      ],
+      "citation_keys": [
+        "tool-aaspe-explorer",
+        "tool-eclipse-dt"
+      ],
+      "notes": "Apache-2.0 verified in raw LICENSE.md (GitHub API reports NOASSERTION due to notice text)."
+    },
+    {
+      "id": "eclipse-aas-core-works",
+      "name": "Eclipse AAS Core Works",
+      "short_name": "AAS Core Works",
+      "stage": "sdk",
+      "maintainer": "Eclipse Foundation (Eclipse Digital Twin)",
+      "maintainer_entity_id": "eclipse-digital-twin",
+      "license": "MIT",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "Python",
+        "C#",
+        "TypeScript",
+        "Go",
+        "Java",
+        "C++",
+        "MicroPython"
+      ],
+      "summary": "Single-source-of-truth AAS metamodel code generator (aas-core-codegen, aas-core-meta) producing verified SDKs across 7 languages (30+ repos; migrated from github.com/aas-core-works).",
+      "aas_spec_support": "AAS v3.0 & v3.1 (pushed 2026-12-03)",
+      "url": "https://github.com/eclipse-aascw",
+      "repo_url": "https://github.com/eclipse-aascw",
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": true,
+      "tags": [
+        "eclipse-dt",
+        "codegen",
+        "sdk",
+        "multi-language"
+      ],
+      "citation_keys": [
+        "tool-aascw",
+        "tool-eclipse-dt"
+      ]
+    },
+    {
+      "id": "eclipse-aas4j",
+      "name": "Eclipse AAS4J",
+      "short_name": "Eclipse AAS4J",
+      "stage": "sdk",
+      "secondary_stages": [
+        "validate"
+      ],
+      "maintainer": "Eclipse Foundation (Eclipse Digital Twin)",
+      "maintainer_entity_id": "eclipse-digital-twin",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "Java"
+      ],
+      "summary": "Official Java AAS v3 metamodel library providing JSON, XML, RDF, AASX, and OPC UA serializers and validators.",
+      "aas_spec_support": "AAS v3.0 (release 3.0.1 on 2026-11-12)",
+      "url": "https://github.com/eclipse-aas4j/aas4j",
+      "repo_url": "https://github.com/eclipse-aas4j/aas4j",
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": false,
+      "tags": [
+        "eclipse-dt",
+        "java",
+        "sdk"
+      ],
+      "citation_keys": [
+        "tool-aas4j",
+        "tool-eclipse-dt"
+      ],
+      "notes": "Legacy URL eclipse-digitaltwin/aas4j HTTP-redirects to eclipse-aas4j/aas4j."
+    },
+    {
+      "id": "eclipse-basyx-python-sdk",
+      "name": "Eclipse BaSyx Python SDK",
+      "short_name": "BaSyx Python SDK",
+      "stage": "sdk",
+      "maintainer": "Eclipse Foundation (Eclipse BaSyx / RWTH Aachen contributors)",
+      "maintainer_entity_id": "eclipse-digital-twin",
+      "license": "MIT",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Pythonic AAS v3 metamodel library supporting JSON, XML, and AASX I/O and compliance checks.",
+      "aas_spec_support": "AAS v3.0 (release 2.2.0 on 2026-10-02)",
+      "url": "https://github.com/eclipse-basyx/basyx-python-sdk",
+      "repo_url": "https://github.com/eclipse-basyx/basyx-python-sdk",
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": false,
+      "tags": [
+        "eclipse-dt",
+        "basyx",
+        "python",
+        "sdk"
+      ],
+      "citation_keys": [
+        "tool-basyx-python"
+      ]
+    },
+    {
+      "id": "eclipse-esmf-samm-sdk",
+      "name": "Eclipse ESMF / SAMM",
+      "short_name": "Eclipse ESMF",
+      "stage": "sdk",
+      "maintainer": "Eclipse Foundation (Eclipse Digital Twin / Bosch lineage)",
+      "maintainer_entity_id": "eclipse-digital-twin",
+      "license": "MPL-2.0",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "Java",
+        "RDF Turtle"
+      ],
+      "summary": "Semantic Aspect Meta Model (SAMM, descended from Bosch/OMP BAMM) and SDK for Catena-X aspect modeling and AAS transformation.",
+      "aas_spec_support": "SAMM v2.2.0 (2025-03-11; SDK pushed 2026-12-03) with AAS bridge",
+      "url": "https://github.com/eclipse-esmf/esmf-sdk",
+      "repo_url": "https://github.com/eclipse-esmf/esmf-sdk",
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": false,
+      "tags": [
+        "eclipse-dt",
+        "samm",
+        "esmf",
+        "catena-x",
+        "rdf"
+      ],
+      "citation_keys": [
+        "tool-esmf-samm",
+        "tool-esmf-sdk",
+        "bb-omp-history"
+      ]
+    },
+    {
+      "id": "eclipse-basyx",
+      "name": "Eclipse BaSyx (v2 Server & Multi-Language SDKs)",
+      "short_name": "Eclipse BaSyx",
+      "stage": "host",
+      "secondary_stages": [
+        "sdk"
+      ],
+      "maintainer": "Eclipse Foundation / Fraunhofer IESE (+ Bosch Rexroth .NET)",
+      "maintainer_entity_id": "fraunhofer-iese",
+      "license": "MIT",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "Java",
+        "C#",
+        "TypeScript",
+        "Go",
+        "Python"
+      ],
+      "summary": "Production-grade open-source AAS v3 middleware delivering AAS & Submodel Repositories, Registries, Discovery, Docker/Helm stacks, plus .NET, TypeScript, and Go SDK components.",
+      "aas_spec_support": "AAS v3.0+ (Java SDK 2.0.0-milestone-17 on 2026-11-23)",
+      "url": "https://eclipse.dev/basyx/",
+      "repo_url": "https://github.com/eclipse-basyx/basyx-java-server-sdk",
+      "v1_status": "retained",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": true,
+      "tags": [
+        "eclipse-dt",
+        "basyx",
+        "middleware",
+        "repository",
+        "registry"
+      ],
+      "citation_keys": [
+        "tool-basyx-site",
+        "tool-basyx-java",
+        "tool-basyx-dotnet",
+        "tool-basyx-ts",
+        "tool-basyx-go"
+      ],
+      "notes": "basyx-dotnet is MIT for code (image/font assets excluded)."
+    },
+    {
+      "id": "faaast-service",
+      "name": "FA³ST Service / Eclipse FA³ST",
+      "short_name": "FA³ST Service",
+      "stage": "host",
+      "maintainer": "Fraunhofer IOSB (transitioning to Eclipse Digital Twin)",
+      "maintainer_entity_id": "fraunhofer-iosb",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "maturity": "active",
+      "languages": [
+        "Java"
+      ],
+      "summary": "Extensible AAS v3 runtime connecting live industrial assets via HTTP, OPC UA, and MQTT with active asset synchronization.",
+      "aas_spec_support": "AAS v3.0 (v1.3.0 on 2025-10-28; pushed 2026-12-03)",
+      "url": "https://github.com/FraunhoferIOSB/FAAAST-Service",
+      "repo_url": "https://github.com/FraunhoferIOSB/FAAAST-Service",
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": true,
+      "tags": [
+        "faaast",
+        "eclipse-dt",
+        "runtime",
+        "opc-ua",
+        "mqtt"
+      ],
+      "citation_keys": [
+        "tool-faaast-gh",
+        "tool-eclipse-fa3st"
+      ],
+      "notes": "FraunhoferIOSB/FAAAST-Service remains the active primary repo (94 stars, pushed 2026-12-03) vs. Eclipse transition repo eclipse-fa3st/fa3st-service (pushed 2025-07-02)."
+    },
+    {
+      "id": "eclipse-aasx-server",
+      "name": "Eclipse AASX Server",
+      "short_name": "Eclipse AASX Server",
+      "stage": "host",
+      "maintainer": "Eclipse Foundation (Eclipse Digital Twin)",
+      "maintainer_entity_id": "eclipse-digital-twin",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "maturity": "active",
+      "languages": [
+        "C#"
+      ],
+      "summary": "Companion C#/.NET Core & Blazor server hosting .aasx packages over REST, OPC UA, and MQTT.",
+      "aas_spec_support": "AAS v3.0 (tag v2023-11-17.alpha; pushed 2026-10-14)",
+      "url": "https://github.com/eclipse-aaspe/server",
+      "repo_url": "https://github.com/eclipse-aaspe/server",
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": false,
+      "tags": [
+        "eclipse-dt",
+        "aasx",
+        "server",
+        "dotnet"
+      ],
+      "citation_keys": [
+        "tool-aaspe-server"
+      ],
+      "notes": "Apache-2.0 per Eclipse project record (GitHub API reports NOASSERTION)."
+    },
+    {
+      "id": "eclipse-mnestix-browser",
+      "name": "Eclipse Mnestix Browser",
+      "short_name": "Eclipse Mnestix",
+      "stage": "view",
+      "maintainer": "Eclipse Foundation / XITASO GmbH",
+      "maintainer_entity_id": "xitaso",
+      "license": "MIT",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "TypeScript"
+      ],
+      "summary": "React-based web UI and AAS/DPP browser with IDTA submodel template visualizations, initiated by XITASO and donated to Eclipse.",
+      "aas_spec_support": "AAS v3.0+ (release v2.4.1 on 2026-11-02)",
+      "url": "https://github.com/eclipse-mnestix/mnestix-browser",
+      "repo_url": "https://github.com/eclipse-mnestix/mnestix-browser",
+      "v1_status": "retained",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": true,
+      "tags": [
+        "eclipse-dt",
+        "viewer",
+        "browser",
+        "dpp",
+        "react"
+      ],
+      "citation_keys": [
+        "tool-mnestix-gh",
+        "enabler-xitaso"
+      ]
+    },
+    {
+      "id": "eclipse-basyx-aas-web-ui",
+      "name": "Eclipse BaSyx AAS Web UI",
+      "short_name": "BaSyx Web UI",
+      "stage": "view",
+      "secondary_stages": [
+        "create"
+      ],
+      "maintainer": "Eclipse Foundation (Eclipse BaSyx)",
+      "maintainer_entity_id": "fraunhofer-iese",
+      "license": "MIT",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "TypeScript"
+      ],
+      "summary": "Vue 3 / Vuetify web frontend for inspecting, editing, and visualizing live BaSyx v2 AAS repositories with submodel plugins.",
+      "aas_spec_support": "AAS v3.0+ (release v2-261113 on 2026-11-12)",
+      "url": "https://github.com/eclipse-basyx/basyx-aas-web-ui",
+      "repo_url": "https://github.com/eclipse-basyx/basyx-aas-web-ui",
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-06",
+        "FB-12"
+      ],
+      "featured_in_poster": false,
+      "tags": [
+        "eclipse-dt",
+        "basyx",
+        "viewer",
+        "vue"
+      ],
+      "citation_keys": [
+        "tool-basyx-webui"
+      ]
+    },
+    {
+      "id": "idta-aas-test-engines",
+      "name": "IDTA AAS Test Engines",
+      "short_name": "AAS Test Engines",
+      "stage": "validate",
+      "maintainer": "IDTA e.V. (admin-shell-io)",
+      "maintainer_entity_id": "idta",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "maturity": "active",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Official IDTA conformance validator for AAS files (.aasx, JSON, XML) and HTTP/REST API implementations; recommended before/alongside Host in CI/CD.",
+      "aas_spec_support": "AAS v3.0 (PyPI 1.0.3; pushed 2025-08-05)",
+      "url": "https://github.com/admin-shell-io/aas-test-engines",
+      "repo_url": "https://github.com/admin-shell-io/aas-test-engines",
+      "v1_status": "updated",
+      "v1_note": "v1 listed 'IDTA Validation Service' at the end of Panel A; v2 links canonical repo and moves Validate ahead of/alongside Host.",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": true,
+      "tags": [
+        "idta",
+        "validation",
+        "conformance",
+        "ci-cd",
+        "python"
+      ],
+      "citation_keys": [
+        "tool-aas-test-engines"
+      ],
+      "notes": "Hosted online validator (validation-service.admin-shell-io.com) returned HTTP 502 on 2026-12-05; prefer local CLI/CI package."
+    },
+    {
+      "id": "idta-submodel-templates-repo",
+      "name": "IDTA Submodel Templates Repository",
+      "short_name": "IDTA SMT Repo",
+      "stage": "validate",
+      "secondary_stages": [
+        "create"
+      ],
+      "maintainer": "IDTA e.V. (admin-shell-io)",
+      "maintainer_entity_id": "idta",
+      "license": "CC-BY-4.0",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "JSON",
+        "XML",
+        "Python"
+      ],
+      "summary": "Canonical public repository of 56 published top-level IDTA 02xxx Submodel Template directories (58 unique base IDs, 116 PDFs, JSON/XML/AASX schemas).",
+      "aas_spec_support": "AAS v3.0 / v3.1 / v3.2 (continuous; pushed 2026-11-20)",
+      "url": "https://github.com/admin-shell-io/submodel-templates",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": false,
+      "tags": [
+        "idta",
+        "submodels",
+        "schemas",
+        "templates"
+      ],
+      "citation_keys": [
+        "spec-idta-submodels-repo"
+      ]
+    },
+    {
+      "id": "eclipse-edc-connector",
+      "name": "Eclipse Dataspace Components (EDC)",
+      "short_name": "Eclipse EDC",
+      "stage": "exchange",
+      "maintainer": "Eclipse Foundation",
+      "maintainer_entity_id": "eclipse-edc",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "Java"
+      ],
+      "summary": "Modular open-source sovereign dataspace connector (control plane, data plane, SPI extensions) implementing Eclipse DSP and DCP.",
+      "aas_spec_support": "Eclipse DSP 2025-1 / DCP v1.0 (release v0.18.2 on 2026-11-12)",
+      "url": "https://github.com/eclipse-edc/Connector",
+      "repo_url": "https://github.com/eclipse-edc/Connector",
+      "v1_status": "retained",
+      "v1_note": "Shown only on Layer 3 rim in v1; now also elevated into the 6-stage developer toolkit.",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": true,
+      "tags": [
+        "edc",
+        "dsp",
+        "dcp",
+        "connector",
+        "dataspace"
+      ],
+      "citation_keys": [
+        "tool-edc"
+      ]
+    },
+    {
+      "id": "eclipse-tractus-x-dtr",
+      "name": "Eclipse Tractus-X Digital Twin Registry (DTR)",
+      "short_name": "Tractus-X DTR",
+      "stage": "exchange",
+      "secondary_stages": [
+        "host"
+      ],
+      "maintainer": "Eclipse Foundation (Eclipse Tractus-X)",
+      "maintainer_entity_id": "eclipse-tractus-x",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "maturity": "production",
+      "languages": [
+        "Java"
+      ],
+      "summary": "Decentralized AAS-API-compliant registry managing shell descriptors and access-controlled submodel endpoints in Catena-X.",
+      "aas_spec_support": "AAS Part 2 Registry API v3 (release 0.13.0 on 2026-09-01)",
+      "url": "https://github.com/eclipse-tractusx/sldt-digital-twin-registry",
+      "repo_url": "https://github.com/eclipse-tractusx/sldt-digital-twin-registry",
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-06"
+      ],
+      "featured_in_poster": false,
+      "tags": [
+        "tractus-x",
+        "dtr",
+        "registry",
+        "catena-x"
+      ],
+      "citation_keys": [
+        "tool-tractusx-dtr",
+        "tool-tractusx-portal"
+      ]
+    },
+    {
+      "id": "factory-x-edc",
+      "name": "Factory-X EDC (Archived Reference)",
+      "short_name": "Factory-X EDC",
+      "stage": "exchange",
+      "maintainer": "Factory-X Consortium",
+      "maintainer_entity_id": "factory-x",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "maturity": "archived",
+      "languages": [
+        "Java"
+      ],
+      "summary": "Reference EDC extensions implementing DSP/DCP and MX-Port integration patterns created during the 2024–2026 Factory-X consortium project.",
+      "aas_spec_support": "DSP/DCP + MX-Port (archived 2026-06-29)",
+      "url": "https://github.com/factory-x-contributions/factoryx-edc",
+      "repo_url": "https://github.com/factory-x-contributions/factoryx-edc",
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "tags": [
+        "factory-x",
+        "edc",
+        "mx-port",
+        "archived"
+      ],
+      "citation_keys": [
+        "tool-factoryx-gh"
+      ],
+      "notes": "Archived on 2026-06-29 following completion of Factory-X's initial funded project phase."
+    },
+    {
+      "id": "eclipse-aasportal",
+      "name": "Eclipse AASPortal",
+      "short_name": "AASPortal",
+      "stage": "view",
+      "maintainer": "Eclipse AASPortal project",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "languages": [
+        "TypeScript"
+      ],
+      "summary": "Web portal for visualizing and managing Asset Administration Shells. The Eclipse proposal traces the original contribution to the FraunhoferIOSB repository.",
+      "aas_spec_support": "AAS visualization and management. Check the repository for release-specific interoperability.",
+      "url": "https://github.com/eclipse-aasportal/AASPortal",
+      "repo_url": "https://github.com/eclipse-aasportal/AASPortal",
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "tags": [
+        "viewer",
+        "portal"
+      ],
+      "citation_keys": [
+        "update-aasportal",
+        "update-aasportal-origin"
+      ],
+      "feedback_refs": [
+        "FB-20"
+      ]
+    }
+  ]
+}

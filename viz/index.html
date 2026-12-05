@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The German Digital Twin Ecosystem — v2.0 Interactive Architecture Atlas (Dec 2026)</title>
+  <meta name="description" content="Interactive federated architecture atlas of the German Digital Twin Ecosystem (v2.0, Dec 2026): governance, standards, dataspaces, submodels, open-source tools, and cited sources.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090E14'/%3E%3Cpolygon points='16,3 28,16 16,29 4,16' fill='none' stroke='%2338BDF8' stroke-width='2'/%3E%3Cpolygon points='16,8 23,16 16,24 9,16' fill='%2314E0D4' fill-opacity='0.28' stroke='%2314E0D4' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23E6B84C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Persistent Top Command Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="brand-home" title="Return to Architecture Atlas (1)">
+        <svg class="brand-glyph" viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+          <polygon points="18,2 33,18 18,34 3,18" class="glyph-outer"/>
+          <polygon points="18,2 25,18 18,34 11,18" class="glyph-mid"/>
+          <line x1="3" y1="18" x2="33" y2="18" class="glyph-axis"/>
+          <polygon points="18,10 25,18 18,26 11,18" class="glyph-core"/>
+          <circle cx="18" cy="18" r="2.2" class="glyph-dot"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">DE · DIGITAL TWIN ATLAS</span>
+          <span class="brand-meta">
+            <span class="brand-ver">v2.0</span>
+            <span class="brand-sep">·</span>
+            <span class="brand-date">DEC 2026</span>
+          </span>
+        </span>
+      </button>
+
+      <nav class="view-nav" role="tablist" aria-label="Architecture Explorer Views" id="view-nav">
+        <button type="button" role="tab" class="nav-tab is-active" data-view="atlas" id="tab-atlas" aria-selected="true" aria-controls="view-atlas" title="Architecture Atlas (Shortcut: 1)">
+          <span class="tab-key">1</span>
+          <span class="tab-label">Atlas</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-view="aas" id="tab-aas" aria-selected="false" aria-controls="view-aas" title="AAS v3.2 Anatomy, Submodels & Standards (Shortcut: 2)">
+          <span class="tab-key">2</span>
+          <span class="tab-label">AAS v3.2</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-view="toolkit" id="tab-toolkit" aria-selected="false" aria-controls="view-toolkit" title="OSS Developer Toolkit Pipeline (Shortcut: 3)">
+          <span class="tab-key">3</span>
+          <span class="tab-label">OSS Pipeline</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-view="lifecycle" id="tab-lifecycle" aria-selected="false" aria-controls="view-lifecycle" title="IEC 62890 Lifecycle Synchronization (Shortcut: 4)">
+          <span class="tab-key">4</span>
+          <span class="tab-label">Lifecycle</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-view="dataspaces" id="tab-dataspaces" aria-selected="false" aria-controls="view-dataspaces" title="Dataspace Maturity Matrix (Shortcut: 5)">
+          <span class="tab-key">5</span>
+          <span class="tab-label">Dataspaces</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-view="diff" id="tab-diff" aria-selected="false" aria-controls="view-diff" title="v1 to v2 Diff & Community Feedback (Shortcut: 6)">
+          <span class="tab-key">6</span>
+          <span class="tab-label">v1→v2 Diff</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-view="citations" id="tab-citations" aria-selected="false" aria-controls="view-citations" title="Citations & BibTeX Export (Shortcut: 7)">
+          <span class="tab-key">7</span>
+          <span class="tab-label">Citations</span>
+          <span class="tab-count" id="nav-citation-count"></span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="search-trigger" id="open-search-btn" aria-label="Search ecosystem (Press slash or Command K)" title="Global live search (/ or ⌘K)">
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" class="icon-svg">
+            <circle cx="8.8" cy="8.8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <line x1="13.2" y1="13.2" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span class="search-trigger-label">Search records…</span>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to Light Paper Monograph theme" title="Toggle Obsidian Blueprint / Paper Monograph theme">
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" class="icon-sun">
+            <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M15.8 4.2l-1.5 1.5M5.7 14.3l-1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" class="icon-moon">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span class="theme-toggle-label" id="theme-toggle-label">Paper</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="workspace" tabindex="-1">
+
+    <!-- Data Fallback Error Banner (hidden when window.ECOSYSTEM_DATA loads) -->
+    <div id="data-error-banner" class="data-error" hidden role="alert">
+      <h2>Dataset bundle could not be loaded</h2>
+      <p>Expected <code>./data-bundle.js</code> exposing <code>window.ECOSYSTEM_DATA</code>. Run <code>make build</code> from the repository root to regenerate it.</p>
+    </div>
+
+    <!-- VIEW 1: ARCHITECTURE ATLAS -->
+    <section id="view-atlas" class="view-section is-active" role="tabpanel" aria-labelledby="tab-atlas">
+      <!-- Editorial Monograph Hero Strip -->
+      <div class="atlas-hero">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="kicker-tag">PLATE I · FEDERATED INDUSTRIAL ARCHITECTURE</span>
+            <span class="kicker-verified" id="hero-verified-tag">VERIFIED 2026-12-05 · 100% CITED</span>
+          </div>
+          <h1 class="hero-title">THE GERMAN DIGITAL TWIN ECOSYSTEM</h1>
+          <p class="hero-thesis">
+            <span><strong>Federated Standard</strong> (AAS v3.2 / IEC 63278)</span>
+            <span class="thesis-sep">·</span>
+            <span><strong>Open Governance</strong> (IDTA · 142 Members)</span>
+            <span class="thesis-sep">·</span>
+            <span><strong>Sovereign Highway</strong> (Manufacturing-X · EDC/DSP)</span>
+            <span class="thesis-sep">·</span>
+            <span><strong>Full Lifecycle</strong> (Type ⇄ Batch ⇄ Instance ⇄ EU DPP)</span>
+          </p>
+        </div>
+        <div class="hero-kpis" id="hero-kpis" aria-label="Dataset summary counters">
+          <!-- Populated dynamically from ECOSYSTEM_DATA.stats -->
+        </div>
+      </div>
+
+      <!-- Interactive Controls Bar -->
+      <div class="atlas-controls" id="atlas-controls" aria-label="Atlas filters and display controls">
+        <div class="ctrl-group ctrl-mode">
+          <div class="segmented" role="group" aria-label="Atlas density mode">
+            <button type="button" class="seg-btn is-active" id="mode-poster" data-mode="poster">
+              Poster Mode <span class="seg-count" id="count-poster"></span>
+            </button>
+            <button type="button" class="seg-btn" id="mode-full" data-mode="full">
+              Full Atlas <span class="seg-count" id="count-full"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl-group ctrl-filters">
+          <label class="filter-select-wrap" for="filter-v1">
+            <span class="filter-label">v1→v2</span>
+            <select id="filter-v1" class="filter-select" aria-label="Filter by v1 to v2 change status">
+              <option value="all">All statuses</option>
+              <option value="changed">All v1 deltas</option>
+              <option value="renamed">Renamed</option>
+              <option value="split_or_divested">Divested</option>
+              <option value="updated">Updated</option>
+              <option value="contextualized">Contextualized</option>
+              <option value="retained">Retained</option>
+              <option value="added">Added in v2</option>
+            </select>
+          </label>
+
+          <label class="filter-select-wrap" for="filter-maturity">
+            <span class="filter-label">Maturity</span>
+            <select id="filter-maturity" class="filter-select" aria-label="Filter by maturity tier">
+              <option value="all">All tiers</option>
+              <option value="production">Production</option>
+              <option value="pilot-lighthouse">Pilot / Lighthouse</option>
+              <option value="funded-consortium">Funded Consortium</option>
+              <option value="completed">Completed</option>
+              <option value="standard-published">Standard Published</option>
+            </select>
+          </label>
+
+          <button type="button" class="chip-toggle" id="filter-dual-role" aria-pressed="false" title="Show entities spanning two districts (e.g. OT + IT)">
+            <span class="chip-glyph">⇄</span> Dual-Role <span class="chip-num" id="count-dual"></span>
+          </button>
+
+          <button type="button" class="chip-toggle" id="filter-feedback" aria-pressed="false" title="Show entities linked to LinkedIn community feedback">
+            <span class="chip-glyph chip-glyph-fb">FB</span> Community <span class="chip-num" id="count-fb-ent"></span>
+          </button>
+
+          <button type="button" class="chip-toggle chip-red-thread" id="toggle-red-thread" aria-pressed="false" title="Launch 4-step Red Thread guided storytelling walkthrough">
+            <span class="rt-dot"></span> Red Thread Tour
+          </button>
+        </div>
+
+        <div class="ctrl-group ctrl-status">
+          <span class="match-readout" id="atlas-match-readout"></span>
+          <button type="button" class="btn-ghost-sm" id="reset-atlas-filters" hidden>Reset</button>
+        </div>
+      </div>
+
+      <!-- Red Thread Guided Walkthrough Banner (collapsed by default) -->
+      <div class="red-thread-bar" id="red-thread-bar" hidden aria-live="polite">
+        <div class="rt-steps" id="rt-step-pills">
+          <button type="button" class="rt-pill" data-step="1"><span>1</span> Bedrock</button>
+          <span class="rt-arrow" aria-hidden="true">→</span>
+          <button type="button" class="rt-pill" data-step="2"><span>2</span> Core &amp; AAS</button>
+          <span class="rt-arrow" aria-hidden="true">→</span>
+          <button type="button" class="rt-pill" data-step="3"><span>3</span> Highway</button>
+          <span class="rt-arrow" aria-hidden="true">→</span>
+          <button type="button" class="rt-pill" data-step="4"><span>4</span> City (All Apps)</button>
+        </div>
+        <div class="rt-narrative" id="rt-narrative"></div>
+        <div class="rt-controls">
+          <button type="button" class="btn-ghost-sm" id="rt-prev">← Prev</button>
+          <button type="button" class="btn-accent-sm" id="rt-next">Next →</button>
+          <button type="button" class="btn-ghost-sm" id="rt-close" aria-label="Exit Red Thread walkthrough">✕</button>
+        </div>
+      </div>
+
+      <!-- Active Relation Lock HUD -->
+      <div class="relation-hud" id="relation-hud" hidden aria-live="polite">
+        <div class="rel-hud-info" id="rel-hud-info"></div>
+        <div class="rel-hud-actions" id="rel-hud-actions"></div>
+      </div>
+
+      <!-- Main 2.5D Federated Architectural Atlas Stage -->
+      <div class="atlas-stage-wrap" id="atlas-stage-wrap">
+        <!-- Directed SVG Relation Arcs Overlay -->
+        <svg id="atlas-edges-svg" class="atlas-edges-svg" aria-hidden="true"></svg>
+
+        <div class="atlas-grid" id="atlas-grid">
+          <!-- Left Elevated Dual Rail: Red Thread Elevation + Cross-Cutting OSS Spine -->
+          <aside class="atlas-spine-col" aria-label="Cross-cutting Open-Source Stack and Red Thread elevation">
+            <div class="oss-spine-panel" id="oss-spine-panel">
+              <!-- Populated by app.js -->
+            </div>
+          </aside>
+
+          <!-- Right Primary 4-Strata Architectural Stack (Top L4 -> Bottom L1) -->
+          <div class="atlas-strata" id="atlas-strata">
+            <!-- Continuous Glowing Central Digital Thread Pillar -->
+            <div class="digital-thread-pillar" aria-hidden="true">
+              <div class="dt-beam"></div>
+              <div class="dt-label-top">DIGITAL THREAD · IEC 62890</div>
+              <div class="dt-label-mid">TYPE ⇄ BATCH ⇄ INSTANCE</div>
+              <div class="dt-label-bot">IRDI SEMANTIC BACKBONE</div>
+            </div>
+
+            <!-- Layer 4, 3, 2, 1 rendered dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Precision Legend Footer -->
+      <footer class="atlas-legend" aria-label="Atlas visual legend">
+        <div class="legend-section">
+          <span class="legend-title">MATURITY</span>
+          <span class="legend-item"><i class="mat-dot mat-production"></i>Production</span>
+          <span class="legend-item"><i class="mat-dot mat-pilot-lighthouse"></i>Pilot / Lighthouse</span>
+          <span class="legend-item"><i class="mat-dot mat-funded-consortium"></i>Funded Consortium</span>
+          <span class="legend-item"><i class="mat-dot mat-completed"></i>Completed Phase</span>
+          <span class="legend-item"><i class="mat-dot mat-standard-published"></i>Published Spec</span>
+        </div>
+        <div class="legend-section">
+          <span class="legend-title">v1→v2 DELTA</span>
+          <span class="legend-item"><code class="delta-pill delta-renamed">REN</code>Renamed</span>
+          <span class="legend-item"><code class="delta-pill delta-split_or_divested">DIV</code>Divested</span>
+          <span class="legend-item"><code class="delta-pill delta-updated">UPD</code>Updated</span>
+          <span class="legend-item"><code class="delta-pill delta-contextualized">CTX</code>Context</span>
+          <span class="legend-item"><code class="delta-pill delta-added">NEW</code>Added</span>
+        </div>
+        <div class="legend-section">
+          <span class="legend-title">MARKERS</span>
+          <span class="legend-item"><code class="micro-badge micro-dual">⇄</code>Dual-Role (OT+IT / X-District)</span>
+          <span class="legend-item"><code class="micro-badge micro-fb">FB</code>Community Feedback</span>
+          <span class="legend-item"><code class="cite-chip-demo">[N]</code>Verified Citation</span>
+          <span class="legend-item legend-tip">Hover node for live relation arcs · Click to inspect</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- VIEW 2: AAS v3.2 ANATOMY, SUBMODELS & STANDARDS -->
+    <section id="view-aas" class="view-section" role="tabpanel" aria-labelledby="tab-aas" hidden>
+      <!-- Rendered dynamically by app.js -->
+    </section>
+
+    <!-- VIEW 3: OSS TOOLKIT PIPELINE -->
+    <section id="view-toolkit" class="view-section" role="tabpanel" aria-labelledby="tab-toolkit" hidden>
+      <!-- Rendered dynamically by app.js -->
+    </section>
+
+    <!-- VIEW 4: LIFECYCLE SYNC (IEC 62890) -->
+    <section id="view-lifecycle" class="view-section" role="tabpanel" aria-labelledby="tab-lifecycle" hidden>
+      <!-- Rendered dynamically by app.js -->
+    </section>
+
+    <!-- VIEW 5: DATASPACE MATURITY MATRIX -->
+    <section id="view-dataspaces" class="view-section" role="tabpanel" aria-labelledby="tab-dataspaces" hidden>
+      <!-- Rendered dynamically by app.js -->
+    </section>
+
+    <!-- VIEW 6: v1 -> v2 DIFF & FEEDBACK -->
+    <section id="view-diff" class="view-section" role="tabpanel" aria-labelledby="tab-diff" hidden>
+      <!-- Rendered dynamically by app.js -->
+    </section>
+
+    <!-- VIEW 7: CITATIONS REGISTRY -->
+    <section id="view-citations" class="view-section" role="tabpanel" aria-labelledby="tab-citations" hidden>
+      <!-- Rendered dynamically by app.js -->
+    </section>
+  </main>
+
+  <!-- Subtle Page Provenance Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer-inner">
+      <span><strong>German Digital Twin Ecosystem Atlas</strong> · v2.0.0 · Data verified <code>2026-12-05</code> · 100% offline-compatible (zero external runtime dependencies)</span>
+      <span class="footer-shortcuts">
+        <kbd>1</kbd>–<kbd>7</kbd> views · <kbd>/</kbd> search · <kbd>Esc</kbd> close · License <code>CC-BY-4.0</code>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Right-Hand Slide-Over Universal Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="inspector-drawer" id="inspector-drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-accent-bar" id="drawer-accent-bar"></div>
+    <div class="drawer-head">
+      <div class="drawer-nav-row">
+        <button type="button" class="btn-ghost-xs" id="drawer-back-btn" hidden aria-label="Go back to previous inspected record">← Back</button>
+        <span class="drawer-crumb" id="drawer-crumb">ENTITY</span>
+        <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Close inspector drawer (Escape)">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <h2 class="drawer-title" id="drawer-title">Select a record</h2>
+      <p class="drawer-subtitle" id="drawer-subtitle" hidden></p>
+    </div>
+    <div class="drawer-body" id="drawer-body">
+      <!-- Populated dynamically by app.js -->
+    </div>
+  </aside>
+
+  <!-- Spotlight Global Search Modal (Cmd+K / /) -->
+  <div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-label">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" class="search-dialog-icon">
+          <circle cx="8.8" cy="8.8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="13.2" y1="13.2" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <label id="search-modal-label" class="sr-only" for="global-search-input">Search entities, standards, submodels, tools, feedback, and citations</label>
+        <input type="search" id="global-search-input" class="search-dialog-input" placeholder="Search Catena-X, IEC 63278, IDTA 02027, BaSyx, [42], BMWE…" autocomplete="off" spellcheck="false">
+        <kbd class="kbd-hint">ESC</kbd>
+      </div>
+      <div class="search-scope-bar" id="search-scope-bar">
+        <button type="button" class="scope-btn is-active" data-scope="all">All</button>
+        <button type="button" class="scope-btn" data-scope="entity">Entities</button>
+        <button type="button" class="scope-btn" data-scope="standard">Standards</button>
+        <button type="button" class="scope-btn" data-scope="submodel">Submodels</button>
+        <button type="button" class="scope-btn" data-scope="tool">OSS Tools</button>
+        <button type="button" class="scope-btn" data-scope="feedback">Feedback</button>
+        <button type="button" class="scope-btn" data-scope="citation">Citations</button>
+      </div>
+      <div class="search-results" id="global-search-results" role="listbox" aria-label="Search results">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> inspect · <kbd>Esc</kbd> close</span>
+        <span id="search-count-hint">Search the atlas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Original v1 Poster Inspection -->
+  <div class="modal-backdrop" id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="Original v1 infographic full resolution preview">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span>Original v1 Infographic · Published 2025-12-16 · 393 reactions · 54 comments (38 mapped entries)</span>
+        <button type="button" class="btn-ghost-sm" id="lightbox-close-btn">Close ✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="../assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg" alt="Original German Digital Twin Ecosystem v1 infographic (December 2025)">
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Classic Script Loading for Universal Offline file:// & HTTP Compatibility -->
+  <script src="./data-bundle.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

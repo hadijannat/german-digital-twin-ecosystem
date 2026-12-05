@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>What Changed: German Digital Twin Ecosystem v1 (2025) → v2 (2026)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 1200px;
+      overflow: hidden;
+      background: #050A11;
+      color: #F1F5F9;
+      font-family: 'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 960px;
+      height: 1200px;
+      padding: 19px 26px 17px;
+      background:
+        radial-gradient(ellipse 68% 42% at 50% 10%, rgba(20, 224, 212, 0.14), transparent 70%),
+        radial-gradient(ellipse 55% 36% at 85% 65%, rgba(167, 139, 250, 0.10), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 15% 80%, rgba(45, 212, 160, 0.09), transparent 70%),
+        linear-gradient(180deg, #091320 0%, #060D16 55%, #04080F 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 9.5px;
+    }
+    /* Subtle architectural gridlines */
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1px solid #1E293B;
+      border-radius: 10px;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #22D3EE;
+      pointer-events: none;
+    }
+    .c-tl { top: 11px; left: 11px; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+    .c-tr { top: 11px; right: 11px; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+    .c-bl { bottom: 11px; left: 11px; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+    .c-br { bottom: 11px; right: 11px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+
+    .cit {
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.86em;
+      font-weight: 700;
+      color: #38BDF8;
+    }
+    .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; }
+
+    /* Header */
+    .hdr {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(14,27,43,0.95), rgba(8,17,29,0.95));
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: 9px;
+      padding: 12px 18px 11px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+    .hdr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 9.8px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #67E8F9;
+      text-transform: uppercase;
+    }
+    .pill-v2 {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #082334;
+      border: 1px solid rgba(34,211,238,0.75);
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #ECFEFF;
+      letter-spacing: 0.7px;
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 8px #22C55E;
+    }
+    h1 {
+      font-family: 'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif;
+      font-size: 37px;
+      line-height: 1.04;
+      letter-spacing: 1.4px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCE8F5 68%, #9BC0DC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .hdr-sub {
+      margin-top: 5px;
+      font-size: 12.2px;
+      color: #CBD5E1;
+      line-height: 1.35;
+    }
+    .hdr-sub strong { color: #F8FAFC; }
+
+    /* Scale Comparison Bar Strip */
+    .kpi-strip {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+    }
+    .kpi {
+      background: rgba(9, 19, 32, 0.94);
+      border: 1px solid #1E3A5F;
+      border-top: 2.5px solid var(--acc);
+      border-radius: 7px;
+      padding: 9px 10px 8px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-family: 'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #F8FAFC;
+      line-height: 1.0;
+    }
+    .kpi-val .arr {
+      font-size: 13px;
+      color: var(--acc);
+      margin: 0 2px;
+    }
+    .kpi-old {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 600;
+    }
+    .kpi-lbl {
+      margin-top: 3px;
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 8.2px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--acc);
+      text-transform: uppercase;
+    }
+    .kpi-bar {
+      margin-top: 5px;
+      height: 4px;
+      background: #132235;
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+    }
+    .kpi-bar span.old { background: #475569; height: 100%; }
+    .kpi-bar span.new { background: var(--acc); height: 100%; }
+
+    /* Section Card Base */
+    .sec {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(11,22,36,0.95), rgba(6,13,23,0.97));
+      border: 1px solid #1E3A5F;
+      border-radius: 8px;
+      padding: 9px 13px 9.5px;
+    }
+    .sec-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1E293B;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #F8FAFC;
+      white-space: nowrap;
+    }
+    .split-2 .sec-title {
+      font-size: 14.0px;
+      letter-spacing: 0.65px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      font-family: 'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--sbg);
+      border: 1.3px solid var(--scol);
+      color: #ECFEFF;
+    }
+    .sec-meta {
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 8.4px;
+      color: #94A3B8;
+    }
+
+    /* 1. Top 6 Verified Ecosystem Updates (2x3 grid) */
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6.5px 9px;
+    }
+    .u-card {
+      background: #081220;
+      border: 1px solid #1E293B;
+      border-left: 3.5px solid var(--c);
+      border-radius: 5.5px;
+      padding: 6.5px 9.5px;
+    }
+    .u-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5px;
+    }
+    .u-tag {
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 7.8px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--c);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--c);
+      border-radius: 3px;
+      padding: 1px 5px;
+    }
+    .u-date {
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 7.7px;
+      color: #94A3B8;
+    }
+    .u-head {
+      font-size: 12.1px;
+      font-weight: 700;
+      color: #F8FAFC;
+      line-height: 1.22;
+    }
+    .u-body {
+      margin-top: 2px;
+      font-size: 10.1px;
+      color: #CBD5E1;
+      line-height: 1.32;
+    }
+
+    /* Growth sparkbar inside Catena-X card */
+    .cx-bar {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 7.7px;
+    }
+    .cx-track {
+      flex: 1;
+      height: 7px;
+      background: #0E2230;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cx-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #10B981 0%, #22C55E 65%, #86EFAC 100%);
+    }
+    .cx-mark {
+      position: absolute;
+      left: 17%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #F8FAFC;
+    }
+
+    /* Middle Two-Column Split: Corrections + Community Feedback */
+    .split-2 {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 11px;
+    }
+
+    /* Corrections table */
+    table.corr {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.65px;
+      line-height: 1.28;
+    }
+    table.corr th {
+      text-align: left;
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 7.6px;
+      letter-spacing: 0.7px;
+      color: #94A3B8;
+      padding: 0 5px 5px;
+      border-bottom: 1px solid #1E293B;
+      text-transform: uppercase;
+    }
+    table.corr td {
+      padding: 4.1px 4.5px;
+      border-bottom: 1px solid rgba(30,41,59,0.65);
+      vertical-align: top;
+    }
+    table.corr tr:last-child td { border-bottom: 0; }
+    .bad {
+      color: #FCA5A5;
+      text-decoration: line-through;
+      text-decoration-color: rgba(248,113,113,0.7);
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 8.4px;
+    }
+    .good {
+      color: #A7F3D0;
+      font-weight: 600;
+      font-size: 9.2px;
+    }
+
+    /* Feedback rows */
+    .fb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.6px;
+    }
+    .fb-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7.5px;
+      background: #081220;
+      border: 1px solid #1E293B;
+      border-radius: 5px;
+      padding: 4.8px 7.5px;
+      font-size: 9.25px;
+      line-height: 1.25;
+    }
+    .fb-id {
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 7.9px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: #0A2538;
+      border: 1px solid #38BDF8;
+      color: #7DD3FC;
+    }
+    .fb-id.top {
+      background: #06392A;
+      border-color: #2DD4A0;
+      color: #6EE7B7;
+    }
+    .fb-row strong { color: #F8FAFC; }
+    .fb-row span.note { color: #CBD5E1; }
+    .fb-caveat {
+      margin-top: 6px;
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px dashed rgba(251, 191, 36, 0.55);
+      border-radius: 4.5px;
+      padding: 5px 8px;
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 7.7px;
+      color: #FDE68A;
+      line-height: 1.32;
+    }
+
+    /* Bottom Citation & Repo Card */
+    .cite-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .bib-box {
+      background: #040B13;
+      border: 1px solid #1E3A5F;
+      border-radius: 5.5px;
+      padding: 7px 9.5px;
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 7.75px;
+      line-height: 1.36;
+      color: #BAE6FD;
+      white-space: pre;
+    }
+    .bib-k { color: #6EE7B7; font-weight: 700; }
+    .bib-f { color: #7DD3FC; }
+    .bib-v { color: #E2E8F0; }
+    .repo-pills {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+    .tier {
+      background: #081220;
+      border: 1px solid #1E293B;
+      border-radius: 4.5px;
+      padding: 4.5px 7px;
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 7.7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #CBD5E1;
+    }
+    .tier b { color: #67E8F9; font-size: 9.2px; }
+    .exports-line {
+      background: #071E26;
+      border: 1px solid rgba(20,224,212,0.45);
+      border-radius: 4.5px;
+      padding: 5.5px 8px;
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 7.8px;
+      color: #99F6E4;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Footer anchor citations strip */
+    .ftr {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      background: #050C15;
+      border: 1px solid #1E293B;
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 6.75px;
+      line-height: 1.42;
+      color: #94A3B8;
+    }
+    .ftr-top {
+      display: flex;
+      justify-content: space-between;
+      color: #67E8F9;
+      font-weight: 700;
+      font-size: 7.2px;
+      margin-bottom: 3px;
+      border-bottom: 1px solid #132235;
+      padding-bottom: 2.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="corner c-tl"></div>
+    <div class="corner c-tr"></div>
+    <div class="corner c-bl"></div>
+    <div class="corner c-br"></div>
+
+    <!-- HEADER -->
+    <div class="hdr">
+      <div class="hdr-top">
+        <div class="eyebrow">SLIDE 2 · COMPANION CHANGELOG &amp; AUDIT · THE GERMAN DIGITAL TWIN ECOSYSTEM</div>
+        <div class="pill-v2"><span class="dot-live"></span>v1 (DEC 2025) → v2.0 (DEC 2026)</div>
+      </div>
+      <h1>WHAT CHANGED: v1 → v2.0 (2026)</h1>
+      <div class="hdr-sub">
+        From a single viral LinkedIn graphic (<strong>393 reactions · 54 comments</strong> <span class="cit">[104]</span>) to an
+        <strong>open, schema-validated atlas</strong> with an interactive explorer and
+        <strong>194 numbered sources</strong>.
+      </div>
+    </div>
+
+    <!-- KPI GROWTH STRIP -->
+    <div class="kpi-strip">
+      <div class="kpi" style="--acc:#22D3EE;">
+        <div class="kpi-val"><span class="kpi-old">38</span><span class="arr">→</span>151</div>
+        <div class="kpi-lbl">Verified Entities</div>
+        <div class="kpi-bar"><span class="old" style="width:26%"></span><span class="new" style="width:74%"></span></div>
+      </div>
+      <div class="kpi" style="--acc:#38BDF8;">
+        <div class="kpi-val"><span class="kpi-old">6</span><span class="arr">→</span>52</div>
+        <div class="kpi-lbl">Standards &amp; Laws</div>
+        <div class="kpi-bar"><span class="old" style="width:12%"></span><span class="new" style="width:88%"></span></div>
+      </div>
+      <div class="kpi" style="--acc:#2DD4A0;">
+        <div class="kpi-val"><span class="kpi-old">3</span><span class="arr">→</span>25</div>
+        <div class="kpi-lbl">Curated IDTA Templates</div>
+        <div class="kpi-bar"><span class="old" style="width:5%"></span><span class="new" style="width:95%"></span></div>
+      </div>
+      <div class="kpi" style="--acc:#F59E0B;">
+        <div class="kpi-val"><span class="kpi-old">4</span><span class="arr">→</span>16</div>
+        <div class="kpi-lbl">Open-Source Repos</div>
+        <div class="kpi-bar"><span class="old" style="width:27%"></span><span class="new" style="width:73%"></span></div>
+      </div>
+      <div class="kpi" style="--acc:#A78BFA;">
+        <div class="kpi-val"><span class="kpi-old">0</span><span class="arr">→</span>194</div>
+        <div class="kpi-lbl">Verified Citations</div>
+        <div class="kpi-bar"><span class="new" style="width:100%"></span></div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: TOP 6 VERIFIED ECOSYSTEM UPDATES -->
+    <div class="sec">
+      <div class="sec-hdr">
+        <div class="sec-title"><span class="sec-num" style="--scol:#22D3EE;--sbg:#083344;">1</span>TOP 6 VERIFIED ECOSYSTEM UPDATES (2025 → 2026)</div>
+        <div class="sec-meta">ALL DATES &amp; FIGURES VERIFIED 2026-12-05</div>
+      </div>
+      <div class="grid-6">
+        <div class="u-card" style="--c:#38BDF8;">
+          <div class="u-top"><span class="u-tag">FEDERAL POLICY</span><span class="u-date">MAY 2025 CABINET</span></div>
+          <div class="u-head">BMWK → BMWE · BMBF → BMFTR + BMDS <span class="cit">[88]</span></div>
+          <div class="u-body">Updated to post-May 2025 German federal ministries via the Chancellor's organizational decree, adding the new Federal Digital Ministry (<strong>BMDS</strong>).</div>
+        </div>
+        <div class="u-card" style="--c:#22C55E;">
+          <div class="u-top"><span class="u-tag">PRODUCTION SCALE</span><span class="u-date">+487% ACTIVE ORGS</span></div>
+          <div class="u-head">Catena-X Scaled 182 → 1,069 Companies <span class="cit">[25]</span></div>
+          <div class="u-body">Live automotive dataspace (via Cofinity-X) expanded nearly 6× between Dec 2025 and Sep 2026, linking &gt;60 of top 100 global auto suppliers.</div>
+          <div class="cx-bar">
+            <span style="color:#94A3B8;">182 ('25)</span>
+            <div class="cx-track"><div class="cx-fill"></div><div class="cx-mark"></div></div>
+            <span style="color:#86EFAC;font-weight:700;">1,069 ('26)</span>
+          </div>
+        </div>
+        <div class="u-card" style="--c:#14E0D4;">
+          <div class="u-top"><span class="u-tag">CORE STANDARDS</span><span class="u-date">JUL – DEC 2026</span></div>
+          <div class="u-head">AAS v3.2 + IEC 63278-4:2026 <span class="cit">[129][130][150]</span></div>
+          <div class="u-body">IDTA-01001 v3.2.0 added <strong>Batch</strong> to <code>assetKind</code>; API v3.2.1 shipped Dec 2026. Plus <strong>IEC 63278-4:2026</strong> (Sep) &amp; <strong>ISO 23247-5/-6:2026</strong> <span class="cit">[155][156]</span>.</div>
+        </div>
+        <div class="u-card" style="--c:#F59E0B;">
+          <div class="u-top"><span class="u-tag">EU REGULATION</span><span class="u-date">JUL 2026 / FEB 2027</span></div>
+          <div class="u-head">EU DPP &amp; 6 Harmonised JTC 24 ENs <span class="cit">[72][69]</span></div>
+          <div class="u-body">Added ESPR, Data Act, CRA &amp; Battery Reg. (mandatory passport <strong>Feb 18, 2027</strong>). Commission Dec. (EU) 2026/1736 cited EN 18216 &amp; 18219–18223.</div>
+        </div>
+        <div class="u-card" style="--c:#A78BFA;">
+          <div class="u-top"><span class="u-tag">MARKET SHIFT</span><span class="u-date">2024 – JAN 2025</span></div>
+          <div class="u-head">Software AG Carve-Up → Cumulocity MBO <span class="cit">[52][62]</span></div>
+          <div class="u-body">Replaced central v1 <em>Software AG</em> tower with independent <strong>Cumulocity</strong> (Jan 2025 MBO) after Silver Lake buyout &amp; divestitures.</div>
+        </div>
+        <div class="u-card" style="--c:#FB7185;">
+          <div class="u-top"><span class="u-tag">LIGHTHOUSE STATUS</span><span class="u-date">JUN – NOV 2026</span></div>
+          <div class="u-head">Manufacturing-X Initial Phases Concluded <span class="cit">[33][22]</span></div>
+          <div class="u-body">Initial funded phases ended for <strong>Factory-X</strong> (~€153M, Jun '26), <strong>Aerospace-X</strong> (~€56M, Jun '26), energy data-X, Semiconductor-X &amp; Chem-X; marked with explicit maturity rings.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE 2-COL SPLIT: TECHNICAL CORRECTIONS + COMMUNITY FEEDBACK -->
+    <div class="split-2">
+      <!-- SECTION 2: TECHNICAL & VISUAL CORRECTIONS -->
+      <div class="sec">
+        <div class="sec-hdr">
+          <div class="sec-title"><span class="sec-num" style="--scol:#FB7185;--sbg:#3B111C;">2</span>TECHNICAL CORRECTIONS FROM v1</div>
+          <div class="sec-meta">8 DEFECTS FIXED</div>
+        </div>
+        <table class="corr">
+          <thead>
+            <tr><th style="width:41%">v1 Issue / Artifact</th><th>v2.0 Verified Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="bad">OPC (Transport Layer)</span></td>
+              <td class="good">Full stack: Modeling, Security &amp; Transport (IEC 62541 / OPC 30270) <span class="cit">[158]</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad">AAS Header / Body</span></td>
+              <td class="good">Environment holds shells and submodels. Shells reference submodels. <span class="cit">[129]</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad">Panel B arrow → Layer 3</span></td>
+              <td class="good">Re-routed directly to Layer 2 AAS v3.2 Core Crystal (now labeled!)</td>
+            </tr>
+            <tr>
+              <td><span class="bad">Step 4 arrow → Academia</span></td>
+              <td class="good">Horizontal collector bracket spans ALL Layer 4 districts</td>
+            </tr>
+            <tr>
+              <td><span class="bad">Validate after View</span></td>
+              <td class="good">Moved BEFORE Host (pre-deploy / CI/CD conformance)</td>
+            </tr>
+            <tr>
+              <td><span class="bad">End-to-End. IoT / 0200b</span></td>
+              <td class="good">100% vector text: HARTING, TRUMPF, IDTA 02006, 02027 (not 02024!) <span class="cit">[141]</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad">Generic RAMI 4.0 cube</span></td>
+              <td class="good">True 3-axis coordinate graphic (6 Layers × Lifecycle × Hierarchy)</td>
+            </tr>
+            <tr>
+              <td><span class="bad">Missing L4b header / '3','4'</span></td>
+              <td class="good">All 3 district titles balanced; replaced cryptic numbers with R&amp;D→OT / IT↔OT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTION 3: COMMUNITY FEEDBACK ADDRESSED -->
+      <div class="sec">
+        <div class="sec-hdr">
+          <div class="sec-title"><span class="sec-num" style="--scol:#2DD4A0;--sbg:#063A2C;">3</span>COMMUNITY FEEDBACK ADDRESSED</div>
+          <div class="sec-meta">6 EXAMPLES</div>
+        </div>
+        <div class="fb-list">
+          <div class="fb-row">
+            <span class="fb-id">C-01</span>
+            <div><strong>Federated Durability Validated</strong> — <span class="note">Retained 4-layer separation of standard, governance &amp; sovereign highway.</span></div>
+          </div>
+          <div class="fb-row">
+            <span class="fb-id">C-02</span>
+            <div><strong>Semantics, Maturity &amp; Sectors</strong> — <span class="note">Added <strong>ECLASS 17.0</strong> <span class="cit">[127]</span>, <strong>HCDP</strong> <span class="cit">[36]</span>, <strong>Furniture-X</strong> <span class="cit">[35]</span>, plus explicit 4-state maturity rings (Live vs Pilot vs Funded vs Concluded).</span></div>
+          </div>
+          <div class="fb-row">
+            <span class="fb-id top">C-03 ★</span>
+            <div><strong>Make open source visible</strong> — <span class="note">Added an <strong>Open-Source Spine</strong> through the layers and a toolkit of 16 repositories, including <strong>Eclipse Digital Twin</strong> projects <span class="cit">[172]</span>.</span></div>
+          </div>
+          <div class="fb-row">
+            <span class="fb-id">C-04</span>
+            <div><strong>Global Reach Beyond Germany</strong> — <span class="note">Added <strong>IndustryApps</strong> (SG) <span class="cit">[54]</span>, DTC, RRI (JP) &amp; CESMII (US) plus dual-role OT+IT badges (Bosch, Siemens).</span></div>
+          </div>
+          <div class="fb-row">
+            <span class="fb-id">C-05</span>
+            <div><strong>System Integrators &amp; Consultants</strong> — <span class="note">Added dedicated ribbon: <strong>Accenture</strong> <span class="cit">[48]</span>, Capgemini, MHP, msg, BearingPoint &amp; Deloitte.</span></div>
+          </div>
+          <div class="fb-row">
+            <span class="fb-id">C-06</span>
+            <div><strong>SME Transfer &amp; Free Learning</strong> — <span class="note">Added <strong>Transfer-X</strong> <span class="cit">[46]</span> &amp; SCALE-MX hubs for accessible SME AAS/DPP adoption.</span></div>
+          </div>
+        </div>
+        <div class="fb-caveat">
+          All 54 comments and replies were reviewed. This card shows six examples. See <code>docs/feedback-resolution.md</code> for the full review.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: REPOSITORY STATS & HOW TO CITE -->
+    <div class="sec">
+      <div class="sec-hdr">
+        <div class="sec-title"><span class="sec-num" style="--scol:#A78BFA;--sbg:#241545;">4</span>OPEN-SOURCE REPOSITORY &amp; HOW TO CITE (194 SOURCES)</div>
+        <div class="sec-meta">LICENSE: CC-BY-4.0 · SCHEMA-VALIDATED JSON</div>
+      </div>
+      <div class="cite-grid">
+        <div class="bib-box"><span class="bib-k">@misc</span>{jannatabadi2026german_dt_ecosystem,
+  <span class="bib-f">author</span>  = {<span class="bib-v">Jannatabadi, Hadi</span>},
+  <span class="bib-f">title</span>   = {{<span class="bib-v">The German Digital Twin Ecosystem (v2.0, 2026)</span>}},
+  <span class="bib-f">year</span>    = {<span class="bib-v">2026</span>}, <span class="bib-f">month</span> = {<span class="bib-v">12</span>}, <span class="bib-f">version</span> = {<span class="bib-v">2.0.0</span>},
+  <span class="bib-f">note</span>    = {<span class="bib-v">151 entities, 52 stds, 194 cited sources</span>},
+  <span class="bib-f">license</span> = {<span class="bib-v">CC-BY-4.0 (data/visuals) · MIT (code)</span>}
+}</div>
+        <div class="repo-pills">
+          <div class="tier-grid">
+            <div class="tier"><span>Sources Verified</span><b>194/194</b></div>
+            <div class="tier"><span>Official / SDO</span><b>75 / 47</b></div>
+            <div class="tier"><span>Consortia / OSS</span><b>46 / 25</b></div>
+            <div class="tier"><span>Published SMTs</span><b>56 (58 IDs)</b></div>
+          </div>
+          <div class="exports-line">
+            4K PNG · Vector PDF · Pure SVG · 7-Tab Explorer
+          </div>
+          <div class="exports-line" style="border-color:rgba(167,139,250,0.45);color:#DDD6FE;background:#150E29;">
+            BibTeX · CSL-JSON · CITATION.cff · CSV · JSON Schema
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER ANCHOR CITATIONS -->
+    <div class="ftr">
+      <div class="ftr-top">
+        <span>INLINE CITATION KEY (23 SHOWN OF 194 VERIFIED SOURCES IN citations/REFERENCES.md)</span>
+        <span>DATA VERIFIED 2026-12-05 · CC-BY-4.0</span>
+      </div>
+      <div><span><b class="cit">[22]</b> Aerospace-X Portal · ~€56M (2026)</span> &nbsp;·&nbsp; <span><b class="cit">[25]</b> Catena-X Network · 1,069 orgs (2026)</span> &nbsp;·&nbsp; <span><b class="cit">[33]</b> Factory-X Portal · ~€153M (2026)</span> &nbsp;·&nbsp; <span><b class="cit">[35]</b> Furniture-X Open DPP Space (2026)</span> &nbsp;·&nbsp; <span><b class="cit">[36]</b> HCDP MedTech Master-Data Pool (2026)</span> &nbsp;·&nbsp; <span><b class="cit">[46]</b> Transfer-X SME Learning Hub (2025)</span> &nbsp;·&nbsp; <span><b class="cit">[48]</b> Accenture Industrial DT &amp; SI (2026)</span> &nbsp;·&nbsp; <span><b class="cit">[52]</b> Cumulocity MBO Independence (2025)</span> &nbsp;·&nbsp; <span><b class="cit">[54]</b> IndustryApps APAC AAS Store (2026)</span> &nbsp;·&nbsp; <span><b class="cit">[62]</b> Software AG Restructuring (2025)</span> &nbsp;·&nbsp; <span><b class="cit">[69]</b> EU Battery Reg. 2023/1542</span> &nbsp;·&nbsp; <span><b class="cit">[72]</b> EU Dec. 2026/1736 · DPP ENs (2026)</span> &nbsp;·&nbsp; <span><b class="cit">[88]</b> German Cabinet Order · May 2025</span> &nbsp;·&nbsp; <span><b class="cit">[104]</b> LinkedIn v1 Poster Post (Dec 2025)</span> &nbsp;·&nbsp; <span><b class="cit">[127]</b> ECLASS Release 17.0 · Nov 2026</span> &nbsp;·&nbsp; <span><b class="cit">[129]</b> IDTA-01001 AAS Metamodel v3.2.0</span> &nbsp;·&nbsp; <span><b class="cit">[130]</b> IDTA-01002 AAS REST API v3.2.1</span> &nbsp;·&nbsp; <span><b class="cit">[141]</b> IDTA SMT Repo · 58 02xxx IDs (2026)</span> &nbsp;·&nbsp; <span><b class="cit">[150]</b> IEC 63278-4:2026 AAS Applications</span> &nbsp;·&nbsp; <span><b class="cit">[155]</b> ISO 23247-5:2026 Digital Thread</span> &nbsp;·&nbsp; <span><b class="cit">[156]</b> ISO 23247-6:2026 DT Composition</span> &nbsp;·&nbsp; <span><b class="cit">[158]</b> OPC 30270 I4AAS Spec (2021)</span> &nbsp;·&nbsp; <span><b class="cit">[172]</b> Eclipse Digital Twin TLP (2026)</span></div>
+    </div>
+  </div>
+</body>
+</html>

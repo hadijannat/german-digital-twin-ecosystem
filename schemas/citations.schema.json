@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://german-digital-twin-ecosystem.org/schemas/citations.schema.json",
+  "title": "Canonical Citation Registry",
+  "description": "Single source of truth for bibliographic references backing the German Digital Twin Ecosystem dataset. Used to deterministically generate BibTeX, CSL-JSON, and numbered IEEE/APA REFERENCES.md.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_version",
+    "last_updated",
+    "citations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+    },
+    "dataset_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+    },
+    "last_updated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/citation" }
+    }
+  },
+  "$defs": {
+    "httpUrl": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/$.?#][^\\s]*$"
+    },
+    "citation": {
+      "type": "object",
+      "required": [
+        "key",
+        "type",
+        "title",
+        "authors_or_org",
+        "year",
+        "date_accessed",
+        "url",
+        "verified"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*[a-z0-9]$",
+          "description": "Unique BibTeX-safe citation key (e.g. 'iec-63278-1-2023')."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "regulation",
+            "specification",
+            "report",
+            "article",
+            "inproceedings",
+            "book",
+            "webpage",
+            "software",
+            "press_release",
+            "dataset",
+            "presentation"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authors_or_org": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "List of personal authors ('Family, Given') or institutional author names."
+        },
+        "is_organizational_author": {
+          "type": "boolean",
+          "default": true,
+          "description": "True when authors_or_org entries are organizations (prevents BibTeX/CSL name splitting)."
+        },
+        "year": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1950, "maximum": 2100 },
+            { "type": "string", "pattern": "^(?:[0-9]{4}|n\\.d\\.)$" }
+          ]
+        },
+        "publication_date": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?$"
+        },
+        "date_accessed": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO 8601 date (YYYY-MM-DD) when the URL was accessed and verified."
+        },
+        "url": { "$ref": "#/$defs/httpUrl" },
+        "archive_url": {
+          "oneOf": [
+            { "$ref": "#/$defs/httpUrl" },
+            { "type": "null" }
+          ]
+        },
+        "doi": {
+          "type": ["string", "null"],
+          "pattern": "^10\\.[0-9]{4,9}/[-._;()/:A-Za-z0-9]+$",
+          "description": "Bare DOI without 'https://doi.org/' prefix (e.g. '10.1000/xyz123')."
+        },
+        "standard_id": {
+          "type": ["string", "null"],
+          "description": "Official standard, spec, or CELEX number (e.g. 'IEC 63278-1:2023')."
+        },
+        "publisher": {
+          "type": ["string", "null"]
+        },
+        "container_title": {
+          "type": ["string", "null"],
+          "description": "Journal, conference proceedings, portal, or Official Journal title."
+        },
+        "volume": { "type": ["string", "null"] },
+        "issue": { "type": ["string", "null"] },
+        "pages": { "type": ["string", "null"] },
+        "version": { "type": ["string", "null"] },
+        "language": {
+          "type": ["string", "null"],
+          "description": "BCP-47 language tag (e.g. 'en', 'de')."
+        },
+        "source_tier": {
+          "type": "string",
+          "enum": [
+            "primary-official",
+            "standards-body",
+            "peer-reviewed",
+            "open-source-repo",
+            "industry-consortium",
+            "secondary-reputable",
+            "community-post"
+          ]
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True only after verifying the source URL and referenced factual claims."
+        },
+        "verification_note": {
+          "type": ["string", "null"]
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}

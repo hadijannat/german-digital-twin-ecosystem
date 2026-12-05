@@ -1,0 +1,29 @@
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / temporary preview tooling (if used locally)
+node_modules/
+npm-debug.log*
+
+# Temporary scratch / audit reports
+*.tmp
+*.bak
+url-audit-report.json
+url-audit-report.md

@@ -1,0 +1,76 @@
+cff-version: 1.2.0
+type: dataset
+message: >-
+  If you use this dataset, bibliography, architecture guide, or technical
+  visualization in academic, policy, or engineering work, please cite it using
+  the metadata below.
+title: >-
+  The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy,
+  and Technical Visualization
+version: 2.0.0
+date-released: "2026-12-05"
+# Dual license: CC-BY-4.0 covers datasets, documentation, citations, CSV exports,
+# and visual assets; MIT covers code, schemas, build scripts, and web viewer source.
+license: CC-BY-4.0
+authors:
+  - family-names: Jannatabadi
+    given-names: Hadi
+    # TODO: Uncomment and populate verified ORCID & affiliation before public release:
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    # affiliation: "RWTH Aachen University"
+# TODO: Uncomment and replace with the canonical published repository URL & DOI:
+# repository-code: "https://github.com/OWNER/german-digital-twin-ecosystem"
+# url: "https://OWNER.github.io/german-digital-twin-ecosystem/viz/"
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.XXXXXXX"
+#     description: "Concept/version DOI assigned upon Zenodo archival"
+keywords:
+  - Digital Twin
+  - Asset Administration Shell
+  - AAS
+  - Industrie 4.0
+  - Manufacturing-X
+  - Industrial Digital Twin Association
+  - IDTA
+  - IEC 63278
+  - ISO 23247
+  - RAMI 4.0
+  - Digital Product Passport
+  - ESPR
+  - ECLASS
+  - IEC CDD
+  - Catena-X
+  - Factory-X
+  - Eclipse Dataspace Protocol
+  - Eclipse Digital Twin
+  - OPC UA
+  - Data Sovereignty
+  - Sovereign Data Spaces
+  - Open Dataset
+abstract: >-
+  An open, citation-backed dataset, JSON Schema suite, deterministic
+  bibliography, high-resolution technical poster, and offline-capable
+  interactive explorer documenting the federated German Digital Twin
+  (Industrie 4.0 / Asset Administration Shell / Manufacturing-X) ecosystem as
+  of December 2026 (v2.0). Superseding the December 2025 v1 infographic, this
+  release comprises 151 verified entities across four architectural layers plus
+  an elevated cross-cutting open-source spine (Eclipse Digital Twin), 215
+  directed entity relations, 52 international/European/national standards
+  and EU regulations (including ESPR/DPP, Batteries Regulation, Data Act, CRA,
+  IEC 63278-4:2026, ISO 23247-5/6:2026, IDTA AAS v3.2, and Eclipse DSP/DCP),
+  25 curated published IDTA 02xxx submodel templates (drawn from 56 published
+  template directories covering 58 unique base IDs), 16 canonical open-source
+  developer toolkit repositories across six workflow stages, 194 unique
+  verified citations (100% record coverage; exported to BibTeX, CSL-JSON, and
+  numbered IEEE/APA Markdown), and a community feedback resolution ledger
+  tracking responses to the original v1 release.
+references:
+  - type: generic
+    title: "Decoded: The Architecture of Germany's Federated Digital Twin Ecosystem (v1 Infographic Post)"
+    authors:
+      - family-names: Jannatabadi
+        given-names: Hadi
+    date-released: "2025-12-16"
+    url: "https://www.linkedin.com/posts/hadijannat_digitaltwin-industrie40-manufacturingx-activity-7406612634361561088-JVST"
+    notes: "Original v1 infographic archived locally at assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg."

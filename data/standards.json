@@ -1,0 +1,1940 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_version": "2.0.0",
+  "last_updated": "2026-12-05",
+  "description": "Verified catalog of international standards (IEC 63278, ISO 23247, IEC 61406, IEC 62890, IEC 62541), European harmonised DPP standards (CEN/CLC/JTC 24 EN 18216–18246), national German specifications (DIN SPEC 91345, DIN DKE SPEC 99100), semantic standards (ECLASS 17.0, IEC CDD, SAMM), IDTA core AAS v3.2 specs, dataspace protocols (DSP/DCP), and EU regulations.",
+  "standards": [
+    {
+      "id": "eu-espr-2024-1781",
+      "code": "Regulation (EU) 2024/1781",
+      "short_name": "ESPR",
+      "title": "Ecodesign for Sustainable Products Regulation (ESPR)",
+      "category": "eu-regulation",
+      "issuing_body": "European Parliament and Council",
+      "issuing_entity_id": "eu-espr",
+      "layer": "1-bedrock",
+      "version_or_edition": "CELEX:32024R1781",
+      "status": "in-force",
+      "publication_date": "2024-06-28",
+      "effective_date": "2024-07-18",
+      "key_milestones": [
+        {
+          "date": "2024-06-13",
+          "label": "Adopted by European Parliament and Council"
+        },
+        {
+          "date": "2024-06-28",
+          "label": "Published in Official Journal (OJ L)"
+        },
+        {
+          "date": "2024-07-18",
+          "label": "Entry into force"
+        },
+        {
+          "date": "2025-04-16",
+          "label": "First Working Plan 2025-2030 adopted"
+        }
+      ],
+      "summary": "Establishes the EU-wide legal framework for ecodesign requirements and the Digital Product Passport (DPP) linked via physical data carriers for nearly all physical goods placed on the EU market.",
+      "aas_relevance": "Primary EU regulatory catalyst positioning AAS submodels (e.g. IDTA 02006, 02023, 02099-1) and IEC 61406 data carriers as DPP implementation infrastructure.",
+      "supersedes": [
+        "Directive 2009/125/EC"
+      ],
+      "related_standard_ids": [
+        "eu-dpp-decision-2026-1736",
+        "eu-espr-working-plan-2025-2030",
+        "en-18223-2026",
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "eu-espr",
+        "cen-cenelec-jtc24",
+        "idta",
+        "eclass"
+      ],
+      "v1_status": "added",
+      "v1_note": "Omitted from the 2025 v1 graphic; added in v2 as core Layer 1 EU regulatory driver.",
+      "featured_in_poster": true,
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj/eng",
+      "tags": [
+        "eu-regulation",
+        "dpp",
+        "espr",
+        "sustainability",
+        "circular-economy"
+      ],
+      "citation_keys": [
+        "eu-espr-2024"
+      ]
+    },
+    {
+      "id": "eu-espr-working-plan-2025-2030",
+      "code": "EC ESPR Working Plan 2025–2030",
+      "short_name": "ESPR Working Plan",
+      "title": "Ecodesign for Sustainable Products and Energy Labelling Working Plan 2025–2030",
+      "category": "eu-regulation",
+      "issuing_body": "European Commission",
+      "issuing_entity_id": "eu-espr",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2025-04-16",
+      "key_milestones": [
+        {
+          "date": "2026",
+          "label": "Indicative delegated act: Iron & Steel"
+        },
+        {
+          "date": "2027",
+          "label": "Indicative delegated acts: Aluminium, Textiles, Tyres"
+        },
+        {
+          "date": "2028",
+          "label": "Indicative delegated acts: Furniture & Mattresses; mid-term review"
+        }
+      ],
+      "summary": "Prioritizes intermediate and final product groups plus horizontal repairability and recyclability measures for electronics under ESPR.",
+      "aas_relevance": "Directly sequences sectoral DPP rollout, driving adoption of IDTA 02032 (steel inspection docs), Furniture-X, and IDTA 02099-1.",
+      "related_standard_ids": [
+        "eu-espr-2024-1781"
+      ],
+      "related_entity_ids": [
+        "eu-espr",
+        "furniture-x"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://green-forum.ec.europa.eu/news/2025-2030-working-plan-2025-07-11_en",
+      "tags": [
+        "espr",
+        "dpp",
+        "roadmap"
+      ],
+      "citation_keys": [
+        "eu-espr-wp-2025"
+      ]
+    },
+    {
+      "id": "eu-dpp-decision-2026-1736",
+      "code": "Decision (EU) 2026/1736",
+      "short_name": "EU DPP Decision 2026/1736",
+      "title": "Commission Implementing Decision (EU) 2026/1736 on harmonised standards for the digital product passport",
+      "category": "eu-regulation",
+      "issuing_body": "European Commission",
+      "issuing_entity_id": "eu-espr",
+      "layer": "1-bedrock",
+      "version_or_edition": "CELEX:32026D1736",
+      "status": "in-force",
+      "publication_date": "2026-07-15",
+      "key_milestones": [
+        {
+          "date": "2026-07-14",
+          "label": "Adopted by European Commission"
+        },
+        {
+          "date": "2026-07-15",
+          "label": "Published in Official Journal (OJ:L_202601736)"
+        }
+      ],
+      "summary": "Formally cites the first six horizontal CEN/CLC/JTC 24 DPP standards (EN 18216 and EN 18219–18223:2026) in the EU Official Journal, giving presumption of conformity with ESPR Articles 10 and 11.",
+      "aas_relevance": "Establishes legal presumption of conformity for DPP technical architecture aligned with AAS v3.2 and ECLASS 17.0.",
+      "related_standard_ids": [
+        "eu-espr-2024-1781",
+        "en-18216-2026",
+        "en-18219-2026",
+        "en-18220-2026",
+        "en-18221-2026",
+        "en-18222-2026",
+        "en-18223-2026"
+      ],
+      "related_entity_ids": [
+        "eu-espr",
+        "cen-cenelec-jtc24"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1736/oj/eng",
+      "tags": [
+        "dpp",
+        "harmonised-standards",
+        "espr"
+      ],
+      "citation_keys": [
+        "eu-dpp-2026-1736"
+      ],
+      "notes": "Exact internal article entry-into-force date noted unverified separately from 2026-07-15 OJ publication date."
+    },
+    {
+      "id": "eu-battery-reg-2023-1542",
+      "code": "Regulation (EU) 2023/1542",
+      "short_name": "EU Batteries Reg.",
+      "title": "Regulation (EU) 2023/1542 concerning batteries and waste batteries",
+      "category": "eu-regulation",
+      "issuing_body": "European Parliament and Council",
+      "issuing_entity_id": "eu-battery-regulation",
+      "layer": "1-bedrock",
+      "version_or_edition": "CELEX:32023R1542",
+      "status": "partially-applicable",
+      "publication_date": "2023-07-28",
+      "effective_date": "2023-08-17",
+      "key_milestones": [
+        {
+          "date": "2023-08-17",
+          "label": "Entry into force"
+        },
+        {
+          "date": "2024-02-18",
+          "label": "General application begins"
+        },
+        {
+          "date": "2027-02-18",
+          "label": "Electronic Battery Passport & QR codes mandatory"
+        }
+      ],
+      "summary": "Requires an electronic Battery Passport accessible via QR code for EV, LMT, and industrial batteries > 2 kWh covering due diligence, carbon footprint, material composition, and state of health.",
+      "aas_relevance": "First binding EU DPP mandate; implemented via DIN DKE SPEC 99100:2025-02 and the 7-part IDTA 02035 Digital Battery Passport submodel suite.",
+      "related_standard_ids": [
+        "din-dke-spec-99100",
+        "eu-espr-2024-1781"
+      ],
+      "related_entity_ids": [
+        "eu-battery-regulation",
+        "battery-pass",
+        "catena-x",
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng",
+      "tags": [
+        "eu-regulation",
+        "battery-passport",
+        "dpp",
+        "circular-economy"
+      ],
+      "citation_keys": [
+        "eu-battery-reg-2023"
+      ]
+    },
+    {
+      "id": "eu-data-act-2023-2854",
+      "code": "Regulation (EU) 2023/2854",
+      "short_name": "EU Data Act",
+      "title": "Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act)",
+      "category": "eu-regulation",
+      "issuing_body": "European Parliament and Council",
+      "issuing_entity_id": "eu-data-act",
+      "layer": "1-bedrock",
+      "version_or_edition": "CELEX:32023R2854",
+      "status": "in-force",
+      "publication_date": "2023-12-22",
+      "effective_date": "2025-09-12",
+      "key_milestones": [
+        {
+          "date": "2024-01-11",
+          "label": "Entry into force"
+        },
+        {
+          "date": "2025-09-12",
+          "label": "General application date"
+        },
+        {
+          "date": "2026-09-12",
+          "label": "Article 3(1) connected-product design-for-access requirements apply"
+        }
+      ],
+      "summary": "Mandates fair B2B and B2C access to data generated by connected products and related services, prohibits unfair data-sharing clauses, and facilitates cloud switching.",
+      "aas_relevance": "Creates legal demand for sovereign Manufacturing-X dataspaces (DSP/EDC) and standardized AAS REST APIs (IDTA-01002).",
+      "related_standard_ids": [
+        "idta-01002",
+        "eclipse-dsp-2025-1"
+      ],
+      "related_entity_ids": [
+        "eu-data-act",
+        "bmds",
+        "manufacturing-x",
+        "idsa"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng",
+      "tags": [
+        "eu-regulation",
+        "data-act",
+        "data-sovereignty"
+      ],
+      "citation_keys": [
+        "eu-data-act-2023"
+      ]
+    },
+    {
+      "id": "eu-cra-2024-2847",
+      "code": "Regulation (EU) 2024/2847",
+      "short_name": "EU CRA",
+      "title": "Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)",
+      "category": "eu-regulation",
+      "issuing_body": "European Parliament and Council",
+      "issuing_entity_id": "eu-cyber-resilience-act",
+      "layer": "1-bedrock",
+      "version_or_edition": "CELEX:32024R2847",
+      "status": "partially-applicable",
+      "publication_date": "2024-11-20",
+      "effective_date": "2024-12-10",
+      "key_milestones": [
+        {
+          "date": "2024-12-10",
+          "label": "Entry into force"
+        },
+        {
+          "date": "2026-06-11",
+          "label": "Chapter IV conformity assessment bodies apply"
+        },
+        {
+          "date": "2026-09-11",
+          "label": "Article 14 vulnerability & incident reporting applies"
+        },
+        {
+          "date": "2027-12-11",
+          "label": "Full application"
+        }
+      ],
+      "summary": "Introduces horizontal cybersecurity-by-design, SBOM/vulnerability handling, update duties, and CE conformity for hardware and software products with digital elements.",
+      "aas_relevance": "Drives AAS security specification (IDTA-01004), Software Nameplate (IDTA 02007), and end-of-life security traceability across industrial OT/edge.",
+      "related_standard_ids": [
+        "idta-01004"
+      ],
+      "related_entity_ids": [
+        "eu-cyber-resilience-act",
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng",
+      "tags": [
+        "eu-regulation",
+        "cybersecurity",
+        "cra",
+        "sbom"
+      ],
+      "citation_keys": [
+        "eu-cra-2024"
+      ]
+    },
+    {
+      "id": "en-18216-2026",
+      "code": "EN 18216:2026",
+      "title": "Digital product passport – Data exchange protocols",
+      "category": "european-standard",
+      "issuing_body": "CEN/CLC/JTC 24",
+      "issuing_entity_id": "cen-cenelec-jtc24",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2026",
+      "summary": "Defines horizontal protocols and machine-readable formats (e.g. HTTPS, HTTP/2, JSON-LD) for EU Digital Product Passports under Mandate M/604.",
+      "aas_relevance": "Harmonised DPP exchange layer cited in Decision (EU) 2026/1736 alongside AAS REST APIs.",
+      "related_standard_ids": [
+        "eu-dpp-decision-2026-1736",
+        "eu-espr-2024-1781"
+      ],
+      "related_entity_ids": [
+        "cen-cenelec-jtc24"
+      ],
+      "v1_status": "added",
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1736/oj/eng",
+      "tags": [
+        "dpp",
+        "jtc24",
+        "harmonised"
+      ],
+      "citation_keys": [
+        "eu-dpp-2026-1736",
+        "std-jtc24-dpp"
+      ]
+    },
+    {
+      "id": "en-18219-2026",
+      "code": "EN 18219:2026",
+      "title": "Digital product passport – Unique identifiers",
+      "category": "european-standard",
+      "issuing_body": "CEN/CLC/JTC 24",
+      "issuing_entity_id": "cen-cenelec-jtc24",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2026",
+      "summary": "Specifies unique identification schemes for products (model, batch, item), economic operators, and facilities under Mandate M/604.",
+      "aas_relevance": "Directly aligns with AAS v3.2 AssetKind granularity (Type, Batch, Instance) and IEC 61406-2.",
+      "related_standard_ids": [
+        "eu-dpp-decision-2026-1736",
+        "iec-61406-2",
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "cen-cenelec-jtc24"
+      ],
+      "v1_status": "added",
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1736/oj/eng",
+      "tags": [
+        "dpp",
+        "jtc24",
+        "identifiers"
+      ],
+      "citation_keys": [
+        "eu-dpp-2026-1736",
+        "std-jtc24-dpp"
+      ]
+    },
+    {
+      "id": "en-18220-2026",
+      "code": "EN 18220:2026",
+      "title": "Digital product passport – Data carriers",
+      "category": "european-standard",
+      "issuing_body": "CEN/CLC/JTC 24",
+      "issuing_entity_id": "cen-cenelec-jtc24",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2026",
+      "summary": "Specifies physical-to-digital data carriers (2D optical codes/QR, RFID, NFC), encoding, and reading quality requirements for DPPs.",
+      "aas_relevance": "Complements IEC 61406 identification links used on Digital Nameplate QR codes (IDTA 02006).",
+      "related_standard_ids": [
+        "eu-dpp-decision-2026-1736",
+        "iec-61406-1"
+      ],
+      "related_entity_ids": [
+        "cen-cenelec-jtc24"
+      ],
+      "v1_status": "added",
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1736/oj/eng",
+      "tags": [
+        "dpp",
+        "jtc24",
+        "qr-code",
+        "data-carriers"
+      ],
+      "citation_keys": [
+        "eu-dpp-2026-1736",
+        "std-jtc24-dpp"
+      ]
+    },
+    {
+      "id": "en-18221-2026",
+      "code": "EN 18221:2026",
+      "title": "Digital product passport – Data storage, archiving, and data persistence",
+      "category": "european-standard",
+      "issuing_body": "CEN/CLC/JTC 24",
+      "issuing_entity_id": "cen-cenelec-jtc24",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2026",
+      "summary": "Covers storage, versioning, backup, and long-term post-bankruptcy persistence for Digital Product Passports.",
+      "aas_relevance": "Governs end-of-life archival persistence of Instance AAS twins and DPP submodels.",
+      "related_standard_ids": [
+        "eu-dpp-decision-2026-1736"
+      ],
+      "related_entity_ids": [
+        "cen-cenelec-jtc24"
+      ],
+      "v1_status": "added",
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1736/oj/eng",
+      "tags": [
+        "dpp",
+        "jtc24",
+        "persistence",
+        "lifecycle"
+      ],
+      "citation_keys": [
+        "eu-dpp-2026-1736",
+        "std-jtc24-dpp"
+      ]
+    },
+    {
+      "id": "en-18222-2026",
+      "code": "EN 18222:2026",
+      "title": "Digital product passport – APIs for the product passport lifecycle management and searchability",
+      "category": "european-standard",
+      "issuing_body": "CEN/CLC/JTC 24",
+      "issuing_entity_id": "cen-cenelec-jtc24",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2026",
+      "summary": "Defines APIs for resolving, retrieving, searching, and updating DPP data across the product lifecycle.",
+      "aas_relevance": "Relates directly to IDTA-01002 (AAS Part 2 APIs) discovery, registry, and repository interfaces.",
+      "related_standard_ids": [
+        "eu-dpp-decision-2026-1736",
+        "idta-01002"
+      ],
+      "related_entity_ids": [
+        "cen-cenelec-jtc24"
+      ],
+      "v1_status": "added",
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1736/oj/eng",
+      "tags": [
+        "dpp",
+        "jtc24",
+        "api"
+      ],
+      "citation_keys": [
+        "eu-dpp-2026-1736",
+        "std-jtc24-dpp"
+      ]
+    },
+    {
+      "id": "en-18223-2026",
+      "code": "EN 18223:2026",
+      "title": "Digital product passport – System interoperability",
+      "category": "european-standard",
+      "issuing_body": "CEN/CLC/JTC 24",
+      "issuing_entity_id": "cen-cenelec-jtc24",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2026",
+      "summary": "Defines cross-platform architectural and semantic interoperability rules for EU Digital Product Passports.",
+      "aas_relevance": "Explicitly aligned with AAS v3.2 (IDTA Release 26-01) and ECLASS Release 17.0 DPP aspects.",
+      "related_standard_ids": [
+        "eu-dpp-decision-2026-1736",
+        "idta-01001",
+        "eclass-17-0"
+      ],
+      "related_entity_ids": [
+        "cen-cenelec-jtc24",
+        "idta",
+        "eclass"
+      ],
+      "v1_status": "added",
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1736/oj/eng",
+      "tags": [
+        "dpp",
+        "jtc24",
+        "interoperability"
+      ],
+      "citation_keys": [
+        "eu-dpp-2026-1736",
+        "std-jtc24-dpp"
+      ]
+    },
+    {
+      "id": "en-18239",
+      "code": "EN 18239",
+      "title": "Digital product passport – Access rights management, information system security, and business confidentiality",
+      "category": "european-standard",
+      "issuing_body": "CEN/CLC/JTC 24",
+      "issuing_entity_id": "cen-cenelec-jtc24",
+      "layer": "1-bedrock",
+      "status": "candidate",
+      "summary": "Security companion standard addressing access control and business confidentiality under EC Mandate M/604 (not in the initial 6-pack cited by Decision (EU) 2026/1736).",
+      "aas_relevance": "Pairs with IDTA-01004 (AAS Part 4 Security) and dataspace usage-control policies.",
+      "related_standard_ids": [
+        "eu-dpp-decision-2026-1736",
+        "idta-01004"
+      ],
+      "related_entity_ids": [
+        "cen-cenelec-jtc24"
+      ],
+      "v1_status": "added",
+      "url": "https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/ecodesign-labelling-and-traceability-of-products/labelling-and-traceability-of-products/",
+      "tags": [
+        "dpp",
+        "jtc24",
+        "security"
+      ],
+      "citation_keys": [
+        "std-jtc24-dpp"
+      ]
+    },
+    {
+      "id": "en-18246",
+      "code": "EN 18246",
+      "title": "Digital product passport – Data authentication, reliability, and integrity",
+      "category": "european-standard",
+      "issuing_body": "CEN/CLC/JTC 24",
+      "issuing_entity_id": "cen-cenelec-jtc24",
+      "layer": "1-bedrock",
+      "status": "candidate",
+      "summary": "Security companion standard covering cryptographic integrity and authenticity under EC Mandate M/604 (not in the initial 6-pack cited by Decision (EU) 2026/1736).",
+      "aas_relevance": "Pairs with verifiable credentials (Eclipse DCP, Gaia-X) and signed AAS submodels.",
+      "related_standard_ids": [
+        "eu-dpp-decision-2026-1736",
+        "eclipse-dcp-1-0"
+      ],
+      "related_entity_ids": [
+        "cen-cenelec-jtc24"
+      ],
+      "v1_status": "added",
+      "url": "https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/ecodesign-labelling-and-traceability-of-products/labelling-and-traceability-of-products/",
+      "tags": [
+        "dpp",
+        "jtc24",
+        "security",
+        "integrity"
+      ],
+      "citation_keys": [
+        "std-jtc24-dpp"
+      ]
+    },
+    {
+      "id": "din-spec-91345",
+      "code": "DIN SPEC 91345:2016-04",
+      "short_name": "RAMI 4.0 (DIN)",
+      "title": "Reference Architecture Model Industrie 4.0 (RAMI4.0)",
+      "category": "national-standard",
+      "issuing_body": "DIN",
+      "issuing_entity_id": "din",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2016-04-20",
+      "summary": "Defines the 3D cubic RAMI 4.0 reference architecture combining Hierarchy Levels (IEC 62264/61512 + Product & Connected World), Life Cycle & Value Stream (IEC 62890: Type vs. Instance), and six Architecture Layers.",
+      "aas_relevance": "Conceptual origin of the Industrie 4.0 Component and the Asset Administration Shell.",
+      "related_standard_ids": [
+        "iec-pas-63088",
+        "iec-62890",
+        "iec-63278-1"
+      ],
+      "related_entity_ids": [
+        "din",
+        "rami-40",
+        "plattform-industrie-40"
+      ],
+      "v1_status": "updated",
+      "v1_note": "v1 graphic showed a generic RAMI 4.0 cube without citing DIN SPEC 91345:2016-04.",
+      "featured_in_poster": true,
+      "url": "https://www.dinmedia.de/en/technical-rule/din-spec-91345/250940128",
+      "tags": [
+        "rami40",
+        "architecture",
+        "din"
+      ],
+      "citation_keys": [
+        "std-din-spec-91345"
+      ]
+    },
+    {
+      "id": "iec-pas-63088",
+      "code": "IEC PAS 63088:2017",
+      "short_name": "RAMI 4.0 (IEC PAS, Withdrawn)",
+      "title": "Smart manufacturing – Reference architecture model industry 4.0 (RAMI4.0)",
+      "category": "international-standard",
+      "issuing_body": "IEC TC 65",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "version_or_edition": "Ed. 1.0",
+      "status": "withdrawn",
+      "publication_date": "2017-03-07",
+      "key_milestones": [
+        {
+          "date": "2017-03-07",
+          "label": "Published as IEC PAS 63088:2017"
+        },
+        {
+          "date": "2024-09-27",
+          "label": "Withdrawn on IEC Webstore (no standalone IEC 63088 published)"
+        }
+      ],
+      "summary": "International Publicly Available Specification adapting DIN SPEC 91345:2016-04. Withdrawn on 2024-09-27; operative AAS standardization transitioned to the IEC 63278 series.",
+      "aas_relevance": "Historical international RAMI 4.0 reference; flagged withdrawn in v2 to prevent stale citations.",
+      "related_standard_ids": [
+        "din-spec-91345",
+        "iec-63278-1"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "rami-40"
+      ],
+      "v1_status": "contextualized",
+      "v1_note": "Explicitly marked withdrawn (2024-09-27) in v2.",
+      "url": "https://webstore.iec.ch/en/publication/30082",
+      "tags": [
+        "rami40",
+        "withdrawn",
+        "iec"
+      ],
+      "citation_keys": [
+        "std-iec-pas-63088"
+      ]
+    },
+    {
+      "id": "iec-63278-1",
+      "code": "IEC 63278-1:2023",
+      "short_name": "IEC 63278-1",
+      "title": "Asset administration shell for industrial applications – Part 1: Asset Administration Shell structure",
+      "category": "international-standard",
+      "issuing_body": "IEC TC 65 / WG 24",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "version_or_edition": "Ed. 1.0",
+      "status": "published",
+      "publication_date": "2023-12-14",
+      "summary": "First published international standard in the IEC 63278 series defining the core structure of the Asset Administration Shell for industrial applications.",
+      "aas_relevance": "Normative international anchor translating Plattform I4.0 / IDTA AAS concepts into an IEC standard.",
+      "related_standard_ids": [
+        "iec-63278-4",
+        "idta-01001",
+        "iso-23247-1"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "idta"
+      ],
+      "v1_status": "updated",
+      "v1_note": "v1 listed generic 'IEC 63278' without separating Parts 1–5.",
+      "featured_in_poster": true,
+      "url": "https://webstore.iec.ch/en/publication/65628",
+      "tags": [
+        "aas",
+        "iec-63278",
+        "international-standard"
+      ],
+      "citation_keys": [
+        "std-iec-63278-1"
+      ]
+    },
+    {
+      "id": "iec-63278-2",
+      "code": "IEC 63278-2",
+      "short_name": "IEC 63278-2 (WIP)",
+      "title": "Asset administration shell for industrial applications – Part 2: Information meta model",
+      "category": "international-standard",
+      "issuing_body": "IEC TC 65 / WG 24",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "status": "draft",
+      "summary": "Under preparation at Committee Draft stage in IEC TC 65 / WG 24 to standardize the AAS information meta model internationally.",
+      "aas_relevance": "Internationalizes IDTA-01001 (AAS Part 1: Metamodel).",
+      "related_standard_ids": [
+        "iec-63278-1",
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "idta"
+      ],
+      "v1_status": "added",
+      "url": "https://webstore.iec.ch/en/publication/65628",
+      "tags": [
+        "aas",
+        "iec-63278",
+        "wip"
+      ],
+      "citation_keys": [
+        "std-iec-63278-1"
+      ],
+      "notes": "No published IEC Webstore publication ID yet as of 2026-12-05; links to Part 1 series anchor."
+    },
+    {
+      "id": "iec-63278-3",
+      "code": "IEC 63278-3",
+      "short_name": "IEC 63278-3 (WIP)",
+      "title": "Asset administration shell for industrial applications – Part 3: Security provisions for Asset Administration Shells",
+      "category": "international-standard",
+      "issuing_body": "IEC TC 65 / WG 24",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "status": "draft",
+      "summary": "Under preparation at Committee Draft stage in IEC TC 65 / WG 24 covering security provisions for Asset Administration Shells.",
+      "aas_relevance": "Internationalizes IDTA-01004 (AAS Part 4: Security).",
+      "related_standard_ids": [
+        "iec-63278-1",
+        "idta-01004"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "idta"
+      ],
+      "v1_status": "added",
+      "url": "https://webstore.iec.ch/en/publication/65628",
+      "tags": [
+        "aas",
+        "iec-63278",
+        "security",
+        "wip"
+      ],
+      "citation_keys": [
+        "std-iec-63278-1"
+      ],
+      "notes": "No published IEC Webstore publication ID yet as of 2026-12-05; links to Part 1 series anchor."
+    },
+    {
+      "id": "iec-63278-4",
+      "code": "IEC 63278-4:2026",
+      "short_name": "IEC 63278-4",
+      "title": "Asset administration shell for industrial applications – Part 4: Applications of Asset Administration Shell",
+      "category": "international-standard",
+      "issuing_body": "IEC TC 65 / WG 24",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "version_or_edition": "Ed. 1.0",
+      "status": "published",
+      "publication_date": "2026-09-17",
+      "summary": "Published in September 2026, specifying industrial application patterns and use cases of the Asset Administration Shell.",
+      "aas_relevance": "Major 2026 milestone expanding the published IEC 63278 portfolio beyond Part 1.",
+      "related_standard_ids": [
+        "iec-63278-1"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "idta"
+      ],
+      "v1_status": "added",
+      "v1_note": "Published 2026-09-17 after the Dec 2025 v1 graphic.",
+      "featured_in_poster": true,
+      "url": "https://webstore.iec.ch/en/publication/83593",
+      "tags": [
+        "aas",
+        "iec-63278",
+        "2026-release"
+      ],
+      "citation_keys": [
+        "std-iec-63278-4"
+      ]
+    },
+    {
+      "id": "iec-63278-5",
+      "code": "IEC 63278-5",
+      "short_name": "IEC 63278-5 (WIP)",
+      "title": "Asset administration shell for industrial applications – Part 5: Interfaces",
+      "category": "international-standard",
+      "issuing_body": "IEC TC 65 / WG 24",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "status": "draft",
+      "summary": "Under preparation in IEC TC 65 / WG 24 covering standardized interfaces for Asset Administration Shells.",
+      "aas_relevance": "Internationalizes IDTA-01002 (AAS Part 2: APIs).",
+      "related_standard_ids": [
+        "iec-63278-1",
+        "idta-01002"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "idta"
+      ],
+      "v1_status": "added",
+      "url": "https://webstore.iec.ch/en/publication/65628",
+      "tags": [
+        "aas",
+        "iec-63278",
+        "api",
+        "wip"
+      ],
+      "citation_keys": [
+        "std-iec-63278-1"
+      ],
+      "notes": "No published IEC Webstore publication ID yet as of 2026-12-05; links to Part 1 series anchor."
+    },
+    {
+      "id": "iso-23247-1",
+      "code": "ISO 23247-1:2021",
+      "short_name": "ISO 23247-1",
+      "title": "Automation systems and integration — Digital twin framework for manufacturing — Part 1: Overview and general principles",
+      "category": "international-standard",
+      "issuing_body": "ISO/TC 184 / SC 4",
+      "issuing_entity_id": "iso",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2021-10",
+      "summary": "Establishes general principles and requirements for developing digital twins of Observable Manufacturing Elements (OMEs).",
+      "aas_relevance": "Complementary macro reference framework to IEC 63278: ISO 23247 defines system-level entities, while AAS provides concrete asset containers and submodel payloads.",
+      "related_standard_ids": [
+        "iec-63278-1",
+        "iso-23247-2",
+        "iso-23247-5",
+        "iso-23247-6"
+      ],
+      "related_entity_ids": [
+        "iso"
+      ],
+      "v1_status": "updated",
+      "v1_note": "v1 graphic showed a bare 'ISO' badge with no standard number.",
+      "featured_in_poster": true,
+      "url": "https://www.dinmedia.de/en/standard/iso-23247-1/347264480",
+      "tags": [
+        "iso-23247",
+        "digital-twin",
+        "manufacturing"
+      ],
+      "citation_keys": [
+        "std-iso-23247-1"
+      ]
+    },
+    {
+      "id": "iso-23247-2",
+      "code": "ISO 23247-2:2021",
+      "short_name": "ISO 23247-2",
+      "title": "Automation systems and integration — Digital twin framework for manufacturing — Part 2: Reference architecture",
+      "category": "international-standard",
+      "issuing_body": "ISO/TC 184 / SC 4",
+      "issuing_entity_id": "iso",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2021-10",
+      "summary": "Defines the four-domain functional architecture (OME, Device Communication Entity, Digital Twin Entity, User Entity, plus cross-system entity).",
+      "aas_relevance": "AAS repositories and interfaces can realize the Digital Twin Entity and information exchange layers inside ISO 23247-2.",
+      "related_standard_ids": [
+        "iso-23247-1"
+      ],
+      "related_entity_ids": [
+        "iso"
+      ],
+      "v1_status": "added",
+      "url": "https://committee.iso.org/home/tc184sc4",
+      "tags": [
+        "iso-23247",
+        "architecture"
+      ],
+      "citation_keys": [
+        "std-iso-23247-2"
+      ]
+    },
+    {
+      "id": "iso-23247-3",
+      "code": "ISO 23247-3:2021",
+      "short_name": "ISO 23247-3",
+      "title": "Automation systems and integration — Digital twin framework for manufacturing — Part 3: Digital representation of manufacturing elements",
+      "category": "international-standard",
+      "issuing_body": "ISO/TC 184 / SC 4",
+      "issuing_entity_id": "iso",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2021-10",
+      "summary": "Lists basic information attributes for representing observable manufacturing elements (equipment, materials, personnel, processes, facilities, products).",
+      "aas_relevance": "Directly complements AAS submodels and ECLASS/IEC CDD semantic properties for manufacturing elements.",
+      "related_standard_ids": [
+        "iso-23247-1"
+      ],
+      "related_entity_ids": [
+        "iso"
+      ],
+      "v1_status": "added",
+      "url": "https://committee.iso.org/home/tc184sc4",
+      "tags": [
+        "iso-23247",
+        "information-model"
+      ],
+      "citation_keys": [
+        "std-iso-23247-1",
+        "std-iso-23247-2"
+      ]
+    },
+    {
+      "id": "iso-23247-4",
+      "code": "ISO 23247-4:2021",
+      "short_name": "ISO 23247-4",
+      "title": "Automation systems and integration — Digital twin framework for manufacturing — Part 4: Information exchange",
+      "category": "international-standard",
+      "issuing_body": "ISO/TC 184 / SC 4",
+      "issuing_entity_id": "iso",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2021-10",
+      "summary": "Identifies technical requirements for information exchange between entities within the ISO 23247 reference architecture.",
+      "aas_relevance": "Can be satisfied via OPC UA, MQTT, AAS REST APIs, and sovereign dataspace protocols.",
+      "related_standard_ids": [
+        "iso-23247-1"
+      ],
+      "related_entity_ids": [
+        "iso"
+      ],
+      "v1_status": "added",
+      "url": "https://committee.iso.org/home/tc184sc4",
+      "tags": [
+        "iso-23247",
+        "exchange"
+      ],
+      "citation_keys": [
+        "std-iso-23247-1",
+        "std-iso-23247-2"
+      ]
+    },
+    {
+      "id": "iso-23247-5",
+      "code": "ISO 23247-5:2026",
+      "short_name": "ISO 23247-5",
+      "title": "Automation systems and integration — Digital twin framework for manufacturing — Part 5: Digital thread for digital twin",
+      "category": "international-standard",
+      "issuing_body": "ISO/TC 184 / SC 4",
+      "issuing_entity_id": "iso",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2026-06-24",
+      "summary": "Extends ISO 23247 in June 2026 to standardize the digital thread linking manufacturing digital twin data across lifecycle stages.",
+      "aas_relevance": "Provides digital-thread context for the atlas example connecting AAS type, batch and instance records across the product lifecycle.",
+      "related_standard_ids": [
+        "iso-23247-1",
+        "iso-23247-6"
+      ],
+      "related_entity_ids": [
+        "iso"
+      ],
+      "v1_status": "added",
+      "url": "https://www.iso.org/standard/87425.html",
+      "tags": [
+        "iso-23247",
+        "digital-thread",
+        "2026-release"
+      ],
+      "citation_keys": [
+        "std-iso-23247-5"
+      ]
+    },
+    {
+      "id": "iso-23247-6",
+      "code": "ISO 23247-6:2026",
+      "short_name": "ISO 23247-6",
+      "title": "Automation systems and integration — Digital twin framework for manufacturing — Part 6: Digital twin composition",
+      "category": "international-standard",
+      "issuing_body": "ISO/TC 184 / SC 4",
+      "issuing_entity_id": "iso",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2026-07-14",
+      "summary": "Extends ISO 23247 in July 2026 to address composing federated or hierarchical digital twins from constituent twins.",
+      "aas_relevance": "Parallels federated AAS submodel references and Hierarchical Structures BoM (IDTA 02011).",
+      "related_standard_ids": [
+        "iso-23247-1",
+        "iso-23247-5"
+      ],
+      "related_entity_ids": [
+        "iso"
+      ],
+      "v1_status": "added",
+      "url": "https://www.iso.org/standard/87426.html",
+      "tags": [
+        "iso-23247",
+        "composition",
+        "2026-release"
+      ],
+      "citation_keys": [
+        "std-iso-23247-6"
+      ]
+    },
+    {
+      "id": "iec-61406-1",
+      "code": "IEC 61406-1:2022",
+      "short_name": "IEC 61406-1",
+      "title": "Identification link – Part 1: General requirements",
+      "category": "international-standard",
+      "issuing_body": "IEC",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "version_or_edition": "Ed. 1.0",
+      "status": "published",
+      "publication_date": "2022-09-15",
+      "summary": "Defines globally unique URI/QR identification links bridging physical industrial assets to digital records (originating from DIN SPEC 91406).",
+      "aas_relevance": "Powers scannable QR codes on Digital Nameplates (IDTA 02006) and provides globalAssetId URIs for AAS.",
+      "supersedes": [
+        "DIN SPEC 91406"
+      ],
+      "related_standard_ids": [
+        "iec-61406-2",
+        "en-18220-2026"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "zvei",
+        "idta"
+      ],
+      "v1_status": "added",
+      "v1_note": "v1 drew synthetic QR codes on Layer 4 without citing IEC 61406.",
+      "featured_in_poster": true,
+      "url": "https://webstore.iec.ch/en/publication/67673",
+      "tags": [
+        "identification-link",
+        "qr-code",
+        "nameplate"
+      ],
+      "citation_keys": [
+        "std-iec-61406-1"
+      ]
+    },
+    {
+      "id": "iec-61406-2",
+      "code": "IEC 61406-2:2024",
+      "short_name": "IEC 61406-2",
+      "title": "Identification link – Part 2: Types/models, lots/batches, items and characteristics",
+      "category": "international-standard",
+      "issuing_body": "IEC",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "version_or_edition": "Ed. 1.0",
+      "status": "published",
+      "publication_date": "2024-05-08",
+      "summary": "Extends the Identification Link standard to differentiate types/models, lots/batches, individual items, and embedded characteristics.",
+      "aas_relevance": "Matches EU DPP (EN 18219:2026) and AAS v3.2 AssetKind granularity (Type, Batch, Instance).",
+      "related_standard_ids": [
+        "iec-61406-1",
+        "en-18219-2026",
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "idta"
+      ],
+      "v1_status": "added",
+      "url": "https://webstore.iec.ch/en/publication/77973",
+      "tags": [
+        "identification-link",
+        "batch",
+        "dpp"
+      ],
+      "citation_keys": [
+        "std-iec-61406-2"
+      ]
+    },
+    {
+      "id": "iec-62890",
+      "code": "IEC 62890:2020",
+      "short_name": "IEC 62890",
+      "title": "Industrial-process measurement, control and automation – Life-cycle-management for systems and components",
+      "category": "international-standard",
+      "issuing_body": "IEC",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "version_or_edition": "Ed. 1.0",
+      "status": "published",
+      "publication_date": "2020-07-22",
+      "summary": "Foundational lifecycle and value-stream management standard distinguishing Type (engineering/design) and Instance (production/operations) assets.",
+      "aas_relevance": "Forms the horizontal lifecycle axis of RAMI 4.0 and grounds AAS lifecycle synchronization (Sidebar C).",
+      "related_standard_ids": [
+        "din-spec-91345",
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "rami-40"
+      ],
+      "v1_status": "added",
+      "url": "https://webstore.iec.ch/en/publication/30583",
+      "tags": [
+        "lifecycle",
+        "type-instance",
+        "rami40"
+      ],
+      "citation_keys": [
+        "std-iec-62890"
+      ]
+    },
+    {
+      "id": "din-dke-spec-99100",
+      "code": "DIN DKE SPEC 99100:2025-02",
+      "short_name": "DIN DKE SPEC 99100",
+      "title": "Requirements for data attributes of the battery passport",
+      "category": "national-standard",
+      "issuing_body": "DIN / DKE (with Battery Pass Consortium)",
+      "issuing_entity_id": "din",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2025-02",
+      "summary": "Specifies mandatory (per Reg. (EU) 2023/1542) and voluntary data attributes for the EU Battery Passport.",
+      "aas_relevance": "Directly implemented by the 7-part AAS Digital Battery Passport submodel suite (IDTA 02035-1..7) and ECLASS 17.0.",
+      "related_standard_ids": [
+        "eu-battery-reg-2023-1542",
+        "eclass-17-0"
+      ],
+      "related_entity_ids": [
+        "din",
+        "dke",
+        "battery-pass",
+        "idta"
+      ],
+      "v1_status": "added",
+      "url": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321",
+      "tags": [
+        "battery-passport",
+        "dpp",
+        "din",
+        "dke"
+      ],
+      "citation_keys": [
+        "std-din-dke-99100"
+      ]
+    },
+    {
+      "id": "sci40-roadmap-i40-v5",
+      "code": "SCI 4.0 Roadmap v5",
+      "short_name": "I4.0 Roadmap v5",
+      "title": "German Standardization Roadmap Industrie 4.0 — Version 5",
+      "category": "technical-report",
+      "issuing_body": "DIN / DKE / SCI 4.0",
+      "issuing_entity_id": "sci-40",
+      "layer": "1-bedrock",
+      "version_or_edition": "v5",
+      "status": "published",
+      "publication_date": "2023-04",
+      "summary": "National standardization strategy prioritizing end-to-end interoperability, digital sovereignty, dataspaces, and sustainability across German and international SDOs.",
+      "aas_relevance": "Aligns German DIN/DKE inputs to IEC 63278, ISO 23247, AAS submodels, and Manufacturing-X dataspaces.",
+      "related_entity_ids": [
+        "sci-40",
+        "din",
+        "dke",
+        "plattform-industrie-40"
+      ],
+      "v1_status": "added",
+      "url": "https://www.dke.de/en/areas-of-work/industry/standardization-roadmap-industry-40",
+      "tags": [
+        "roadmap",
+        "sci40",
+        "standardization"
+      ],
+      "citation_keys": [
+        "std-roadmap-i40-v5",
+        "gov-sci40"
+      ]
+    },
+    {
+      "id": "eclass-17-0",
+      "code": "ECLASS 17.0",
+      "short_name": "ECLASS 17.0",
+      "title": "ECLASS Classification and Product Description Standard — Release 17.0",
+      "category": "semantic-standard",
+      "issuing_body": "ECLASS e.V.",
+      "issuing_entity_id": "eclass",
+      "layer": "1-bedrock",
+      "version_or_edition": "Release 17.0",
+      "status": "published",
+      "publication_date": "2026-11-30",
+      "summary": "Cross-industry product classification and master-data dictionary based on ISO 13584-42 and IEC 61360. Release 17.0 introduces a dedicated DPP aspect aligned with ESPR & EN 18223:2026, expanded BatteryPass properties, and segment 52 (Waste, processing residue).",
+      "aas_relevance": "Primary recommended semantic dictionary supplying globally unique IRDI semanticIds for IDTA AAS submodel templates.",
+      "related_standard_ids": [
+        "iso-13584-42",
+        "iec-61360",
+        "en-18223-2026",
+        "din-dke-spec-99100"
+      ],
+      "related_entity_ids": [
+        "eclass",
+        "idta",
+        "furniture-x",
+        "hcdp"
+      ],
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-02"
+      ],
+      "featured_in_poster": true,
+      "url": "https://eclass.eu/en/eclass-standard/releases",
+      "tags": [
+        "semantics",
+        "irdi",
+        "eclass",
+        "dpp",
+        "2026-release"
+      ],
+      "citation_keys": [
+        "sem-eclass-releases",
+        "sem-eclass-home"
+      ]
+    },
+    {
+      "id": "iec-cdd",
+      "code": "IEC CDD",
+      "short_name": "IEC CDD",
+      "title": "IEC Common Data Dictionary",
+      "category": "semantic-standard",
+      "issuing_body": "IEC / SC 3D",
+      "issuing_entity_id": "iec-cdd",
+      "layer": "1-bedrock",
+      "status": "published",
+      "summary": "Continuous online ISO/IEC ontology and dictionary registry of standardized properties, classes, and measurement units across electrotechnical and industrial domains.",
+      "aas_relevance": "Supplies IRDI semanticIds embedded natively in AAS ConceptDescriptions via IDTA-01003-a (Part 3a).",
+      "related_standard_ids": [
+        "iec-61360",
+        "iso-13584-42",
+        "idta-01003-a"
+      ],
+      "related_entity_ids": [
+        "iec-cdd",
+        "iec",
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "url": "https://cdd.iec.ch/",
+      "tags": [
+        "semantics",
+        "irdi",
+        "cdd",
+        "iec"
+      ],
+      "citation_keys": [
+        "sem-iec-cdd"
+      ],
+      "feedback_refs": [
+        "FB-02"
+      ]
+    },
+    {
+      "id": "iso-13584-42",
+      "code": "ISO 13584-42:2010",
+      "short_name": "ISO 13584-42",
+      "title": "Industrial automation systems and integration — Parts library — Part 42: Methodology for structuring parts families",
+      "category": "semantic-standard",
+      "issuing_body": "ISO/TC 184 / SC 4",
+      "issuing_entity_id": "iso",
+      "layer": "1-bedrock",
+      "status": "published",
+      "publication_date": "2010-12-08",
+      "summary": "PLIB methodology for defining supplier-independent part families, characterization classes, and standardized properties.",
+      "aas_relevance": "Foundational dictionary metamodel underpinning both ECLASS and IEC CDD IRDI definitions used in AAS.",
+      "related_standard_ids": [
+        "eclass-17-0",
+        "iec-cdd",
+        "iec-61360"
+      ],
+      "related_entity_ids": [
+        "iso",
+        "eclass"
+      ],
+      "v1_status": "added",
+      "url": "https://standards.iteh.ai/catalog/standards/iso/c88f80d0-f8f5-427d-8694-5772fee824c6/iso-13584-42-2010",
+      "tags": [
+        "semantics",
+        "plib",
+        "iso"
+      ],
+      "citation_keys": [
+        "std-iso-13584-42"
+      ]
+    },
+    {
+      "id": "iec-61360",
+      "code": "IEC 61360-1 / -2",
+      "short_name": "IEC 61360",
+      "title": "Standard data element types with associated classification scheme (Part 1 Ed. 4.0 & Part 2:2012 Ed. 3.0)",
+      "category": "semantic-standard",
+      "issuing_body": "IEC / SC 3D",
+      "issuing_entity_id": "iec",
+      "layer": "1-bedrock",
+      "version_or_edition": "Part 1 Ed. 4.0 (2017-07); Part 2 Ed. 3.0 (2012-10-02)",
+      "status": "published",
+      "publication_date": "2012-10-02",
+      "summary": "Defines standard data element types, classification principles (Part 1), and the formal EXPRESS dictionary schema (Part 2).",
+      "aas_relevance": "Mapped directly into AAS ConceptDescription embedded data specifications by IDTA-01003-a.",
+      "related_standard_ids": [
+        "idta-01003-a",
+        "iec-cdd",
+        "eclass-17-0"
+      ],
+      "related_entity_ids": [
+        "iec",
+        "iec-cdd",
+        "idta"
+      ],
+      "v1_status": "added",
+      "url": "https://webstore.iec.ch/en/publication/19710",
+      "tags": [
+        "semantics",
+        "iec-61360",
+        "data-specification"
+      ],
+      "citation_keys": [
+        "std-iec-61360-2"
+      ]
+    },
+    {
+      "id": "iec-62541-opc-ua",
+      "code": "IEC TR 62541-1:2020",
+      "short_name": "OPC UA (IEC 62541)",
+      "title": "OPC Unified Architecture – Part 1: Overview and concepts",
+      "category": "transport-protocol",
+      "issuing_body": "IEC / OPC Foundation",
+      "issuing_entity_id": "opc-foundation",
+      "layer": "2-core-governance",
+      "version_or_edition": "Ed. 3.0",
+      "status": "published",
+      "publication_date": "2020-11-18",
+      "summary": "Full industrial interoperability architecture encompassing semantic information modeling, end-to-end security, and client/server plus PubSub communication.",
+      "aas_relevance": "Corrects v1's '(Transport Layer)' label: OPC UA provides rich shop-floor semantic models bridged to AAS via OPC 30270 (I4AAS) and umati.",
+      "related_standard_ids": [
+        "opc-30270-i4aas",
+        "opc-ua-fx"
+      ],
+      "related_entity_ids": [
+        "opc-foundation",
+        "iec",
+        "vdma",
+        "umati"
+      ],
+      "v1_status": "updated",
+      "v1_note": "Clarified beyond v1's inaccurate '(Transport Layer)' shorthand.",
+      "featured_in_poster": true,
+      "url": "https://webstore.iec.ch/en/publication/61109",
+      "tags": [
+        "opc-ua",
+        "iec-62541",
+        "ot-bridge"
+      ],
+      "citation_keys": [
+        "std-iec-62541-1"
+      ]
+    },
+    {
+      "id": "opc-30270-i4aas",
+      "code": "OPC 30270 v1.00",
+      "short_name": "I4AAS (OPC 30270)",
+      "title": "OPC UA for Asset Administration Shell (I4AAS)",
+      "category": "transport-protocol",
+      "issuing_body": "OPC Foundation, VDMA, ZVEI, IDTA",
+      "issuing_entity_id": "opc-foundation",
+      "layer": "2-core-governance",
+      "version_or_edition": "v1.00",
+      "status": "published",
+      "publication_date": "2021-06-04",
+      "summary": "Joint companion specification mapping the AAS information model onto the OPC UA address space.",
+      "aas_relevance": "Provides the normative bridge allowing OPC UA servers to expose AAS structures and submodels directly from OT devices.",
+      "related_standard_ids": [
+        "iec-62541-opc-ua",
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "opc-foundation",
+        "idta",
+        "vdma",
+        "zvei"
+      ],
+      "v1_status": "added",
+      "url": "https://reference.opcfoundation.org/specs/OPC-30270",
+      "tags": [
+        "opc-ua",
+        "i4aas",
+        "companion-spec"
+      ],
+      "citation_keys": [
+        "std-opc-30270"
+      ]
+    },
+    {
+      "id": "opc-ua-fx",
+      "code": "OPC UA FX",
+      "short_name": "OPC UA FX",
+      "title": "OPC UA Field eXchange (FX)",
+      "category": "transport-protocol",
+      "issuing_body": "OPC Foundation",
+      "issuing_entity_id": "opc-foundation",
+      "layer": "2-core-governance",
+      "status": "published",
+      "summary": "Extends OPC UA to deterministic controller-to-controller (C2C) and field-level industrial communication, including functional safety and motion profiles.",
+      "aas_relevance": "Extends interoperable OT connectivity down to field assets feeding live telemetry into AAS twins.",
+      "related_standard_ids": [
+        "iec-62541-opc-ua"
+      ],
+      "related_entity_ids": [
+        "opc-foundation"
+      ],
+      "v1_status": "added",
+      "url": "https://opcfoundation.org/flc/",
+      "tags": [
+        "opc-ua",
+        "field-level",
+        "ot"
+      ],
+      "citation_keys": [
+        "gov-opc-fx"
+      ]
+    },
+    {
+      "id": "idta-01001",
+      "code": "IDTA-01001-3-2-0",
+      "short_name": "AAS Part 1: Metamodel",
+      "title": "Specification of the Asset Administration Shell — Part 1: Metamodel",
+      "category": "idta-specification",
+      "issuing_body": "IDTA e.V.",
+      "issuing_entity_id": "idta",
+      "layer": "2-core-governance",
+      "version_or_edition": "v3.2.0 (Release 26-01)",
+      "status": "published",
+      "publication_date": "2026-07-21",
+      "key_milestones": [
+        {
+          "date": "2023-04",
+          "label": "v3.0 unified split-part line"
+        },
+        {
+          "date": "2025-05",
+          "label": "v3.1.0 Antora open HTML + AssetKind.Role"
+        },
+        {
+          "date": "2025-08-01",
+          "label": "v3.1.1 maintenance release"
+        },
+        {
+          "date": "2025-11-10",
+          "label": "v3.1.2 maintenance release"
+        },
+        {
+          "date": "2026-07-21",
+          "label": "v3.2.0 (Release 26-01) adds AssetKind.Batch & EN 18223 alignment"
+        }
+      ],
+      "summary": "Defines the normative AAS metamodel (Environment, AssetAdministrationShell, Submodel, SubmodelElement hierarchy, ConceptDescription) replacing legacy Header/Body concepts.",
+      "aas_relevance": "Core technical foundation of the AAS ecosystem; v3.2 adds AssetKind.Batch alongside Role (v3.1) for DPP/batch granularity.",
+      "related_standard_ids": [
+        "iec-63278-1",
+        "idta-01002",
+        "idta-01005",
+        "en-18223-2026"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "eclipse-digital-twin"
+      ],
+      "v1_status": "updated",
+      "v1_note": "v1 omitted spec numbers/versions and used deprecated Header/Body wording.",
+      "featured_in_poster": true,
+      "url": "https://github.com/admin-shell-io/aas-specs-metamodel",
+      "tags": [
+        "aas",
+        "metamodel",
+        "v3.2",
+        "idta"
+      ],
+      "citation_keys": [
+        "spec-idta-01001",
+        "spec-idta-portal",
+        "spec-idta-hub"
+      ]
+    },
+    {
+      "id": "idta-01002",
+      "code": "IDTA-01002-3-2-1",
+      "short_name": "AAS Part 2: APIs",
+      "title": "Specification of the Asset Administration Shell — Part 2: Application Programming Interfaces",
+      "category": "idta-specification",
+      "issuing_body": "IDTA e.V.",
+      "issuing_entity_id": "idta",
+      "layer": "2-core-governance",
+      "version_or_edition": "v3.2.1",
+      "status": "published",
+      "publication_date": "2026-12-02",
+      "key_milestones": [
+        {
+          "date": "2026-07-06",
+          "label": "v3.1.3 release"
+        },
+        {
+          "date": "2026-07-21",
+          "label": "v3.2.0 (Release 26-01)"
+        },
+        {
+          "date": "2026-12-02",
+          "label": "v3.2.1 patch release"
+        }
+      ],
+      "summary": "Specifies HTTP/REST OpenAPI interfaces for AAS & Submodel Repositories, Registries, Discovery, Serialization, and ConceptDescription services.",
+      "aas_relevance": "Enables live federated twin architectures beyond static .aasx file exchange; implemented by BaSyx, FA³ST, and Tractus-X DTR.",
+      "related_standard_ids": [
+        "idta-01001",
+        "en-18222-2026",
+        "eu-data-act-2023-2854"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "eclipse-tractus-x",
+        "eclipse-digital-twin"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "url": "https://github.com/admin-shell-io/aas-specs-api",
+      "tags": [
+        "aas",
+        "api",
+        "rest",
+        "v3.2",
+        "idta"
+      ],
+      "citation_keys": [
+        "spec-idta-01002",
+        "spec-idta-portal"
+      ]
+    },
+    {
+      "id": "idta-01003-a",
+      "code": "IDTA-01003-a-3-1-1",
+      "short_name": "AAS Part 3a: IEC 61360",
+      "title": "Specification of the Asset Administration Shell — Part 3a: Data Specification – IEC 61360",
+      "category": "idta-specification",
+      "issuing_body": "IDTA e.V.",
+      "issuing_entity_id": "idta",
+      "layer": "2-core-governance",
+      "version_or_edition": "v3.1.1",
+      "status": "published",
+      "publication_date": "2025-08-01",
+      "summary": "Defines DataSpecificationIec61360 for embedding structured IEC 61360 / ECLASS property definitions inside AAS ConceptDescriptions.",
+      "aas_relevance": "Normative binding between AAS ConceptDescriptions and ECLASS / IEC CDD semantic dictionaries.",
+      "related_standard_ids": [
+        "idta-01001",
+        "iec-61360",
+        "iec-cdd",
+        "eclass-17-0"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "iec-cdd",
+        "eclass"
+      ],
+      "v1_status": "added",
+      "url": "https://github.com/admin-shell-io/aas-specs-iec61360",
+      "tags": [
+        "aas",
+        "iec-61360",
+        "semantics",
+        "idta"
+      ],
+      "citation_keys": [
+        "spec-idta-01003a",
+        "spec-idta-portal"
+      ]
+    },
+    {
+      "id": "idta-01003-b",
+      "code": "IDTA-01003-b-3-0-0",
+      "short_name": "AAS Part 3b: Units",
+      "title": "Specification of the Asset Administration Shell — Part 3b: Data Specification – Measurement Units",
+      "category": "idta-specification",
+      "issuing_body": "IDTA e.V.",
+      "issuing_entity_id": "idta",
+      "layer": "2-core-governance",
+      "version_or_edition": "v3.0.0 (new in Release 26-01)",
+      "status": "published",
+      "publication_date": "2026-07-21",
+      "summary": "New Part 3b specification introduced in IDTA Release 26-01 providing standardized representation of measurement units in AAS data specifications.",
+      "aas_relevance": "Eliminates unit ambiguity across engineering, telemetry, PCF, and DPP submodels.",
+      "related_standard_ids": [
+        "idta-01001",
+        "idta-01003-a"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "url": "https://github.com/admin-shell-io/aas-specs-measurement-units",
+      "tags": [
+        "aas",
+        "units",
+        "semantics",
+        "2026-release",
+        "idta"
+      ],
+      "citation_keys": [
+        "spec-idta-01003b",
+        "spec-idta-portal"
+      ]
+    },
+    {
+      "id": "idta-01004",
+      "code": "IDTA-01004-3-1-0",
+      "short_name": "AAS Part 4: Security",
+      "title": "Specification of the Asset Administration Shell — Part 4: Security",
+      "category": "idta-specification",
+      "issuing_body": "IDTA e.V.",
+      "issuing_entity_id": "idta",
+      "layer": "2-core-governance",
+      "version_or_edition": "v3.1.0",
+      "status": "published",
+      "publication_date": "2026-07-21",
+      "summary": "Defines authentication, attribute-based access control (ABAC), and security requirements for AAS environments and APIs.",
+      "aas_relevance": "Protects business confidentiality and supports EU CRA and EN 18239 DPP access-control compliance.",
+      "related_standard_ids": [
+        "idta-01001",
+        "eu-cra-2024-2847",
+        "en-18239"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "url": "https://github.com/admin-shell-io/aas-specs-security",
+      "tags": [
+        "aas",
+        "security",
+        "abac",
+        "idta"
+      ],
+      "citation_keys": [
+        "spec-idta-01004",
+        "spec-idta-portal"
+      ]
+    },
+    {
+      "id": "idta-01005",
+      "code": "IDTA-01005-3-2-0",
+      "short_name": "AAS Part 5: AASX",
+      "title": "Specification of the Asset Administration Shell — Part 5: Package File Format (AASX)",
+      "category": "idta-specification",
+      "issuing_body": "IDTA e.V.",
+      "issuing_entity_id": "idta",
+      "layer": "2-core-governance",
+      "version_or_edition": "v3.2.0",
+      "status": "published",
+      "publication_date": "2026-07-21",
+      "summary": "Defines the Open Packaging Conventions (OPC)-based .aasx archive format bundling AAS XML/JSON payloads with supplementary files (PDFs, CAD, thumbnails).",
+      "aas_relevance": "File-exchange complement to live REST APIs (basis of the v1 'digital USB stick' analogy).",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "url": "https://github.com/admin-shell-io/aas-specs-aasx",
+      "tags": [
+        "aas",
+        "aasx",
+        "file-format",
+        "idta"
+      ],
+      "citation_keys": [
+        "spec-idta-01005",
+        "spec-idta-portal"
+      ]
+    },
+    {
+      "id": "eclipse-dsp-2025-1",
+      "code": "Eclipse DSP 2025-1-err2 / ISO/IEC DIS 26450",
+      "short_name": "Eclipse DSP",
+      "title": "Eclipse Dataspace Protocol (DSP) Specification",
+      "category": "dataspace-specification",
+      "issuing_body": "Eclipse Dataspace Working Group / ISO/IEC JTC 1/SC 38",
+      "issuing_entity_id": "eclipse-dsp",
+      "layer": "3-dataspace-infra",
+      "version_or_edition": "2025-1-err2 (ISO/IEC DIS 26450)",
+      "status": "published",
+      "publication_date": "2026-09-11",
+      "summary": "Open interoperable wire protocol for federated catalog publication, ODRL-based contract negotiation, and sovereign data transfer (Apache-2.0). Originated at IDSA and submitted via PAS transposition to ISO/IEC JTC 1/SC 38 as ISO/IEC DIS 26450.",
+      "aas_relevance": "Mandatory peer-to-peer exchange protocol carrying AAS descriptors and submodel transfers across Catena-X, Factory-X, and EDC connectors.",
+      "related_standard_ids": [
+        "eclipse-dcp-1-0",
+        "eu-data-act-2023-2854"
+      ],
+      "related_entity_ids": [
+        "eclipse-dsp",
+        "idsa",
+        "eclipse-edc",
+        "catena-x",
+        "factory-x"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "url": "https://github.com/eclipse-dataspace-protocol-base/DataspaceProtocol",
+      "tags": [
+        "dataspace",
+        "dsp",
+        "iso-26450",
+        "odrl"
+      ],
+      "citation_keys": [
+        "bb-dsp-spec",
+        "bb-idsa"
+      ]
+    },
+    {
+      "id": "eclipse-dcp-1-0",
+      "code": "Eclipse DCP v1.0 / ISO/IEC DIS 26451",
+      "short_name": "Eclipse DCP",
+      "title": "Eclipse Decentralized Claims Protocol (DCP)",
+      "category": "dataspace-specification",
+      "issuing_body": "Eclipse Dataspace Working Group / ISO/IEC JTC 1/SC 38",
+      "issuing_entity_id": "eclipse-dcp",
+      "layer": "3-dataspace-infra",
+      "version_or_edition": "v1.0 (ISO/IEC DIS 26451)",
+      "status": "published",
+      "publication_date": "2025-08-29",
+      "summary": "Companion identity and trust overlay to DSP specifying Self-Issued ID Tokens (DIDs), Verifiable Presentation, and Credential Issuance aligned with W3C Verifiable Credentials (Apache-2.0).",
+      "aas_relevance": "Establishes verifiable participant identity and claims required before negotiating access to AAS submodels in sovereign dataspaces.",
+      "related_standard_ids": [
+        "eclipse-dsp-2025-1",
+        "en-18246"
+      ],
+      "related_entity_ids": [
+        "eclipse-dcp",
+        "idsa",
+        "eclipse-edc"
+      ],
+      "v1_status": "added",
+      "url": "https://github.com/eclipse-dataspace-dcp/decentralized-claims-protocol",
+      "tags": [
+        "dataspace",
+        "dcp",
+        "iso-26451",
+        "identity",
+        "verifiable-credentials"
+      ],
+      "citation_keys": [
+        "bb-dcp-spec",
+        "bb-idsa"
+      ]
+    },
+    {
+      "id": "gaia-x-trust-framework-danube",
+      "code": "Gaia-X Danube (3.0)",
+      "short_name": "Gaia-X Trust Framework",
+      "title": "Gaia-X Trust Framework — Danube / Gaia-X 3.0 Release",
+      "category": "dataspace-specification",
+      "issuing_body": "Gaia-X AISBL",
+      "issuing_entity_id": "gaia-x",
+      "layer": "3-dataspace-infra",
+      "version_or_edition": "Danube / 3.0 (Nov 2025)",
+      "status": "published",
+      "publication_date": "2025-11",
+      "key_milestones": [
+        {
+          "date": "2023",
+          "label": "Tagus (v1.1) release"
+        },
+        {
+          "date": "2024",
+          "label": "Loire (v2.x) release"
+        },
+        {
+          "date": "2025-11",
+          "label": "Danube / Gaia-X 3.0 release with Bring Your Own Rules (BYOR)"
+        }
+      ],
+      "summary": "Federated trust, compliance, and clearing-house specification (VC-JWT credentials, Registry, Notary, CES, and GXDCH nodes) underpinning European dataspaces.",
+      "aas_relevance": "Provides decentralized participant compliance verification alongside DSP/DCP in Manufacturing-X and sibling European dataspaces.",
+      "related_standard_ids": [
+        "eclipse-dsp-2025-1",
+        "dssc-blueprint-v3"
+      ],
+      "related_entity_ids": [
+        "gaia-x",
+        "t-systems"
+      ],
+      "v1_status": "added",
+      "url": "https://gaia-x.eu",
+      "tags": [
+        "gaia-x",
+        "trust-framework",
+        "gxdch"
+      ],
+      "citation_keys": [
+        "bb-gaia-x"
+      ]
+    },
+    {
+      "id": "dssc-blueprint-v3",
+      "code": "DSSC Blueprint v3.0",
+      "short_name": "DSSC Blueprint v3.0",
+      "title": "Data Spaces Support Centre — Data Spaces Blueprint v3.0",
+      "category": "dataspace-specification",
+      "issuing_body": "Data Spaces Support Centre (DSSC)",
+      "issuing_entity_id": "dssc",
+      "layer": "3-dataspace-infra",
+      "version_or_edition": "v3.0",
+      "status": "published",
+      "publication_date": "2026",
+      "key_milestones": [
+        {
+          "date": "2024-03",
+          "label": "Blueprint v1.0"
+        },
+        {
+          "date": "2024-09",
+          "label": "Blueprint v1.5"
+        },
+        {
+          "date": "2025-03",
+          "label": "Blueprint v2.0"
+        },
+        {
+          "date": "2026",
+          "label": "Blueprint v3.0 (early 2026)"
+        }
+      ],
+      "summary": "EU reference architecture blueprint and building-block taxonomy bridging organizational, legal, business, and technical interoperability for Common European Data Spaces.",
+      "aas_relevance": "Situates AAS, DSP, Gaia-X, and Simpl within the European Commission's cross-sector Common European Data Spaces architecture.",
+      "related_standard_ids": [
+        "eclipse-dsp-2025-1",
+        "gaia-x-trust-framework-danube"
+      ],
+      "related_entity_ids": [
+        "dssc",
+        "simpl"
+      ],
+      "v1_status": "added",
+      "url": "https://dssc.eu",
+      "tags": [
+        "dssc",
+        "blueprint",
+        "european-dataspaces"
+      ],
+      "citation_keys": [
+        "bb-dssc"
+      ]
+    },
+    {
+      "id": "eclipse-esmf-samm-2-2",
+      "code": "SAMM v2.2.0",
+      "short_name": "Eclipse SAMM",
+      "title": "Eclipse ESMF — Semantic Aspect Meta Model (SAMM)",
+      "category": "semantic-standard",
+      "issuing_body": "Eclipse Foundation (ESMF)",
+      "issuing_entity_id": "eclipse-tractus-x",
+      "layer": "3-dataspace-infra",
+      "version_or_edition": "v2.2.0",
+      "status": "published",
+      "publication_date": "2025-03-11",
+      "summary": "RDF/Turtle (.ttl) domain-specific semantic aspect meta model (MPL-2.0) descended from Bosch's BAMM and the former Open Manufacturing Platform (2019–2022).",
+      "aas_relevance": "Primary aspect-modeling language for Catena-X submodel payloads hosted behind AAS-aligned Digital Twin Registries (DTR); supports AAS transformation via ESMF SDK.",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "eclipse-tractus-x",
+        "eclipse-digital-twin",
+        "catena-x",
+        "bosch"
+      ],
+      "v1_status": "added",
+      "url": "https://github.com/eclipse-esmf/esmf-semantic-aspect-meta-model",
+      "tags": [
+        "samm",
+        "esmf",
+        "semantics",
+        "catena-x",
+        "rdf"
+      ],
+      "citation_keys": [
+        "tool-esmf-samm",
+        "bb-omp-history"
+      ]
+    },
+    {
+      "id": "mtp-spec",
+      "code": "MTP 2.0",
+      "short_name": "MTP 2.0",
+      "title": "Module Type Package",
+      "category": "industry-specification",
+      "issuing_body": "PROFIBUS & PROFINET International",
+      "layer": "1-bedrock",
+      "version_or_edition": "2.0",
+      "status": "published",
+      "summary": "Describes the services and interfaces a process equipment assembly exposes for integration into a process orchestration layer.",
+      "aas_relevance": "Provides module integration context for process-industry twins. An AAS mapping requires its own specification or implementation evidence.",
+      "v1_status": "added",
+      "url": "https://www.profibus.com/technologies/mtp",
+      "citation_keys": [
+        "update-mtp"
+      ],
+      "feedback_refs": [
+        "FB-18"
+      ]
+    },
+    {
+      "id": "dexpi-spec",
+      "code": "DEXPI 2.0.1",
+      "short_name": "DEXPI 2.0.1",
+      "title": "Data Exchange in the Process Industry",
+      "category": "industry-specification",
+      "issuing_body": "DEXPI e.V.",
+      "layer": "1-bedrock",
+      "version_or_edition": "2.0.1",
+      "status": "published",
+      "summary": "Exchanges process and plant engineering models, including block flow, process flow and piping and instrumentation diagrams.",
+      "aas_relevance": "Engineering information can supply type and plant context. Exchanging a DEXPI model alone does not create an AAS.",
+      "v1_status": "added",
+      "url": "https://dexpi.org/specifications/",
+      "citation_keys": [
+        "update-dexpi"
+      ],
+      "feedback_refs": [
+        "FB-18"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://german-digital-twin-ecosystem.org/schemas/standards.schema.json",
+  "title": "Standards, Specifications, and EU Regulations",
+  "description": "Canonical catalog of international (IEC, ISO), European, national (DIN/DKE), IDTA AAS, dataspace protocol, semantic, and regulatory instruments governing the German digital twin ecosystem.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_version",
+    "last_updated",
+    "standards"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+    },
+    "dataset_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+    },
+    "last_updated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "standards": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/standard" }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "citationKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*[a-z0-9]$"
+    },
+    "feedbackId": {
+      "type": "string",
+      "pattern": "^FB-[0-9]{2,3}$"
+    },
+    "httpUrl": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/$.?#][^\\s]*$"
+    },
+    "partialDate": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?$"
+    },
+    "standard": {
+      "type": "object",
+      "required": [
+        "id",
+        "code",
+        "title",
+        "category",
+        "issuing_body",
+        "status",
+        "summary",
+        "aas_relevance",
+        "url",
+        "citation_keys"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Official designation (e.g. 'IEC 63278-1:2023', 'Regulation (EU) 2024/1781', 'IDTA 01001-3-1-1')."
+        },
+        "short_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "international-standard",
+            "european-standard",
+            "national-standard",
+            "idta-specification",
+            "dataspace-specification",
+            "semantic-standard",
+            "transport-protocol",
+            "eu-regulation",
+            "industry-specification",
+            "technical-report"
+          ]
+        },
+        "issuing_body": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Standards development organization, consortium, or legislature."
+        },
+        "issuing_entity_id": {
+          "oneOf": [
+            { "$ref": "#/$defs/slug" },
+            { "type": "null" }
+          ],
+          "description": "Optional entity ID in data/ecosystem.json."
+        },
+        "layer": {
+          "type": "string",
+          "enum": [
+            "1-bedrock",
+            "2-core-governance",
+            "3-dataspace-infra",
+            "4-ecosystem-apps",
+            "cross-cutting"
+          ]
+        },
+        "version_or_edition": {
+          "type": ["string", "null"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "published",
+            "in-force",
+            "partially-applicable",
+            "draft",
+            "under-revision",
+            "superseded",
+            "withdrawn",
+            "candidate"
+          ]
+        },
+        "publication_date": { "$ref": "#/$defs/partialDate" },
+        "effective_date": { "$ref": "#/$defs/partialDate" },
+        "key_milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["date", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "date": { "type": "string", "minLength": 4 },
+              "label": { "type": "string", "minLength": 1 }
+            }
+          },
+          "description": "Optional compliance deadlines or edition milestones (useful for EU regulations)."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aas_relevance": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How this standard or regulation connects to AAS / digital twins."
+        },
+        "supersedes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "related_standard_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/slug" },
+          "uniqueItems": true
+        },
+        "related_entity_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/slug" },
+          "uniqueItems": true
+        },
+        "v1_status": {
+          "type": "string",
+          "enum": [
+            "retained",
+            "updated",
+            "renamed",
+            "added",
+            "split_or_divested",
+            "contextualized",
+            "deprecated"
+          ]
+        },
+        "v1_note": {
+          "type": ["string", "null"]
+        },
+        "feedback_refs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/feedbackId" },
+          "uniqueItems": true
+        },
+        "featured_in_poster": {
+          "type": "boolean"
+        },
+        "doi": {
+          "type": ["string", "null"],
+          "pattern": "^10\\.[0-9]{4,9}/[-._;()/:A-Za-z0-9]+$"
+        },
+        "url": { "$ref": "#/$defs/httpUrl" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "citation_keys": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/citationKey" }
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}
