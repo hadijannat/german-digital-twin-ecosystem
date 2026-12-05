@@ -1,6 +1,6 @@
 """Render the LinkedIn film from the atlas poster and its directed relationships.
 
-Requires Pillow, FFmpeg with libx264, and Arial or DejaVu Sans.
+Requires Pillow, Playwright with Chromium, FFmpeg with libx264, and Arial or DejaVu Sans.
 """
 import argparse
 import json
@@ -11,11 +11,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from poster_motion_overlay import SCENE_PAIRS, draw_overlay
+from poster_motion_artwork import open_chromium, open_poster, sync_playwright
+from poster_motion_overlay import SCENE_PAIRS, draw_overlay, layer_lifts
 
 
 ROOT = Path(__file__).resolve().parents[1]
 POSTER = ROOT / 'assets/german-digital-twin-ecosystem-2026.png'
+VECTOR_POSTER = POSTER.with_suffix('.svg')
 OUTPUT = ROOT / 'assets/german-digital-twin-full-poster-motion.mp4'
 WIDTH, POSTER_HEIGHT, FPS = 1440, 810, 24
 DURATIONS = (4, 7, 7, 7, 7, 4)
@@ -155,17 +157,18 @@ def scene_at(timestamp):
     return len(DURATIONS) - 1, 1.0
 
 
-def frame_at(timestamp, base, decks):
+def frame_at(timestamp, pose, decks):
     scene, progress = scene_at(timestamp)
-    poster = base.copy()
-    draw_overlay(poster, scene, progress)
+    lifts = layer_lifts(scene, progress)
+    poster = pose(tuple(lifts.values())).copy()
+    draw_overlay(poster, scene, progress, lifts)
     frame = Image.new('RGB', (WIDTH, WIDTH))
     frame.paste(poster.resize((WIDTH, POSTER_HEIGHT), Image.Resampling.LANCZOS))
     frame.paste(decks[scene], (0, POSTER_HEIGHT))
     return frame
 
 
-def render(output, base, decks):
+def render(output, pose, decks):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as staging:
         encoded = Path(staging) / 'film.mp4'
@@ -178,7 +181,7 @@ def render(output, base, decks):
             try:
                 with ffmpeg.stdin as stream:
                     for index in range(FPS * sum(DURATIONS)):
-                        frame = frame_at(index / FPS, base, decks)
+                        frame = frame_at(index / FPS, pose, decks)
                         stream.write(frame.tobytes())
             finally:
                 result = ffmpeg.wait()
@@ -200,12 +203,13 @@ def main():
             parser.error('--preview-at requires a .png output path')
     with Image.open(POSTER) as source:
         artwork = source.convert('RGB')
-    base = artwork.resize((1920, 1080), Image.Resampling.LANCZOS)
     decks = make_decks(artwork)
-    if args.preview_at is None:
-        render(args.output, base, decks)
-    else:
-        frame_at(args.preview_at, base, decks).save(args.output)
+    with sync_playwright() as playwright, open_chromium(playwright) as browser:
+        pose = open_poster(browser, VECTOR_POSTER)
+        if args.preview_at is None:
+            render(args.output, pose, decks)
+        else:
+            frame_at(args.preview_at, pose, decks).save(args.output)
 
 
 if __name__ == '__main__':

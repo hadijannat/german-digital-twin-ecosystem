@@ -14,7 +14,7 @@
 
 | Artifact | Format / Resolution | Best For |
 | :--- | :--- | :--- |
-| **[Animated full poster (MP4)](https://hadijannat.github.io/german-digital-twin-ecosystem/assets/german-digital-twin-full-poster-motion.mp4)** | Silent, 36 seconds, square (`1440 × 1440`) | See all four layers together and follow the connections among ECLASS, IDTA, Eclipse Tractus-X, Catena-X and BMW Group |
+| **[Animated full poster (MP4)](https://hadijannat.github.io/german-digital-twin-ecosystem/assets/german-digital-twin-full-poster-motion.mp4)** | Silent, 36 seconds, square (`1440 × 1440`) | Watch the four layers lift and light up. Arrows follow ECLASS, IDTA, Eclipse Tractus-X, Catena-X and BMW Group as their positions change. |
 | **[Three interactive atlas routes (MP4)](assets/german-digital-twin-architecture-motion.mp4)** | Silent, 16:9 video | Follow nine documented relationships across three routes |
 | **[Hero Poster (PNG)](assets/german-digital-twin-ecosystem-2026.png)** | 4K Raster (`3840 × 2160`) | LinkedIn, slide decks, quick sharing |
 | **[Hero Poster (SVG)](assets/german-digital-twin-ecosystem-2026.svg)** | Pure Scalable Vector | Infinite zoom, web embedding, remixing |
@@ -102,7 +102,7 @@ german-digital-twin-ecosystem/
 │   ├── validate.py                    # Schema + integrity + citation + --check-urls + --self-test
 │   ├── generate_citations.py          # Deterministic BibTeX, CSL-JSON & REFERENCES.md builder
 │   ├── export_csv.py                  # Flat RFC 4180 CSV exporter for Excel/pandas/R
-│   ├── render_poster_motion.py        # Full-poster animation renderer (Pillow and FFmpeg)
+│   ├── render_poster_motion.py        # Full-poster animation renderer (Pillow, Playwright/Chromium and FFmpeg)
 │   └── build_viz_data.py              # Offline-safe window.ECOSYSTEM_DATA JS bundler
 ├── citations/                         # Auto-generated bibliography (do not hand-edit)
 │   ├── REFERENCES.md                  # Numbered [1]–[194] table + IEEE + APA 7th lists
@@ -154,13 +154,14 @@ make self-test
 
 Run `python3 scripts/render_poster.py --no-browser` to regenerate the SVG and HTML from the canonical data. To export the PNGs and PDF as well, install Playwright and its Chromium browser in the same Python environment, then run `python3 scripts/render_poster.py`. The finished files are included in [assets](assets/).
 
-To render the 36-second LinkedIn video from the full poster, make sure `ffmpeg` is on your `PATH` and run the following command from the repository root.
+To render the 36-second LinkedIn video from the full poster, make sure `ffmpeg` is on your `PATH`. From the repository root, install Playwright’s Chromium browser and render the video.
 
 ```bash
-uv run --with pillow python scripts/render_poster_motion.py
+uv run --with playwright python -m playwright install chromium
+uv run --with pillow --with playwright python scripts/render_poster_motion.py
 ```
 
-If your Python environment already has Pillow, use `python scripts/render_poster_motion.py`. Both commands write the [square full-poster MP4](assets/german-digital-twin-full-poster-motion.mp4).
+If your Python environment already has Pillow, Playwright and its Chromium browser, use `python scripts/render_poster_motion.py`. The renderer writes the [square full-poster MP4](assets/german-digital-twin-full-poster-motion.mp4).
 
 ### Viewing the Interactive Explorer (`viz/index.html`)
 

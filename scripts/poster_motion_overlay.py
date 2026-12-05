@@ -1,6 +1,7 @@
 """Motion on the original 1920 × 1080 poster. All coordinates use its SVG viewBox."""
 
 from bisect import bisect_right
+from functools import lru_cache
 from itertools import accumulate, pairwise
 from math import cos, dist, hypot, pi
 
@@ -83,17 +84,17 @@ class _Track:
 
 # The track ends meet the open sides of the focus brackets. Most of the long
 # runs occupy the negative space between decks or follow their existing rims.
-_TRACKS = {
-    1: _Track([(1321, 857), (1305, 857), (1305, 812), (1275, 781),
-               (926, 781), (912, 767), (912, 729), (924, 717), (964, 717)]),
-    2: _Track([(1330, 594), (1316, 609), (1145, 609), (1118, 635),
-               (1118, 680), (1096, 699), (1045, 699), (1030, 716)]),
-    3: _Track([(1330, 594), (1315, 609), (596, 609), (502, 515),
-               (502, 498), (570, 498)]),
-    4: _Track([(1024, 309), (1024, 376), (1007, 393), (581, 393),
-               (514, 462), (514, 485), (527, 498), (570, 498)]),
+_WAYPOINTS = {
+    1: [(1321, 857), (1305, 857), (1305, 812), (1275, 781),
+        (926, 781), (912, 767), (912, 729), (924, 717), (964, 717)],
+    2: [(1330, 594), (1316, 609), (1145, 609), (1118, 635),
+        (1118, 680), (1096, 699), (1045, 699), (1030, 716)],
+    3: [(1330, 594), (1315, 609), (596, 609), (502, 515),
+        (502, 498), (570, 498)],
+    4: [(1024, 309), (1024, 376), (1007, 393), (581, 393),
+        (514, 462), (514, 485), (527, 498), (570, 498)],
 }
-_SPINE = _Track([(368, 860), (368, 212), (368, 145), (1370, 145)])
+_BADGE_HEIGHTS = (860, 676, 478, 212)
 _MATTE = (3, 10, 19)
 _IVORY = (244, 253, 255)
 
@@ -120,23 +121,79 @@ def _reveal(t):
     return t * t * (3 - 2 * t)
 
 
-def _draw_deck(draw, level, strength):
+def _rise(progress, start, peak, release, rest):
+    return (_reveal((progress - start) / (peak - start)) *
+            (1 - _reveal((progress - release) / (rest - release))))
+
+
+def layer_lifts(scene, progress):
+    """Return each deck's upward displacement in original poster pixels."""
+    lifts = dict.fromkeys(range(1, 5), 0)
+    if scene == 0:
+        for level in lifts:
+            start = (level - 1) * .18
+            lifts[level] = 32 * _rise(progress, start, start + .15,
+                                       start + .23, start + .46)
+    elif scene == 5:
+        lift = 18 * _rise(progress, 0, .34, .66, 1)
+        lifts = dict.fromkeys(lifts, lift)
+    else:
+        source, target = (_LEVEL[entity] for entity in SCENE_PAIRS[scene])
+        # The source holds while the path draws. The arrival raises the target
+        # as the first packet reaches it, leaving time for a second traversal.
+        first = _rise(progress, .0, .25, .66, 1)
+        second = _rise(progress, .39, .625, .82, 1)
+        if source == target:
+            lifts[source] = 26 * first + 8 * second
+        else:
+            lifts[source] = 35 * first
+            lifts[target] = 34 * second
+
+    # Compress the gap a little, then push the adjoining deck upward as well.
+    # This keeps the edges distinct around the OPC dock and integrator ribbon.
+    for level, clearance in ((1, 20), (2, 19), (3, 12)):
+        lifts[level + 1] = max(lifts[level + 1], lifts[level] - clearance)
+    return {level: round(lift) for level, lift in lifts.items()}
+
+
+@lru_cache(maxsize=128)
+def _posed_track(scene, source_lift, target_lift):
+    waypoints = _WAYPOINTS[scene]
+    lengths = list(accumulate((dist(a, b) for a, b in pairwise(waypoints)), initial=0))
+    points = []
+    for length, (x, y) in zip(lengths, waypoints):
+        # The first/last runs keep the angle at which each glyph is approached.
+        weight = _reveal((length / lengths[-1] - .10) / .80)
+        lift = source_lift + (target_lift - source_lift) * weight
+        points.append((x, y - lift))
+    return _Track(points)
+
+
+def _draw_deck(draw, level, strength, lift):
     if strength <= 0:
         return
     color = ImageColor.getrgb(LAYER_COLORS[level])
     for index, rim in enumerate(_RIMS[level]):
+        rim = [(x, y - lift) for x, y in rim]
         # The original top-level districts have individual material colors.
         if level == 4:
             color = ImageColor.getrgb(("#2DD4A0", LAYER_COLORS[4], "#A78BFA")[index])
-        _line(draw, rim, color, 11, strength * .10)
-        _line(draw, rim, color, 4, strength * .78)
+        illumination = min(1, lift / 34)
+        draw.polygon(rim, fill=_ink(color, strength * .11 * illumination))
+        _line(draw, rim, color, 12, strength * (.10 + .15 * illumination))
+        _line(draw, rim, color, 5, strength * .86)
         _line(draw, rim[2:6], color, 2, strength * .92)
+        # The luminous lower lip exposes the depth of the lifted slab.
+        thickness = {1: 36, 2: 20, 3: 28, 4: 13}[level]
+        lip = [(x, y + thickness) for x, y in rim[2:6]]
+        _line(draw, lip, color, 8, strength * illumination * .24)
+        _line(draw, lip, color, 3, strength * illumination * .84)
 
 
-def _focus(draw, name, color, energy):
+def _focus(draw, name, color, energy, lift):
     left, top, right, bottom = _GLYPHS[name]
     left, right = left - 9, right + 9
-    top, bottom = top - 7, bottom + 7
+    top, bottom = top - 7 - lift, bottom + 7 - lift
     for x, sx in ((left, 1), (right, -1)):
         for y, sy in ((top, 1), (bottom, -1)):
             corner = [(x, y + 6 * sy), (x, y), (x + 12 * sx, y)]
@@ -155,21 +212,22 @@ def _arrow(draw, end, previous, color, opacity):
                      (base[0] - wing[0], base[1] - wing[1])], ink, thickness, opacity)
 
 
-def _trace(draw, scene, progress):
+def _trace(draw, scene, progress, lifts):
     source, target = SCENE_PAIRS[scene]
     source_level, target_level = _LEVEL[source], _LEVEL[target]
     source_ink = ImageColor.getrgb(LAYER_COLORS[source_level])
     target_ink = ImageColor.getrgb(LAYER_COLORS[target_level])
-    track = _TRACKS[scene]
+    source_lift, target_lift = lifts[source_level], lifts[target_level]
+    track = _posed_track(scene, source_lift, target_lift)
     # The first transmission draws the path. A second follows it for viewers
     # who turned their attention from the accompanying caption to the diagram.
     sweep = _reveal((progress - .035) / .59)
     repeat = _reveal((progress - .655) / .32)
     head = repeat if progress > .655 else sweep
     arriving = _reveal((sweep - .62) / .38)
-    _draw_deck(draw, source_level, .77)
+    _draw_deck(draw, source_level, .58 + .40 * min(1, source_lift / 34), source_lift)
     if source_level != target_level:
-        _draw_deck(draw, target_level, .18 + .72 * arriving)
+        _draw_deck(draw, target_level, .18 + .80 * arriving, target_lift)
     _line(draw, track.points, _MATTE, 11, .66)
     _line(draw, track.points, source_ink, 3, .52)
     if sweep > 0:
@@ -186,40 +244,49 @@ def _trace(draw, scene, progress):
     launch = track.points[0]
     _circle(draw, launch, 7, _MATTE)
     _circle(draw, launch, 6, source_ink, outline_width=3)
-    _focus(draw, source, source_ink, 1)
-    _focus(draw, target, target_ink, .51 + .49 * arriving)
+    _focus(draw, source, source_ink, 1, source_lift)
+    _focus(draw, target, target_ink, .51 + .49 * arriving, target_lift)
     _arrow(draw, track.points[-1], track.at(.965), target_ink, .52 + .48 * arriving)
 
 
-def _overview(draw, scene, progress):
+def _overview(draw, scene, progress, lifts):
     for level in range(1, 5):
         strength = .14 + .65 * _reveal((progress * 4.75 - level + 1) / .85)
         if scene == 5:
             strength = .70 + .18 * cos(2 * pi * progress - (level - 1) * .65)
-        _draw_deck(draw, level, strength)
+        _draw_deck(draw, level, strength, lifts[level])
     # Follow the historic red thread already printed down the poster's margin.
     # Preserve the four printed number badges and the vertical thread label.
-    traveled = _reveal(progress)
+    # Follow the badges, then take the moving upper collector into the city.
+    step = min(3, progress / .18)
+    index = min(int(step), 2)
+    y = _BADGE_HEIGHTS[index]
+    current_y = y + (_BADGE_HEIGHTS[index + 1] - y) * _reveal(step - index)
+    collector_y = 145 - min(15, round(lifts[4] * .5))
+    current_y += (collector_y - _BADGE_HEIGHTS[-1]) * _reveal((progress - .54) / .10)
+    current_x = 368 + (1370 - 368) * _reveal((progress - .64) / .34)
     red = (255, 112, 126)
-    for start, end in [(848, 809), (741, 689), (662, 492), (464, 225), (198, 145)]:
+    for start, end in [(848, 809), (741, 689), (662, 492), (464, 225)]:
         _line(draw, [(368, start), (368, end)], red, 4, .65)
-    _line(draw, [(368, 145), (1370, 145)], red, 3, .57)
-    point = _SPINE.at(traveled)
+    _line(draw, [(368, 198), (368, collector_y), (1370, collector_y)], red, 3, .57)
+    point = (current_x, current_y)
     _circle(draw, point, 12, red, .8, outline_width=3)
-    if point[0] > 385 or all(abs(point[1] - y) > 18 for y in (860, 676, 478, 212)):
+    if all(abs(current_y - y) > 18 for y in _BADGE_HEIGHTS):
         _circle(draw, point, 5, _IVORY, .9)
-    for level, y in enumerate((860, 676, 478, 212), start=1):
+    for level, y in enumerate(_BADGE_HEIGHTS, start=1):
         strength = .45 + .53 * _reveal(progress * 4.75 - level + 1)
         _circle(draw, (368, y), 15, red, strength, outline_width=3)
 
 
-def draw_overlay(image, scene, progress):
-    """Draw one frame in-place onto the full 1920 × 1080 RGB poster image."""
+def draw_overlay(image, scene, progress, lifts=None):
+    """Draw in-place over RGB artwork, using its sprite displacements if supplied."""
     if image.mode != "RGB" or image.size != (1920, 1080):
         raise ValueError("The overlay expects an RGB poster image at 1920 × 1080.")
     draw = ImageDraw.Draw(image, "RGBA")
     progress = max(0.0, min(1.0, progress))
+    if lifts is None:
+        lifts = dict.fromkeys(range(1, 5), 0)
     if scene in (0, 5):
-        _overview(draw, scene, progress)
+        _overview(draw, scene, progress, lifts)
     else:
-        _trace(draw, scene, progress)
+        _trace(draw, scene, progress, lifts)

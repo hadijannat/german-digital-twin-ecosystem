@@ -6,7 +6,7 @@ Ready-to-publish copy, carousel outline, first-comment links, and accessibility 
 
 ---
 
-For the LinkedIn post, attach the [animated full poster](../assets/german-digital-twin-full-poster-motion.mp4), a silent, 36-second, 1440 × 1440 MP4. All four architecture layers stay in view as the connections light up.
+For the LinkedIn post, attach the [animated full poster](../assets/german-digital-twin-full-poster-motion.mp4), a silent, 36-second, 1440 × 1440 MP4. All four layers stay in view as they lift and light up. The arrows stay attached to the labels they connect.
 
 The separate [three-route MP4](../assets/german-digital-twin-architecture-motion.mp4) follows the same nine relationships as the [interactive route player](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/#architecture-motion).
 
@@ -21,7 +21,7 @@ Those questions changed the map. The open-source toolkit now has its own place i
 
 The repository contains 151 entities, 52 standards, specifications and EU laws, 25 selected IDTA submodel templates, and 16 open-source tools. The 194 numbered sources are available as BibTeX and CSL-JSON. In the explorer, you can select an entry and follow its references back to the publisher.
 
-In the 36-second video, you can see all four layers together. Watch how ECLASS gives digital twin properties a shared meaning, how Eclipse Tractus-X uses the Asset Administration Shell registry interface, and where BMW Group fits into Catena-X. For a closer look, open the 4K poster or vector PDF. The feedback ledger shows what changed and the two questions I could only partly resolve.
+In the 36-second video, all four layers stay in view. As each layer lifts and lights up, follow the arrows from one label to the next. You can see how ECLASS gives digital twin properties a shared meaning, how Eclipse Tractus-X uses the Asset Administration Shell registry interface, and where BMW Group fits into Catena-X. For a closer look, open the 4K poster or vector PDF. The feedback ledger shows what changed and the two questions I could only partly resolve.
 
 The repository and explorer links are in the first comment. If a project’s status has changed, I’d welcome a correction with a dated primary source.
 
@@ -51,7 +51,7 @@ Top 2025 → 2026 updates:
 • Software AG → Cumulocity MBO + dual-role Siemens & Bosch
 • Added ECLASS, HCDP, Furniture-X, Transfer-X & integrators
 
-The attached video traces one path across all four layers of the poster in 36 seconds. The explorer, 4K poster and sources are in the first comment 👇
+In the 36-second video, the poster’s four layers lift and light up as you follow four connections across them. The explorer, 4K poster and sources are in the first comment 👇
 
 #DigitalTwin #Industrie40 #ManufacturingX #IDTA #AssetAdministrationShell #CatenaX #OpenSource
 ```
@@ -104,7 +104,7 @@ Quick BibTeX citation:
 
 ## Accessible description for the video
 
-> A four-layer poster stays in view. Moving arrows trace four relationships. ECLASS identifiers give properties in an Asset Administration Shell a shared meaning. The Eclipse Tractus-X Digital Twin Registry implements IDTA’s registry interface. Tractus-X provides open-source software for Catena-X, and BMW Group participates in Catena-X as a vehicle manufacturer.
+> The full poster stays in view. Its four layers lift and brighten, and arrowheads follow their labels as they move. ECLASS identifiers give properties in an Asset Administration Shell a shared meaning. The Eclipse Tractus-X Digital Twin Registry implements IDTA’s registry interface. Tractus-X provides open-source software for Catena-X, and BMW Group participates in Catena-X as a vehicle manufacturer.
 
 ## Accessibility Alt Text (for Hero Poster Upload)
 
