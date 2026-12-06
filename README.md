@@ -1,6 +1,6 @@
 # The German Digital Twin Ecosystem — v2.0 (December 2026)
 
-**Verified Open Dataset · Citation Registry · Animated 3D Hybrid & Pure-Vector Posters · Interactive Architecture Explorer**
+**Verified Open Dataset · Citation Registry · Animated 16:9 3D & 4:5 Editorial Posters · Pure-Vector Suite · Interactive Explorer**
 
 `147 Entities` · `50 Standards & EU Laws` · `25 Curated Submodels (58 IDTA Base IDs)` · `15 OSS Repos` · `181 Verified Citations` · `214 Cross-Layer Relations` · `100% Citation Coverage` · `Dual License: MIT + CC BY 4.0`
 
@@ -8,24 +8,37 @@
 
 > Germany is not building a single centralized industrial cloud. It is building a **federated, open-standard digital twin stack** anchored in German industrial policy and EU regulation, governed neutrally around the **Asset Administration Shell (AAS)**, executed on **open-source infrastructure**, and exchanged peer-to-peer through **sovereign Manufacturing-X data spaces**.
 
-![The German Digital Twin Ecosystem — v2.0 Animated 3D Hybrid Architecture (Dec 2026)](assets/german-digital-twin-ecosystem-2026-animated-web.gif)
+| Dark Widescreen `16:9` — 3D Hybrid Animated | Bright Portrait `4:5` — Mobile-First Editorial Animated |
+| :---: | :---: |
+| ![The German Digital Twin Ecosystem — v2.0 Animated 3D Hybrid Architecture (Dec 2026)](assets/german-digital-twin-ecosystem-2026-animated-web.gif) | ![The German Digital Twin Ecosystem — v2.0 Bright 4:5 Mobile-First Editorial Poster (Dec 2026)](assets/german-digital-twin-ecosystem-2026-editorial.gif) |
+| **`1200 × 675` (`1.84 MB`, `4.0 s` loop)** · `55` synced `[N]` refs · [Full HD MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4) · [4K Still](assets/german-digital-twin-ecosystem-2026-hero-3d.png) | **`1080 × 1350` (`2.32 MB`, `4.0 s` loop)** · `32` synced `[N]` refs · [HD MP4](assets/german-digital-twin-ecosystem-2026-editorial.mp4) · [2× Still](assets/german-digital-twin-ecosystem-2026-editorial.png) |
 
-*Inline preview: [`german-digital-twin-ecosystem-2026-animated-web.gif`](assets/german-digital-twin-ecosystem-2026-animated-web.gif) (`1200 × 675`, `1.84 MB`, seamless 4.0 s loop · 55 inline `[N]` citations synced 1:1 with [`citations/REFERENCES.md`](citations/REFERENCES.md)). Also available as a [Full HD 1080p MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4), [4K 3D Still](assets/german-digital-twin-ecosystem-2026-hero-3d.png), and [Pure-Vector 4K Schematic](assets/german-digital-twin-ecosystem-2026.png).*
+*All inline `[N]` citations across every poster edition sync 1:1 with [`citations/REFERENCES.md`](citations/REFERENCES.md). Prefer a flat printable schematic? See the [Pure-Vector 4K Poster](assets/german-digital-twin-ecosystem-2026.png) (`.png` / `.svg` / `.pdf`).*
 
 ### Visual & Interactive Deliverables
 
-#### (a) Animated 3D Hybrid Architecture Suite
+#### (a) Bright `4:5` Portrait Editorial Animated Suite *(Mobile-First Daylight Edition)*
+*ByteByteGo-inspired, zero-sidebar daylight architecture designed for effortless smartphone readability (zero pinch-zooming, 18 bespoke layered SVG icons, `32` synced `[N]` citations, seamless `4.0 s` loop).*
+
+| Artifact | Format / Specs | Size | Best For |
+| :--- | :--- | :---: | :--- |
+| **[Editorial HD MP4](assets/german-digital-twin-ecosystem-2026-editorial.mp4)** | `1080 × 1350` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `3.09 MB` | **#1 recommended for LinkedIn mobile portrait auto-loop** |
+| **[Editorial Animated GIF](assets/german-digital-twin-ecosystem-2026-editorial.gif)** | `1080 × 1350` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `2.32 MB` | Direct portrait GIF sharing, newsletters, README preview |
+| **[Editorial 2× Retina Still (PNG)](assets/german-digital-twin-ecosystem-2026-editorial.png)** | `2160 × 2700` RGB static frame (`4:5` portrait) | `1.75 MB` | Crisp daylight mobile posts, carousels, light-mode decks |
+| **[Live Editorial HTML](assets/poster/editorial-4x5.html)** | Standalone `1080 × 1350` `60 fps` browser canvas (`?t=p` clock) | `156 KB` | Offline live demos & deterministic frame capture |
+
+#### (b) Dark `16:9` Animated 3D Hybrid Architecture Suite
 *Combines a text-free 3D isometric architectural diorama (`base-diorama-3d.jpg`) with pixel-locked vector typography, 55 synced `[N]` citations, and 9 seamlessly looping animated flow systems (marching-ants dashed arrows, glowing data packets, radar pulses).*
 
 | Artifact | Format / Specs | Size | Best For |
 | :--- | :--- | :---: | :--- |
-| **[Flagship Animated GIF](assets/german-digital-twin-ecosystem-2026-animated.gif)** | `1440 × 810` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `2.50 MB` | High-res GIF sharing, talks, embeds |
+| **[Flagship Animated GIF](assets/german-digital-twin-ecosystem-2026-animated.gif)** | `1440 × 810` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `2.50 MB` | High-res widescreen GIF sharing, talks, embeds |
 | **[Web Animated GIF](assets/german-digital-twin-ecosystem-2026-animated-web.gif)** | `1200 × 675` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `1.84 MB` | Lightweight inline README / web previews |
-| **[Full HD Animated MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4)** | `1920 × 1080` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `2.99 MB` | LinkedIn native auto-loop HD video (zero GIF banding) |
+| **[Full HD Animated MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4)** | `1920 × 1080` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `2.99 MB` | Widescreen LinkedIn native auto-loop HD video (zero GIF banding) |
 | **[4K 3D Hybrid Still (PNG)](assets/german-digital-twin-ecosystem-2026-hero-3d.png)** | `3840 × 2160` RGB static frame | `4.57 MB` | Slide decks, LinkedIn multi-image carousels, posters |
 | **[Live Animated HTML](assets/poster/animated-ecosystem.html)** | Standalone `60 fps` browser canvas (`?t=0..1` clock) | `130 KB` | Offline live demos & deterministic frame capture |
 
-#### (b) Pure-Vector Schematic Suite & Interactive Explorer
+#### (c) Pure-Vector Schematic Suite & Interactive Explorer
 
 | Artifact | Format / Specs | Size | Best For |
 | :--- | :--- | :---: | :--- |
@@ -95,6 +108,9 @@ german-digital-twin-ecosystem/
 ├── CODE_OF_CONDUCT.md                 # Contributor Covenant v2.1 summary
 ├── Makefile                           # Targets: all, validate, build, check-urls, self-test, compile
 ├── assets/
+│   ├── german-digital-twin-ecosystem-2026-editorial.gif     # Bright 4:5 mobile-first GIF (1080×1350, 20 fps, 4.0s, 2.32 MB)
+│   ├── german-digital-twin-ecosystem-2026-editorial.mp4     # Bright 4:5 portrait HD MP4 (1080×1350, 30 fps, 12.0s, 3.09 MB)
+│   ├── german-digital-twin-ecosystem-2026-editorial.png     # Bright 4:5 2× retina still (2160×2700, 1.75 MB)
 │   ├── german-digital-twin-ecosystem-2026-animated.gif      # Flagship 1440×810 seamless GIF (20 fps, 4.0s, 2.50 MB)
 │   ├── german-digital-twin-ecosystem-2026-animated-web.gif  # Lightweight 1200×675 inline GIF (1.84 MB)
 │   ├── german-digital-twin-ecosystem-2026-animated.mp4      # Full HD 1920×1080 MP4 (30 fps, 12.0s, 2.99 MB)
@@ -104,6 +120,7 @@ german-digital-twin-ecosystem/
 │   ├── german-digital-twin-ecosystem-2026.pdf               # Print-ready PDF poster
 │   ├── v1-to-v2-delta-card.png                              # Portrait delta summary card (1920×2400)
 │   ├── poster/
+│   │   ├── editorial-4x5.html                               # Live 60 fps bright 4:5 editorial canvas (?t=p clock)
 │   │   ├── animated-ecosystem.html                          # Live 60 fps 3D hybrid canvas (?t=0..1 clock)
 │   │   ├── base-diorama-3d.jpg                              # Text-free 3D isometric base diorama (1376×768)
 │   │   ├── poster-16x9.html                                 # Pure-vector 16:9 poster template
@@ -124,7 +141,8 @@ german-digital-twin-ecosystem/
 │   ├── export_csv.py                  # Flat RFC 4180 CSV exporter for Excel/pandas/R
 │   ├── build_viz_data.py              # Offline-safe window.ECOSYSTEM_DATA JS bundler
 │   ├── render_poster.py               # Pure-vector PNG/SVG/PDF & delta card renderer
-│   └── render_animated.py             # Deterministic Playwright + two-pass ffmpeg GIF/MP4 builder
+│   ├── render_animated.py             # Dark 16:9 3D hybrid Playwright + ffmpeg GIF/MP4 builder
+│   └── render_editorial.py            # Bright 4:5 mobile-first editorial GIF/MP4/PNG builder
 ├── citations/                         # Auto-generated bibliography (do not hand-edit)
 │   ├── REFERENCES.md                  # Numbered [1]–[181] table + IEEE + APA 7th lists
 │   ├── references.bib                 # Standard BibTeX (181 entries)

@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=1080, initial-scale=1"/>
+<title>German Digital Twin Ecosystem (v2.0 · Dec 2026) — 4:5 Editorial Animated Poster</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background: #F3F6FB;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+  svg#poster {
+    display: block;
+    width: 1080px;
+    height: 1350px;
+    shape-rendering: geometricPrecision;
+  }
+</style>
+</head>
+<body>
+<svg id="poster" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Faint architectural daylight dot grid (100% static -> zero GIF boiling!) -->
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.05" fill="#CBD5E1" fill-opacity="0.38"/>
+    </pattern>
+
+    <!-- Soft studio layered shadows -->
+    <filter id="shadowTier" x="-6%" y="-12%" width="112%" height="132%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.045"/>
+    </filter>
+    <filter id="shadowCard" x="-12%" y="-8%" width="128%" height="122%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.11"/>
+    </filter>
+    <filter id="shadowSub" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.055"/>
+    </filter>
+    <filter id="shadowHeroCard" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#E11D48" flood-opacity="0.16"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadowHub" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="shadowPill" x="-8%" y="-20%" width="116%" height="155%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.075"/>
+    </filter>
+
+    <!-- Top jewel rainbow ribbon & header accent -->
+    <linearGradient id="topRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="25%" stop-color="#E11D48"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="75%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="heroBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="55%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+
+    <!-- Canvas soft daylight glow (clean 2-stop radial, subtle so Bayer stays velvety) -->
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="65%" stop-color="#F3F6FB" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#E9EFF8" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <!-- 5 Jewel-Toned Tier Container Fills -->
+    <linearGradient id="gradTierBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0F7FF"/>
+      <stop offset="100%" stop-color="#E2EFFE"/>
+    </linearGradient>
+    <linearGradient id="gradTierRose" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5F7"/>
+      <stop offset="100%" stop-color="#FFE6EC"/>
+    </linearGradient>
+    <linearGradient id="gradTierMint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFFDF6"/>
+      <stop offset="100%" stop-color="#DFF8EC"/>
+    </linearGradient>
+    <linearGradient id="gradTierViolet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6F3FF"/>
+      <stop offset="100%" stop-color="#EAE2FF"/>
+    </linearGradient>
+    <linearGradient id="gradTierAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF0"/>
+      <stop offset="100%" stop-color="#FFF2CF"/>
+    </linearGradient>
+
+    <!-- 5 Right-Edge Vertical Stage Chevron Gradients -->
+    <linearGradient id="gradChevBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="gradChevRose" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#881337"/>
+      <stop offset="50%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+    <linearGradient id="gradChevMint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064E3B"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="gradChevViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C1D95"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="gradChevAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="gradChevSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Pipe gradients -->
+    <linearGradient id="gradPipeV2A" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="gradPipeM2V" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="50%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="gradLifeArc" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="gradCountAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+
+    <!-- Hub jewel cores -->
+    <radialGradient id="coreBlue" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#1D4ED8"/>
+    </radialGradient>
+    <radialGradient id="coreRose" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FDA4AF"/><stop offset="100%" stop-color="#BE123C"/>
+    </radialGradient>
+    <radialGradient id="coreMint" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#6EE7B7"/><stop offset="100%" stop-color="#047857"/>
+    </radialGradient>
+    <radialGradient id="coreViolet" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C4B5FD"/><stop offset="100%" stop-color="#6D28D9"/>
+    </radialGradient>
+    <radialGradient id="coreAmber" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#B45309"/>
+    </radialGradient>
+
+    <!-- Bespoke Studio Icon Gradients -->
+    <radialGradient id="icoHaloBlue" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DBEAFE"/>
+    </radialGradient>
+    <radialGradient id="icoHaloRose" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#FFE4E6"/>
+    </radialGradient>
+    <radialGradient id="icoHaloMint" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D1FAE5"/>
+    </radialGradient>
+    <radialGradient id="icoHaloCatena" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CCFBF1"/>
+    </radialGradient>
+    <radialGradient id="icoHaloViolet" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#EDE9FE"/>
+    </radialGradient>
+    <radialGradient id="icoHaloAmber" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#FEF3C7"/>
+    </radialGradient>
+    <radialGradient id="icoAasHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDA4AF" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#FFE4E6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFE4E6" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="icoDomeBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+    <linearGradient id="icoEuBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="icoCubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#BFDBFE"/>
+    </linearGradient>
+    <linearGradient id="icoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="icoAmberCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="icoMarble" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="icoRose" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185"/><stop offset="55%" stop-color="#E11D48"/><stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+    <linearGradient id="icoAasLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4E6"/><stop offset="100%" stop-color="#FDA4AF"/>
+    </linearGradient>
+    <linearGradient id="icoAasMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+    <linearGradient id="icoAasDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BE123C"/><stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="icoMint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/><stop offset="55%" stop-color="#059669"/><stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="icoMintLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/><stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="icoSlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="icoSlateLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <radialGradient id="icoLens" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E0F2FE"/><stop offset="65%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/>
+    </radialGradient>
+    <linearGradient id="icoEvBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/><stop offset="55%" stop-color="#059669"/><stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="icoViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="icoVioletLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DDD6FE"/><stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="icoNacelle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/><stop offset="55%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="icoBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="icoLaunch" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- =================================================================== -->
+  <!-- 1. LUMINOUS STUDIO DAYLIGHT CANVAS (100% STATIC)                    -->
+  <!-- =================================================================== -->
+  <rect width="1080" height="1350" fill="#F3F6FB"/>
+  <rect width="1080" height="1350" fill="url(#bgGlow)"/>
+  <rect width="1080" height="1350" fill="url(#dotGrid)"/>
+  <!-- Top 6px multi-hue jewel accent ribbon -->
+  <rect x="0" y="0" width="1080" height="6" fill="url(#topRibbon)"/>
+  <!-- Bottom crisp 4px jewel accent bar -->
+  <rect x="0" y="1346" width="1080" height="4" fill="url(#topRibbon)" fill-opacity="0.85"/>
+
+  <!-- =================================================================== -->
+  <!-- 2. EDITORIAL HEADER BAND                                            -->
+  <!-- =================================================================== -->
+  <g id="header">
+    <!-- Iconic emerald-teal vertical rounded accent pill (homage to reference!) -->
+    <rect x="50" y="25" width="12" height="68" rx="6" fill="url(#heroBar)"/>
+    <!-- Hero Title (44.5px Heavy #0B1324 — razor sharp even at 400px phone width!) -->
+    <text x="76" y="65" font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="44.5" font-weight="800"
+          letter-spacing="-0.85" fill="#0B1324">German Digital Twin Ecosystem</text>
+    <!-- Crisp subtitle -->
+    <text x="76" y="91" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="15.2" font-weight="500"
+          letter-spacing="0.1" fill="#475569">Federated Industrial Architecture  ·  Open Standards  ·  <tspan font-weight="700" fill="#1E293B">181 Verified Citations</tspan></text>
+
+    <!-- Sleek top-right v2.0 · DEC 2026 live badge pill -->
+    <g filter="url(#shadowPill)">
+      <rect x="854" y="29" width="210" height="40" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <circle class="hdr-live-ring" cx="878" cy="49" r="5" fill="none" stroke="#10B981" stroke-width="1.8" opacity="0.65"/>
+      <circle cx="878" cy="49" r="4.6" fill="#10B981"/>
+      <text x="971" y="53.3" text-anchor="middle" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="11.6" font-weight="700"
+            letter-spacing="0.15" fill="#0F172A"><tspan fill="#059669">LIVE</tspan><tspan font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" fill="#94A3B8"> · </tspan>v2.0<tspan font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" fill="#94A3B8"> · </tspan>DEC 2026</text>
+    </g>
+    <text x="1062" y="88" text-anchor="end" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.0" font-weight="600"
+          letter-spacing="0.8" fill="#64748B">AAS v3.2 · MANUFACTURING-X</text>
+
+    <!-- Delicate architectural rule -->
+    <line x1="50" y1="107" x2="1064" y2="107" stroke="#CBD5E1" stroke-width="1.0" stroke-opacity="0.75"/>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 3. LEFT-EDGE LIFECYCLE FEEDBACK RETURN ARC (IEC 62890)              -->
+  <!-- =================================================================== -->
+  <g id="lifecycle-arc">
+    <!-- Soft outer glow rail -->
+    <path d="M 50,1152 C 25,1152 24,1136 24,1112 L 24,468 C 24,444 25,428 45,428" fill="none" stroke="url(#gradLifeArc)" stroke-width="6.5" stroke-opacity="0.14" stroke-linecap="round"/>
+    <!-- Base crisp rail -->
+    <path d="M 50,1152 C 25,1152 24,1136 24,1112 L 24,468 C 24,444 25,428 45,428" fill="none" stroke="url(#gradLifeArc)" stroke-width="2.2" stroke-opacity="0.45" stroke-linecap="round"/>
+    <!-- Animated upward marching-ants dash -->
+    <path id="path-life" class="march" data-period="18" data-cycles="10" data-dir="1"
+          d="M 50,1152 C 25,1152 24,1136 24,1112 L 24,468 C 24,444 25,428 45,428" fill="none" stroke="url(#gradLifeArc)" stroke-width="2.4"
+          stroke-dasharray="7 11" stroke-linecap="round"/>
+    <!-- Departure pin on Tier 5 left edge -->
+    <circle cx="50" cy="1152" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2.0"/>
+    <!-- Crisp arrowhead entering Tier 2 left edge -->
+    <polygon points="50,428 40,422.5 40,433.5" fill="#E11D48"/>
+    <!-- 2 climbing glowing telemetry orbs (rendered behind vertical pill label) -->
+    <g class="life-orb" data-offset="0.0">
+      <circle class="life-orb-halo" r="9.5" fill="#D97706" fill-opacity="0.36"/>
+      <circle class="life-orb-ring" r="4.6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+      <circle class="life-orb-core" r="2.0" fill="#D97706"/>
+    </g>
+    <g class="life-orb" data-offset="0.5">
+      <circle class="life-orb-halo" r="9.5" fill="#E11D48" fill-opacity="0.36"/>
+      <circle class="life-orb-ring" r="4.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/>
+      <circle class="life-orb-core" r="2.0" fill="#E11D48"/>
+    </g>
+    <!-- Clean rotated vertical label pill sitting smoothly over arc -->
+    <g transform="translate(24, 790) rotate(-90)">
+      <rect x="-136" y="-11" width="272" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.94" stroke="#FDA4AF" stroke-width="1.2"/>
+      <text x="0" y="3.3" text-anchor="middle" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.9" font-weight="700"
+            letter-spacing="0.5" fill="#881337">IEC 62890 <tspan font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" fill="#E11D48">·</tspan> INSTANCE <tspan font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="10.2" font-weight="800" fill="#E11D48">→</tspan> TYPE [148]</text>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 4. INTER-TIER CURVED BÉZIER FLOW PIPES & WOVEN EXCHANGE LOOP        -->
+  <!-- =================================================================== -->
+  <g id="flow-pipes">
+    <!-- 4A. Tier 1 -> Hub 1 (3 Sky-Cobalt Bézier splines) -->
+    <g>
+      <path d="M 197.0,294.0 C 151.0,330.0 409.0,312.0 511.0,348.0" fill="none" stroke="#2563EB" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 511.0,294.0 L 511.0,348.0" fill="none" stroke="#2563EB" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 825.0,294.0 C 871.0,330.0 613.0,312.0 511.0,348.0" fill="none" stroke="#2563EB" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 197.0,294.0 C 151.0,330.0 409.0,312.0 511.0,348.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-opacity="0.45"/>
+      <path d="M 511.0,294.0 L 511.0,348.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-opacity="0.45"/>
+      <path d="M 825.0,294.0 C 871.0,330.0 613.0,312.0 511.0,348.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-opacity="0.45"/>
+      <path id="p-t1-0" class="march" data-period="18" data-cycles="5" data-dir="1" d="M 197.0,294.0 C 151.0,330.0 409.0,312.0 511.0,348.0" fill="none" stroke="#3B82F6" stroke-width="2.6" stroke-dasharray="7 11" stroke-linecap="round"/>
+      <path id="p-t1-1" class="march" data-period="18" data-cycles="3" data-dir="1" d="M 511.0,294.0 L 511.0,348.0" fill="none" stroke="#3B82F6" stroke-width="2.6" stroke-dasharray="7 11" stroke-linecap="round"/>
+      <path id="p-t1-2" class="march" data-period="18" data-cycles="5" data-dir="1" d="M 825.0,294.0 C 871.0,330.0 613.0,312.0 511.0,348.0" fill="none" stroke="#3B82F6" stroke-width="2.6" stroke-dasharray="7 11" stroke-linecap="round"/>
+    </g>
+
+    <!-- 4B. Hub 2 -> Tier 3 (4 Coral-Rose Bézier splines) -->
+    <g>
+      <path d="M 511.0,508.0 C 416.0,544.0 114.0,528.0 166.0,562.0" fill="none" stroke="#E11D48" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 511.0,508.0 C 479.0,534.0 384.0,536.0 396.0,562.0" fill="none" stroke="#E11D48" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 511.0,508.0 C 543.0,534.0 638.0,536.0 626.0,562.0" fill="none" stroke="#E11D48" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 511.0,508.0 C 606.0,544.0 908.0,528.0 856.0,562.0" fill="none" stroke="#E11D48" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 511.0,508.0 C 416.0,544.0 114.0,528.0 166.0,562.0" fill="none" stroke="#BE123C" stroke-width="2.4" stroke-opacity="0.44"/>
+      <path d="M 511.0,508.0 C 479.0,534.0 384.0,536.0 396.0,562.0" fill="none" stroke="#BE123C" stroke-width="2.4" stroke-opacity="0.44"/>
+      <path d="M 511.0,508.0 C 543.0,534.0 638.0,536.0 626.0,562.0" fill="none" stroke="#BE123C" stroke-width="2.4" stroke-opacity="0.44"/>
+      <path d="M 511.0,508.0 C 606.0,544.0 908.0,528.0 856.0,562.0" fill="none" stroke="#BE123C" stroke-width="2.4" stroke-opacity="0.44"/>
+      <path id="p-t2-0" class="march" data-period="18" data-cycles="5" data-dir="1" d="M 511.0,508.0 C 416.0,544.0 114.0,528.0 166.0,562.0" fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-dasharray="7 11" stroke-linecap="round"/>
+      <path id="p-t2-1" class="march" data-period="18" data-cycles="4" data-dir="1" d="M 511.0,508.0 C 479.0,534.0 384.0,536.0 396.0,562.0" fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-dasharray="7 11" stroke-linecap="round"/>
+      <path id="p-t2-2" class="march" data-period="18" data-cycles="4" data-dir="1" d="M 511.0,508.0 C 543.0,534.0 638.0,536.0 626.0,562.0" fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-dasharray="7 11" stroke-linecap="round"/>
+      <path id="p-t2-3" class="march" data-period="18" data-cycles="5" data-dir="1" d="M 511.0,508.0 C 606.0,544.0 908.0,528.0 856.0,562.0" fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-dasharray="7 11" stroke-linecap="round"/>
+    </g>
+
+    <!-- 4C. Iconic Woven Multi-Strand Exchange Loop (Tier 3 <-> Tier 4) -->
+    <g id="woven-loop">
+      <!-- Subtle circular luminous aura behind woven loop -->
+      <ellipse cx="511.0" cy="780.0" rx="86" ry="42" fill="#E0F2FE" fill-opacity="0.38"/>
+      <!-- Delicate leader lines to flanking protocol pills -->
+      <line x1="406" y1="780" x2="438" y2="780" stroke="#059669" stroke-width="1.6" stroke-dasharray="3 3" stroke-opacity="0.65"/>
+      <circle cx="439" cy="780" r="3.2" fill="#059669"/>
+      <line x1="584" y1="780" x2="616" y2="780" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="3 3" stroke-opacity="0.65"/>
+      <circle cx="583" cy="780" r="3.2" fill="#7C3AED"/>
+
+      <!-- Center vertical spine -->
+      <line x1="511.0" y1="736.0" x2="511.0" y2="824.0" stroke="url(#gradPipeM2V)" stroke-width="2.2" stroke-opacity="0.55"/>
+
+      <!-- Glow halos for intersecting loops -->
+      <path d="M 511.0,736.0 C 417.0,746.0 417.0,814.0 511.0,824.0" fill="none" stroke="#0EA5E9" stroke-width="6" stroke-opacity="0.14"/>
+      <path d="M 511.0,824.0 C 605.0,814.0 605.0,746.0 511.0,736.0" fill="none" stroke="#7C3AED" stroke-width="6" stroke-opacity="0.14"/>
+      <path d="M 511.0,736.0 C 461.0,750.0 461.0,810.0 511.0,824.0" fill="none" stroke="#059669" stroke-width="5" stroke-opacity="0.14"/>
+      <path d="M 511.0,824.0 C 561.0,810.0 561.0,750.0 511.0,736.0" fill="none" stroke="#06B6D4" stroke-width="5" stroke-opacity="0.14"/>
+
+      <!-- Crisp base ellipses & cross-braid strands -->
+      <path d="M 511.0,736.0 C 417.0,746.0 417.0,814.0 511.0,824.0" fill="none" stroke="#0284C7" stroke-width="2.3" stroke-opacity="0.52"/>
+      <path d="M 511.0,824.0 C 605.0,814.0 605.0,746.0 511.0,736.0" fill="none" stroke="#6D28D9" stroke-width="2.3" stroke-opacity="0.52"/>
+      <path d="M 511.0,736.0 C 461.0,750.0 461.0,810.0 511.0,824.0" fill="none" stroke="#059669" stroke-width="2.2" stroke-opacity="0.55"/>
+      <path d="M 511.0,824.0 C 561.0,810.0 561.0,750.0 511.0,736.0" fill="none" stroke="#0891B2" stroke-width="2.2" stroke-opacity="0.55"/>
+      <path d="M 511.0,736.0 C 539.0,764.0 483.0,796.0 511.0,824.0" fill="none" stroke="#10B981" stroke-width="1.6" stroke-opacity="0.45"/>
+      <path d="M 511.0,824.0 C 483.0,796.0 539.0,764.0 511.0,736.0" fill="none" stroke="#8B5CF6" stroke-width="1.6" stroke-opacity="0.45"/>
+
+      <!-- Marching-ants animated strands (left/braid-d DOWN, right/braid-u UP) -->
+      <path id="p-w-dl-out" class="march" data-period="16" data-cycles="4" data-dir="1" d="M 511.0,736.0 C 417.0,746.0 417.0,814.0 511.0,824.0" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-dasharray="6 10" stroke-linecap="round"/>
+      <path id="p-w-dl-in" class="march" data-period="16" data-cycles="3" data-dir="1" d="M 511.0,736.0 C 461.0,750.0 461.0,810.0 511.0,824.0" fill="none" stroke="#10B981" stroke-width="2.3" stroke-dasharray="6 10" stroke-linecap="round"/>
+      <path id="p-w-ur-out" class="march" data-period="16" data-cycles="4" data-dir="1" d="M 511.0,824.0 C 605.0,814.0 605.0,746.0 511.0,736.0" fill="none" stroke="#8B5CF6" stroke-width="2.4" stroke-dasharray="6 10" stroke-linecap="round"/>
+      <path id="p-w-ur-in" class="march" data-period="16" data-cycles="3" data-dir="1" d="M 511.0,824.0 C 561.0,810.0 561.0,750.0 511.0,736.0" fill="none" stroke="#06B6D4" stroke-width="2.3" stroke-dasharray="6 10" stroke-linecap="round"/>
+      <path id="p-w-bd" d="M 511.0,736.0 C 539.0,764.0 483.0,796.0 511.0,824.0" fill="none" stroke="none"/>
+      <path id="p-w-bu" d="M 511.0,824.0 C 483.0,796.0 539.0,764.0 511.0,736.0" fill="none" stroke="none"/>
+
+      <!-- Bidirectional micro labels flanking loop (crisp sans arrows!) -->
+      <rect x="336" y="739.5" width="84" height="14.5" rx="7.2" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.8"/>
+      <text x="378" y="749.8" text-anchor="middle" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="7.9" font-weight="700" fill="#047857"><tspan font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="9.4" font-weight="800">↓</tspan> AAS / SMT</text>
+      <rect x="602" y="739.5" width="114" height="14.5" rx="7.2" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="0.8"/>
+      <text x="659" y="749.8" text-anchor="middle" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="7.9" font-weight="700" fill="#5B21B6"><tspan font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="9.4" font-weight="800">↑</tspan> SOVEREIGN DATA</text>
+
+      <!-- Left airy protocol pill: Eclipse EDC · Tractus-X -->
+      <g filter="url(#shadowPill)">
+        <rect x="116" y="757" width="290" height="46" rx="23" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+        <circle cx="141" cy="780" r="13.5" fill="#D1FAE5" stroke="#059669" stroke-width="1.3"/>
+        <!-- Mini plug/connector glyph -->
+        <path d="M135.5,780 L146.5,780 M142.5,775.8 L146.8,780 L142.5,784.2" fill="none" stroke="#047857" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="135.5" cy="780" r="2.2" fill="#047857"/>
+        <text x="163" y="776.5" font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="14.2" font-weight="800" fill="#0B1324">Eclipse EDC · Tractus-X</text>
+        <text x="163" y="792.2" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.6" font-weight="600" fill="#047857">Connectors &amp; DTR  [174][180]</text>
+      </g>
+
+      <!-- Right airy protocol pill: DSP · DCP · Gaia-X 3.0 -->
+      <g filter="url(#shadowPill)">
+        <rect x="616" y="757" width="290" height="46" rx="23" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.8"/>
+        <circle cx="641" cy="780" r="13.5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.3"/>
+        <!-- Mini trust shield glyph -->
+        <path d="M641,772.5 L647.5,775.2 L647.5,780.5 C647.5,784.2 644.6,786.8 641,788 C637.4,786.8 634.5,784.2 634.5,780.5 L634.5,775.2 Z"
+              fill="#7C3AED" stroke="#4C1D95" stroke-width="1.0" stroke-linejoin="round"/>
+        <path d="M638.4,780.2 L640.3,782.1 L643.8,778.3" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="663" y="776.5" font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="14.2" font-weight="800" fill="#0B1324">DSP · DCP · Gaia-X 3.0</text>
+        <text x="663" y="792.2" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.6" font-weight="600" fill="#6D28D9">Trust Protocols  [15][16][18]</text>
+      </g>
+    </g>
+
+    <!-- 4D. Hub 5 -> Tier 5 (4 Violet->Amber Bézier splines) -->
+    <g>
+      <path d="M 511.0,1012.0 C 415.0,1050.0 116.0,1032.0 170.0,1068.0" fill="none" stroke="url(#gradPipeV2A)" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 511.0,1012.0 C 479.0,1040.0 385.0,1040.0 397.0,1068.0" fill="none" stroke="url(#gradPipeV2A)" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 511.0,1012.0 C 543.0,1040.0 636.0,1040.0 624.0,1068.0" fill="none" stroke="url(#gradPipeV2A)" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 511.0,1012.0 C 607.0,1050.0 905.0,1032.0 851.0,1068.0" fill="none" stroke="url(#gradPipeV2A)" stroke-width="6.5" stroke-opacity="0.11" stroke-linecap="round"/>
+      <path d="M 511.0,1012.0 C 415.0,1050.0 116.0,1032.0 170.0,1068.0" fill="none" stroke="url(#gradPipeV2A)" stroke-width="2.4" stroke-opacity="0.48"/>
+      <path d="M 511.0,1012.0 C 479.0,1040.0 385.0,1040.0 397.0,1068.0" fill="none" stroke="url(#gradPipeV2A)" stroke-width="2.4" stroke-opacity="0.48"/>
+      <path d="M 511.0,1012.0 C 543.0,1040.0 636.0,1040.0 624.0,1068.0" fill="none" stroke="url(#gradPipeV2A)" stroke-width="2.4" stroke-opacity="0.48"/>
+      <path d="M 511.0,1012.0 C 607.0,1050.0 905.0,1032.0 851.0,1068.0" fill="none" stroke="url(#gradPipeV2A)" stroke-width="2.4" stroke-opacity="0.48"/>
+      <path id="p-t4-0" class="march" data-period="18" data-cycles="5" data-dir="1" d="M 511.0,1012.0 C 415.0,1050.0 116.0,1032.0 170.0,1068.0" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="7 11" stroke-linecap="round"/>
+      <path id="p-t4-1" class="march" data-period="18" data-cycles="4" data-dir="1" d="M 511.0,1012.0 C 479.0,1040.0 385.0,1040.0 397.0,1068.0" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="7 11" stroke-linecap="round"/>
+      <path id="p-t4-2" class="march" data-period="18" data-cycles="4" data-dir="1" d="M 511.0,1012.0 C 543.0,1040.0 636.0,1040.0 624.0,1068.0" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="7 11" stroke-linecap="round"/>
+      <path id="p-t4-3" class="march" data-period="18" data-cycles="5" data-dir="1" d="M 511.0,1012.0 C 607.0,1050.0 905.0,1032.0 851.0,1068.0" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="7 11" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 5. TIER 1 — POLICY, LAWS & STANDARDS (Sky Cobalt)                   -->
+  <!-- =================================================================== -->
+  <g id="tier-1">
+    <text x="54" y="121" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.5" font-weight="700"
+          letter-spacing="1.25" fill="#1D4ED8">01 · POLICY, LAWS &amp; STANDARDS</text>
+    <text x="968" y="121" text-anchor="end" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.6" font-weight="600"
+          letter-spacing="0.6" fill="#64748B">REGULATORY &amp; SEMANTIC BEDROCK · 17 ACTORS</text>
+    
+        <g filter="url(#shadowTier)">
+          <rect x="50.0" y="128.0" width="294.0" height="166.0" rx="19"
+                fill="url(#gradTierBlue)" stroke="#2563EB" stroke-width="2.2"/>
+          <!-- Crisp top inner specular sheen -->
+          <path d="M69.0,129.8 L325.0,129.8"
+                stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.88" stroke-linecap="round"/>
+        </g>
+        
+      <g>
+        <rect x="62.0" y="138.0" width="66.7" height="16.5" rx="8.2" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.0"/>
+        
+        <text x="95.3" y="149.1" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.0" font-weight="700" letter-spacing="0.2" fill="#1D4ED8">2025 RENAME</text>
+      </g>
+        
+      <g>
+        <rect x="276.0" y="138.0" width="56.0" height="16.5" rx="5" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.9"/>
+        <text x="304.0" y="149.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.2" font-weight="700" fill="#1E40AF">[88][90]</text>
+      </g>
+        <text x="197.0" y="173.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="22.0" font-weight="800" letter-spacing="-0.3" fill="#0B1324">German Policy</text>
+        
+    <g transform="translate(197.0,216.0) scale(1.040)">
+      <ellipse cx="0" cy="27" rx="30" ry="6.5" fill="#93C5FD" fill-opacity="0.45"/>
+      <!-- Soft sky circular backdrop badge -->
+      <circle cx="0" cy="-1" r="30" fill="url(#icoHaloBlue)" stroke="#BFDBFE" stroke-width="1.2"/>
+      <!-- Tiny German tricolor pennant flag on dome spire -->
+      <line x1="0" y1="-29" x2="0" y2="-21" stroke="#0F172A" stroke-width="1.9" stroke-linecap="round"/>
+      <rect x="0" y="-29" width="10.5" height="2.2" fill="#0F172A"/>
+      <rect x="0" y="-26.8" width="10.5" height="2.2" fill="#DC2626"/>
+      <rect x="0" y="-24.6" width="10.5" height="2.2" fill="#FACC15"/>
+      <rect x="0" y="-29" width="10.5" height="6.6" fill="none" stroke="#0F172A" stroke-width="0.8"/>
+      <!-- Glass dome (Norman Foster Reichstag cupola) -->
+      <path d="M-16,-4 C-16,-16 -9,-22 0,-22 C9,-22 16,-16 16,-4 Z" fill="url(#icoDomeBlue)" stroke="#0F172A" stroke-width="1.9" stroke-linejoin="round"/>
+      <!-- Spiral ribs & specular glare on dome -->
+      <path d="M-9,-4 C-9,-14 -4.5,-21 0,-22 C4.5,-21 9,-14 9,-4" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72"/>
+      <path d="M-14,-9 Q0,-13 14,-9" fill="none" stroke="#DBEAFE" stroke-width="1.0" stroke-opacity="0.8"/>
+      <path d="M-12,-14 Q0,-17 12,-14" fill="none" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.7"/>
+      <path d="M-10,-15 C-7,-18 -4,-19.5 -2,-19.8" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.8"/>
+      <!-- Pediment & frieze -->
+      <polygon points="-24,-1 0,-9 24,-1" fill="url(#icoGold)" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+      <rect x="-25" y="-1" width="50" height="4.8" rx="1.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+      <!-- 4 fluted columns + dark interior portico -->
+      <rect x="-21" y="3.8" width="42" height="16.2" fill="#1E3A8A"/>
+      <rect x="-18.5" y="3.8" width="5.2" height="16.2" rx="0.8" fill="url(#icoMarble)" stroke="#0F172A" stroke-width="1.5"/>
+      <rect x="-7.2" y="3.8" width="5.2" height="16.2" rx="0.8" fill="url(#icoMarble)" stroke="#0F172A" stroke-width="1.5"/>
+      <rect x="2.0" y="3.8" width="5.2" height="16.2" rx="0.8" fill="url(#icoMarble)" stroke="#0F172A" stroke-width="1.5"/>
+      <rect x="13.3" y="3.8" width="5.2" height="16.2" rx="0.8" fill="url(#icoMarble)" stroke="#0F172A" stroke-width="1.5"/>
+      <!-- Warm gold central doorway glow -->
+      <path d="M-2.2,20 L-2.2,12.5 A2.2,2.2 0 0 1 2.2,12.5 L2.2,20 Z" fill="#FDE047"/>
+      <!-- Stepped plinth -->
+      <rect x="-25" y="19.5" width="50" height="3.8" rx="1" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.7"/>
+      <rect x="-28" y="23.0" width="56" height="4.2" rx="1.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
+    </g>
+        <text x="197.0" y="265.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">BMWE · BMFTR · BMDS</text>
+        <text x="197.0" y="282.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="500" fill="#475569">Plattform Industrie 4.0</text>
+        <!-- Bottom blue port pin -->
+        <circle cx="197.0" cy="294.0" r="7.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.6"/>
+        
+        <g filter="url(#shadowTier)">
+          <rect x="364.0" y="128.0" width="294.0" height="166.0" rx="19"
+                fill="url(#gradTierBlue)" stroke="#2563EB" stroke-width="2.2"/>
+          <!-- Crisp top inner specular sheen -->
+          <path d="M383.0,129.8 L639.0,129.8"
+                stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.88" stroke-linecap="round"/>
+        </g>
+        
+      <g>
+        <rect x="376.0" y="138.0" width="71.6" height="16.5" rx="8.2" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.0"/>
+        
+        <text x="411.8" y="149.1" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.0" font-weight="700" letter-spacing="0.2" fill="#1D4ED8">6 JTC 24 ENs</text>
+      </g>
+        
+      <g>
+        <rect x="590.0" y="138.0" width="56.0" height="16.5" rx="5" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.9"/>
+        <text x="618.0" y="149.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.2" font-weight="700" fill="#1E40AF">[69][73]</text>
+      </g>
+        <text x="511.0" y="173.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="22.0" font-weight="800" letter-spacing="-0.3" fill="#0B1324">EU Digital Laws</text>
+        
+    <g transform="translate(511.0,215.0) scale(1.070)">
+      <ellipse cx="0" cy="27.5" rx="26" ry="6" fill="#93C5FD" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="30" fill="url(#icoHaloBlue)" stroke="#BFDBFE" stroke-width="1.2"/>
+      <!-- Outer golden rim shield -->
+      <path d="M0,-27 L23,-19 L23,-1 C23,13 13,22.5 0,27.5 C-13,22.5 -23,13 -23,-1 L-23,-19 Z"
+            fill="url(#icoGold)" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round"/>
+      <!-- Inner deep EU royal blue face -->
+      <path d="M0,-22.5 L18.8,-15.8 L18.8,-1.5 C18.8,10.2 10.6,18.2 0,22.8 C-10.6,18.2 -18.8,10.2 -18.8,-1.5 L-18.8,-15.8 Z"
+            fill="url(#icoEuBlue)" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round"/>
+      <!-- Glossy upper-left specular reflection -->
+      <path d="M-16.5,-14.5 L0,-20.2 L0,-2.5 L-16.5,-2.5 Z" fill="#FFFFFF" fill-opacity="0.14"/>
+      <!-- Subtle shimmering 12 golden EU stars -->
+      <g class="eu-stars">
+        <circle cx="0.00" cy="-14.70" r="1.85" fill="#FDE047"/><circle cx="6.10" cy="-13.07" r="1.85" fill="#FDE047"/><circle cx="10.57" cy="-8.60" r="1.85" fill="#FDE047"/><circle cx="12.20" cy="-2.50" r="1.85" fill="#FDE047"/><circle cx="10.57" cy="3.60" r="1.85" fill="#FDE047"/><circle cx="6.10" cy="8.07" r="1.85" fill="#FDE047"/><circle cx="0.00" cy="9.70" r="1.85" fill="#FDE047"/><circle cx="-6.10" cy="8.07" r="1.85" fill="#FDE047"/><circle cx="-10.57" cy="3.60" r="1.85" fill="#FDE047"/><circle cx="-12.20" cy="-2.50" r="1.85" fill="#FDE047"/><circle cx="-10.57" cy="-8.60" r="1.85" fill="#FDE047"/><circle cx="-6.10" cy="-13.07" r="1.85" fill="#FDE047"/>
+      </g>
+      <!-- Center miniature passport / DPP emblem -->
+      <rect x="-5.5" y="-7.5" width="11" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.92" stroke="#0F172A" stroke-width="1.2"/>
+      <line x1="-3.0" y1="-4.0" x2="3.0" y2="-4.0" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="-3.0" y1="-1.0" x2="1.8" y2="-1.0" stroke="#2563EB" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Bottom verified ribbon dot -->
+      <circle cx="15.5" cy="14.5" r="7.2" fill="#10B981" stroke="#0F172A" stroke-width="1.6"/>
+      <path d="M12.3,14.5 L14.6,16.8 L18.8,12.2" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+        <text x="511.0" y="265.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">ESPR / DPP · Battery Reg</text>
+        <text x="511.0" y="282.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="500" fill="#475569">Data Act · EU CRA</text>
+        <!-- Bottom blue port pin -->
+        <circle cx="511.0" cy="294.0" r="7.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.6"/>
+        
+        <g filter="url(#shadowTier)">
+          <rect x="678.0" y="128.0" width="294.0" height="166.0" rx="19"
+                fill="url(#gradTierBlue)" stroke="#2563EB" stroke-width="2.2"/>
+          <!-- Crisp top inner specular sheen -->
+          <path d="M697.0,129.8 L953.0,129.8"
+                stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.88" stroke-linecap="round"/>
+        </g>
+        
+      <g>
+        <rect x="690.0" y="138.0" width="86.2" height="16.5" rx="8.2" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.0"/>
+        
+        <text x="733.1" y="149.1" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.0" font-weight="700" letter-spacing="0.2" fill="#1D4ED8">RAMI 4.0 · IRDI</text>
+      </g>
+        
+      <g>
+        <rect x="892.5" y="138.0" width="67.5" height="16.5" rx="5" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.9"/>
+        <text x="926.2" y="149.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.2" font-weight="700" fill="#1E40AF">[127][149]</text>
+      </g>
+        <text x="825.0" y="173.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="22.0" font-weight="800" letter-spacing="-0.3" fill="#0B1324">Core Standards</text>
+        
+    <g transform="translate(825.0,215.0) scale(1.070)">
+      <ellipse cx="0" cy="27" rx="28" ry="6.2" fill="#93C5FD" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="30" fill="url(#icoHaloBlue)" stroke="#BFDBFE" stroke-width="1.2"/>
+      <!-- Bottom stacked slab (Asset layer) -->
+      <polygon points="0,2 23,11.5 0,21 -23,11.5" fill="#1E40AF" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="-23,11.5 0,21 0,26.5 -23,17" fill="#1E3A8A" stroke="#0F172A" stroke-width="1.7" stroke-linejoin="round"/>
+      <polygon points="23,11.5 0,21 0,26.5 23,17" fill="#2563EB" stroke="#0F172A" stroke-width="1.7" stroke-linejoin="round"/>
+      <!-- Middle stacked slab (Information / Semantic layer) -->
+      <polygon points="0,-9 23,0.5 0,10 -23,0.5" fill="#06B6D4" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="-23,0.5 0,10 0,14.8 -23,5.3" fill="#0E7490" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+      <polygon points="23,0.5 0,10 0,14.8 23,5.3" fill="#0891B2" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Top luminous stacked slab (Business / AAS layer) -->
+      <polygon points="0,-21.5 23,-11.5 0,-1.5 -23,-11.5" fill="url(#icoCubeTop)" stroke="#0F172A" stroke-width="1.9" stroke-linejoin="round"/>
+      <polygon points="-23,-11.5 0,-1.5 0,3.0 -23,-7.0" fill="#3B82F6" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+      <polygon points="23,-11.5 0,-1.5 0,3.0 23,-7.0" fill="#60A5FA" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Crisp RAMI 4.0 grid lines on top face -->
+      <line x1="-11.5" y1="-16.5" x2="11.5" y2="-6.5" stroke="#1D4ED8" stroke-width="1.1" stroke-opacity="0.65"/>
+      <line x1="11.5" y1="-16.5" x2="-11.5" y2="-6.5" stroke="#1D4ED8" stroke-width="1.1" stroke-opacity="0.65"/>
+      <!-- Corner precision nodes -->
+      <circle cx="0" cy="-21.5" r="2.7" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>
+      <circle cx="-23" cy="-11.5" r="2.3" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+      <circle cx="23" cy="-11.5" r="2.3" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+      <circle cx="0" cy="-1.5" r="2.7" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+      <!-- Vertical dashed axis edges -->
+      <line x1="0" y1="-26.5" x2="0" y2="-21.5" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+        <text x="825.0" y="265.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">IEC 63278 · ISO 23247</text>
+        <text x="825.0" y="282.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="500" fill="#475569">RAMI 4.0 · ECLASS 17</text>
+        <!-- Bottom blue port pin -->
+        <circle cx="825.0" cy="294.0" r="7.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.6"/>
+        
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 6. TIER 2 — CORE GOVERNANCE & AAS v3.2 (Coral-Rose)                 -->
+  <!-- =================================================================== -->
+  <g id="tier-2">
+    <g filter="url(#shadowTier)">
+      <rect x="50.0" y="348.0" width="922.0" height="160.0" rx="20"
+            fill="url(#gradTierRose)" stroke="#E11D48" stroke-width="2.2"/>
+      <path d="M70.0,349.8 L952.0,349.8"
+            stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.88" stroke-linecap="round"/>
+    </g>
+    <!-- Tier 2 eyebrow inside top rim (left & right of Hub 1!) -->
+    <text x="68" y="366.5" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.3" font-weight="700"
+          letter-spacing="1.2" fill="#BE123C">02 · CORE GOVERNANCE &amp; AAS v3.2</text>
+    <text x="954" y="366.5" text-anchor="end" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.5" font-weight="600"
+          letter-spacing="0.55" fill="#9F1239" fill-opacity="0.78">OPEN USER ASSOCIATION · VR 16747</text>
+
+    <!-- 2A. Founding Bodies (left) — ends at y=488 so Hub 2 (508) clears cleanly! -->
+    <rect x="64" y="373" width="276" height="115" rx="14"
+          fill="rgba(255,255,255,0.80)" stroke="#FDA4AF" stroke-width="1.25" filter="url(#shadowSub)"/>
+    
+      <g>
+        <rect x="298.2" y="380.5" width="32.8" height="16.5" rx="5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="0.9"/>
+        <text x="314.6" y="391.9" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.1" font-weight="700" fill="#9F1239">[96]</text>
+      </g>
+    
+    <g transform="translate(106.5,430.5) scale(1.040)">
+      <ellipse cx="0" cy="27.5" rx="28" ry="5.8" fill="#FDA4AF" fill-opacity="0.45"/>
+      <circle cx="0" cy="0" r="30.5" fill="url(#icoHaloRose)" stroke="#FECDD3" stroke-width="1.3"/>
+      <!-- Gear 1 (Large coral-rose, 8 teeth, rotates +45 deg per loop) -->
+      <g transform="translate(-8.5, 6.5)">
+        <g class="mesh-gear" data-deg="45">
+          <path d="M13.00,0.00 L17.46,1.24 L16.81,4.88 L12.20,4.50 L9.19,9.19 L11.47,13.22 L8.43,15.34 L5.44,11.81 L0.00,13.00 L-1.24,17.46 L-4.88,16.81 L-4.50,12.20 L-9.19,9.19 L-13.22,11.47 L-15.34,8.43 L-11.81,5.44 L-13.00,0.00 L-17.46,-1.24 L-16.81,-4.88 L-12.20,-4.50 L-9.19,-9.19 L-11.47,-13.22 L-8.43,-15.34 L-5.44,-11.81 L-0.00,-13.00 L1.24,-17.46 L4.88,-16.81 L4.50,-12.20 L9.19,-9.19 L13.22,-11.47 L15.34,-8.43 L11.81,-5.44 Z" fill="url(#icoRose)" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle r="7.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+          <circle r="3.4" fill="#E11D48"/>
+        </g>
+      </g>
+      <!-- Gear 2 (Medium cobalt-indigo, 6 teeth, meshed -60 deg per loop) -->
+      <g transform="translate(13.5, -5.5)">
+        <g class="mesh-gear" data-deg="-60" data-base="15">
+          <path d="M9.20,0.00 L12.73,1.34 L11.90,4.71 L8.15,4.26 L4.60,7.97 L5.21,11.69 L1.87,12.66 L0.39,9.19 L-4.60,7.97 L-7.52,10.36 L-10.03,7.95 L-7.77,4.93 L-9.20,0.00 L-12.73,-1.34 L-11.90,-4.71 L-8.15,-4.26 L-4.60,-7.97 L-5.21,-11.69 L-1.87,-12.66 L-0.39,-9.19 L4.60,-7.97 L7.52,-10.36 L10.03,-7.95 L7.77,-4.93 Z" fill="url(#icoDomeBlue)" stroke="#0F172A" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle r="5.1" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+          <circle r="2.2" fill="#2563EB"/>
+        </g>
+      </g>
+      <!-- Gear 3 (Small golden-amber, 6 teeth, meshed -60 deg per loop) -->
+      <g transform="translate(-8.0, -16.5)">
+        <g class="mesh-gear" data-deg="-60" data-base="30">
+          <path d="M6.80,0.00 L9.55,1.00 L8.93,3.53 L6.03,3.15 L3.40,5.89 L3.90,8.77 L1.40,9.50 L0.28,6.79 L-3.40,5.89 L-5.64,7.77 L-7.52,5.96 L-5.74,3.64 L-6.80,0.00 L-9.55,-1.00 L-8.93,-3.53 L-6.03,-3.15 L-3.40,-5.89 L-3.90,-8.77 L-1.40,-9.50 L-0.28,-6.79 L3.40,-5.89 L5.64,-7.77 L7.52,-5.96 L5.74,-3.64 Z" fill="url(#icoGold)" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle r="3.6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
+        </g>
+      </g>
+    </g>
+    <text x="148" y="416.5" font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.8" font-weight="800"
+          letter-spacing="-0.25" fill="#0B1324">Founding Bodies</text>
+    <text x="148" y="436.0" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="13.2" font-weight="700"
+          fill="#1E293B">ZVEI · VDMA · Bitkom</text>
+    <text x="148" y="452.5" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.1" font-weight="500"
+          fill="#475569">+ 20 founding companies</text>
+    
+      <g>
+        <rect x="148.0" y="463.5" width="95.4" height="16.5" rx="8.2" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.0"/>
+        
+        <text x="195.7" y="474.6" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="7.6" font-weight="700" letter-spacing="0.2" fill="#9F1239">23 FOUNDERS · 2020</text>
+      </g>
+
+    <!-- Subtle connecting horizontal arrows into center IDTA centerpiece -->
+    <path d="M342,430.5 L353,430.5 M349.5,427.0 L353.2,430.5 L349.5,434.0" fill="none" stroke="#E11D48" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78"/>
+    <path d="M680,430.5 L669,430.5 M672.5,427.0 L668.8,430.5 L672.5,434.0" fill="none" stroke="#E11D48" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78"/>
+
+    <!-- 2B. IDTA & AAS v3.2 (ELEVATED FLAGSHIP CENTER CARD!) -->
+    <g filter="url(#shadowHeroCard)">
+      <rect x="356" y="371.5" width="310" height="116.5" rx="15"
+            fill="#FFFFFF" stroke="#E11D48" stroke-width="2.2"/>
+    </g>
+    
+      <g>
+        <rect x="595.3" y="379.5" width="61.2" height="16.5" rx="5" fill="#FFE4E6" stroke="#FB7185" stroke-width="0.9"/>
+        <text x="625.9" y="390.9" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.1" font-weight="700" fill="#9F1239">[86][129]</text>
+      </g>
+    
+    <g transform="translate(403.5,430.0) scale(1.090)">
+      <ellipse cx="0" cy="28" rx="24" ry="5.2" fill="#FB7185" fill-opacity="0.40"/>
+      <!-- Breathing aura halo rings -->
+      <circle class="aas-halo" cx="0" cy="-1" r="29" fill="url(#icoAasHalo)" opacity="0.85"/>
+      <circle class="aas-ring" cx="0" cy="-1" r="27" fill="none" stroke="#E11D48" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+      <!-- Faceted 3D hexagonal/octahedral AAS diamond -->
+      <g class="aas-crystal">
+        <!-- Back shell ring -->
+        <polygon points="0,-26 22,-10 22,9 0,25 -22,9 -22,-10" fill="#FFF1F2" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round"/>
+        <!-- Upper-left facet (bright specular) -->
+        <polygon points="0,-26 -22,-10 0,-2" fill="url(#icoAasLight)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+        <!-- Upper-right facet (vibrant rose-coral) -->
+        <polygon points="0,-26 22,-10 0,-2" fill="url(#icoRose)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+        <!-- Lower-left facet (deep ruby) -->
+        <polygon points="-22,-10 0,-2 0,25 -22,9" fill="url(#icoAasMid)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+        <!-- Lower-right facet (rich crimson-violet) -->
+        <polygon points="22,-10 0,-2 0,25 22,9" fill="url(#icoAasDark)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+        <!-- Inner glowing core diamond -->
+        <polygon points="0,-12 10,-2 0,9 -10,-2" fill="#FFFFFF" fill-opacity="0.88" stroke="#BE123C" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="0,-7.5 6,-2 0,4 -6,-2" fill="#38BDF8"/>
+        <!-- Animated specular glint spark -->
+        <g class="aas-glint" transform="translate(-11,-15)">
+          <path d="M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3 Z" fill="#FFFFFF"/>
+        </g>
+      </g>
+    </g>
+    <text x="448" y="416.0" font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="21.4" font-weight="800"
+          letter-spacing="-0.3" fill="#0B1324">IDTA &amp; AAS v3.2</text>
+    <text x="448" y="435.5" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="13.0" font-weight="700"
+          fill="#1E293B">142 Members · 58 Templates</text>
+    <text x="448" y="452.2" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.1" font-weight="500"
+          fill="#475569">Nameplate · PCF · DPP</text>
+    
+      <g>
+        <rect x="448.0" y="463.5" width="104.3" height="16.5" rx="8.2" fill="#E11D48" stroke="#BE123C" stroke-width="1.0"/>
+        
+        <text x="500.1" y="474.6" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="7.5" font-weight="700" letter-spacing="0.2" fill="#FFFFFF">CORE HUB · METAMODEL</text>
+      </g>
+
+    <!-- 2C. OPC UA Bridge (right) -->
+    <rect x="682" y="373" width="276" height="115" rx="14"
+          fill="rgba(255,255,255,0.80)" stroke="#FDA4AF" stroke-width="1.25" filter="url(#shadowSub)"/>
+    
+      <g>
+        <rect x="882.8" y="380.5" width="66.2" height="16.5" rx="5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="0.9"/>
+        <text x="915.9" y="391.9" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.0" font-weight="700" fill="#9F1239">[147][158]</text>
+      </g>
+    
+    <g transform="translate(724.5,430.5) scale(1.040)">
+      <ellipse cx="0" cy="26.5" rx="30" ry="5.5" fill="#FDA4AF" fill-opacity="0.40"/>
+      <circle cx="0" cy="0" r="30.5" fill="url(#icoHaloRose)" stroke="#FECDD3" stroke-width="1.3"/>
+      <!-- Soft blue-slate river reflection below deck -->
+      <path d="M-24,18 Q-12,15 0,18 T24,18" fill="none" stroke="#60A5FA" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.7"/>
+      <path d="M-18,22.5 Q-6,20.5 6,22.5 T19,22.5" fill="none" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.75"/>
+      <!-- Vertical suspension hanger wires -->
+      <line x1="-22" y1="0" x2="-22" y2="10" stroke="#64748B" stroke-width="1.1"/>
+      <line x1="-8" y1="-2" x2="-8" y2="10" stroke="#64748B" stroke-width="1.1"/>
+      <line x1="0" y1="2.5" x2="0" y2="10" stroke="#64748B" stroke-width="1.1"/>
+      <line x1="8" y1="-2" x2="8" y2="10" stroke="#64748B" stroke-width="1.1"/>
+      <line x1="22" y1="0" x2="22" y2="10" stroke="#64748B" stroke-width="1.1"/>
+      <!-- Sweeping parabolic main suspension cables -->
+      <path d="M-28,7 Q-20,-2 -14.5,-15 Q0,11 14.5,-15 Q20,-2 28,7" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Twin steel bridge pylons -->
+      <rect x="-17.5" y="-17.5" width="6" height="31.5" rx="1.4" fill="url(#icoRose)" stroke="#0F172A" stroke-width="1.7"/>
+      <rect x="11.5" y="-17.5" width="6" height="31.5" rx="1.4" fill="url(#icoRose)" stroke="#0F172A" stroke-width="1.7"/>
+      <!-- Cross-braces & golden beacon tops -->
+      <line x1="-17.5" y1="-8" x2="-11.5" y2="-8" stroke="#FFFFFF" stroke-width="1.4"/>
+      <line x1="11.5" y1="-8" x2="17.5" y2="-8" stroke="#FFFFFF" stroke-width="1.4"/>
+      <circle cx="-14.5" cy="-19.5" r="2.6" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>
+      <circle cx="14.5" cy="-19.5" r="2.6" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>
+      <!-- Main bridge road/data deck -->
+      <rect x="-29" y="8.5" width="58" height="5.5" rx="2.2" fill="#1E293B" stroke="#0F172A" stroke-width="1.7"/>
+      <line x1="-25" y1="11.2" x2="25" y2="11.2" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+      <!-- Tiny glowing data dot gliding across deck! -->
+      <circle class="bridge-dot-halo" cx="0" cy="11.2" r="5.5" fill="#38BDF8" fill-opacity="0.45"/>
+      <circle class="bridge-dot" cx="0" cy="11.2" r="2.9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+    </g>
+    <text x="766" y="416.5" font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.8" font-weight="800"
+          letter-spacing="-0.25" fill="#0B1324">OPC UA Bridge</text>
+    <text x="766" y="436.0" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="13.2" font-weight="700"
+          fill="#1E293B">IEC 62541 · I4AAS</text>
+    <text x="766" y="452.5" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.8" font-weight="500"
+          fill="#475569">Modeling, Security &amp; Comm</text>
+    
+      <g>
+        <rect x="766.0" y="463.5" width="90.8" height="16.5" rx="8.2" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.0"/>
+        
+        <text x="811.4" y="474.6" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="7.6" font-weight="700" letter-spacing="0.2" fill="#9F1239">OPC 30270 · UMATI</text>
+      </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 7. TIER 3 — OPEN-SOURCE TOOLKIT (Mint-Emerald, C-03 Elevated!)      -->
+  <!-- =================================================================== -->
+  <g id="tier-3">
+    <g filter="url(#shadowTier)">
+      <rect x="50.0" y="562.0" width="922.0" height="174.0" rx="20"
+            fill="url(#gradTierMint)" stroke="#059669" stroke-width="2.2"/>
+      <path d="M70.0,563.8 L952.0,563.8"
+            stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.88" stroke-linecap="round"/>
+    </g>
+    <text x="68" y="581" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.3" font-weight="700"
+          letter-spacing="1.2" fill="#047857">03 · OPEN-SOURCE TOOLKIT  ·  VALIDATE BEFORE HOST</text>
+    <text x="954" y="581" text-anchor="end" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.5" font-weight="600"
+          letter-spacing="0.55" fill="#065F46" fill-opacity="0.82">ECLIPSE DIGITAL TWIN · 15 OSS REPOS · C-03</text>
+
+    
+        <rect x="64.0" y="588.5" width="204.0" height="129.5" rx="14"
+              fill="rgba(255,255,255,0.86)" stroke="#A7F3D0" stroke-width="1.25" filter="url(#shadowSub)"/>
+        <circle cx="82.5" cy="604.5" r="8.8" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.0"/><text x="82.5" y="608.0" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="10.2" font-weight="700" fill="#065F46">01</text>
+        
+      <g>
+        <rect x="193.9" y="596.0" width="65.6" height="16.5" rx="5" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="0.9"/>
+        <text x="226.7" y="607.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.9" font-weight="700" fill="#065F46">[162][163]</text>
+      </g>
+        
+    <g transform="translate(166.0,635.0) scale(1.020)">
+      <ellipse cx="0" cy="27" rx="26" ry="5.5" fill="#6EE7B7" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloMint)" stroke="#A7F3D0" stroke-width="1.2"/>
+      <!-- Back stacked blueprint card -->
+      <rect x="-15" y="-21" width="32" height="39" rx="4.5" fill="#A7F3D0" stroke="#0F172A" stroke-width="1.6" transform="rotate(-6 0 0)"/>
+      <!-- Foreground crisp studio document -->
+      <rect x="-19" y="-22" width="34" height="41" rx="4.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.9"/>
+      <!-- Header band on blueprint -->
+      <rect x="-19" y="-22" width="34" height="10" rx="4.5" fill="url(#icoMint)" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="-19" y="-15.5" width="34" height="3.5" fill="url(#icoMint)"/>
+      <line x1="-19" y1="-12" x2="15" y2="-12" stroke="#0F172A" stroke-width="1.4"/>
+      <circle cx="-13" cy="-17" r="1.5" fill="#FFFFFF"/>
+      <circle cx="-8.5" cy="-17" r="1.5" fill="#FDE047"/>
+      <!-- Bold code brackets < / > -->
+      <path d="M-7,-3 L-12.5,2.5 L-7,8" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M3,-3 L8.5,2.5 L3,8" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="-0.5" y1="-4.5" x2="-3.5" y2="9.5" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Blueprint spec line -->
+      <line x1="-12" y1="13.5" x2="7" y2="13.5" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Angled drafting stylus pen -->
+      <g transform="translate(17, 6) rotate(32)">
+        <rect x="-3.4" y="-16" width="6.8" height="23" rx="2" fill="url(#icoGold)" stroke="#0F172A" stroke-width="1.7"/>
+        <rect x="-3.4" y="-16" width="6.8" height="5" rx="1.5" fill="#0F172A"/>
+        <polygon points="-3.4,7 3.4,7 0,14" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="0" cy="12.5" r="1.1" fill="#059669"/>
+      </g>
+    </g>
+        <text x="166.0" y="683" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.25" fill="#0B1324">Create &amp; SDK</text>
+        <text x="166.0" y="699.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.7" font-weight="700" fill="#1E293B">Eclipse AASPE</text>
+        <text x="166.0" y="713.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.8" font-weight="500" fill="#475569">AAS Core · AAS4J</text>
+        
+        <rect x="294.0" y="588.5" width="204.0" height="129.5" rx="14"
+              fill="#FFFFFF" stroke="#059669" stroke-width="1.7" filter="url(#shadowSub)"/>
+        
+      <g>
+        <rect x="302.5" y="596.0" width="57.0" height="16.5" rx="8.2" fill="#059669" stroke="#047857" stroke-width="1.0"/>
+        
+        <text x="331.0" y="607.1" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="7.5" font-weight="700" letter-spacing="0.2" fill="#FFFFFF">PRE-DEPLOY</text>
+      </g>
+        
+      <g>
+        <rect x="451.7" y="596.0" width="37.8" height="16.5" rx="5" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="0.9"/>
+        <text x="470.6" y="607.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.9" font-weight="700" fill="#065F46">[160]</text>
+      </g>
+        
+    <g transform="translate(396.0,635.0) scale(1.020)">
+      <ellipse cx="0" cy="27.5" rx="24" ry="5.5" fill="#6EE7B7" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloMint)" stroke="#A7F3D0" stroke-width="1.2"/>
+      <!-- Animated hexagonal verification ripple -->
+      <polygon class="val-ripple" points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linejoin="round" opacity="0.5"/>
+      <!-- Main faceted emerald hexagon -->
+      <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="url(#icoMint)" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round"/>
+      <!-- Inner lighter chamfer ring -->
+      <polygon points="0,-18.5 16.2,-9.3 16.2,9.3 0,18.5 -16.2,9.3 -16.2,-9.3" fill="url(#icoMintLight)" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.65" stroke-linejoin="round"/>
+      <!-- Top glossy facet sheen -->
+      <polygon points="0,-18.5 16.2,-9.3 0,0 -16.2,-9.3" fill="#FFFFFF" fill-opacity="0.18"/>
+      <!-- Crisp thick white check mark -->
+      <path d="M-9.2,0.5 L-2.6,7.2 L10.2,-6.5" fill="none" stroke="#0F172A" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.22" transform="translate(0,1.5)"/>
+      <path d="M-9.2,0.5 L-2.6,7.2 L10.2,-6.5" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Tiny sparkle dots -->
+      <circle cx="21.5" cy="-18.5" r="2.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.0"/>
+    </g>
+        <text x="396.0" y="683" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.25" fill="#0B1324">Validate</text>
+        <text x="396.0" y="699.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.7" font-weight="700" fill="#1E293B">aas-test-engines</text>
+        <text x="396.0" y="713.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.8" font-weight="500" fill="#475569">58 SMT checks</text>
+        
+        <rect x="524.0" y="588.5" width="204.0" height="129.5" rx="14"
+              fill="rgba(255,255,255,0.86)" stroke="#A7F3D0" stroke-width="1.25" filter="url(#shadowSub)"/>
+        <circle cx="542.5" cy="604.5" r="8.8" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.0"/><text x="542.5" y="608.0" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="10.2" font-weight="700" fill="#065F46">03</text>
+        
+      <g>
+        <rect x="653.9" y="596.0" width="65.6" height="16.5" rx="5" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="0.9"/>
+        <text x="686.7" y="607.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.9" font-weight="700" fill="#065F46">[169][177]</text>
+      </g>
+        
+    <g transform="translate(626.0,635.0) scale(1.020)">
+      <ellipse cx="0" cy="27" rx="28" ry="5.5" fill="#6EE7B7" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloMint)" stroke="#A7F3D0" stroke-width="1.2"/>
+      <!-- Blade 3 (bottom) -->
+      <rect x="-24" y="8" width="48" height="14" rx="4" fill="url(#icoSlate)" stroke="#0F172A" stroke-width="1.9"/>
+      <line x1="-1" y1="15" x2="17" y2="15" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="srv-led" data-phase="0.66" cx="-16" cy="15" r="2.7" fill="#34D399"/>
+      <circle cx="-9" cy="15" r="2.1" fill="#38BDF8"/>
+      <!-- Blade 2 (middle) -->
+      <rect x="-24" y="-8" width="48" height="14" rx="4" fill="url(#icoSlateLight)" stroke="#0F172A" stroke-width="1.9"/>
+      <line x1="-1" y1="-1" x2="17" y2="-1" stroke="#64748B" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="srv-led" data-phase="0.33" cx="-16" cy="-1" r="2.7" fill="#38BDF8"/>
+      <circle cx="-9" cy="-1" r="2.1" fill="#34D399"/>
+      <!-- Blade 1 (top, highlighted emerald front strip) -->
+      <rect x="-24" y="-24" width="48" height="14" rx="4" fill="url(#icoMint)" stroke="#0F172A" stroke-width="1.9"/>
+      <line x1="-20" y1="-21" x2="19" y2="-21" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="-1" y1="-17" x2="17" y2="-17" stroke="#D1FAE5" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="srv-led" data-phase="0.0" cx="-16" cy="-17" r="2.8" fill="#FDE047"/>
+      <circle cx="-9" cy="-17" r="2.1" fill="#FFFFFF"/>
+      <!-- Vertical backplane connector ticks -->
+      <rect x="-20" y="6" width="4.5" height="2.2" fill="#0F172A"/>
+      <rect x="15.5" y="6" width="4.5" height="2.2" fill="#0F172A"/>
+      <rect x="-20" y="-10" width="4.5" height="2.2" fill="#0F172A"/>
+      <rect x="15.5" y="-10" width="4.5" height="2.2" fill="#0F172A"/>
+    </g>
+        <text x="626.0" y="683" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.25" fill="#0B1324">Host Server</text>
+        <text x="626.0" y="699.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.7" font-weight="700" fill="#1E293B">Eclipse BaSyx v2</text>
+        <text x="626.0" y="713.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.8" font-weight="500" fill="#475569">FA³ST Service</text>
+        
+        <rect x="754.0" y="588.5" width="204.0" height="129.5" rx="14"
+              fill="rgba(255,255,255,0.86)" stroke="#A7F3D0" stroke-width="1.25" filter="url(#shadowSub)"/>
+        <circle cx="772.5" cy="604.5" r="8.8" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.0"/><text x="772.5" y="608.0" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="10.2" font-weight="700" fill="#065F46">04</text>
+        
+      <g>
+        <rect x="911.7" y="596.0" width="37.8" height="16.5" rx="5" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="0.9"/>
+        <text x="930.6" y="607.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.9" font-weight="700" fill="#065F46">[179]</text>
+      </g>
+        
+    <g transform="translate(856.0,635.0) scale(1.020)">
+      <ellipse cx="0" cy="27.5" rx="27" ry="5.5" fill="#6EE7B7" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloMint)" stroke="#A7F3D0" stroke-width="1.2"/>
+      <!-- Monitor stand -->
+      <path d="M-6,15 L6,15 L9,23 L-9,23 Z" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.7" stroke-linejoin="round"/>
+      <rect x="-14" y="21.5" width="28" height="3.8" rx="1.9" fill="#475569" stroke="#0F172A" stroke-width="1.6"/>
+      <!-- Sleek outer display bezel -->
+      <rect x="-25" y="-21" width="50" height="36" rx="5.5" fill="#0F172A" stroke="#0F172A" stroke-width="1.8"/>
+      <!-- Luminous glass screen -->
+      <rect x="-21.5" y="-17.5" width="43" height="29" rx="3" fill="#FFFFFF"/>
+      <!-- Top window chrome strip -->
+      <rect x="-21.5" y="-17.5" width="43" height="7" rx="2.5" fill="#E2E8F0"/>
+      <circle cx="-17" cy="-14" r="1.4" fill="#FB7185"/>
+      <circle cx="-13" cy="-14" r="1.4" fill="#FBBF24"/>
+      <circle cx="-9" cy="-14" r="1.4" fill="#10B981"/>
+      <!-- Miniature AAS hierarchy sidebar & colorful cards -->
+      <rect x="-18.5" y="-7.5" width="11" height="15.5" rx="1.5" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.9"/>
+      <line x1="-16" y1="-4" x2="-10" y2="-4" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="-16" y1="-0.2" x2="-11" y2="-0.2" stroke="#10B981" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="-16" y1="3.5" x2="-9.5" y2="3.5" stroke="#34D399" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Bar chart on right -->
+      <rect x="-4" y="1" width="4.5" height="7" rx="1" fill="#38BDF8"/>
+      <rect x="2" y="-3.5" width="4.5" height="11.5" rx="1" fill="#10B981"/>
+      <rect x="8" y="-6" width="4.5" height="14" rx="1" fill="#059669"/>
+      <!-- Floating magnifying lens badge bottom-right -->
+      <g transform="translate(15, 7)">
+        <line x1="5.5" y1="5.5" x2="10.5" y2="10.5" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round"/>
+        <circle r="8.2" fill="url(#icoLens)" stroke="#0F172A" stroke-width="1.9"/>
+        <path d="M-4,-2.5 A4.5,4.5 0 0 1 1.5,-4.5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+      </g>
+    </g>
+        <text x="856.0" y="683" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.25" fill="#0B1324">View &amp; Browse</text>
+        <text x="856.0" y="699.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.7" font-weight="700" fill="#1E293B">Eclipse Mnestix</text>
+        <text x="856.0" y="713.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.8" font-weight="500" fill="#475569">BaSyx Web UI</text>
+        
+    
+        <g transform="translate(281.0,657.0)">
+          <circle r="11.0" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+          <path class="t3-chev" data-seq="0" d="M-4.6,-5.2 L0.8,0 L-4.6,5.2"
+                fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="t3-chev" data-seq="1" d="M0.4,-5.2 L5.8,0 L0.4,5.2"
+                fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(511.0,657.0)">
+          <circle r="11.0" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+          <path class="t3-chev" data-seq="2" d="M-4.6,-5.2 L0.8,0 L-4.6,5.2"
+                fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="t3-chev" data-seq="3" d="M0.4,-5.2 L5.8,0 L0.4,5.2"
+                fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(741.0,657.0)">
+          <circle r="11.0" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+          <path class="t3-chev" data-seq="4" d="M-4.6,-5.2 L0.8,0 L-4.6,5.2"
+                fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="t3-chev" data-seq="5" d="M0.4,-5.2 L5.8,0 L0.4,5.2"
+                fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+    <!-- Top port pins receiving Tier 2 rose splines -->
+    <circle cx="166.0" cy="562.0" r="7.2" fill="#E11D48" stroke="#FFFFFF" stroke-width="2.4"/>
+    <circle cx="396.0" cy="562.0" r="7.2" fill="#E11D48" stroke="#FFFFFF" stroke-width="2.4"/>
+    <circle cx="626.0" cy="562.0" r="7.2" fill="#E11D48" stroke="#FFFFFF" stroke-width="2.4"/>
+    <circle cx="856.0" cy="562.0" r="7.2" fill="#E11D48" stroke="#FFFFFF" stroke-width="2.4"/>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 8. TIER 4 — SOVEREIGN DATASPACES (Royal Violet · Manufacturing-X)   -->
+  <!-- =================================================================== -->
+  <g id="tier-4">
+    <g filter="url(#shadowTier)">
+      <rect x="50.0" y="824.0" width="922.0" height="188.0" rx="20"
+            fill="url(#gradTierViolet)" stroke="#7C3AED" stroke-width="2.2"/>
+      <path d="M70.0,825.8 L952.0,825.8"
+            stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.88" stroke-linecap="round"/>
+    </g>
+    <text x="68" y="843" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.3" font-weight="700"
+          letter-spacing="1.2" fill="#5B21B6">04 · SOVEREIGN DATASPACES  ·  MANUFACTURING-X</text>
+    <text x="954" y="843" text-anchor="end" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.5" font-weight="600"
+          letter-spacing="0.55" fill="#5B21B6" fill-opacity="0.82">EXPLICIT MATURITY TIERS · C-02</text>
+
+    
+        <rect x="64.0" y="850" width="212.0" height="122" rx="14"
+              fill="#FFFFFF" stroke="#10B981" stroke-width="2.0" filter="url(#shadowSub)"/>
+        
+      <g>
+        <rect x="73.0" y="858.0" width="41.5" height="16.5" rx="8.2" fill="#ECFDF5" stroke="#10B981" stroke-width="1.0"/>
+        <circle class="live-ring" cx="82.2" cy="866.2" r="3.2" fill="none" stroke="#10B981" stroke-width="1.4" opacity="0.6"/><circle class="live-dot" cx="82.2" cy="866.2" r="3.1" fill="#10B981"/>
+        <text x="98.5" y="869.1" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.2" font-weight="700" letter-spacing="0.2" fill="#047857">LIVE</text>
+      </g>
+        
+      <g>
+        <rect x="234.5" y="858.0" width="32.5" height="16.5" rx="5" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="0.9"/>
+        <text x="250.8" y="869.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.0" font-weight="700" fill="#065F46">[25]</text>
+      </g>
+        
+    <g transform="translate(170.0,893.0) scale(1.000)">
+      <ellipse cx="0" cy="24.5" rx="29" ry="5.2" fill="#6EE7B7" fill-opacity="0.48"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloCatena)" stroke="#A7F3D0" stroke-width="1.3"/>
+      <!-- Expanding LIVE telemetry radar arcs above roof -->
+      <path class="ev-radar-1" d="M-9,-14 A12,12 0 0 1 9,-14" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round"/>
+      <path class="ev-radar-2" d="M-15,-19 A20,20 0 0 1 15,-19" fill="none" stroke="#10B981" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="0" cy="-10.5" r="2.2" fill="#10B981"/>
+      <!-- Sleek EV body silhouette -->
+      <path d="M-26,12 L-26,7 C-26,3.5 -22,1.5 -16,0.5 L-8.5,-7 C-5,-9.5 4,-9.5 9,-7 L17,0.5 C23,1.5 27,4 27,8 L27,12 C27,14.2 25.5,15.5 23,15.5 L-23,15.5 C-25,15.5 -26,14 -26,12 Z"
+            fill="url(#icoEvBody)" stroke="#0F172A" stroke-width="1.95" stroke-linejoin="round"/>
+      <!-- Panoramic tinted windshield cabin -->
+      <path d="M-12,0.5 L-6,-5.2 C-3.5,-6.8 3.5,-6.8 6.8,-5.2 L13,0.5 Z" fill="#E0F2FE" stroke="#0F172A" stroke-width="1.35" stroke-linejoin="round"/>
+      <line x1="0" y1="-6.4" x2="0" y2="0.5" stroke="#0F172A" stroke-width="1.2"/>
+      <!-- Body character line & golden headlight -->
+      <line x1="-18" y1="6.2" x2="17" y2="6.2" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="21.5" y="4.5" width="4.8" height="3.2" rx="1.2" fill="#FDE047" stroke="#0F172A" stroke-width="0.9"/>
+      <rect x="-25.5" y="4.8" width="3.8" height="3.0" rx="1" fill="#FB7185"/>
+      <!-- Crisp charging bolt on door -->
+      <path d="M1.2,2.8 L-2.0,7.4 L0.6,7.4 L-0.8,11.6 L3.0,6.6 L0.4,6.6 Z" fill="#FDE047" stroke="#0F172A" stroke-width="0.65" stroke-linejoin="round"/>
+      <!-- Wheels with metallic hubs -->
+      <circle cx="-14.5" cy="15.5" r="6.5" fill="#1E293B" stroke="#0F172A" stroke-width="1.8"/>
+      <circle cx="-14.5" cy="15.5" r="2.8" fill="#E2E8F0"/>
+      <circle cx="14.5" cy="15.5" r="6.5" fill="#1E293B" stroke="#0F172A" stroke-width="1.8"/>
+      <circle cx="14.5" cy="15.5" r="2.8" fill="#E2E8F0"/>
+    </g>
+        <text x="170.0" y="938" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20.0" font-weight="800" letter-spacing="-0.25" fill="#0B1324">Catena-X</text>
+        <text x="170.0" y="953.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#047857">Automotive</text>
+        <text x="170.0" y="967.2" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.7" font-weight="500" fill="#475569">1,069 active orgs</text>
+        
+        <rect x="291.0" y="850" width="212.0" height="122" rx="14"
+              fill="rgba(255,255,255,0.86)" stroke="#C4B5FD" stroke-width="1.25" filter="url(#shadowSub)"/>
+        
+      <g>
+        <rect x="300.0" y="858.0" width="36.3" height="16.5" rx="8.2" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.0"/>
+        
+        <text x="318.2" y="869.1" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.1" font-weight="700" letter-spacing="0.2" fill="#5B21B6">◆ &#x27;26</text>
+      </g>
+        
+      <g>
+        <rect x="461.5" y="858.0" width="32.5" height="16.5" rx="5" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="0.9"/>
+        <text x="477.8" y="869.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.0" font-weight="700" fill="#5B21B6">[33]</text>
+      </g>
+        
+    <g transform="translate(397.0,893.0) scale(1.000)">
+      <ellipse cx="0" cy="26.5" rx="28" ry="5.5" fill="#C4B5FD" fill-opacity="0.48"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloViolet)" stroke="#DDD6FE" stroke-width="1.2"/>
+      <!-- Heavy pedestal base -->
+      <rect x="-22" y="17.5" width="26" height="6.5" rx="2.2" fill="#334155" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="-17" y="10.5" width="16" height="7.5" rx="2" fill="url(#icoViolet)" stroke="#0F172A" stroke-width="1.8"/>
+      <!-- Lower arm segment -->
+      <path d="M-12,11 L-17,-6 L-8,-9 L-3,10 Z" fill="url(#icoVioletLight)" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Articulated upper arm + wrist (subtle rhythmic micro-nod) -->
+      <g transform="translate(-12.5, -7.5)">
+        <g class="robot-arm">
+          <path d="M-2,-4 L19,-10 L21,-2 L1,4 Z" fill="url(#icoViolet)" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- Wrist elbow joint -->
+          <circle cx="20" cy="-6" r="4.6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+          <circle cx="20" cy="-6" r="1.9" fill="#7C3AED"/>
+          <!-- Forearm drop to gripper -->
+          <rect x="17.8" y="-2" width="4.4" height="8.5" rx="1.2" fill="#475569" stroke="#0F172A" stroke-width="1.4"/>
+          <!-- Twin metallic gripper fingers -->
+          <path d="M17.8,6.5 L12.5,11.5 L14.5,16.5" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22.2,6.5 L27.5,11.5 L25.5,16.5" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Glowing digital-twin node held in gripper -->
+          <circle class="robot-node-halo" cx="20" cy="14" r="7.5" fill="#38BDF8" fill-opacity="0.38"/>
+          <circle cx="20" cy="14" r="4.4" fill="#38BDF8" stroke="#0F172A" stroke-width="1.4"/>
+          <circle cx="18.7" cy="12.7" r="1.3" fill="#FFFFFF"/>
+        </g>
+      </g>
+      <!-- Shoulder & base rotary joints -->
+      <circle cx="-12.5" cy="-7.5" r="5.6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+      <circle cx="-12.5" cy="-7.5" r="2.4" fill="#F59E0B"/>
+      <circle cx="-9" cy="11.5" r="4.8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <circle cx="-9" cy="11.5" r="2.1" fill="#7C3AED"/>
+    </g>
+        <text x="397.0" y="938" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20.0" font-weight="800" letter-spacing="-0.25" fill="#0B1324">Factory-X</text>
+        <text x="397.0" y="953.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#5B21B6">Production</text>
+        <text x="397.0" y="967.2" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.7" font-weight="500" fill="#475569">~€153M lighthouse</text>
+        
+        <rect x="518.0" y="850" width="212.0" height="122" rx="14"
+              fill="rgba(255,255,255,0.86)" stroke="#C4B5FD" stroke-width="1.25" filter="url(#shadowSub)"/>
+        
+      <g>
+        <rect x="527.0" y="858.0" width="36.3" height="16.5" rx="8.2" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.0"/>
+        
+        <text x="545.2" y="869.1" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.1" font-weight="700" letter-spacing="0.2" fill="#5B21B6">◆ &#x27;26</text>
+      </g>
+        
+      <g>
+        <rect x="688.5" y="858.0" width="32.5" height="16.5" rx="5" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="0.9"/>
+        <text x="704.8" y="869.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.0" font-weight="700" fill="#5B21B6">[22]</text>
+      </g>
+        
+    <g transform="translate(624.0,893.0) scale(1.000)">
+      <ellipse cx="0" cy="27" rx="25" ry="5.5" fill="#C4B5FD" fill-opacity="0.48"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloViolet)" stroke="#DDD6FE" stroke-width="1.2"/>
+      <!-- Sleek horizontal wing pylon silhouette behind nacelle -->
+      <path d="M-29,-3 L-20,-6 L-20,2 L-29,2 Z" fill="#A78BFA" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M29,-3 L20,-6 L20,2 L29,2 Z" fill="#A78BFA" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Top engine mount strut -->
+      <path d="M-4.5,-26 L4.5,-26 L6,-20 L-6,-20 Z" fill="#6D28D9" stroke="#0F172A" stroke-width="1.5"/>
+      <!-- Outer glossy metallic nacelle cowling -->
+      <circle cx="0" cy="-0.5" r="22.5" fill="url(#icoNacelle)" stroke="#0F172A" stroke-width="2.0"/>
+      <!-- Deep intake interior throat -->
+      <circle cx="0" cy="-0.5" r="17.8" fill="#0F172A"/>
+      <!-- Smoothly spinning 8-blade titanium fan (+90 deg = exact 2-blade pitch!) -->
+      <g transform="translate(0,-0.5)">
+        <g class="turbo-fan" data-deg="90">
+          <path d="M0,0 C4,-5 6,-12 2.5,-17.5 L-2.8,-17.5 C-1,-11 -2,-5 0,0 Z" fill="url(#icoBlade)" stroke="#0F172A" stroke-width="0.95" transform="rotate(0)"/><path d="M0,0 C4,-5 6,-12 2.5,-17.5 L-2.8,-17.5 C-1,-11 -2,-5 0,0 Z" fill="url(#icoBlade)" stroke="#0F172A" stroke-width="0.95" transform="rotate(45)"/><path d="M0,0 C4,-5 6,-12 2.5,-17.5 L-2.8,-17.5 C-1,-11 -2,-5 0,0 Z" fill="url(#icoBlade)" stroke="#0F172A" stroke-width="0.95" transform="rotate(90)"/><path d="M0,0 C4,-5 6,-12 2.5,-17.5 L-2.8,-17.5 C-1,-11 -2,-5 0,0 Z" fill="url(#icoBlade)" stroke="#0F172A" stroke-width="0.95" transform="rotate(135)"/><path d="M0,0 C4,-5 6,-12 2.5,-17.5 L-2.8,-17.5 C-1,-11 -2,-5 0,0 Z" fill="url(#icoBlade)" stroke="#0F172A" stroke-width="0.95" transform="rotate(180)"/><path d="M0,0 C4,-5 6,-12 2.5,-17.5 L-2.8,-17.5 C-1,-11 -2,-5 0,0 Z" fill="url(#icoBlade)" stroke="#0F172A" stroke-width="0.95" transform="rotate(225)"/><path d="M0,0 C4,-5 6,-12 2.5,-17.5 L-2.8,-17.5 C-1,-11 -2,-5 0,0 Z" fill="url(#icoBlade)" stroke="#0F172A" stroke-width="0.95" transform="rotate(270)"/><path d="M0,0 C4,-5 6,-12 2.5,-17.5 L-2.8,-17.5 C-1,-11 -2,-5 0,0 Z" fill="url(#icoBlade)" stroke="#0F172A" stroke-width="0.95" transform="rotate(315)"/>
+        </g>
+        <!-- Conical nose spinner with crisp white spiral dot -->
+        <circle r="5.8" fill="url(#icoViolet)" stroke="#0F172A" stroke-width="1.5"/>
+        <circle cx="-1.8" cy="-1.8" r="1.8" fill="#FFFFFF" fill-opacity="0.88"/>
+      </g>
+      <!-- Outer cowling rim specular arc -->
+      <path d="M-16,-13 A20.5,20.5 0 0 1 13,-16" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.72"/>
+    </g>
+        <text x="624.0" y="938" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="20.0" font-weight="800" letter-spacing="-0.25" fill="#0B1324">Aerospace-X</text>
+        <text x="624.0" y="953.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#5B21B6">Aviation</text>
+        <text x="624.0" y="967.2" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.7" font-weight="500" fill="#475569">~€56M lighthouse</text>
+        
+        <rect x="745.0" y="850" width="212.0" height="122" rx="14"
+              fill="rgba(255,255,255,0.86)" stroke="#C4B5FD" stroke-width="1.25" filter="url(#shadowSub)"/>
+        
+      <g>
+        <rect x="754.0" y="858.0" width="36.3" height="16.5" rx="8.2" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.0"/>
+        
+        <text x="772.2" y="869.1" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.1" font-weight="700" letter-spacing="0.2" fill="#5B21B6">◆ &#x27;26</text>
+      </g>
+        
+      <g>
+        <rect x="915.5" y="858.0" width="32.5" height="16.5" rx="5" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="0.9"/>
+        <text x="931.8" y="869.4" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.0" font-weight="700" fill="#5B21B6">[30]</text>
+      </g>
+        
+    <g transform="translate(851.0,893.0) scale(1.000)">
+      <ellipse cx="0" cy="27" rx="26" ry="5.5" fill="#C4B5FD" fill-opacity="0.48"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloViolet)" stroke="#DDD6FE" stroke-width="1.2"/>
+      <!-- Pulsing cyan electric field waves -->
+      <g class="energy-waves">
+        <path d="M-24,-10 C-28,-5 -28,2 -24,7" fill="none" stroke="#06B6D4" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M24,-10 C28,-5 28,2 24,7" fill="none" stroke="#06B6D4" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M-20,-6 C-22.5,-3 -22.5,1 -20,4" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M20,-6 C22.5,-3 22.5,1 20,4" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round"/>
+      </g>
+      <!-- Upper & lower cross-arms -->
+      <polygon points="-16,-11 0,-15.5 16,-11 13,-8 -13,-8" fill="#6D28D9" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+      <polygon points="-20,-1 0,-5.5 20,-1 16,2.2 -16,2.2" fill="#7C3AED" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Cyan glowing ceramic insulators -->
+      <circle cx="-15.5" cy="-7" r="2.4" fill="#38BDF8" stroke="#0F172A" stroke-width="1.1"/>
+      <circle cx="15.5" cy="-7" r="2.4" fill="#38BDF8" stroke="#0F172A" stroke-width="1.1"/>
+      <circle cx="-19" cy="3.5" r="2.4" fill="#38BDF8" stroke="#0F172A" stroke-width="1.1"/>
+      <circle cx="19" cy="3.5" r="2.4" fill="#38BDF8" stroke="#0F172A" stroke-width="1.1"/>
+      <!-- Tapered steel pylon body + X lattice braces -->
+      <path d="M-13.5,24 L-3.8,-22 L3.8,-22 L13.5,24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="-11" y1="14" x2="11" y2="14" stroke="#4C1D95" stroke-width="1.8"/>
+      <line x1="-8" y1="4" x2="8" y2="4" stroke="#4C1D95" stroke-width="1.8"/>
+      <line x1="-11" y1="14" x2="8" y2="4" stroke="#6D28D9" stroke-width="1.5"/>
+      <line x1="11" y1="14" x2="-8" y2="4" stroke="#6D28D9" stroke-width="1.5"/>
+      <line x1="-13" y1="23" x2="10.5" y2="14" stroke="#6D28D9" stroke-width="1.5"/>
+      <line x1="13" y1="23" x2="-10.5" y2="14" stroke="#6D28D9" stroke-width="1.5"/>
+      <!-- Spire tip -->
+      <polygon points="0,-27 -4,-21 4,-21" fill="#FDE047" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Base pad -->
+      <line x1="-18" y1="24" x2="18" y2="24" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Crisp yellow lightning badge in center -->
+      <path d="M1.5,-7 L-4.5,1.8 L0.2,1.8 L-2.2,10 L5.2,0.5 L0.4,0.5 Z" fill="#FDE047" stroke="#0F172A" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
+        <text x="851.0" y="938" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.0" font-weight="800" letter-spacing="-0.25" fill="#0B1324">energy data-X</text>
+        <text x="851.0" y="953.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#5B21B6">Power Grid · ~€9.5M</text>
+        <text x="851.0" y="967.2" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.7" font-weight="500" fill="#475569">+22 spaces in repo</text>
+        
+
+    <!-- Dual balanced bottom micro-strips flanking Hub 5 (clean 56px center notch at x=483..539!) -->
+    <rect x="64" y="979" width="419" height="22" rx="8" fill="#E4DCFF" fill-opacity="0.78" stroke="#C4B5FD" stroke-width="0.95"/>
+    <text x="273.5" y="993.4" text-anchor="middle" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="10.1" font-weight="600" fill="#3B0764">
+      <tspan fill="#059669" font-weight="800">●</tspan> Live Production   <tspan fill="#6D28D9" font-weight="800">◆</tspan> Initial Phase Concluded ('26)   <tspan fill="#8B5CF6">·</tspan>   <tspan font-weight="700">27 surveyed</tspan>
+    </text>
+    <rect x="539" y="979" width="418" height="22" rx="8" fill="#E4DCFF" fill-opacity="0.78" stroke="#C4B5FD" stroke-width="0.95"/>
+    <text x="748.0" y="993.4" text-anchor="middle" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="9.7" font-weight="600" fill="#3B0764">
+      <tspan font-weight="700">Also:</tspan> HCDP <tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.4" fill="#5B21B6">[36]</tspan> · MDS <tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.4" fill="#5B21B6">[39]</tspan> · RoX <tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.4" fill="#5B21B6">[42]</tspan> · Furniture-X <tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.4" fill="#5B21B6">[35]</tspan> · Transfer-X <tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.4" fill="#5B21B6">[46]</tspan>
+    </text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 9. TIER 5 — ECOSYSTEM & APPLICATIONS (Warm Solar Amber)             -->
+  <!-- =================================================================== -->
+  <g id="tier-5">
+    <g filter="url(#shadowTier)">
+      <rect x="50.0" y="1068.0" width="922.0" height="168.0" rx="20"
+            fill="url(#gradTierAmber)" stroke="#D97706" stroke-width="2.2"/>
+      <path d="M70.0,1069.8 L952.0,1069.8"
+            stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.88" stroke-linecap="round"/>
+    </g>
+    <text x="68" y="1087" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="9.3" font-weight="700"
+          letter-spacing="1.2" fill="#B45309">05 · ECOSYSTEM &amp; APPLICATIONS</text>
+    <text x="954" y="1087" text-anchor="end" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="8.5" font-weight="600"
+          letter-spacing="0.55" fill="#92400E" fill-opacity="0.82">81 VERIFIED ACTORS  ·  *DUAL OT+IT</text>
+
+    
+        <rect x="64.0" y="1096" width="212.0" height="127" rx="14"
+              fill="rgba(255,255,255,0.88)" stroke="#FCD34D" stroke-width="1.35" filter="url(#shadowSub)"/>
+        
+        <rect x="235.0" y="1102.5" width="32.0" height="20.5" rx="10.2" fill="url(#gradCountAmber)" stroke="#B45309" stroke-width="0.9"/>
+        <text x="251.0" y="1117.0" text-anchor="middle"
+              font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="13.4" font-weight="700" fill="#FFFFFF">22</text>
+        
+    <g transform="translate(170.0,1139.0) scale(1.030)">
+      <ellipse cx="0" cy="27" rx="28" ry="5.5" fill="#FCD34D" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloAmber)" stroke="#FDE68A" stroke-width="1.2"/>
+      <!-- Floating miniature atomic orbit above dome -->
+      <g transform="translate(15, -16)">
+        <ellipse rx="10.5" ry="4.4" fill="none" stroke="#0284C7" stroke-width="1.25" transform="rotate(30)"/>
+        <ellipse rx="10.5" ry="4.4" fill="none" stroke="#D97706" stroke-width="1.25" transform="rotate(-30)"/>
+        <circle r="2.6" fill="#0EA5E9" stroke="#0F172A" stroke-width="0.9"/>
+        <circle class="atom-electron" cx="9" cy="0" r="2.0" fill="#F59E0B" stroke="#0F172A" stroke-width="0.7"/>
+      </g>
+      <!-- Glass lab observatory dome -->
+      <path d="M-15,0 C-15,-12 -8.5,-19 0,-19 C8.5,-19 15,-12 15,0 Z" fill="url(#icoLens)" stroke="#0F172A" stroke-width="1.9"/>
+      <path d="M-8,-13 C-5,-15.5 -2,-16.5 1,-16.5" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round"/>
+      <!-- Modern concrete + glass laboratory wings -->
+      <rect x="-24" y="0" width="48" height="22" rx="2.5" fill="url(#icoMarble)" stroke="#0F172A" stroke-width="1.9"/>
+      <rect x="-24" y="0" width="48" height="5.5" rx="1.5" fill="url(#icoGold)" stroke="#0F172A" stroke-width="1.7"/>
+      <!-- Luminous lab windows -->
+      <rect x="-19.5" y="9" width="8.5" height="9" rx="1.2" fill="#38BDF8" stroke="#0F172A" stroke-width="1.3"/>
+      <rect x="11" y="9" width="8.5" height="9" rx="1.2" fill="#38BDF8" stroke="#0F172A" stroke-width="1.3"/>
+      <!-- Central arched atrium door -->
+      <path d="M-5.5,22 L-5.5,12 A5.5,5.5 0 0 1 5.5,12 L5.5,22 Z" fill="#B45309" stroke="#0F172A" stroke-width="1.5"/>
+      <!-- Ground plinth -->
+      <rect x="-27" y="21.5" width="54" height="3.8" rx="1.5" fill="#94A3B8" stroke="#0F172A" stroke-width="1.6"/>
+    </g>
+        <text x="170.0" y="1186.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.6" font-weight="800" letter-spacing="-0.25" fill="#0B1324">Research</text>
+        <text x="170.0" y="1203.0" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.2" font-weight="700" fill="#1E293B">Fraunhofer · RWTH</text>
+        <text x="170.0" y="1217.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#475569">ARENA2036 · TUM</text>
+        
+        <rect x="291.0" y="1096" width="212.0" height="127" rx="14"
+              fill="rgba(255,255,255,0.88)" stroke="#FCD34D" stroke-width="1.35" filter="url(#shadowSub)"/>
+        
+        <rect x="462.0" y="1102.5" width="32.0" height="20.5" rx="10.2" fill="url(#gradCountAmber)" stroke="#B45309" stroke-width="0.9"/>
+        <text x="478.0" y="1117.0" text-anchor="middle"
+              font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="13.4" font-weight="700" fill="#FFFFFF">30</text>
+        
+    <g transform="translate(397.0,1139.0) scale(1.030)">
+      <ellipse cx="0" cy="27" rx="28" ry="5.5" fill="#FCD34D" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloAmber)" stroke="#FDE68A" stroke-width="1.2"/>
+      <!-- Twin smokestack / clean-vent chimney on left -->
+      <rect x="-21" y="-22" width="7.5" height="22" rx="1.5" fill="#475569" stroke="#0F172A" stroke-width="1.7"/>
+      <rect x="-21" y="-17.5" width="7.5" height="3.4" fill="#F59E0B"/>
+      <circle cx="-16" cy="-26" r="2.6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.9"/>
+      <!-- Classic German sawtooth factory hall -->
+      <path d="M-24,22 L-24,-3 L-11,-11 L-11,-3 L3,-11 L3,-3 L18,-11 L18,22 Z"
+            fill="url(#icoAmberCard)" stroke="#0F172A" stroke-width="1.95" stroke-linejoin="round"/>
+      <!-- Skylight ribbons along sawtooth peaks -->
+      <line x1="-21.5" y1="-2.2" x2="-12.5" y2="-8" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.75"/>
+      <line x1="-8.5" y1="-2.2" x2="1.2" y2="-8" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.75"/>
+      <line x1="5.5" y1="-2.2" x2="15.2" y2="-8" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.75"/>
+      <!-- Factory windows & loading bay -->
+      <rect x="-19" y="2.5" width="7" height="6" rx="1" fill="#38BDF8" stroke="#0F172A" stroke-width="1.2"/>
+      <rect x="-8.5" y="2.5" width="7" height="6" rx="1" fill="#38BDF8" stroke="#0F172A" stroke-width="1.2"/>
+      <rect x="2" y="2.5" width="7" height="6" rx="1" fill="#38BDF8" stroke="#0F172A" stroke-width="1.2"/>
+      <rect x="-17.5" y="12.5" width="14" height="9.5" rx="1.2" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>
+      <line x1="-17" y1="16" x2="-4" y2="16" stroke="#94A3B8" stroke-width="1.0"/>
+      <!-- Crisp mini IEC 61406 QR tag floating badge bottom-right -->
+      <g transform="translate(15.5, 13.5)">
+        <rect x="-10" y="-10" width="20" height="20" rx="3.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.75"/>
+        <!-- 3 QR finder squares -->
+        <rect x="-7" y="-7" width="5.2" height="5.2" fill="none" stroke="#0F172A" stroke-width="1.4"/>
+        <rect x="-5.3" y="-5.3" width="1.8" height="1.8" fill="#0F172A"/>
+        <rect x="1.8" y="-7" width="5.2" height="5.2" fill="none" stroke="#0F172A" stroke-width="1.4"/>
+        <rect x="3.5" y="-5.3" width="1.8" height="1.8" fill="#0F172A"/>
+        <rect x="-7" y="1.8" width="5.2" height="5.2" fill="none" stroke="#0F172A" stroke-width="1.4"/>
+        <rect x="-5.3" y="3.5" width="1.8" height="1.8" fill="#0F172A"/>
+        <!-- QR data dots -->
+        <rect x="1.5" y="1.5" width="2.4" height="2.4" fill="#D97706"/>
+        <rect x="4.8" y="4.8" width="2.4" height="2.4" fill="#0F172A"/>
+        <rect x="4.8" y="1.5" width="2.2" height="2.2" fill="#0F172A"/>
+        <rect x="1.5" y="4.8" width="2.2" height="2.2" fill="#0F172A"/>
+      </g>
+    </g>
+        <text x="397.0" y="1186.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.6" font-weight="800" letter-spacing="-0.25" fill="#0B1324">OT Hardware</text>
+        <text x="397.0" y="1203.0" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.2" font-weight="700" fill="#1E293B">Festo · Bosch* · Siemens*</text>
+        <text x="397.0" y="1217.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#475569">SICK · TRUMPF · HARTING</text>
+        
+        <rect x="518.0" y="1096" width="212.0" height="127" rx="14"
+              fill="rgba(255,255,255,0.88)" stroke="#FCD34D" stroke-width="1.35" filter="url(#shadowSub)"/>
+        
+        <rect x="689.0" y="1102.5" width="32.0" height="20.5" rx="10.2" fill="url(#gradCountAmber)" stroke="#B45309" stroke-width="0.9"/>
+        <text x="705.0" y="1117.0" text-anchor="middle"
+              font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="13.4" font-weight="700" fill="#FFFFFF">23</text>
+        
+    <g transform="translate(624.0,1139.0) scale(1.030)">
+      <ellipse cx="0" cy="27" rx="28" ry="5.5" fill="#FCD34D" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloAmber)" stroke="#FDE68A" stroke-width="1.2"/>
+      <!-- Soft luminous cloud canopy behind towers -->
+      <path d="M-21,-7 C-25,-7 -27,-10 -26,-13.5 C-25.2,-16.5 -22,-18 -18.5,-17.5 C-16,-22.5 -9,-25 -3.5,-22 C1,-25.5 9.5,-24.5 13,-19.2 C18,-19.8 23,-16.5 23,-11.5 C23,-8.5 20.5,-7 17.5,-7 Z"
+            fill="#FFFFFF" stroke="#0F172A" stroke-width="1.75" stroke-linejoin="round"/>
+      <!-- Left sleek amber-gold skyscraper -->
+      <rect x="-19" y="-11" width="17" height="33" rx="2.5" fill="url(#icoGold)" stroke="#0F172A" stroke-width="1.85"/>
+      <rect x="-15.5" y="-6.5" width="4" height="4" rx="0.7" fill="#FFFFFF"/>
+      <rect x="-9.5" y="-6.5" width="4" height="4" rx="0.7" fill="#FFFFFF"/>
+      <rect x="-15.5" y="0" width="4" height="4" rx="0.7" fill="#FFFFFF"/>
+      <rect x="-9.5" y="0" width="4" height="4" rx="0.7" fill="#FEF3C7"/>
+      <rect x="-15.5" y="6.5" width="4" height="4" rx="0.7" fill="#FFFFFF"/>
+      <rect x="-9.5" y="6.5" width="4" height="4" rx="0.7" fill="#FFFFFF"/>
+      <rect x="-13.5" y="14.5" width="6" height="7.5" rx="0.8" fill="#78350F"/>
+      <!-- Right taller cobalt glass tower -->
+      <rect x="0" y="-16" width="19" height="38" rx="2.5" fill="url(#icoDomeBlue)" stroke="#0F172A" stroke-width="1.9"/>
+      <line x1="3" y1="-13" x2="3" y2="19" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.0"/>
+      <rect x="4" y="-10.5" width="4.5" height="4.2" rx="0.7" fill="#E0F2FE"/>
+      <rect x="11" y="-10.5" width="4.5" height="4.2" rx="0.7" fill="#E0F2FE"/>
+      <rect x="4" y="-3.5" width="4.5" height="4.2" rx="0.7" fill="#38BDF8"/>
+      <rect x="11" y="-3.5" width="4.5" height="4.2" rx="0.7" fill="#E0F2FE"/>
+      <rect x="4" y="3.5" width="4.5" height="4.2" rx="0.7" fill="#E0F2FE"/>
+      <rect x="11" y="3.5" width="4.5" height="4.2" rx="0.7" fill="#FDE047"/>
+      <rect x="6.5" y="13" width="6.5" height="9" rx="0.8" fill="#1E3A8A"/>
+      <!-- Ground line -->
+      <line x1="-25" y1="22" x2="25" y2="22" stroke="#0F172A" stroke-width="2.0" stroke-linecap="round"/>
+    </g>
+        <text x="624.0" y="1186.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.6" font-weight="800" letter-spacing="-0.25" fill="#0B1324">IT Enablers</text>
+        <text x="624.0" y="1203.0" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.2" font-weight="700" fill="#1E293B">SAP · Microsoft · XITASO</text>
+        <text x="624.0" y="1217.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#475569">Cumulocity · sovity</text>
+        
+        <rect x="745.0" y="1096" width="212.0" height="127" rx="14"
+              fill="rgba(255,255,255,0.88)" stroke="#FCD34D" stroke-width="1.35" filter="url(#shadowSub)"/>
+        
+      <g>
+        <rect x="754.0" y="1104.0" width="57.4" height="16.5" rx="8.2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.0"/>
+        
+        <text x="782.7" y="1115.1" text-anchor="middle"
+              font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="7.6" font-weight="700" letter-spacing="0.2" fill="#92400E">NEW · C-05</text>
+      </g>
+        <rect x="923.0" y="1102.5" width="25.0" height="20.5" rx="10.2" fill="url(#gradCountAmber)" stroke="#B45309" stroke-width="0.9"/>
+        <text x="935.5" y="1117.0" text-anchor="middle"
+              font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="13.4" font-weight="700" fill="#FFFFFF">6</text>
+        
+    <g transform="translate(851.0,1139.0) scale(1.030)">
+      <ellipse cx="0" cy="27.5" rx="25" ry="5.5" fill="#FCD34D" fill-opacity="0.45"/>
+      <circle cx="0" cy="-1" r="29.5" fill="url(#icoHaloAmber)" stroke="#FDE68A" stroke-width="1.2"/>
+      <!-- Precision amber gear ring -->
+      <path d="M16.00,0.00 L20.45,1.45 L19.69,5.72 L15.01,5.54 L11.31,11.31 L13.44,15.48 L9.88,17.96 L6.70,14.53 L0.00,16.00 L-1.45,20.45 L-5.72,19.69 L-5.54,15.01 L-11.31,11.31 L-15.48,13.44 L-17.96,9.88 L-14.53,6.70 L-16.00,0.00 L-20.45,-1.45 L-19.69,-5.72 L-15.01,-5.54 L-11.31,-11.31 L-13.44,-15.48 L-9.88,-17.96 L-6.70,-14.53 L-0.00,-16.00 L1.45,-20.45 L5.72,-19.69 L5.54,-15.01 L11.31,-11.31 L15.48,-13.44 L17.96,-9.88 L14.53,-6.70 Z" fill="url(#icoGold)" stroke="#0F172A" stroke-width="1.9" stroke-linejoin="round" transform="translate(-1, 2)"/>
+      <circle cx="-1" cy="2" r="12.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <!-- Compass rose crosshair -->
+      <line x1="-1" y1="-8.5" x2="-1" y2="12.5" stroke="#CBD5E1" stroke-width="1.2"/>
+      <line x1="-11.5" y1="2" x2="9.5" y2="2" stroke="#CBD5E1" stroke-width="1.2"/>
+      <!-- Inner slate center dial -->
+      <circle cx="-1" cy="2" r="7.2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+      <!-- Bold sweeping emerald-cobalt upward launch arrow -->
+      <path d="M-12,13 L13,-12" stroke="#0F172A" stroke-width="6.4" stroke-linecap="round"/>
+      <path d="M-12,13 L13,-12" stroke="url(#icoLaunch)" stroke-width="3.6" stroke-linecap="round"/>
+      <polygon points="18,-17 15,-4 5,-14" fill="#10B981" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="-12" cy="13" r="3.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+    </g>
+        <text x="851.0" y="1186.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="19.6" font-weight="800" letter-spacing="-0.25" fill="#0B1324">Integrators</text>
+        <text x="851.0" y="1203.0" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.2" font-weight="700" fill="#1E293B">Accenture · Capgemini</text>
+        <text x="851.0" y="1217.5" text-anchor="middle"
+              font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#475569">MHP · msg · Deloitte</text>
+        
+
+    <!-- Top port pins receiving Tier 4 violet->amber splines -->
+    <circle cx="170.0" cy="1068.0" r="7.2" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4"/>
+    <circle cx="397.0" cy="1068.0" r="7.2" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4"/>
+    <circle cx="624.0" cy="1068.0" r="7.2" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4"/>
+    <circle cx="851.0" cy="1068.0" r="7.2" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4"/>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 10. ANIMATED GLOWING DATA PACKETS (OVER PIPES, UNDER JUNCTION HUBS) -->
+  <!-- =================================================================== -->
+  <g id="packets">
+    <!-- Tier 1 -> Hub 1 -->
+    <g class="packet" data-path="p-t1-0" data-cycles="1" data-offset="0.0800"><circle r="9.2" fill="#60A5FA" fill-opacity="0.34"/><circle r="4.3" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.0"/><circle r="1.8" fill="#2563EB"/></g>
+    <g class="packet" data-path="p-t1-0" data-cycles="1" data-offset="0.5800"><circle r="8.4" fill="#60A5FA" fill-opacity="0.34"/><circle r="3.9" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.0"/><circle r="1.6" fill="#2563EB"/></g>
+    <g class="packet" data-path="p-t1-1" data-cycles="2" data-offset="0.3000"><circle r="9.2" fill="#60A5FA" fill-opacity="0.34"/><circle r="4.3" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.0"/><circle r="1.8" fill="#2563EB"/></g>
+    <g class="packet" data-path="p-t1-2" data-cycles="1" data-offset="0.2400"><circle r="9.2" fill="#60A5FA" fill-opacity="0.34"/><circle r="4.3" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.0"/><circle r="1.8" fill="#2563EB"/></g>
+    <g class="packet" data-path="p-t1-2" data-cycles="1" data-offset="0.7400"><circle r="8.4" fill="#60A5FA" fill-opacity="0.34"/><circle r="3.9" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.0"/><circle r="1.6" fill="#2563EB"/></g>
+
+    <!-- Hub 2 -> Tier 3 -->
+    <g class="packet" data-path="p-t2-0" data-cycles="1" data-offset="0.0500"><circle r="9.0" fill="#FB7185" fill-opacity="0.34"/><circle r="4.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/><circle r="1.8" fill="#E11D48"/></g>
+    <g class="packet" data-path="p-t2-0" data-cycles="1" data-offset="0.5500"><circle r="8.2" fill="#FB7185" fill-opacity="0.34"/><circle r="3.8" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/><circle r="1.6" fill="#E11D48"/></g>
+    <g class="packet" data-path="p-t2-1" data-cycles="1" data-offset="0.2800"><circle r="9.0" fill="#FB7185" fill-opacity="0.34"/><circle r="4.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/><circle r="1.8" fill="#E11D48"/></g>
+    <g class="packet" data-path="p-t2-2" data-cycles="1" data-offset="0.4400"><circle r="9.0" fill="#FB7185" fill-opacity="0.34"/><circle r="4.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/><circle r="1.8" fill="#E11D48"/></g>
+    <g class="packet" data-path="p-t2-3" data-cycles="1" data-offset="0.1600"><circle r="9.0" fill="#FB7185" fill-opacity="0.34"/><circle r="4.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/><circle r="1.8" fill="#E11D48"/></g>
+    <g class="packet" data-path="p-t2-3" data-cycles="1" data-offset="0.6600"><circle r="8.2" fill="#FB7185" fill-opacity="0.34"/><circle r="3.8" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/><circle r="1.6" fill="#E11D48"/></g>
+
+    <!-- Woven Multi-Strand Exchange Loop (BOTH down & up!) -->
+    <g class="packet" data-path="p-w-dl-out" data-cycles="1" data-offset="0.1000"><circle r="9.5" fill="#38BDF8" fill-opacity="0.34"/><circle r="4.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/><circle r="1.8" fill="#0284C7"/></g>
+    <g class="packet" data-path="p-w-dl-out" data-cycles="1" data-offset="0.6000"><circle r="8.2" fill="#38BDF8" fill-opacity="0.34"/><circle r="3.8" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/><circle r="1.6" fill="#0284C7"/></g>
+    <g class="packet" data-path="p-w-dl-in" data-cycles="1" data-offset="0.3500"><circle r="8.8" fill="#34D399" fill-opacity="0.34"/><circle r="4.1" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/><circle r="1.7" fill="#059669"/></g>
+    <g class="packet" data-path="p-w-ur-out" data-cycles="1" data-offset="0.2200"><circle r="9.5" fill="#A78BFA" fill-opacity="0.34"/><circle r="4.4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.0"/><circle r="1.8" fill="#7C3AED"/></g>
+    <g class="packet" data-path="p-w-ur-out" data-cycles="1" data-offset="0.7200"><circle r="8.2" fill="#A78BFA" fill-opacity="0.34"/><circle r="3.8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.0"/><circle r="1.6" fill="#7C3AED"/></g>
+    <g class="packet" data-path="p-w-ur-in" data-cycles="1" data-offset="0.4800"><circle r="8.8" fill="#22D3EE" fill-opacity="0.34"/><circle r="4.1" fill="#FFFFFF" stroke="#0891B2" stroke-width="2.0"/><circle r="1.7" fill="#0891B2"/></g>
+    <g class="packet" data-path="p-w-bd" data-cycles="2" data-offset="0.1500"><circle r="7.3" fill="#6EE7B7" fill-opacity="0.34"/><circle r="3.4" fill="#FFFFFF" stroke="#10B981" stroke-width="2.0"/><circle r="1.4" fill="#10B981"/></g>
+    <g class="packet" data-path="p-w-bu" data-cycles="2" data-offset="0.6500"><circle r="7.3" fill="#C4B5FD" fill-opacity="0.34"/><circle r="3.4" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2.0"/><circle r="1.4" fill="#8B5CF6"/></g>
+
+    <!-- Hub 5 -> Tier 5 -->
+    <g class="packet" data-path="p-t4-0" data-cycles="1" data-offset="0.1200"><circle r="9.0" fill="#FBBF24" fill-opacity="0.34"/><circle r="4.2" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/><circle r="1.8" fill="#D97706"/></g>
+    <g class="packet" data-path="p-t4-0" data-cycles="1" data-offset="0.6200"><circle r="8.2" fill="#A78BFA" fill-opacity="0.34"/><circle r="3.8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.0"/><circle r="1.6" fill="#7C3AED"/></g>
+    <g class="packet" data-path="p-t4-1" data-cycles="1" data-offset="0.3400"><circle r="9.0" fill="#FBBF24" fill-opacity="0.34"/><circle r="4.2" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/><circle r="1.8" fill="#D97706"/></g>
+    <g class="packet" data-path="p-t4-2" data-cycles="1" data-offset="0.5000"><circle r="9.0" fill="#FBBF24" fill-opacity="0.34"/><circle r="4.2" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/><circle r="1.8" fill="#D97706"/></g>
+    <g class="packet" data-path="p-t4-3" data-cycles="1" data-offset="0.2000"><circle r="9.0" fill="#FBBF24" fill-opacity="0.34"/><circle r="4.2" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/><circle r="1.8" fill="#D97706"/></g>
+    <g class="packet" data-path="p-t4-3" data-cycles="1" data-offset="0.7000"><circle r="8.2" fill="#A78BFA" fill-opacity="0.34"/><circle r="3.8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.0"/><circle r="1.6" fill="#7C3AED"/></g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 11. ROTATING MECHANICAL JUNCTION HUBS (EXACT 8-TOOTH SYMMETRY!)     -->
+  <!-- =================================================================== -->
+  <g id="junction-hubs">
+    
+    <g transform="translate(511.0,348.0)" filter="url(#shadowHub)">
+      <!-- Static crisp white seat ring -->
+      <circle r="18.9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" stroke-opacity="0.40"/>
+      <!-- Rotating 8-tooth precision rotor (+-90 deg = 2 exact tooth pitches per loop) -->
+      <g class="hub-gear" id="hub-1" data-dir="1" data-deg="90">
+        <path d="M11.94,0.00 L15.46,1.09 L14.85,4.44 L11.16,4.22 L8.44,8.44 L10.16,11.71 L7.36,13.64 L4.91,10.88 L0.00,11.94 L-1.09,15.46 L-4.44,14.85 L-4.22,11.16 L-8.44,8.44 L-11.71,10.16 L-13.64,7.36 L-10.88,4.91 L-11.94,0.00 L-15.46,-1.09 L-14.85,-4.44 L-11.16,-4.22 L-8.44,-8.44 L-10.16,-11.71 L-7.36,-13.64 L-4.91,-10.88 L-0.00,-11.94 L1.09,-15.46 L4.44,-14.85 L4.22,-11.16 L8.44,-8.44 L11.71,-10.16 L13.64,-7.36 L10.88,-4.91 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round"/>
+        <circle r="9.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+        <!-- 4-spoke reticle (exact 90-deg symmetry!) -->
+        <line x1="0" y1="-8.7" x2="0" y2="8.7" stroke="#2563EB" stroke-width="1.5" stroke-opacity="0.55"/>
+        <line x1="-8.7" y1="0" x2="8.7" y2="0" stroke="#2563EB" stroke-width="1.5" stroke-opacity="0.55"/>
+      </g>
+      <!-- Luminous fixed center jewel -->
+      <circle r="5.3" fill="url(#coreBlue)" stroke="#FFFFFF" stroke-width="1.4"/>
+      <circle cx="-1.6" cy="-1.6" r="1.5" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+    
+    <g transform="translate(511.0,508.0)" filter="url(#shadowHub)">
+      <!-- Static crisp white seat ring -->
+      <circle r="18.9" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8" stroke-opacity="0.40"/>
+      <!-- Rotating 8-tooth precision rotor (+-90 deg = 2 exact tooth pitches per loop) -->
+      <g class="hub-gear" id="hub-2" data-dir="-1" data-deg="90">
+        <path d="M11.94,0.00 L15.46,1.09 L14.85,4.44 L11.16,4.22 L8.44,8.44 L10.16,11.71 L7.36,13.64 L4.91,10.88 L0.00,11.94 L-1.09,15.46 L-4.44,14.85 L-4.22,11.16 L-8.44,8.44 L-11.71,10.16 L-13.64,7.36 L-10.88,4.91 L-11.94,0.00 L-15.46,-1.09 L-14.85,-4.44 L-11.16,-4.22 L-8.44,-8.44 L-10.16,-11.71 L-7.36,-13.64 L-4.91,-10.88 L-0.00,-11.94 L1.09,-15.46 L4.44,-14.85 L4.22,-11.16 L8.44,-8.44 L11.71,-10.16 L13.64,-7.36 L10.88,-4.91 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round"/>
+        <circle r="9.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.6"/>
+        <!-- 4-spoke reticle (exact 90-deg symmetry!) -->
+        <line x1="0" y1="-8.7" x2="0" y2="8.7" stroke="#E11D48" stroke-width="1.5" stroke-opacity="0.55"/>
+        <line x1="-8.7" y1="0" x2="8.7" y2="0" stroke="#E11D48" stroke-width="1.5" stroke-opacity="0.55"/>
+      </g>
+      <!-- Luminous fixed center jewel -->
+      <circle r="5.3" fill="url(#coreRose)" stroke="#FFFFFF" stroke-width="1.4"/>
+      <circle cx="-1.6" cy="-1.6" r="1.5" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+    
+    <g transform="translate(511.0,736.0)" filter="url(#shadowHub)">
+      <!-- Static crisp white seat ring -->
+      <circle r="18.9" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" stroke-opacity="0.40"/>
+      <!-- Rotating 8-tooth precision rotor (+-90 deg = 2 exact tooth pitches per loop) -->
+      <g class="hub-gear" id="hub-3" data-dir="1" data-deg="90">
+        <path d="M11.94,0.00 L15.46,1.09 L14.85,4.44 L11.16,4.22 L8.44,8.44 L10.16,11.71 L7.36,13.64 L4.91,10.88 L0.00,11.94 L-1.09,15.46 L-4.44,14.85 L-4.22,11.16 L-8.44,8.44 L-11.71,10.16 L-13.64,7.36 L-10.88,4.91 L-11.94,0.00 L-15.46,-1.09 L-14.85,-4.44 L-11.16,-4.22 L-8.44,-8.44 L-10.16,-11.71 L-7.36,-13.64 L-4.91,-10.88 L-0.00,-11.94 L1.09,-15.46 L4.44,-14.85 L4.22,-11.16 L8.44,-8.44 L11.71,-10.16 L13.64,-7.36 L10.88,-4.91 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round"/>
+        <circle r="9.6" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+        <!-- 4-spoke reticle (exact 90-deg symmetry!) -->
+        <line x1="0" y1="-8.7" x2="0" y2="8.7" stroke="#059669" stroke-width="1.5" stroke-opacity="0.55"/>
+        <line x1="-8.7" y1="0" x2="8.7" y2="0" stroke="#059669" stroke-width="1.5" stroke-opacity="0.55"/>
+      </g>
+      <!-- Luminous fixed center jewel -->
+      <circle r="5.3" fill="url(#coreMint)" stroke="#FFFFFF" stroke-width="1.4"/>
+      <circle cx="-1.6" cy="-1.6" r="1.5" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+    
+    <g transform="translate(511.0,824.0)" filter="url(#shadowHub)">
+      <!-- Static crisp white seat ring -->
+      <circle r="18.9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" stroke-opacity="0.40"/>
+      <!-- Rotating 8-tooth precision rotor (+-90 deg = 2 exact tooth pitches per loop) -->
+      <g class="hub-gear" id="hub-4" data-dir="-1" data-deg="90">
+        <path d="M11.94,0.00 L15.46,1.09 L14.85,4.44 L11.16,4.22 L8.44,8.44 L10.16,11.71 L7.36,13.64 L4.91,10.88 L0.00,11.94 L-1.09,15.46 L-4.44,14.85 L-4.22,11.16 L-8.44,8.44 L-11.71,10.16 L-13.64,7.36 L-10.88,4.91 L-11.94,0.00 L-15.46,-1.09 L-14.85,-4.44 L-11.16,-4.22 L-8.44,-8.44 L-10.16,-11.71 L-7.36,-13.64 L-4.91,-10.88 L-0.00,-11.94 L1.09,-15.46 L4.44,-14.85 L4.22,-11.16 L8.44,-8.44 L11.71,-10.16 L13.64,-7.36 L10.88,-4.91 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round"/>
+        <circle r="9.6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+        <!-- 4-spoke reticle (exact 90-deg symmetry!) -->
+        <line x1="0" y1="-8.7" x2="0" y2="8.7" stroke="#7C3AED" stroke-width="1.5" stroke-opacity="0.55"/>
+        <line x1="-8.7" y1="0" x2="8.7" y2="0" stroke="#7C3AED" stroke-width="1.5" stroke-opacity="0.55"/>
+      </g>
+      <!-- Luminous fixed center jewel -->
+      <circle r="5.3" fill="url(#coreViolet)" stroke="#FFFFFF" stroke-width="1.4"/>
+      <circle cx="-1.6" cy="-1.6" r="1.5" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+    
+    <g transform="translate(511.0,1012.0)" filter="url(#shadowHub)">
+      <!-- Static crisp white seat ring -->
+      <circle r="18.9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" stroke-opacity="0.40"/>
+      <!-- Rotating 8-tooth precision rotor (+-90 deg = 2 exact tooth pitches per loop) -->
+      <g class="hub-gear" id="hub-5" data-dir="1" data-deg="90">
+        <path d="M11.94,0.00 L15.46,1.09 L14.85,4.44 L11.16,4.22 L8.44,8.44 L10.16,11.71 L7.36,13.64 L4.91,10.88 L0.00,11.94 L-1.09,15.46 L-4.44,14.85 L-4.22,11.16 L-8.44,8.44 L-11.71,10.16 L-13.64,7.36 L-10.88,4.91 L-11.94,0.00 L-15.46,-1.09 L-14.85,-4.44 L-11.16,-4.22 L-8.44,-8.44 L-10.16,-11.71 L-7.36,-13.64 L-4.91,-10.88 L-0.00,-11.94 L1.09,-15.46 L4.44,-14.85 L4.22,-11.16 L8.44,-8.44 L11.71,-10.16 L13.64,-7.36 L10.88,-4.91 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round"/>
+        <circle r="9.6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+        <!-- 4-spoke reticle (exact 90-deg symmetry!) -->
+        <line x1="0" y1="-8.7" x2="0" y2="8.7" stroke="#D97706" stroke-width="1.5" stroke-opacity="0.55"/>
+        <line x1="-8.7" y1="0" x2="8.7" y2="0" stroke="#D97706" stroke-width="1.5" stroke-opacity="0.55"/>
+      </g>
+      <!-- Luminous fixed center jewel -->
+      <circle r="5.3" fill="url(#coreAmber)" stroke="#FFFFFF" stroke-width="1.4"/>
+      <circle cx="-1.6" cy="-1.6" r="1.5" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 12. RIGHT-EDGE VERTICAL STAGE CHEVRONS (1..5)                       -->
+  <!-- =================================================================== -->
+  <g id="stage-chevrons">
+    
+    <g class="stage-chevron" data-idx="0" filter="url(#shadowCard)">
+      <defs>
+        <clipPath id="clip-chev-0">
+          <polygon points="993.5,135.5 1026.0,153.0 1058.5,135.5 1058.5,265.0 1026.0,287.0 993.5,265.0"/>
+        </clipPath>
+      </defs>
+      <!-- Outer crisp jewel-pastel frame -->
+      <polygon points="988.0,128.0 1026.0,148.0 1064.0,128.0 1064.0,268.0 1026.0,294.0 988.0,268.0" fill="#BFDBFE" stroke="#FFFFFF" stroke-width="2.0" stroke-linejoin="round"/>
+      <!-- Animated subtle cascade glow rim -->
+      <polygon class="chev-glow" data-idx="0" points="988.0,128.0 1026.0,148.0 1064.0,128.0 1064.0,268.0 1026.0,294.0 988.0,268.0" fill="none" stroke="#3B82F6" stroke-width="3.2" stroke-opacity="0.0" stroke-linejoin="round"/>
+      <!-- Rich vertical gradient body -->
+      <polygon points="993.5,135.5 1026.0,153.0 1058.5,135.5 1058.5,265.0 1026.0,287.0 993.5,265.0" fill="url(#gradChevBlue)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Top glossy left-edge bevel highlight -->
+      <line x1="995.1" y1="138.5" x2="995.1" y2="263.0" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.0" stroke-linecap="round"/>
+      <!-- Animated cascading sheen highlight band -->
+      <g clip-path="url(#clip-chev-0)">
+        <rect class="chev-sheen" data-idx="0" x="978.0" y="78.0" width="96.0" height="46"
+              fill="url(#gradChevSheen)" opacity="0.0" transform="rotate(-14 1026.0 211.0)"/>
+      </g>
+      <!-- Tiny step circle near top notch -->
+      <circle cx="1026.0" cy="165.5" r="8.4" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.62)" stroke-width="1.1"/>
+      <text x="1026.0" y="169.1" text-anchor="middle"
+            font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">1</text>
+      <!-- Crisp vertical bold white stage title -->
+      <text x="1026.0" y="222.5" text-anchor="middle" dominant-baseline="central"
+            transform="rotate(-90 1026.0 222.5)"
+            font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="14.8" font-weight="800"
+            letter-spacing="1.6" fill="#FFFFFF">GOVERN</text>
+    </g>
+    <g class="stage-chevron" data-idx="1" filter="url(#shadowCard)">
+      <defs>
+        <clipPath id="clip-chev-1">
+          <polygon points="993.5,355.5 1026.0,373.0 1058.5,355.5 1058.5,479.0 1026.0,501.0 993.5,479.0"/>
+        </clipPath>
+      </defs>
+      <!-- Outer crisp jewel-pastel frame -->
+      <polygon points="988.0,348.0 1026.0,368.0 1064.0,348.0 1064.0,482.0 1026.0,508.0 988.0,482.0" fill="#FECDD3" stroke="#FFFFFF" stroke-width="2.0" stroke-linejoin="round"/>
+      <!-- Animated subtle cascade glow rim -->
+      <polygon class="chev-glow" data-idx="1" points="988.0,348.0 1026.0,368.0 1064.0,348.0 1064.0,482.0 1026.0,508.0 988.0,482.0" fill="none" stroke="#F43F5E" stroke-width="3.2" stroke-opacity="0.0" stroke-linejoin="round"/>
+      <!-- Rich vertical gradient body -->
+      <polygon points="993.5,355.5 1026.0,373.0 1058.5,355.5 1058.5,479.0 1026.0,501.0 993.5,479.0" fill="url(#gradChevRose)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Top glossy left-edge bevel highlight -->
+      <line x1="995.1" y1="358.5" x2="995.1" y2="477.0" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.0" stroke-linecap="round"/>
+      <!-- Animated cascading sheen highlight band -->
+      <g clip-path="url(#clip-chev-1)">
+        <rect class="chev-sheen" data-idx="1" x="978.0" y="298.0" width="96.0" height="46"
+              fill="url(#gradChevSheen)" opacity="0.0" transform="rotate(-14 1026.0 428.0)"/>
+      </g>
+      <!-- Tiny step circle near top notch -->
+      <circle cx="1026.0" cy="382.5" r="7.4" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.62)" stroke-width="1.1"/>
+      <text x="1026.0" y="386.1" text-anchor="middle"
+            font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">2</text>
+      <!-- Crisp vertical bold white stage title -->
+      <text x="1026.0" y="441.0" text-anchor="middle" dominant-baseline="central"
+            transform="rotate(-90 1026.0 441.0)"
+            font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="10.9" font-weight="800"
+            letter-spacing="0.5" fill="#FFFFFF">STANDARDIZE</text>
+    </g>
+    <g class="stage-chevron" data-idx="2" filter="url(#shadowCard)">
+      <defs>
+        <clipPath id="clip-chev-2">
+          <polygon points="993.5,569.5 1026.0,587.0 1058.5,569.5 1058.5,707.0 1026.0,729.0 993.5,707.0"/>
+        </clipPath>
+      </defs>
+      <!-- Outer crisp jewel-pastel frame -->
+      <polygon points="988.0,562.0 1026.0,582.0 1064.0,562.0 1064.0,710.0 1026.0,736.0 988.0,710.0" fill="#A7F3D0" stroke="#FFFFFF" stroke-width="2.0" stroke-linejoin="round"/>
+      <!-- Animated subtle cascade glow rim -->
+      <polygon class="chev-glow" data-idx="2" points="988.0,562.0 1026.0,582.0 1064.0,562.0 1064.0,710.0 1026.0,736.0 988.0,710.0" fill="none" stroke="#10B981" stroke-width="3.2" stroke-opacity="0.0" stroke-linejoin="round"/>
+      <!-- Rich vertical gradient body -->
+      <polygon points="993.5,569.5 1026.0,587.0 1058.5,569.5 1058.5,707.0 1026.0,729.0 993.5,707.0" fill="url(#gradChevMint)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Top glossy left-edge bevel highlight -->
+      <line x1="995.1" y1="572.5" x2="995.1" y2="705.0" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.0" stroke-linecap="round"/>
+      <!-- Animated cascading sheen highlight band -->
+      <g clip-path="url(#clip-chev-2)">
+        <rect class="chev-sheen" data-idx="2" x="978.0" y="512.0" width="96.0" height="46"
+              fill="url(#gradChevSheen)" opacity="0.0" transform="rotate(-14 1026.0 649.0)"/>
+      </g>
+      <!-- Tiny step circle near top notch -->
+      <circle cx="1026.0" cy="601.0" r="8.6" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.62)" stroke-width="1.1"/>
+      <text x="1026.0" y="604.6" text-anchor="middle"
+            font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF">3</text>
+      <!-- Crisp vertical bold white stage title -->
+      <text x="1026.0" y="658.0" text-anchor="middle" dominant-baseline="central"
+            transform="rotate(-90 1026.0 658.0)"
+            font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="15.8" font-weight="800"
+            letter-spacing="1.9" fill="#FFFFFF">BUILD</text>
+    </g>
+    <g class="stage-chevron" data-idx="3" filter="url(#shadowCard)">
+      <defs>
+        <clipPath id="clip-chev-3">
+          <polygon points="993.5,831.5 1026.0,849.0 1058.5,831.5 1058.5,983.0 1026.0,1005.0 993.5,983.0"/>
+        </clipPath>
+      </defs>
+      <!-- Outer crisp jewel-pastel frame -->
+      <polygon points="988.0,824.0 1026.0,844.0 1064.0,824.0 1064.0,986.0 1026.0,1012.0 988.0,986.0" fill="#DDD6FE" stroke="#FFFFFF" stroke-width="2.0" stroke-linejoin="round"/>
+      <!-- Animated subtle cascade glow rim -->
+      <polygon class="chev-glow" data-idx="3" points="988.0,824.0 1026.0,844.0 1064.0,824.0 1064.0,986.0 1026.0,1012.0 988.0,986.0" fill="none" stroke="#8B5CF6" stroke-width="3.2" stroke-opacity="0.0" stroke-linejoin="round"/>
+      <!-- Rich vertical gradient body -->
+      <polygon points="993.5,831.5 1026.0,849.0 1058.5,831.5 1058.5,983.0 1026.0,1005.0 993.5,983.0" fill="url(#gradChevViolet)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Top glossy left-edge bevel highlight -->
+      <line x1="995.1" y1="834.5" x2="995.1" y2="981.0" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.0" stroke-linecap="round"/>
+      <!-- Animated cascading sheen highlight band -->
+      <g clip-path="url(#clip-chev-3)">
+        <rect class="chev-sheen" data-idx="3" x="978.0" y="774.0" width="96.0" height="46"
+              fill="url(#gradChevSheen)" opacity="0.0" transform="rotate(-14 1026.0 918.0)"/>
+      </g>
+      <!-- Tiny step circle near top notch -->
+      <circle cx="1026.0" cy="861.5" r="8.2" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.62)" stroke-width="1.1"/>
+      <text x="1026.0" y="865.1" text-anchor="middle"
+            font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">4</text>
+      <!-- Crisp vertical bold white stage title -->
+      <text x="1026.0" y="929.0" text-anchor="middle" dominant-baseline="central"
+            transform="rotate(-90 1026.0 929.0)"
+            font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="13.8" font-weight="800"
+            letter-spacing="1.1" fill="#FFFFFF">EXCHANGE</text>
+    </g>
+    <g class="stage-chevron" data-idx="4" filter="url(#shadowCard)">
+      <defs>
+        <clipPath id="clip-chev-4">
+          <polygon points="993.5,1075.5 1026.0,1093.0 1058.5,1075.5 1058.5,1207.0 1026.0,1229.0 993.5,1207.0"/>
+        </clipPath>
+      </defs>
+      <!-- Outer crisp jewel-pastel frame -->
+      <polygon points="988.0,1068.0 1026.0,1088.0 1064.0,1068.0 1064.0,1210.0 1026.0,1236.0 988.0,1210.0" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2.0" stroke-linejoin="round"/>
+      <!-- Animated subtle cascade glow rim -->
+      <polygon class="chev-glow" data-idx="4" points="988.0,1068.0 1026.0,1088.0 1064.0,1068.0 1064.0,1210.0 1026.0,1236.0 988.0,1210.0" fill="none" stroke="#F59E0B" stroke-width="3.2" stroke-opacity="0.0" stroke-linejoin="round"/>
+      <!-- Rich vertical gradient body -->
+      <polygon points="993.5,1075.5 1026.0,1093.0 1058.5,1075.5 1058.5,1207.0 1026.0,1229.0 993.5,1207.0" fill="url(#gradChevAmber)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Top glossy left-edge bevel highlight -->
+      <line x1="995.1" y1="1078.5" x2="995.1" y2="1205.0" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.0" stroke-linecap="round"/>
+      <!-- Animated cascading sheen highlight band -->
+      <g clip-path="url(#clip-chev-4)">
+        <rect class="chev-sheen" data-idx="4" x="978.0" y="1018.0" width="96.0" height="46"
+              fill="url(#gradChevSheen)" opacity="0.0" transform="rotate(-14 1026.0 1152.0)"/>
+      </g>
+      <!-- Tiny step circle near top notch -->
+      <circle cx="1026.0" cy="1107.0" r="8.6" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.62)" stroke-width="1.1"/>
+      <text x="1026.0" y="1110.6" text-anchor="middle"
+            font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF">5</text>
+      <!-- Crisp vertical bold white stage title -->
+      <text x="1026.0" y="1161.0" text-anchor="middle" dominant-baseline="central"
+            transform="rotate(-90 1026.0 1161.0)"
+            font-family="'Avenir Next', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="15.8" font-weight="800"
+            letter-spacing="1.9" fill="#FFFFFF">ADOPT</text>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 13. ULTRA-CLEAN FOOTER STRIP (METRICS + 100% SYNCED CITATION KEY)   -->
+  <!-- =================================================================== -->
+  <g id="footer">
+    <g filter="url(#shadowSub)">
+      <rect x="50" y="1249" width="1014" height="90" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M50,1263 A14,14 0 0 1 64,1249 L1050,1249 A14,14 0 0 1 1064,1263 L1064,1282 L50,1282 Z" fill="#F8FAFC"/>
+      <line x1="50" y1="1282" x2="1064" y2="1282" stroke="#E2E8F0" stroke-width="1.0"/>
+    </g>
+
+    <!-- Bold compact metric bar -->
+    <text x="557" y="1270.0" text-anchor="middle" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12.0" font-weight="600" fill="#334155">
+      <tspan fill="#2563EB">●</tspan> <tspan font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="13.8" font-weight="700" fill="#0B1324">147</tspan> Entities
+      <tspan fill="#CBD5E1">   ·   </tspan>
+      <tspan fill="#E11D48">●</tspan> <tspan font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="13.8" font-weight="700" fill="#0B1324">50</tspan> Standards &amp; Laws
+      <tspan fill="#CBD5E1">   ·   </tspan>
+      <tspan fill="#059669">●</tspan> <tspan font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="13.8" font-weight="700" fill="#0B1324">58</tspan> IDTA Templates
+      <tspan fill="#CBD5E1">   ·   </tspan>
+      <tspan fill="#7C3AED">●</tspan> <tspan font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="13.8" font-weight="700" fill="#0B1324">15</tspan> OSS Repos
+      <tspan fill="#CBD5E1">   ·   </tspan>
+      <tspan fill="#D97706">●</tspan> <tspan font-family="'DIN Alternate', 'Avenir Next Condensed', 'Avenir Next', sans-serif" font-size="13.8" font-weight="700" fill="#0B1324">181</tspan> Verified Citations
+      <tspan fill="#CBD5E1">   ·   </tspan>
+      <tspan font-size="11.0" fill="#475569">*Dual OT+IT</tspan>
+    </text>
+
+    <!-- Complete inline citation key (100% synced 1:1 with poster body & REFERENCES.md) -->
+    <g id="footer-citations">
+      <text x="557" y="1296.5" text-anchor="middle" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="8.65" font-weight="500"><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[15]</tspan><tspan fill="#334155"> DCP v1.0</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[16]</tspan><tspan fill="#334155"> DSP / DIS 26450</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[18]</tspan><tspan fill="#334155"> Gaia-X 3.0</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[22]</tspan><tspan fill="#334155"> Aerospace-X</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[25]</tspan><tspan fill="#334155"> Catena-X</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[30]</tspan><tspan fill="#334155"> energy data-X</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[33]</tspan><tspan fill="#334155"> Factory-X</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[35]</tspan><tspan fill="#334155"> Furniture-X</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[36]</tspan><tspan fill="#334155"> HCDP Pool</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[39]</tspan><tspan fill="#334155"> MDS (LIVE)</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[42]</tspan><tspan fill="#334155"> RoX Robotics</tspan></text><text x="557" y="1309.5" text-anchor="middle" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="8.65" font-weight="500"><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[46]</tspan><tspan fill="#334155"> Transfer-X</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[69]</tspan><tspan fill="#334155"> Battery Reg.</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[73]</tspan><tspan fill="#334155"> ESPR / DPP</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[86]</tspan><tspan fill="#334155"> IDTA Members</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[88]</tspan><tspan fill="#334155"> Cabinet Order &#x27;25</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[90]</tspan><tspan fill="#334155"> Plattform I4.0</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[96]</tspan><tspan fill="#334155"> IDTA Founding</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[127]</tspan><tspan fill="#334155"> ECLASS 17.0</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[129]</tspan><tspan fill="#334155"> AAS v3.2 Meta</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[147]</tspan><tspan fill="#334155"> IEC 62541</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[148]</tspan><tspan fill="#334155"> IEC 62890</tspan></text><text x="557" y="1322.5" text-anchor="middle" font-family="'Avenir Next', 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="8.65" font-weight="500"><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[149]</tspan><tspan fill="#334155"> IEC 63278-1</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[158]</tspan><tspan fill="#334155"> OPC 30270</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[160]</tspan><tspan fill="#334155"> aas-test-engines</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[162]</tspan><tspan fill="#334155"> AAS Core</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[163]</tspan><tspan fill="#334155"> AASPE</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[169]</tspan><tspan fill="#334155"> BaSyx v2</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[174]</tspan><tspan fill="#334155"> Eclipse EDC</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[177]</tspan><tspan fill="#334155"> FA³ST Service</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[179]</tspan><tspan fill="#334155"> Mnestix</tspan><tspan fill="#CBD5E1"> · </tspan><tspan font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-weight="700" fill="#1E293B">[180]</tspan><tspan fill="#334155"> Tractus-X DTR</tspan></text>
+    </g>
+
+    <!-- Subtle repository & license credit -->
+    <text x="557" y="1334.0" text-anchor="middle" font-family="'SF Mono', 'PT Mono', 'Menlo', monospace" font-size="7.9" font-weight="600"
+          letter-spacing="0.3" fill="#64748B">Full BibTeX &amp; CITATION.cff in repository (citations/REFERENCES.md)  ·  Verified 2026-12-05  ·  CC-BY-4.0</text>
+  </g>
+</svg>
+<script>
+(() => {
+  const TAU = Math.PI * 2;
+  const LOOP_MS = 4000;
+
+  // Cache animated DOM elements & SVG path lengths once
+  const marches = Array.from(document.querySelectorAll('.march')).map(el => ({
+    el,
+    period: parseFloat(el.dataset.period || '18'),
+    cycles: parseFloat(el.dataset.cycles || '4'),
+    dir: parseFloat(el.dataset.dir || '1'),
+  }));
+
+  const packets = Array.from(document.querySelectorAll('.packet')).map(el => {
+    const pathEl = document.getElementById(el.dataset.path);
+    return {
+      el,
+      pathEl,
+      len: pathEl ? pathEl.getTotalLength() : 0,
+      cycles: parseFloat(el.dataset.cycles || '1'),
+      offset: parseFloat(el.dataset.offset || '0'),
+    };
+  });
+
+  const hubs = Array.from(document.querySelectorAll('.hub-gear')).map(el => ({
+    el,
+    dir: parseFloat(el.dataset.dir || '1'),
+    deg: parseFloat(el.dataset.deg || '90'),
+  }));
+
+  const meshGears = Array.from(document.querySelectorAll('.mesh-gear')).map(el => ({
+    el,
+    deg: parseFloat(el.dataset.deg || '45'),
+    base: parseFloat(el.dataset.base || '0'),
+  }));
+
+  const turboFans = Array.from(document.querySelectorAll('.turbo-fan')).map(el => ({
+    el,
+    deg: parseFloat(el.dataset.deg || '90'),
+  }));
+
+  const t3Chevs = Array.from(document.querySelectorAll('.t3-chev')).map(el => ({
+    el,
+    seq: parseFloat(el.dataset.seq || '0'),
+  }));
+
+  const chevSheens = Array.from(document.querySelectorAll('.chev-sheen')).map(el => {
+    const idx = parseInt(el.dataset.idx || '0', 10);
+    const parent = el.closest('.stage-chevron');
+    const poly = parent ? parent.querySelector('polygon') : null;
+    const bb = poly ? poly.getBBox() : { y: 0, height: 170 };
+    return { el, idx, y0: bb.y, h: bb.height };
+  });
+
+  const chevGlows = Array.from(document.querySelectorAll('.chev-glow')).map(el => ({
+    el,
+    idx: parseInt(el.dataset.idx || '0', 10),
+  }));
+
+  const lifePath = document.getElementById('path-life');
+  const lifeLen = lifePath ? lifePath.getTotalLength() : 0;
+  const lifeOrbs = Array.from(document.querySelectorAll('.life-orb')).map(el => ({
+    el,
+    halo: el.querySelector('.life-orb-halo'),
+    ring: el.querySelector('.life-orb-ring'),
+    core: el.querySelector('.life-orb-core'),
+    offset: parseFloat(el.dataset.offset || '0'),
+  }));
+
+  const hdrLiveRing = document.querySelector('.hdr-live-ring');
+  const liveRings = Array.from(document.querySelectorAll('.live-ring'));
+  const euStars = document.querySelector('.eu-stars');
+  const aasHalo = document.querySelector('.aas-halo');
+  const aasRing = document.querySelector('.aas-ring');
+  const aasGlint = document.querySelector('.aas-glint');
+  const bridgeDot = document.querySelector('.bridge-dot');
+  const bridgeDotHalo = document.querySelector('.bridge-dot-halo');
+  const valRipple = document.querySelector('.val-ripple');
+  const srvLeds = Array.from(document.querySelectorAll('.srv-led')).map(el => ({
+    el,
+    phase: parseFloat(el.dataset.phase || '0'),
+  }));
+  const evRadar1 = document.querySelector('.ev-radar-1');
+  const evRadar2 = document.querySelector('.ev-radar-2');
+  const robotArm = document.querySelector('.robot-arm');
+  const robotNodeHalo = document.querySelector('.robot-node-halo');
+  const energyWaves = document.querySelector('.energy-waves');
+  const atomElectron = document.querySelector('.atom-electron');
+
+  function lerpColor(a, b, t) {
+    const r = Math.round(a[0] + (b[0] - a[0]) * t);
+    const g = Math.round(a[1] + (b[1] - a[1]) * t);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  const COL_AMBER = [217, 119, 6];
+  const COL_VIOLET = [124, 58, 237];
+  const COL_ROSE = [225, 29, 72];
+
+  function lifeColor(u) {
+    return u < 0.5
+      ? lerpColor(COL_AMBER, COL_VIOLET, u * 2)
+      : lerpColor(COL_VIOLET, COL_ROSE, (u - 0.5) * 2);
+  }
+
+  function setPhase(rawP) {
+    // Exact wrap to [0, 1) — guarantees f(1) === f(0) pixel-for-pixel!
+    const p = ((rawP % 1) + 1) % 1;
+
+    // 1. Marching-ants dashed flow lines (exact integer cycles * period)
+    for (const m of marches) {
+      const off = -m.dir * m.period * m.cycles * p;
+      m.el.setAttribute('stroke-dashoffset', off.toFixed(3));
+    }
+
+    // 2. Glowing pearl data packets along every curved spline & woven loop
+    for (const pk of packets) {
+      if (!pk.pathEl || pk.len <= 0) continue;
+      const u = ((p * pk.cycles + pk.offset) % 1 + 1) % 1;
+      const pt = pk.pathEl.getPointAtLength(u * pk.len);
+      // Soft fade-in/out strictly at junction hub entry/exit (0..0.06 and 0.94..1.0)
+      const edge = Math.min(u / 0.07, (1 - u) / 0.07, 1);
+      pk.el.setAttribute('transform', `translate(${pt.x.toFixed(2)},${pt.y.toFixed(2)})`);
+      pk.el.setAttribute('opacity', edge.toFixed(3));
+    }
+
+    // 3. Rotating mechanical 8-tooth junction hubs (+-90 deg exact symmetry)
+    for (const h of hubs) {
+      const ang = h.dir * h.deg * p;
+      h.el.setAttribute('transform', `rotate(${ang.toFixed(3)})`);
+    }
+
+    // 4. Founding Bodies interlocking meshed gears (8:6 exact ratio!)
+    for (const g of meshGears) {
+      const ang = g.base + g.deg * p;
+      g.el.setAttribute('transform', `rotate(${ang.toFixed(3)})`);
+    }
+
+    // 5. Aerospace-X 8-blade turbofan (+90 deg exact 2-blade pitch)
+    for (const tf of turboFans) {
+      tf.el.setAttribute('transform', `rotate(${(tf.deg * p).toFixed(3)})`);
+    }
+
+    // 6. Tier 3 inline sequential chevron pulse (Create -> Validate -> Host -> View)
+    for (const ch of t3Chevs) {
+      const wave = 0.5 + 0.5 * Math.sin(TAU * (p * 2 - ch.seq * 0.13));
+      const op = 0.32 + 0.68 * Math.pow(wave, 1.8);
+      ch.el.setAttribute('stroke-opacity', op.toFixed(3));
+    }
+
+    // 7. Right-edge vertical stage chevron cascading sheen wave (1 -> 2 -> 3 -> 4 -> 5)
+    for (const sh of chevSheens) {
+      // Window of width 0.28 sweeping sequentially down the 5 stages
+      const start = sh.idx * 0.18;
+      let d = p - start;
+      if (d < -0.5) d += 1;
+      if (d > 0.5) d -= 1;
+      const win = 0.24;
+      if (d >= 0 && d <= win) {
+        const u = d / win;
+        const yPos = sh.y0 - 44 + u * (sh.h + 88);
+        const op = Math.sin(u * Math.PI) * 0.72;
+        sh.el.setAttribute('y', yPos.toFixed(2));
+        sh.el.setAttribute('opacity', op.toFixed(3));
+      } else {
+        sh.el.setAttribute('opacity', '0');
+      }
+    }
+    for (const gl of chevGlows) {
+      const center = gl.idx * 0.18 + 0.12;
+      let d = Math.abs(p - center);
+      if (d > 0.5) d = 1 - d;
+      const glow = d < 0.16 ? Math.pow(Math.cos((d / 0.16) * (Math.PI / 2)), 2) * 0.62 : 0;
+      gl.el.setAttribute('stroke-opacity', glow.toFixed(3));
+    }
+
+    // 8. Left-edge IEC 62890 lifecycle return telemetry orbs (Instance -> Type)
+    if (lifePath && lifeLen > 0) {
+      for (const lo of lifeOrbs) {
+        const u = ((p + lo.offset) % 1 + 1) % 1;
+        const pt = lifePath.getPointAtLength(u * lifeLen);
+        const col = lifeColor(u);
+        const edge = Math.min(u / 0.04, (1 - u) / 0.04, 1);
+        lo.el.setAttribute('transform', `translate(${pt.x.toFixed(2)},${pt.y.toFixed(2)})`);
+        lo.el.setAttribute('opacity', edge.toFixed(3));
+        lo.halo.setAttribute('fill', col);
+        lo.ring.setAttribute('stroke', col);
+        lo.core.setAttribute('fill', col);
+      }
+    }
+
+    // 9. Header & Catena-X LIVE pulsing halo rings (cycles = 2, C1-continuous fade-in & fade-out!)
+    const u2 = (p * 2) % 1;
+    const ringEnv = Math.min(u2 / 0.14, 1) * (1 - u2);
+    if (hdrLiveRing) {
+      hdrLiveRing.setAttribute('r', (4.8 + u2 * 6.5).toFixed(2));
+      hdrLiveRing.setAttribute('opacity', (ringEnv * 0.85).toFixed(3));
+    }
+    for (const lr of liveRings) {
+      lr.setAttribute('r', (3.1 + u2 * 4.5).toFixed(2));
+      lr.setAttribute('opacity', (ringEnv * 0.88).toFixed(3));
+    }
+
+    // 10. Subtle bespoke icon micro-animations (all exact periodic harmonics)
+    const s2 = 0.5 + 0.5 * Math.sin(TAU * p * 2);
+    if (euStars) {
+      euStars.setAttribute('opacity', (0.78 + 0.22 * s2).toFixed(3));
+    }
+    if (aasHalo) {
+      aasHalo.setAttribute('r', (27.5 + 3.2 * s2).toFixed(2));
+      aasHalo.setAttribute('opacity', (0.65 + 0.30 * s2).toFixed(3));
+    }
+    if (aasRing) {
+      aasRing.setAttribute('transform', `scale(${(0.97 + 0.05 * s2).toFixed(3)})`);
+    }
+    if (aasGlint) {
+      const gSc = 0.72 + 0.45 * Math.pow(s2, 2);
+      aasGlint.setAttribute('transform', `translate(-11,-15) scale(${gSc.toFixed(3)})`);
+      aasGlint.setAttribute('opacity', (0.52 + 0.48 * s2).toFixed(3));
+    }
+    if (bridgeDot && bridgeDotHalo) {
+      const bx = Math.sin(TAU * p * 2) * 21.5;
+      bridgeDot.setAttribute('cx', bx.toFixed(2));
+      bridgeDotHalo.setAttribute('cx', bx.toFixed(2));
+    }
+    if (valRipple) {
+      const sc = 1.0 + u2 * 0.24;
+      valRipple.setAttribute('transform', `scale(${sc.toFixed(3)})`);
+      valRipple.setAttribute('opacity', (ringEnv * 0.78).toFixed(3));
+    }
+    for (const led of srvLeds) {
+      const lv = 0.5 + 0.5 * Math.sin(TAU * (p * 3 + led.phase));
+      led.el.setAttribute('opacity', (0.35 + 0.65 * lv).toFixed(3));
+    }
+    if (evRadar1 && evRadar2) {
+      const r1 = 0.5 + 0.5 * Math.sin(TAU * p * 2);
+      const r2 = 0.5 + 0.5 * Math.sin(TAU * (p * 2 - 0.22));
+      evRadar1.setAttribute('opacity', (0.25 + 0.75 * r1).toFixed(3));
+      evRadar2.setAttribute('opacity', (0.18 + 0.82 * r2).toFixed(3));
+    }
+    if (robotArm) {
+      const nod = Math.sin(TAU * p) * 2.8;
+      robotArm.setAttribute('transform', `rotate(${nod.toFixed(2)})`);
+    }
+    if (robotNodeHalo) {
+      robotNodeHalo.setAttribute('r', (6.2 + 2.6 * s2).toFixed(2));
+      robotNodeHalo.setAttribute('fill-opacity', (0.24 + 0.30 * s2).toFixed(3));
+    }
+    if (energyWaves) {
+      const ew = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(TAU * p * 2 + 0.8));
+      energyWaves.setAttribute('opacity', ew.toFixed(3));
+    }
+    if (atomElectron) {
+      const ang = TAU * p;
+      const ex = 10.5 * Math.cos(ang);
+      const ey = 4.4 * Math.sin(ang);
+      const rad = 30 * Math.PI / 180;
+      const rx = ex * Math.cos(rad) - ey * Math.sin(rad);
+      const ry = ex * Math.sin(rad) + ey * Math.cos(rad);
+      atomElectron.setAttribute('cx', rx.toFixed(2));
+      atomElectron.setAttribute('cy', ry.toFixed(2));
+    }
+  }
+
+  window.setPhase = setPhase;
+
+  // Check ?t=<phase> for deterministic static / frame capture mode
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('t')) {
+    const tVal = parseFloat(params.get('t'));
+    setPhase(Number.isFinite(tVal) ? tVal : 0);
+  } else {
+    const t0 = performance.now();
+    function tick(now) {
+      setPhase(((now - t0) % LOOP_MS) / LOOP_MS);
+      requestAnimationFrame(tick);
+    }
+    setPhase(0);
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

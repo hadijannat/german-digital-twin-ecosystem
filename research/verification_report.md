@@ -197,3 +197,39 @@ Inspected via `read_file`: 4K Hero 3D still (`full` + `NW`/`NE`/`SW`/`SE` zoomed
 2. **Panel A `CI/CD` micro-label:** Vertical `CI/CD` text sits directly on top of the right-margin emerald loop-back dashed arrow.
 3. **Panel B `IDTA 02099-1` label:** Compact card abbreviates title as `Digital Product Pass` (vs full `Digital Product Passport`).
 
+---
+
+## 9. Bright 4:5 Portrait Editorial Animated Poster Audit (`#44 → #45`, Post-`05c18a7`)
+
+- **Audit date:** `2026-12-06`
+- **Owner:** `editorial-designer`
+- **Scope isolation (`git status --short` vs `05c18a7`):** **0 modified tracked files** — all existing pure-vector posters, 3D hybrid animated suite, `viz/`, `data/`, and `docs/` remain 100% untouched. Only the **5 new owned files** are added; `0` `scripts/__pycache__`/`.pyc`/`.tmp` files (`ast.parse(scripts/render_editorial.py)` clean; one git-ignored macOS Finder `.DS_Store` noted at repo root).
+- **Verdict:** **PASS — 0 critical, 0 high, 0 medium defects**
+
+### 9.1 Verified Artifacts, Dimensions, Sizes & Loop Parameters
+
+| Artifact | Format / Codec | Dimensions | File Size | Frame / Loop Spec | Seamlessness / Quality |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `assets/german-digital-twin-ecosystem-2026-editorial.png` | RGB PNG (`2×` retina still @ `t=0.25`) | `2160 × 2700` | `1,748,210 B` (`1.75 MB` / `1.67 MiB`) | Static frame | Full + `400×500` mobile feed simulation + 3 zoomed horizontal bands (`top`/`mid`/`bot`) inspected |
+| `assets/german-digital-twin-ecosystem-2026-editorial.gif` | GIF89a (`255` colors, Bayer 3, `+transdiff`) | `1080 × 1350` | `2,320,345 B` (`2.32 MB` / `2.21 MiB`, target `≤ 4.0 MB`) | `80` frames, `50 ms` uniform (`20 fps`), **`4.000 s`**, `loop=0` | Adjacent `mad`: `0.2657` (`f00→f01`), `0.2999` (`f39→f40`), `0.2478` (`f78→f79`); **wrap `f79→f00` `mad=0.2650`** (`Δ=0.0007` vs `f00→f01`!); **corner stillness `0.000000` (`max=0`)** |
+| `assets/german-digital-twin-ecosystem-2026-editorial.mp4` | `H.264` High, `yuv420p` | `1080 × 1350` | `3,094,117 B` (`3.09 MB` / `2.95 MiB`) | `360` frames, `30/1 fps`, **`12.000 s`** (`3×` `120`-frame `4.0 s` loop) | **`moov` atom at byte `32` before `mdat` (`5003`) (`+faststart`)**; `f000 vs f120 mad=0.9273`, `f000 vs f240 mad=0.9248`, `f119→f120 mad=1.1099`, `f359→f000 mad=1.1963` (`corner_mad ≈ 0.59` — `<1` LSB CRF-17 I-frame QP rounding, visually seamless) |
+| `assets/poster/editorial-4x5.html` | Self-contained HTML/SVG/JS | `1080 × 1350` | `156,367 B` | Live 60 fps + `window.setPhase(p)` / `?t=p` | Playwright `file://`: **`0` console errors, `0` page errors, `0` failed requests**, exact `1080×1350` scroll box |
+| `scripts/render_editorial.py` | Python 3 generator | — | `144,031 B` | Deterministic renderer | `ast.parse` clean; no `__pycache__` left behind |
+
+### 9.2 Programmatic Citation Sync & Factual Checks (`editorial-4x5.html`)
+- **Inline citations:** **`32` unique `[N]`** (`64` total hits = exact `32` body + `32` footer, **`0` out-of-range**, **`0` single-occurrence orphans**) verified **1:1 against `citations/REFERENCES.md`**, with every single short footer caption verified semantically against `citations/references.json`.
+- **Typo & errata checks (`13 / 13` clean):** No stale `23247-5 Composition`, no `AAS Use Cases`, no unassigned `EN 18216–23` / `18216–18223`, no `End-to-End. IoT`, no `0200b`, no `Harting`/`Trumpf` casing errors, no `54134`, no `CAD (02010)`, no uncontextualized `BMWK`/`BMBF`, no `02024`.
+- **Verified numeric rollups:** Tier 1 `17 ACTORS`; Tier 2 `IDTA` `142 Members · 58 Templates`, `23 FOUNDERS · 2020`, `VR 16747`, `OPC UA` *Modeling, Security & Comm*; Tier 3 `15 OSS REPOS · C-03` with `Validate` placed *before* `Host`; Tier 4 `Catena-X` `LIVE · 1,069 active orgs`, `4` flagship cards + `+22 spaces in repo` = `26` Layer 3 dataspaces (+ `Transfer-X` = `27 surveyed`); Tier 5 `22 + 30 + 23 + 6 = 81 VERIFIED ACTORS`; Footer `147 Entities · 50 Standards & Laws · 58 IDTA Templates · 15 OSS Repos · 181 Verified Citations`.
+
+### 9.3 Visual, Mobile Readability & Motion-Heatmap Verification
+Inspected via `read_file`: full `1080×1350` still, **`400×500` mobile LinkedIn feed simulation**, 3 high-res zoomed band crops (`top`, `mid`, `bot`), real encoded GIF frames (`f00`, `f20`, `f40`), MP4 (`f060`), and `5×`-amplified pixel-diff heatmaps (`f00→f20` and wrap `f79→f00`):
+- **Mobile readability (`400px` width):** Bright cool-ivory daylight canvas with zero sidebars; all 18 module titles, all bespoke layered SVG icons, and all 5 right-edge vertical chevrons (`GOVERN`, `STANDARDIZE`, `BUILD`, `EXCHANGE`, `ADOPT`) are unmistakably readable at phone feed scale without zooming. Zero icon-to-text overlaps, zero clipped descenders, balanced padding across all 5 tiers.
+- **Active micro-animations confirmed via `5×` diff heatmap:** `LIVE` header pulse, curved Bézier flow pipes + white-halo pearl data beads, all 5 rotating 8-tooth junction gears, 4-strand counter-rotating woven protocol loop (`Tier 3 ⇄ Tier 4`), cascading luminous highlight sweep down the 5 right-edge chevrons, left-edge `IEC 62890 · INSTANCE → TYPE [148]` return arc + ascending orb, Tier 3 horizontal `»` pulse chevrons, `Founding Bodies` spinning gears, `IDTA` breathing crystal halo, `OPC UA Bridge` crossing packet, `Validate` hexagon ripple, `Host Server` blinking LEDs, `Catena-X` expanding radar ring, `Factory-X` robot-arm pulse, `Aerospace-X` spinning turbofan blades, `energy data-X` pylon spark waves, and `Research` orbital spark.
+- **Post-quantization stability:** `corner_mad=0.000000` (`max=0`); visually indistinguishable from lossless PNG & CRF-17 MP4.
+
+### 9.4 Minor Non-Blocking Observations (Editorial Suite)
+1. **Git-ignored `.DS_Store`:** macOS Finder created a `.DS_Store` at repo root (already ignored by `.gitignore`, absent from `git status --short`).
+2. **Tier 3 badge numbering (`01`, `PRE-DEPLOY`, `03`, `04`):** Card #2 intentionally swaps `02` for the highlighted emerald `PRE-DEPLOY` pill to emphasize *Validate before Host* (clear and readable).
+3. **Tier 4 `+22 spaces in repo` placement:** Sits as the third line inside the `energy data-X` card (`4 + 22 = 26` Layer 3 dataspaces; `27 surveyed` incl. `Transfer-X` noted cleanly in the bottom pill).
+
+
