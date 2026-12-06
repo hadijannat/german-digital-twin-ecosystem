@@ -1,0 +1,295 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_version": "2.0.0",
+  "last_updated": "2026-12-05",
+  "source_post_url": "https://www.linkedin.com/posts/hadijannat_digitaltwin-industrie40-manufacturingx-activity-7406612634361561088-JVST",
+  "source_post_date": "2025-12-16",
+  "privacy_note": "Individual commenter names and personal LinkedIn profile URLs are withheld from the public ledger and labeled respectfully as anonymized community commenters (e.g. 'Community commenter (C-01)'). Official organization accounts (e.g. Transfer-X) are labeled by organization name. NOTE: Only 6 of 54 total comments (C-01 to C-06) were publicly accessible without LinkedIn authentication on 2026-12-05; the remaining 48 of 54 comments (C-07 to C-54) are pending authenticated LinkedIn retrieval.",
+  "description": "Traceable community feedback resolution ledger linking public LinkedIn responses on the v1 infographic (393 reactions, 54 total comments; 6 retrieved publicly, 48 of 54 comments pending authenticated LinkedIn retrieval) to concrete v2 dataset and visualization updates.",
+  "feedback_items": [
+    {
+      "id": "FB-01",
+      "theme": "praise-validation",
+      "source_comment_id": "C-01",
+      "source_comment_ids": [
+        "C-01"
+      ],
+      "contributor_label": "Community commenter (C-01)",
+      "severity_or_priority": "medium",
+      "summary": "Validated the federated 'durability by design' framing (separating standards from instances and governance from execution) and highlighted its direct relevance to Digital Product Passports (DPPs) and circular value chains.",
+      "action_taken": "Preserved the 4-layer federated architecture thesis in v2 and added an explicit EU Regulation & DPP district (ESPR, Batteries Reg., CEN/CLC/JTC 24 standards) plus DPP submodel templates (IDTA 02099-1, 02035, 02006, 02023) and a circularity end-of-life lifecycle phase.",
+      "status": "addressed",
+      "affected_ids": [
+        "eu-espr",
+        "eu-battery-regulation",
+        "idta-02099-1-digital-product-passport",
+        "idta-02035-digital-battery-passport"
+      ],
+      "affected_artifacts": [
+        "data/ecosystem.json",
+        "data/standards.json",
+        "data/submodels.json"
+      ],
+      "citation_keys": [
+        "linkedin-v1-post-2025",
+        "eu-espr-2024",
+        "eu-battery-reg-2023"
+      ]
+    },
+    {
+      "id": "FB-02",
+      "theme": "missing-standard",
+      "source_comment_id": "C-02",
+      "source_comment_ids": [
+        "C-02"
+      ],
+      "contributor_label": "Community commenter (C-02)",
+      "severity_or_priority": "critical",
+      "summary": "Flagged the omission of ECLASS e.V. as the semantic dictionary underpinning digital twin interoperability (noting wide semantic diversity and multi-language reach).",
+      "action_taken": "Added a dedicated 'semantic-foundations' district inside Layer 1 featuring both ECLASS e.V. (Release 17.0, Nov 2026, with DPP & BatteryPass aspects) and IEC CDD (IEC 61360 / ISO 13584-42) explaining how IRDI semanticIds power AAS submodels.",
+      "status": "addressed",
+      "affected_ids": [
+        "eclass",
+        "iec-cdd",
+        "eclass-17-0"
+      ],
+      "affected_artifacts": [
+        "data/ecosystem.json",
+        "data/standards.json"
+      ],
+      "citation_keys": [
+        "linkedin-v1-post-2025",
+        "sem-eclass-releases",
+        "sem-iec-cdd"
+      ]
+    },
+    {
+      "id": "FB-03",
+      "theme": "missing-entity",
+      "source_comment_id": "C-02",
+      "source_comment_ids": [
+        "C-02"
+      ],
+      "contributor_label": "Community commenter (C-02)",
+      "severity_or_priority": "high",
+      "summary": "Highlighted missing established sectoral data-exchange initiatives in medical technology (HCDP) and the furniture industry (Furniture-X).",
+      "action_taken": "Verified and added both HCDP (Healthcare Content Data Portal — productive German hospital/MedTech product master-data pool using ECLASS & GS1 GDSN, explicitly distinguished from DSP/EDC stacks) and Furniture-X (VDM/DCC/ECLASS DPP initiative) in Layer 3 'sibling-dataspaces'.",
+      "status": "addressed",
+      "affected_ids": [
+        "hcdp",
+        "furniture-x"
+      ],
+      "affected_artifacts": [
+        "data/ecosystem.json"
+      ],
+      "citation_keys": [
+        "linkedin-v1-post-2025",
+        "ds-hcdp",
+        "ds-furniture-x"
+      ]
+    },
+    {
+      "id": "FB-04",
+      "theme": "missing-entity",
+      "source_comment_id": "C-02",
+      "source_comment_ids": [
+        "C-02"
+      ],
+      "contributor_label": "Community commenter (C-02)",
+      "severity_or_priority": "medium",
+      "summary": "Noted that a food industry data space was not represented in v1 (without naming a single canonical project).",
+      "action_taken": "Added verified German agri-food initiatives FAIRagro (active NFDI agrosystems consortium) and Agri-Gaia (completed Gaia-X agri-food AI lighthouse, Dec 2024), documenting adjacent context (Fraunhofer IESE Datenraum Agrar, EU CEADS) without fabricating an unverified commercial name. Remains partially addressed pending clarification or gated comments C-07..C-54.",
+      "status": "partially_addressed",
+      "affected_ids": [
+        "fairagro",
+        "agri-gaia"
+      ],
+      "affected_artifacts": [
+        "data/ecosystem.json"
+      ],
+      "citation_keys": [
+        "linkedin-v1-post-2025",
+        "ds-fairagro",
+        "ds-agri-gaia"
+      ]
+    },
+    {
+      "id": "FB-05",
+      "theme": "terminology-framing",
+      "source_comment_id": "C-02",
+      "source_comment_ids": [
+        "C-02"
+      ],
+      "contributor_label": "Community commenter (C-02)",
+      "severity_or_priority": "high",
+      "summary": "Critiqued v1 for feeling one-sided by presenting PoC/R&D Manufacturing-X initiatives without distinguishing them from mature, fully productive data-exchange networks.",
+      "action_taken": "Extended ecosystem.schema.json with an explicit canonical 'maturity' field distinguishing live 'production' networks (Catena-X / 1,069 companies, MDS, Eona-X, HCDP, FAIRagro), 'pilot-lighthouse' associations, active 'funded-consortium' R&D (Construct-X, Wind-X, RoX, Railway-X), and 'completed' project phases (Factory-X, Aerospace-X, Semiconductor-X, Chem-X, Battery Pass, EuProGigant, etc.).",
+      "status": "addressed",
+      "affected_ids": [
+        "catena-x",
+        "mobility-data-space",
+        "eona-x",
+        "hcdp",
+        "factory-x",
+        "aerospace-x",
+        "energy-data-x",
+        "semiconductor-x",
+        "chem-x",
+        "healthtrack-x",
+        "robot-x",
+        "construct-x",
+        "rox",
+        "process-x",
+        "railway-x",
+        "wind-x",
+        "battery-pass",
+        "euprogigant",
+        "agri-gaia",
+        "health-x-dataloft",
+        "marispace-x"
+      ],
+      "affected_artifacts": [
+        "schemas/ecosystem.schema.json",
+        "data/ecosystem.json"
+      ],
+      "citation_keys": [
+        "linkedin-v1-post-2025",
+        "mx-guidance-board",
+        "ds-catena-x"
+      ]
+    },
+    {
+      "id": "FB-06",
+      "theme": "governance-scope",
+      "source_comment_id": "C-03",
+      "source_comment_ids": [
+        "C-03"
+      ],
+      "contributor_label": "Community commenter (C-03)",
+      "severity_or_priority": "critical",
+      "summary": "Top-voted public critique (6 reactions): Open-source software was relegated to a tiny peripheral sidebar (Panel A) even though the OSS community (backed by Bosch, SAP, and others) builds the actual foundation of digital twins.",
+      "action_taken": "Elevated 'eclipse-digital-twin' into a featured cross-cutting core entity across Layers 2–4, expanded data/toolkit.json from 4 tools to 15 canonical verified OSS repos across 6 workflow stages, corrected the workflow order so Validate runs before/alongside Host, and explicitly tagged OSS contributors (Fraunhofer, Bosch, SAP, XITASO).",
+      "status": "addressed",
+      "affected_ids": [
+        "eclipse-digital-twin",
+        "eclipse-edc",
+        "eclipse-tractus-x",
+        "eclipse-aasx-package-explorer",
+        "eclipse-aas-core-works",
+        "eclipse-aas4j",
+        "eclipse-basyx-python-sdk",
+        "eclipse-esmf-samm-sdk",
+        "eclipse-basyx",
+        "faaast-service",
+        "eclipse-aasx-server",
+        "eclipse-mnestix-browser",
+        "eclipse-basyx-aas-web-ui",
+        "idta-aas-test-engines",
+        "idta-submodel-templates-repo",
+        "eclipse-edc-connector",
+        "eclipse-tractus-x-dtr",
+        "fraunhofer-iese",
+        "fraunhofer-iosb",
+        "bosch",
+        "sap",
+        "xitaso"
+      ],
+      "affected_artifacts": [
+        "data/ecosystem.json",
+        "data/toolkit.json"
+      ],
+      "citation_keys": [
+        "linkedin-v1-post-2025",
+        "tool-eclipse-dt"
+      ]
+    },
+    {
+      "id": "FB-07",
+      "theme": "terminology-framing",
+      "source_comment_id": "C-04",
+      "source_comment_ids": [
+        "C-04"
+      ],
+      "contributor_label": "Community commenter (C-04)",
+      "severity_or_priority": "high",
+      "summary": "Noted RAMI 4.0 long-term clarity, highlighted global adoption beyond Germany (Asia, Middle East, China), cited IndustryApps as an APAC enabler, and emphasized Bosch & Siemens as architectural enablers rather than single-bucket actors.",
+      "action_taken": "Added global governance & liaison entities (IMX Council spanning 13+ economies, RRI Japan, CESMII USA, Digital Twin Consortium) plus Singapore-based IndustryApps; tagged both Bosch and Siemens with dual-role secondary_districts=['it-enablers'].",
+      "status": "addressed",
+      "affected_ids": [
+        "rami-40",
+        "imx-council",
+        "rri-japan",
+        "cesmii",
+        "digital-twin-consortium",
+        "industryapps",
+        "bosch",
+        "siemens"
+      ],
+      "affected_artifacts": [
+        "data/ecosystem.json"
+      ],
+      "citation_keys": [
+        "linkedin-v1-post-2025",
+        "enabler-industryapps",
+        "liaison-rri",
+        "liaison-cesmii"
+      ]
+    },
+    {
+      "id": "FB-08",
+      "theme": "missing-entity",
+      "source_comment_id": "C-05",
+      "source_comment_ids": [
+        "C-05"
+      ],
+      "contributor_label": "Community commenter (C-05)",
+      "severity_or_priority": "high",
+      "summary": "Proposed adding consultants / system integrators (citing Accenture) who bridge hardware, software, customer requirements, and IT/OT to operationalize AAS.",
+      "action_taken": "Added a dedicated 'consultants-integrators' district in Layer 4 populated with 6 roster-verified system integrators/consultancies: Accenture (IDTA + Catena-X, featured in poster), Capgemini (Catena-X + Aerospace-X), MHP (IDTA), msg (IDTA demonstrator), BearingPoint (Catena-X), and Deloitte (Catena-X).",
+      "status": "addressed",
+      "affected_ids": [
+        "accenture",
+        "capgemini",
+        "mhp",
+        "msg-systems",
+        "bearingpoint",
+        "deloitte"
+      ],
+      "affected_artifacts": [
+        "schemas/ecosystem.schema.json",
+        "data/ecosystem.json"
+      ],
+      "citation_keys": [
+        "linkedin-v1-post-2025",
+        "enabler-accenture",
+        "ds-catena-x",
+        "gov-idta-members"
+      ]
+    },
+    {
+      "id": "FB-09",
+      "theme": "missing-entity",
+      "source_comment_id": "C-06",
+      "source_comment_ids": [
+        "C-06"
+      ],
+      "contributor_label": "Transfer-X (official account, C-06)",
+      "severity_or_priority": "medium",
+      "summary": "Highlighted the need for SME knowledge transfer and free learning modules (Transfer-X) bridging research and solution providers to practical application in manufacturing SMEs.",
+      "action_taken": "Added Transfer-X (featured in poster, 'testbeds-networks' + secondary 'manufacturing-x-dataspaces') alongside SCALE-MX (VDMA/ZVEI Manufacturing-X SME scaling hub).",
+      "status": "addressed",
+      "affected_ids": [
+        "transfer-x",
+        "scale-mx"
+      ],
+      "affected_artifacts": [
+        "data/ecosystem.json"
+      ],
+      "citation_keys": [
+        "linkedin-v1-post-2025",
+        "ds-transfer-x",
+        "ds-scale-mx"
+      ]
+    }
+  ]
+}

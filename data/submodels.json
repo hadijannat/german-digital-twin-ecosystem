@@ -1,0 +1,876 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_version": "2.0.0",
+  "last_updated": "2026-12-05",
+  "description": "Curated catalog of 25 high-impact published IDTA 02xxx Submodel Templates selected from the official admin-shell-io/submodel-templates repository. Additional verified published templates include IDTA 02001 (MTP), 02009 (OPC UA Server Datasheet), 02011-1 (BoM IEC 81346), 02012 (DEXPI P&ID), 02015/02016 (Control Component Type/Instance), 02018 (Maintenance Instructions), 02022 (Wireless), 02029-1 (Sensor 4.0), 02031-1/-2 (Process Parameters), and 02064/02079/02096/02097 (Safety Instrumented Functions).",
+  "catalog_total_note": "As of 2026-12-05, admin-shell-io/submodel-templates/published/ contains 56 published top-level template directories spanning 58 unique IDTA 02xxx base identifiers and 116 specification PDFs (plus 80–100+ total work items including in-development drafts).",
+  "submodels": [
+    {
+      "id": "idta-02002-contact-information",
+      "idta_number": "IDTA 02002",
+      "name": "Contact Information",
+      "short_name": "Contact Info",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Standardized manufacturer, supplier, and operator contact details reused by Digital Nameplate and service templates.",
+      "domain_group": "identification-documentation",
+      "lifecycle_phases": [
+        "cross-lifecycle"
+      ],
+      "dpp_relevance": "high",
+      "dpp_note": "Supports ESPR economic operator identification and contact obligations.",
+      "release_date": "2022-05-24",
+      "semantic_dictionaries": [
+        "ECLASS",
+        "IEC CDD"
+      ],
+      "related_standard_ids": [
+        "idta-01001",
+        "eu-espr-2024-1781"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/4."
+    },
+    {
+      "id": "idta-02003-technical-data",
+      "idta_number": "IDTA 02003",
+      "name": "Generic Frame for Technical Data for Industrial Equipment in Manufacturing",
+      "short_name": "Technical Data",
+      "version": "2.0",
+      "status": "published",
+      "semantic_role": "Core structured container for supplier-neutral technical properties, classifications, and general/product-specific specifications.",
+      "domain_group": "engineering-technical",
+      "lifecycle_phases": [
+        "design-engineering",
+        "procurement-sales",
+        "commissioning-integration"
+      ],
+      "dpp_relevance": "high",
+      "dpp_note": "Carries standardized product performance & technical characteristics for ESPR DPPs.",
+      "release_date": "2025-03-26",
+      "semantic_dictionaries": [
+        "ECLASS",
+        "IEC CDD"
+      ],
+      "related_standard_ids": [
+        "idta-01001",
+        "eclass-17-0",
+        "iec-cdd"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "eclass"
+      ],
+      "v1_status": "updated",
+      "v1_note": "Shown in v1 Panel B without its IDTA 02003 number; updated to v2.0 (2025-03-26).",
+      "featured_in_poster": true,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dirs: 2/0/4 (schema), 2/0/2 (PDF)."
+    },
+    {
+      "id": "idta-02004-handover-documentation",
+      "idta_number": "IDTA 02004",
+      "name": "Handover Documentation",
+      "short_name": "Handover Docs",
+      "version": "2.0",
+      "status": "published",
+      "semantic_role": "VDI 2770-aligned digital packaging of manuals, datasheets, safety sheets, certificates, and compliance declarations.",
+      "domain_group": "identification-documentation",
+      "lifecycle_phases": [
+        "commissioning-integration",
+        "operations-maintenance",
+        "cross-lifecycle"
+      ],
+      "dpp_relevance": "high",
+      "dpp_note": "Delivers declarations of conformity, manuals, and regulatory certificates inside DPPs.",
+      "release_date": "2025-06-11",
+      "semantic_dictionaries": [
+        "ECLASS",
+        "IEC CDD"
+      ],
+      "related_standard_ids": [
+        "idta-01001",
+        "eu-espr-2024-1781"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dirs: 2/0/4 (schema), 2/0/2 (PDF)."
+    },
+    {
+      "id": "idta-02005-simulation-models",
+      "idta_number": "IDTA 02005",
+      "name": "Provision of Simulation Models",
+      "short_name": "Simulation Models",
+      "version": "1.1",
+      "status": "published",
+      "semantic_role": "Describes and packages behavioral, FMI/FMU, and CAD/CAE simulation models with version and solver metadata.",
+      "domain_group": "engineering-technical",
+      "lifecycle_phases": [
+        "design-engineering",
+        "commissioning-integration"
+      ],
+      "dpp_relevance": "supporting",
+      "release_date": "2026-03-25",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/1/2."
+    },
+    {
+      "id": "idta-02006-digital-nameplate",
+      "idta_number": "IDTA 02006",
+      "name": "Digital Nameplate for Industrial Equipment",
+      "short_name": "Digital Nameplate",
+      "version": "3.0",
+      "status": "published",
+      "semantic_role": "Standardized digital identification plate carrying manufacturer, URI of product, serial/batch numbers, markings, and asset-specific identifiers.",
+      "domain_group": "identification-documentation",
+      "lifecycle_phases": [
+        "cross-lifecycle"
+      ],
+      "dpp_relevance": "core",
+      "dpp_note": "Core identity anchor for EU DPPs paired with IEC 61406 QR/RFID identification links.",
+      "release_date": "2025-10-14",
+      "semantic_dictionaries": [
+        "ECLASS",
+        "IEC CDD"
+      ],
+      "related_standard_ids": [
+        "idta-01001",
+        "iec-61406-1",
+        "iec-61406-2",
+        "en-18219-2026",
+        "en-18220-2026"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "festo",
+        "phoenix-contact",
+        "harting"
+      ],
+      "v1_status": "updated",
+      "v1_note": "Retained from v1 Panel B (fixes slightly distorted trailing '6' glyph in v1 '02006'); updated to v3.0 / v3.0.1 PDF (2025-10-14).",
+      "featured_in_poster": true,
+      "url": "https://industrialdigitaltwin.org/wp-content/uploads/2025/10/IDTA-02006-3-0-1_Submodel_Digital-Nameplate.pdf",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-02006-pdf",
+        "spec-idta-submodels-repo"
+      ],
+      "notes": "v3.0 published Nov 2024; v3.0.1 PDF 2025-10-14; GitHub patch dirs 3/0/3 (schema), 3/0/2 (PDF)."
+    },
+    {
+      "id": "idta-02007-software-nameplate",
+      "idta_number": "IDTA 02007",
+      "name": "Nameplate for Software in Manufacturing",
+      "short_name": "Software Nameplate",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Standardized identification, version, installation, and provenance metadata for industrial software components and firmware.",
+      "domain_group": "software-ai",
+      "lifecycle_phases": [
+        "commissioning-integration",
+        "operations-maintenance",
+        "cross-lifecycle"
+      ],
+      "dpp_relevance": "high",
+      "dpp_note": "High relevance for EU Cyber Resilience Act (CRA) products with digital elements.",
+      "related_standard_ids": [
+        "idta-01001",
+        "eu-cra-2024-2847"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "eu-cyber-resilience-act"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/3."
+    },
+    {
+      "id": "idta-02008-time-series-data",
+      "idta_number": "IDTA 02008",
+      "name": "Time Series Data",
+      "short_name": "Time Series Data",
+      "version": "1.1",
+      "status": "published",
+      "semantic_role": "Represents internal, external, or linked time-series telemetry records from industrial assets and sensors.",
+      "domain_group": "operations-maintenance",
+      "lifecycle_phases": [
+        "operations-maintenance",
+        "manufacturing-production"
+      ],
+      "dpp_relevance": "supporting",
+      "dpp_note": "Supports EU Data Act connected-product data access and dynamic usage-phase telemetry.",
+      "release_date": "2023-03",
+      "related_standard_ids": [
+        "idta-01001",
+        "eu-data-act-2023-2854"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/1/3."
+    },
+    {
+      "id": "idta-02010-service-request",
+      "idta_number": "IDTA 02010",
+      "name": "Service Request Notification",
+      "short_name": "Service Request",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Standardizes cross-company maintenance and service ticket notifications linked directly to an asset twin.",
+      "domain_group": "operations-maintenance",
+      "lifecycle_phases": [
+        "operations-maintenance",
+        "service-repair"
+      ],
+      "dpp_relevance": "supporting",
+      "release_date": "2023-10-04",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/3."
+    },
+    {
+      "id": "idta-02011-hierarchical-structures",
+      "idta_number": "IDTA 02011",
+      "name": "Hierarchical Structures enabling Bills of Material",
+      "short_name": "Hierarchical BoM",
+      "version": "1.1",
+      "status": "published",
+      "semantic_role": "Defines Full, OneDown, and OneUp archetypes for representing nested bills of material (BoM) and composite plant/product assemblies.",
+      "domain_group": "asset-structure-interfaces",
+      "lifecycle_phases": [
+        "design-engineering",
+        "manufacturing-production",
+        "operations-maintenance",
+        "end-of-life-recycling"
+      ],
+      "dpp_relevance": "high",
+      "dpp_note": "Enables multi-tier PCF rollup (e.g. control cabinets) and circularity disassembly graphs.",
+      "release_date": "2023-04-17",
+      "related_standard_ids": [
+        "idta-01001",
+        "iso-23247-6"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "zvei"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/1/4 (v1.0 pub. 2023-04-17). Complemented by IDTA 02011-1 BoM Extension based on IEC 81346 (v1.0, 2025-08-04)."
+    },
+    {
+      "id": "idta-02013-reliability",
+      "idta_number": "IDTA 02013",
+      "name": "Reliability",
+      "short_name": "Reliability",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Captures quantitative reliability metrics such as MTTF, MTBF, failure rates, and operating conditions.",
+      "domain_group": "operations-maintenance",
+      "lifecycle_phases": [
+        "design-engineering",
+        "operations-maintenance"
+      ],
+      "dpp_relevance": "high",
+      "dpp_note": "Aligns with ESPR product durability requirements.",
+      "release_date": "2022-11-18",
+      "related_standard_ids": [
+        "idta-01001",
+        "eu-espr-2024-1781"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/3."
+    },
+    {
+      "id": "idta-02014-functional-safety",
+      "idta_number": "IDTA 02014",
+      "name": "Functional Safety for Safety-Relevant Devices",
+      "short_name": "Functional Safety",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Exposes safety integrity levels (SIL/PL) and characteristic safety parameters for safety-relevant industrial devices.",
+      "domain_group": "safety-compliance",
+      "lifecycle_phases": [
+        "design-engineering",
+        "commissioning-integration",
+        "operations-maintenance"
+      ],
+      "dpp_relevance": "supporting",
+      "release_date": "2022-11-18",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/3."
+    },
+    {
+      "id": "idta-02017-asset-interfaces-description",
+      "idta_number": "IDTA 02017",
+      "name": "Asset Interfaces Description (AID)",
+      "short_name": "AID (Interfaces)",
+      "version": "1.2",
+      "status": "published",
+      "semantic_role": "W3C Web of Things (WoT)-aligned description of live OT/IT asset communication endpoints (HTTP, MQTT, OPC UA, Modbus).",
+      "domain_group": "asset-structure-interfaces",
+      "lifecycle_phases": [
+        "commissioning-integration",
+        "operations-maintenance"
+      ],
+      "dpp_relevance": "supporting",
+      "release_date": "2026",
+      "related_standard_ids": [
+        "idta-01001",
+        "iec-62541-opc-ua"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "opc-foundation"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/2/1 (v1.0 in 2024; v1.2 in 2026). Paired with AIMC (IDTA 02027)."
+    },
+    {
+      "id": "idta-02020-capability-description",
+      "idta_number": "IDTA 02020",
+      "name": "Capability Description",
+      "short_name": "Capability",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Models implementation-independent production capabilities of an asset for modular plug-and-produce manufacturing.",
+      "domain_group": "engineering-technical",
+      "lifecycle_phases": [
+        "design-engineering",
+        "manufacturing-production"
+      ],
+      "dpp_relevance": "indirect",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "hsu-hamburg",
+        "smartfactory-kl"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/2."
+    },
+    {
+      "id": "idta-02023-carbon-footprint",
+      "idta_number": "IDTA 02023",
+      "name": "Carbon Footprint",
+      "short_name": "Carbon Footprint (PCF)",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Standardizes Product Carbon Footprint (PCF) and Transport Carbon Footprint (TCF) metrics, methodology references, and calculation boundaries.",
+      "domain_group": "sustainability-esg",
+      "lifecycle_phases": [
+        "manufacturing-production",
+        "procurement-sales",
+        "cross-lifecycle",
+        "end-of-life-recycling"
+      ],
+      "dpp_relevance": "core",
+      "dpp_note": "Flagship sustainability submodel powering ZVEI PCF@Control Cabinet and ESPR/DPP carbon disclosures.",
+      "release_date": "2025-03-25",
+      "semantic_dictionaries": [
+        "ECLASS",
+        "IEC CDD"
+      ],
+      "related_standard_ids": [
+        "idta-01001",
+        "eu-espr-2024-1781",
+        "eu-battery-reg-2023-1542"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "zvei",
+        "rittal",
+        "eplan",
+        "phoenix-contact"
+      ],
+      "v1_status": "updated",
+      "v1_note": "Shown in v1 Panel B as 'Carbon Footprint (PCF)' without its IDTA 02023 template number; promoted to v1.0 on 2025-03-25.",
+      "featured_in_poster": true,
+      "url": "https://industrialdigitaltwin.org/wp-content/uploads/2025/03/IDTA-02023_Submodel_CarbonFootprint.pdf",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-02023-pdf",
+        "spec-idta-submodels-repo",
+        "gov-zvei-pcf"
+      ],
+      "notes": "v0.9 Nov 2023; v1.0 2025-03-25; GitHub patch dir 1/0/3."
+    },
+    {
+      "id": "idta-02026-3d-models",
+      "idta_number": "IDTA 02026",
+      "name": "Provision of 3D Models",
+      "short_name": "3D Models",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Provides standardized packaging and metadata for 3D CAD/geometry models used in engineering and visualization.",
+      "domain_group": "engineering-technical",
+      "lifecycle_phases": [
+        "design-engineering",
+        "commissioning-integration"
+      ],
+      "dpp_relevance": "indirect",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/3."
+    },
+    {
+      "id": "idta-02027-asset-interfaces-mapping",
+      "idta_number": "IDTA 02027",
+      "name": "Asset Interfaces Mapping Configuration (AIMC)",
+      "short_name": "AIMC (Mapping)",
+      "version": "2.0",
+      "status": "published",
+      "semantic_role": "Declaratively maps live values exposed via Asset Interfaces Description (IDTA 02017) endpoints to target AAS SubmodelElements.",
+      "domain_group": "asset-structure-interfaces",
+      "lifecycle_phases": [
+        "commissioning-integration",
+        "operations-maintenance"
+      ],
+      "dpp_relevance": "supporting",
+      "release_date": "2026",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "Official ID is IDTA 02027 (NOT IDTA 02024, which was a draft Material Integration ref). v1.0 pub. 2024-06-14; v2.0 in 2026; GitHub patch dir 2/0/1."
+    },
+    {
+      "id": "idta-02032-steel-inspection-docs",
+      "idta_number": "IDTA 02032",
+      "name": "Inspection Documents of Steel Products",
+      "short_name": "Steel Inspection Docs",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Digitalizes quality and mill test certificates for steel products across metallurgy supply chains.",
+      "domain_group": "commercial-supply-chain",
+      "lifecycle_phases": [
+        "manufacturing-production",
+        "procurement-sales"
+      ],
+      "dpp_relevance": "high",
+      "dpp_note": "Directly serves Iron & Steel — priority #1 intermediate product group in the ESPR Working Plan 2025–2030.",
+      "related_standard_ids": [
+        "eu-espr-2024-1781",
+        "eu-espr-working-plan-2025-2030"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "eu-espr"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "eu-espr-wp-2025"
+      ],
+      "notes": "GitHub patch dir: 1/0/1."
+    },
+    {
+      "id": "idta-02035-digital-battery-passport",
+      "idta_number": "IDTA 02035",
+      "name": "Digital Battery Passport (DBP) — 7-Part Suite (IDTA 02035-1 to -7)",
+      "short_name": "Battery Passport",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Seven-part AAS submodel suite covering: -1 Nameplate, -2 Handover Documentation, -3 PCF, -4 Technical Data, -5 Product Condition, -6 Material Composition, and -7 Circularity.",
+      "domain_group": "sustainability-esg",
+      "lifecycle_phases": [
+        "cross-lifecycle",
+        "manufacturing-production",
+        "operations-maintenance",
+        "end-of-life-recycling"
+      ],
+      "dpp_relevance": "core",
+      "dpp_note": "Implements Reg. (EU) 2023/1542 (mandatory 2027-02-18) aligned with Catena-X, Battery Pass Consortium, and DIN DKE SPEC 99100:2025-02.",
+      "release_date": "2026-02",
+      "semantic_dictionaries": [
+        "ECLASS"
+      ],
+      "related_standard_ids": [
+        "eu-battery-reg-2023-1542",
+        "din-dke-spec-99100",
+        "eclass-17-0"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "catena-x",
+        "battery-pass",
+        "eu-battery-regulation"
+      ],
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-01"
+      ],
+      "featured_in_poster": true,
+      "url": "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2026/02/IDTA-02035-2_DBP-Part-2_HandoverDocumentation.pdf",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-02035-2-pdf",
+        "spec-idta-submodels-repo",
+        "std-din-dke-99100"
+      ],
+      "notes": "7 parts (IDTA 02035-1..7) plus IDTA/Catena-X Guideline; patch dirs 1/0/1–1/0/2 (updated Oct 2026). URL links to sample Part 2 specification PDF."
+    },
+    {
+      "id": "idta-02036-product-change-notifications",
+      "idta_number": "IDTA 02036",
+      "name": "Product Change Notifications (PCN)",
+      "short_name": "Product Change (PCN)",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Standardizes machine-readable engineering, discontinuation, and lifecycle product change notifications across supply chains.",
+      "domain_group": "commercial-supply-chain",
+      "lifecycle_phases": [
+        "operations-maintenance",
+        "procurement-sales",
+        "service-repair"
+      ],
+      "dpp_relevance": "high",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/1."
+    },
+    {
+      "id": "idta-02048-predictive-maintenance",
+      "idta_number": "IDTA 02048",
+      "name": "Predictive Maintenance",
+      "short_name": "Predictive Maintenance",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Captures predictive health status, remaining useful life indicators, and condition-based maintenance recommendations.",
+      "domain_group": "operations-maintenance",
+      "lifecycle_phases": [
+        "operations-maintenance",
+        "service-repair"
+      ],
+      "dpp_relevance": "supporting",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/1."
+    },
+    {
+      "id": "idta-02058-ai-dataset",
+      "idta_number": "IDTA 02058",
+      "name": "AI Dataset",
+      "short_name": "AI Dataset",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Standardizes provenance, schema, quality, and governance metadata for industrial AI training and evaluation datasets.",
+      "domain_group": "software-ai",
+      "lifecycle_phases": [
+        "design-engineering",
+        "operations-maintenance"
+      ],
+      "dpp_relevance": "high",
+      "dpp_note": "Supports industrial AI transparency and EU AI Act alignment.",
+      "release_date": "2026",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "Part of the 2026 IDTA AI template trio (02058/02059/02060). GitHub patch dir: 1/0/2."
+    },
+    {
+      "id": "idta-02059-ai-deployment",
+      "idta_number": "IDTA 02059",
+      "name": "AI Deployment",
+      "short_name": "AI Deployment",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Describes runtime environment, hardware dependencies, inference interfaces, and operational parameters for deployed industrial AI models.",
+      "domain_group": "software-ai",
+      "lifecycle_phases": [
+        "commissioning-integration",
+        "operations-maintenance"
+      ],
+      "dpp_relevance": "high",
+      "release_date": "2026",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "Part of the 2026 IDTA AI template trio (02058/02059/02060). GitHub patch dir: 1/0/2."
+    },
+    {
+      "id": "idta-02060-ai-model-nameplate",
+      "idta_number": "IDTA 02060",
+      "name": "AI Model Nameplate",
+      "short_name": "AI Model Nameplate",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Standardized identification card for industrial AI models recording model version, task scope, vendor, and limitations.",
+      "domain_group": "software-ai",
+      "lifecycle_phases": [
+        "cross-lifecycle"
+      ],
+      "dpp_relevance": "high",
+      "release_date": "2026",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "Part of the 2026 IDTA AI template trio (02058/02059/02060). GitHub patch dir: 1/0/2."
+    },
+    {
+      "id": "idta-02076-energy-flexibility",
+      "idta_number": "IDTA 02076",
+      "name": "Energy Flexibility Data Model",
+      "short_name": "Energy Flexibility",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Describes factory and industrial asset energy-flexibility potentials for demand-side management and power-grid integration.",
+      "domain_group": "sustainability-esg",
+      "lifecycle_phases": [
+        "operations-maintenance",
+        "manufacturing-production"
+      ],
+      "dpp_relevance": "supporting",
+      "related_standard_ids": [
+        "idta-01001"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "energy-data-x"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub"
+      ],
+      "notes": "GitHub patch dir: 1/0/3."
+    },
+    {
+      "id": "idta-02099-1-digital-product-passport",
+      "idta_number": "IDTA 02099-1",
+      "name": "Digital Product Passport – Part 1",
+      "short_name": "DPP Part 1",
+      "version": "1.0",
+      "status": "published",
+      "semantic_role": "Horizontal AAS submodel template specifically structured for implementing EU Digital Product Passports under ESPR.",
+      "domain_group": "sustainability-esg",
+      "lifecycle_phases": [
+        "cross-lifecycle",
+        "end-of-life-recycling"
+      ],
+      "dpp_relevance": "core",
+      "dpp_note": "Flagship horizontal ESPR (Reg. (EU) 2024/1781) AAS submodel template.",
+      "release_date": "2026",
+      "semantic_dictionaries": [
+        "ECLASS"
+      ],
+      "related_standard_ids": [
+        "eu-espr-2024-1781",
+        "eu-dpp-decision-2026-1736",
+        "en-18223-2026"
+      ],
+      "related_entity_ids": [
+        "idta",
+        "eu-espr",
+        "eclass"
+      ],
+      "v1_status": "added",
+      "feedback_refs": [
+        "FB-01"
+      ],
+      "featured_in_poster": true,
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "repo_url": "https://github.com/admin-shell-io/submodel-templates",
+      "citation_keys": [
+        "spec-idta-submodels-repo",
+        "spec-idta-submodels-hub",
+        "eu-espr-2024"
+      ],
+      "notes": "Updated Oct 2026; GitHub patch dir: 1/0/2."
+    }
+  ]
+}

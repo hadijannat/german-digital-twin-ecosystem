@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://german-digital-twin-ecosystem.org/schemas/ecosystem.schema.json",
+  "title": "German Digital Twin Ecosystem Entities",
+  "description": "Canonical registry of organizations, ministries, regulatory instruments, standards bodies, industry associations, dataspaces, research institutions, adopters, enablers, and testbeds across Layers 1-4 and cross-cutting roles.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_version",
+    "last_updated",
+    "entities"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$",
+      "description": "Semantic version of this schema contract (e.g. 2.0.0)."
+    },
+    "dataset_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$",
+      "description": "Semantic version of the dataset release (e.g. 2.0.0)."
+    },
+    "last_updated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "ISO 8601 date (YYYY-MM-DD) when this file was last updated."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "layers": {
+      "type": "array",
+      "description": "Optional descriptive metadata for each architectural layer used by visualizations and docs.",
+      "items": {
+        "type": "object",
+        "required": ["id", "order", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/layerEnum" },
+          "order": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "name": { "type": "string", "minLength": 1 },
+          "short_name": { "type": "string", "minLength": 1 },
+          "red_thread_step": { "type": ["string", "null"] },
+          "subtitle": { "type": "string" },
+          "color": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "districts": {
+      "type": "array",
+      "description": "Optional descriptive metadata for each district within a layer.",
+      "items": {
+        "type": "object",
+        "required": ["id", "layer", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/districtEnum" },
+          "layer": { "$ref": "#/$defs/layerEnum" },
+          "name": { "type": "string", "minLength": 1 },
+          "short_name": { "type": "string", "minLength": 1 },
+          "subtitle": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entity" }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable lowercase kebab-case identifier."
+    },
+    "citationKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*[a-z0-9]$",
+      "description": "Canonical citation key matching an entry in data/citations.json."
+    },
+    "feedbackId": {
+      "type": "string",
+      "pattern": "^FB-[0-9]{2,3}$",
+      "description": "Community feedback ledger ID matching data/feedback.json."
+    },
+    "httpUrl": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/$.?#][^\\s]*$",
+      "description": "Valid HTTP or HTTPS URL."
+    },
+    "layerEnum": {
+      "type": "string",
+      "enum": [
+        "1-bedrock",
+        "2-core-governance",
+        "3-dataspace-infra",
+        "4-ecosystem-apps",
+        "cross-cutting"
+      ]
+    },
+    "districtEnum": {
+      "type": "string",
+      "enum": [
+        "policy-strategy",
+        "eu-regulation",
+        "international-standards",
+        "semantic-foundations",
+        "core-hub",
+        "industry-associations",
+        "transport-bridge",
+        "dataspace-building-blocks",
+        "manufacturing-x-dataspaces",
+        "sibling-dataspaces",
+        "academia-research",
+        "ot-adopters",
+        "it-enablers",
+        "consultants-integrators",
+        "testbeds-networks",
+        "cross-cutting"
+      ]
+    },
+    "v1StatusEnum": {
+      "type": "string",
+      "enum": [
+        "retained",
+        "updated",
+        "renamed",
+        "added",
+        "split_or_divested",
+        "contextualized",
+        "deprecated"
+      ]
+    },
+    "aasAlignmentEnum": {
+      "type": "string",
+      "enum": [
+        "core-standard",
+        "native-implementer",
+        "dataspace-protocol",
+        "semantic-layer",
+        "policy-regulator",
+        "adjacent-ecosystem"
+      ]
+    },
+    "maturityEnum": {
+      "type": ["string", "null"],
+      "enum": [
+        "production",
+        "pilot-lighthouse",
+        "funded-consortium",
+        "standard-published",
+        "in-development",
+        "completed",
+        "concept",
+        null
+      ],
+      "description": "Operational maturity stage to distinguish live production ecosystems from pilots or funded R&D consortia."
+    },
+    "entityTypeEnum": {
+      "type": "string",
+      "enum": [
+        "ministry",
+        "public-agency",
+        "regulation",
+        "standards-body",
+        "semantic-dictionary",
+        "reference-model",
+        "association",
+        "consortium",
+        "foundation",
+        "dataspace",
+        "research-org",
+        "company",
+        "consultancy",
+        "open-source-project",
+        "testbed",
+        "network",
+        "initiative"
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "required": ["target_id", "type", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "target_id": { "$ref": "#/$defs/slug" },
+        "target_kind": {
+          "type": "string",
+          "enum": ["entity", "standard", "submodel", "tool"],
+          "default": "entity",
+          "description": "Dataset kind of target_id (defaults to entity)."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "governs",
+            "funds",
+            "standardizes",
+            "implements",
+            "participates_in",
+            "member_of",
+            "bridges_to",
+            "hosts",
+            "builds_on",
+            "regulates",
+            "spun_off_from",
+            "renamed_from",
+            "partners_with",
+            "certifies",
+            "supplies_semantics",
+            "sibling_of"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Concise human-readable description of the relationship."
+        },
+        "citation_keys": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/citationKey" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "short_name",
+        "tagline",
+        "layer",
+        "district",
+        "v1_status",
+        "role_summary",
+        "key_contributions",
+        "aas_alignment",
+        "url",
+        "citation_keys",
+        "featured_in_poster"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Canonical international/English display name."
+        },
+        "short_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Compact badge/poster label."
+        },
+        "german_name": {
+          "type": ["string", "null"],
+          "description": "Official German name if distinct from canonical name."
+        },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Acronyms, historical names (e.g. BMWK), or search aliases."
+        },
+        "entity_type": { "$ref": "#/$defs/entityTypeEnum" },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One-line summary shown in cards and tooltips."
+        },
+        "layer": { "$ref": "#/$defs/layerEnum" },
+        "district": { "$ref": "#/$defs/districtEnum" },
+        "secondary_districts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/districtEnum" },
+          "uniqueItems": true,
+          "description": "Additional districts for dual-role entities (e.g. Siemens in both ot-adopters and it-enablers)."
+        },
+        "v1_status": { "$ref": "#/$defs/v1StatusEnum" },
+        "v1_label": {
+          "type": ["string", "null"],
+          "description": "Exact label displayed in the 2025 v1 graphic, if present."
+        },
+        "v1_note": {
+          "type": ["string", "null"],
+          "description": "Explanation of change relative to the 2025 v1 graphic."
+        },
+        "feedback_refs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/feedbackId" },
+          "uniqueItems": true,
+          "description": "LinkedIn/community feedback ledger IDs referencing this entity."
+        },
+        "role_summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Neutral, concise paragraph summarizing the entity's role in the ecosystem."
+        },
+        "key_contributions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Concise factual bullet points of verified contributions."
+        },
+        "hq_location": {
+          "type": ["string", "null"],
+          "description": "City/region of headquarters or seat (e.g. 'Frankfurt am Main')."
+        },
+        "country": {
+          "type": ["string", "null"],
+          "description": "ISO alpha-2 country code or jurisdiction label (e.g. 'DE', 'EU', 'CH', 'US', 'INT')."
+        },
+        "founded_or_launched": {
+          "type": ["string", "integer", "null"],
+          "description": "Founding or launch year/date (e.g. '2020', '2023-06', or 2020)."
+        },
+        "aas_alignment": { "$ref": "#/$defs/aasAlignmentEnum" },
+        "maturity": { "$ref": "#/$defs/maturityEnum" },
+        "url": { "$ref": "#/$defs/httpUrl" },
+        "repo_url": {
+          "oneOf": [
+            { "$ref": "#/$defs/httpUrl" },
+            { "type": "null" }
+          ],
+          "description": "Optional official source-code repository URL."
+        },
+        "logo_hint": {
+          "type": ["string", "null"],
+          "description": "Optional monogram or domain hint for rendering badges."
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "citation_keys": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/citationKey" },
+          "description": "Non-empty list of citation keys from data/citations.json."
+        },
+        "relations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/relation" },
+          "description": "Verified directed edges to other entities, standards, submodels, or tools."
+        },
+        "featured_in_poster": {
+          "type": "boolean",
+          "description": "Whether this entity appears in the curated static poster view."
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}

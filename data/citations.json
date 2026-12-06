@@ -1,0 +1,2864 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_version": "2.0.0",
+  "last_updated": "2026-12-05",
+  "description": "Canonical deduplicated bibliography merging 69 verified citations from standards_and_governance.md, 131 verified citations from ecosystem_and_tooling.md (20 redundant root-URL entries consolidated with full notes preserved), plus the canonical LinkedIn v1 infographic post provenance record.",
+  "citations": [
+    {
+      "key": "adopter-beckhoff",
+      "type": "webpage",
+      "title": "Beckhoff Automation Corporate Portal",
+      "authors_or_org": [
+        "Beckhoff Automation GmbH & Co. KG"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.beckhoff.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "adopter-continental",
+      "type": "webpage",
+      "title": "Continental Corporate Portal",
+      "authors_or_org": [
+        "Continental AG"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.continental.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "adopter-endress",
+      "type": "webpage",
+      "title": "Endress+Hauser Corporate Portal",
+      "authors_or_org": [
+        "Endress+Hauser Group"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.endress.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "adopter-festo",
+      "type": "webpage",
+      "title": "Festo Corporate Portal",
+      "authors_or_org": [
+        "Festo SE & Co. KG"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.festo.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified active (HTTP 403 to bot UA)"
+    },
+    {
+      "key": "adopter-harting",
+      "type": "webpage",
+      "title": "HARTING Technology Group Portal",
+      "authors_or_org": [
+        "HARTING"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.harting.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "adopter-kuka",
+      "type": "webpage",
+      "title": "KUKA Robotics Portal",
+      "authors_or_org": [
+        "KUKA AG"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.kuka.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "adopter-lenze",
+      "type": "webpage",
+      "title": "Lenze Corporate Portal",
+      "authors_or_org": [
+        "Lenze SE"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.lenze.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "adopter-mercedes",
+      "type": "webpage",
+      "title": "Mercedes-Benz Group Portal",
+      "authors_or_org": [
+        "Mercedes-Benz Group AG"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://group.mercedes-benz.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "adopter-murrelektronik",
+      "type": "webpage",
+      "title": "Murrelektronik Portal",
+      "authors_or_org": [
+        "Murrelektronik GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.murrelektronik.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "adopter-rittal-pcf",
+      "type": "webpage",
+      "title": "ZVEI PCF@Control Cabinet Showcase & Rittal / EPLAN",
+      "authors_or_org": [
+        "Rittal / EPLAN / ZVEI"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.rittal.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200 (also eplan.com HTTP 200)"
+    },
+    {
+      "key": "adopter-sick",
+      "type": "webpage",
+      "title": "SICK Corporate Portal",
+      "authors_or_org": [
+        "SICK AG"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.sick.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "adopter-trumpf",
+      "type": "webpage",
+      "title": "TRUMPF Corporate Portal",
+      "authors_or_org": [
+        "TRUMPF SE + Co. KG"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.trumpf.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified active (HTTP 403 to bot UA)"
+    },
+    {
+      "key": "adopter-wago",
+      "type": "webpage",
+      "title": "WAGO Corporate Portal",
+      "authors_or_org": [
+        "WAGO GmbH & Co. KG"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.wago.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "bb-8ra",
+      "type": "webpage",
+      "title": "8ra Initiative — IPCEI-CIS Multi-Provider Cloud-Edge Continuum",
+      "authors_or_org": [
+        "8ra / IPCEI-CIS"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.8ra.com/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; EC approved Dec 2023, 12 Member States, €1.2B public + €1.4B private"
+    },
+    {
+      "key": "bb-dcp-spec",
+      "type": "specification",
+      "title": "Eclipse Decentralized Claims Protocol (DCP) (v1.0 / ISO/IEC DIS 26451)",
+      "authors_or_org": [
+        "Eclipse Dataspace Working Group"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-dataspace-dcp/decentralized-claims-protocol",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "HTTP 200; GitHub API verified Apache-2.0, release v1.0 (2025-08-29)",
+      "standard_id": "ISO/IEC DIS 26451 (Eclipse DCP v1.0)",
+      "version": "1.0",
+      "publication_date": "2025-08-29"
+    },
+    {
+      "key": "bb-dsp-spec",
+      "type": "specification",
+      "title": "Eclipse Dataspace Protocol (DSP) Specification (2025-1-err2 / ISO/IEC DIS 26450)",
+      "authors_or_org": [
+        "Eclipse Dataspace Working Group"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-dataspace-protocol-base/DataspaceProtocol",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "HTTP 200; GitHub API verified Apache-2.0, release 2025-1-err2 (2026-09-11)",
+      "standard_id": "ISO/IEC DIS 26450 (Eclipse DSP 2025-1-err2)",
+      "version": "2025-1-err2",
+      "publication_date": "2026-09-11"
+    },
+    {
+      "key": "bb-dssc",
+      "type": "report",
+      "title": "Data Spaces Support Centre (DSSC) — Data Spaces Blueprint v3.0",
+      "authors_or_org": [
+        "Data Spaces Support Centre"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://dssc.eu",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Blueprint v1.0–v3.0 (Mar 2024 – early 2026)"
+    },
+    {
+      "key": "bb-gaia-x",
+      "type": "webpage",
+      "title": "Gaia-X Trust Framework, GXDCH & River Releases (Tagus, Loire, Danube 3.0)",
+      "authors_or_org": [
+        "Gaia-X European Association for Data and Cloud AISBL"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://gaia-x.eu",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Danube 3.0 released Nov 2025 (Porto Summit)",
+      "notes": "Merged overlapping-URL dossier refs: [ds-health-x-dataloft] Health-X dataLOFT Gaia-X Project Record: Completed Mar 2025 (verified via digitale-technologien.de & ehda-ev.eu)"
+    },
+    {
+      "key": "bb-idsa",
+      "type": "webpage",
+      "title": "International Data Spaces Association (IDSA) — Rulebook & Standardization",
+      "authors_or_org": [
+        "IDSA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://internationaldataspaces.org",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; founded Jan 26, 2016 Berlin; HQ Dortmund; ISO PAS refs"
+    },
+    {
+      "key": "bb-omp-history",
+      "type": "webpage",
+      "title": "Eclipse ESMF Documentation — SAMM Lineage from BAMM & Open Manufacturing Platform (2019–2022)",
+      "authors_or_org": [
+        "Eclipse ESMF / Bosch"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://eclipse-esmf.github.io/samm-specification/snapshot/index.html",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "Confirmed OMP founded 2019 (BMW/Microsoft), dissolved end of 2022"
+    },
+    {
+      "key": "bb-simpl",
+      "type": "webpage",
+      "title": "Simpl: Smart Open-Source Middleware for European Data Spaces",
+      "authors_or_org": [
+        "European Commission"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://simpl-programme.ec.europa.eu/dashboard/home",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Simpl-Open (EUPL), Simpl-Labs, Simpl-Live"
+    },
+    {
+      "key": "ds-aerospace-x",
+      "type": "webpage",
+      "title": "Aerospace-X Project Portal (13MX004A)",
+      "authors_or_org": [
+        "Aerospace-X Consortium (Airbus Operations GmbH)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.aerospace-x.net",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Apr 2024–Jun 2026, ~€56M volume, core & associated partners"
+    },
+    {
+      "key": "ds-agri-gaia",
+      "type": "webpage",
+      "title": "Agri-Gaia — Agricultural Gaia-X Ecosystem",
+      "authors_or_org": [
+        "Agri-Gaia Consortium"
+      ],
+      "is_organizational_author": true,
+      "year": 2024,
+      "date_accessed": "2026-12-05",
+      "url": "https://agrigaia.de/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; completed Dec 2024"
+    },
+    {
+      "key": "ds-battery-pass",
+      "type": "webpage",
+      "title": "The Battery Pass Consortium Portal",
+      "authors_or_org": [
+        "Systemiq / Battery Pass Consortium"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://thebatterypass.eu",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Apr 2022–Apr 2025, €12M total (€8.2M BMWK)"
+    },
+    {
+      "key": "ds-catena-x",
+      "type": "webpage",
+      "title": "Catena-X Automotive Network Official Portal",
+      "authors_or_org": [
+        "Catena-X Automotive Network e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://catena-x.net",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; e.V. founded May 2021 Berlin; grant Aug 2021–Jul 2024 (~€110M)",
+      "notes": "Merged overlapping-URL dossier refs: [ds-catena-x-growth] Catena-X 2025–2026 Active Participant Scaling Report: Verified 182 (Dec 2025) → 1,069 active companies (Sep 2026) via catena-x.es search results | [enabler-integrators-rosters] Official Member Directories — Catena-X & IDTA (System Integrators): Verified Catena-X (Accenture, BearingPoint, Capgemini, Deloitte) & IDTA (Accenture, MHP, msg demonstrator)"
+    },
+    {
+      "key": "ds-chem-x",
+      "type": "webpage",
+      "title": "Chem-X Chemical Industry Dataspace",
+      "authors_or_org": [
+        "Chem-X Consortium (BASF / VCI)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.chem-x.de",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Dec 1, 2024 – Nov 30, 2026"
+    },
+    {
+      "key": "ds-cofinity-x",
+      "type": "webpage",
+      "title": "Cofinity-X — Automotive Dataspace Operating Company",
+      "authors_or_org": [
+        "Cofinity-X GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.cofinity-x.com",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; founded Jan 2023 by 10 founding shareholders",
+      "notes": "Merged overlapping-URL dossier refs: [enabler-cofinity-imprint] Cofinity-X Corporate Imprint (Breslauer Platz 4, 50668 Cologne, HRB 112676): HTTP 200; verified Cologne headquarters"
+    },
+    {
+      "key": "ds-construct-x",
+      "type": "webpage",
+      "title": "Construct-X — Construction Industry Dataspace",
+      "authors_or_org": [
+        "Construct-X Consortium (HOCHTIEF Engineering)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.construct-x.org/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Mar 1, 2025 – Feb 28, 2028"
+    },
+    {
+      "key": "ds-dataspace4health",
+      "type": "webpage",
+      "title": "DataSpace4Health / Dataspace4Luxembourg",
+      "authors_or_org": [
+        "DataSpace4Health Consortium (LNDS et al.)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.dataspace4health.lu/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; expanding under Dataspace4Luxembourg"
+    },
+    {
+      "key": "ds-energy-data-x",
+      "type": "webpage",
+      "title": "energy data-X — Energy Sector Data Ecosystem",
+      "authors_or_org": [
+        "energy data-X Consortium (TenneT Germany)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.energydata-x.eu/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Oct 2023–Sep 2026; ~€9.5M total (~€4M–5.2M BMWK)"
+    },
+    {
+      "key": "ds-eona-x",
+      "type": "webpage",
+      "title": "Eona-X — European Mobility, Transport & Tourism Data Space",
+      "authors_or_org": [
+        "Eona-X"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://eona-x.eu",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; cross-border sibling to Mobility Data Space"
+    },
+    {
+      "key": "ds-euprogigant",
+      "type": "webpage",
+      "title": "EuProGigant — European Production Giganet",
+      "authors_or_org": [
+        "EuProGigant Consortium"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://euprogigant.com",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Mar 2021 – Feb 28, 2025 (completed)"
+    },
+    {
+      "key": "ds-factory-x",
+      "type": "webpage",
+      "title": "Factory-X Lighthouse Project Portal",
+      "authors_or_org": [
+        "Factory-X Consortium (Siemens & SAP)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://factory-x.org",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Feb 2024–Jun 2026, 47 core partners, ~€153M total volume"
+    },
+    {
+      "key": "ds-fairagro",
+      "type": "webpage",
+      "title": "FAIRagro — NFDI Consortium for Agrosystems Research Data",
+      "authors_or_org": [
+        "FAIRagro Consortium (NFDI)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://fairagro.net",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; agri-food research data infrastructure (C-02 context)"
+    },
+    {
+      "key": "ds-furniture-x",
+      "type": "webpage",
+      "title": "Furniture-X — Open Data Space & DPP for Furniture",
+      "authors_or_org": [
+        "Furniture-X / VDM / DCC / ECLASS"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://furniture-x.de/de/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; cited in LinkedIn C-02"
+    },
+    {
+      "key": "ds-hcdp",
+      "type": "webpage",
+      "title": "Healthcare Content Data Portal (HCDP) Official Portal",
+      "authors_or_org": [
+        "HCDP / German Hospital GPOs / BVMed Forum eStandards"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://hcdp.eu/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; hospital master-data pool using ECLASS & GS1 GDSN (C-02)"
+    },
+    {
+      "key": "ds-healthtrack-x",
+      "type": "webpage",
+      "title": "HealthTrack-X Healthcare Supply Chain Dataspace",
+      "authors_or_org": [
+        "HealthTrack-X Consortium (Roche Pharma AG)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.healthtrack-x.de",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; May 1, 2024 – Jul 31, 2026"
+    },
+    {
+      "key": "ds-marispace-x",
+      "type": "webpage",
+      "title": "Marispace-X — Smart Maritime Sensor Data Space",
+      "authors_or_org": [
+        "north.io / IONOS / Marispace-X Consortium"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://cloud.ionos.de/gaia-x/marispace-x",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200 (marispacex.com redirect); Jan 2022–Mar 2025, €15M"
+    },
+    {
+      "key": "ds-mds",
+      "type": "webpage",
+      "title": "Mobility Data Space (MDS) Portal",
+      "authors_or_org": [
+        "DRM Datenraum Mobilität GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://mobility-dataspace.eu",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; DRM GmbH founded 2021 by acatech; BMDV-funded"
+    },
+    {
+      "key": "ds-process-x",
+      "type": "webpage",
+      "title": "Process-X — Data Space for the Process Industry",
+      "authors_or_org": [
+        "NAMUR / VCI / ZVEI"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.namur.net",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; co-initiated by NAMUR, VCI, ZVEI with Evonik, Bayer, Siemens"
+    },
+    {
+      "key": "ds-railway-x",
+      "type": "webpage",
+      "title": "Railway-X — Federated Data Ecosystem for Rail",
+      "authors_or_org": [
+        "Railway-X Consortium"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.railway-x.net",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Jan 2025 – Dec 2026"
+    },
+    {
+      "key": "ds-rox",
+      "type": "webpage",
+      "title": "RoX — Digital Ecosystem for AI-Based Robotics",
+      "authors_or_org": [
+        "RoX Consortium (ABB, Siemens, DLR, Fraunhofer IPA)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.project-rox.ai",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Sep 2024–Feb 2027, ~€52M total framework, 24 partners"
+    },
+    {
+      "key": "ds-scale-mx",
+      "type": "webpage",
+      "title": "SCALE-MX — Manufacturing-X Transfer & Scaling Initiative",
+      "authors_or_org": [
+        "VDMA e.V. & ZVEI e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.scale-mx.org/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Oct 1, 2024 – Sep 30, 2026"
+    },
+    {
+      "key": "ds-semiconductor-x",
+      "type": "webpage",
+      "title": "Semiconductor-X Project Overview",
+      "authors_or_org": [
+        "Semiconductor-X Consortium (Intel DE & Fraunhofer IFF)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.semiconductor-x.com",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified via search_web & Fraunhofer/BMWE; May 2024–Sep 2026; ~€28.6–30M; site returned HTTP 500 on 2026-12-05"
+    },
+    {
+      "key": "ds-sphin-x",
+      "type": "webpage",
+      "title": "sphin-X e.V. — One Data Space for Health",
+      "authors_or_org": [
+        "sphin-X e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://sphin-x.de",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; follow-up association continuing HealthTrack-X"
+    },
+    {
+      "key": "ds-transfer-x",
+      "type": "webpage",
+      "title": "Transfer-X — Transformation Hub & Free Learning Modules",
+      "authors_or_org": [
+        "Fraunhofer IML / Transfer-X Consortium"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://transfer-x.de",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Oct 2022–Dec 2025; 10 consortium partners; portal live (C-06)"
+    },
+    {
+      "key": "ds-wind-x",
+      "type": "webpage",
+      "title": "Wind-X — Cloud-Edge Data Space for Wind Energy",
+      "authors_or_org": [
+        "Wind-X Consortium"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://wind-x.eu",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; Dec 2024 – Jul 2027 (33 months)"
+    },
+    {
+      "key": "enabler-accenture",
+      "type": "webpage",
+      "title": "Accenture Industrial Digital Twin & System Integration",
+      "authors_or_org": [
+        "Accenture GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.accenture.com/de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; verified Catena-X & IDTA member (C-05)"
+    },
+    {
+      "key": "enabler-bearingpoint",
+      "type": "webpage",
+      "title": "BearingPoint Corporate Portal",
+      "authors_or_org": [
+        "BearingPoint GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.bearingpoint.com/en/",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; verified Catena-X member"
+    },
+    {
+      "key": "enabler-contact",
+      "type": "webpage",
+      "title": "CONTACT Software — Elements PLM/IoT & IDTA Membership",
+      "authors_or_org": [
+        "CONTACT Software GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.contact-software.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Bremen"
+    },
+    {
+      "key": "enabler-conweaver",
+      "type": "webpage",
+      "title": "CONWEAVER — Linksphere Knowledge Graph & Data Linking",
+      "authors_or_org": [
+        "CONWEAVER GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.conweaver.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Darmstadt; verified IDTA member & Catena-X"
+    },
+    {
+      "key": "enabler-cumulocity-mbo",
+      "type": "press_release",
+      "title": "Cumulocity Management Buyout & Independence Announcement (Jan 2025)",
+      "authors_or_org": [
+        "Cumulocity GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.cumulocity.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Düsseldorf HQ; Avedon, Schroders Capital, Verso Capital"
+    },
+    {
+      "key": "enabler-deloitte",
+      "type": "webpage",
+      "title": "Deloitte Germany Portal",
+      "authors_or_org": [
+        "Deloitte GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.deloitte.com/de/de.html",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; verified Catena-X member"
+    },
+    {
+      "key": "enabler-industryapps",
+      "type": "webpage",
+      "title": "IndustryApps — Open Industrial Dataspace & App Ecosystem",
+      "authors_or_org": [
+        "IndustryApps"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.industryapps.net",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Singapore; cited in LinkedIn C-04"
+    },
+    {
+      "key": "enabler-mhp",
+      "type": "webpage",
+      "title": "MHP Management- und IT-Beratung Portal",
+      "authors_or_org": [
+        "MHP GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.mhp.com/en/",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Ludwigsburg; verified IDTA member"
+    },
+    {
+      "key": "enabler-microsoft",
+      "type": "webpage",
+      "title": "Microsoft Azure IoT Operations & Manufacturing-X",
+      "authors_or_org": [
+        "Microsoft Corporation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.microsoft.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "enabler-mm-metalevel",
+      "type": "webpage",
+      "title": "M&M Software (AAS.TwinEngine), Meta-Level (AAS Suite), Cybus & doubleSlash",
+      "authors_or_org": [
+        "M&M Software / Meta-Level / Cybus / doubleSlash"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.mm-software.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200 (meta-level.de, cybus.io, doubleslash.de also HTTP 200)"
+    },
+    {
+      "key": "enabler-msg",
+      "type": "webpage",
+      "title": "msg systems Corporate Portal",
+      "authors_or_org": [
+        "msg systems ag"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.msg.group/de/",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Ismaning (Munich); IDTA AAS demonstrator"
+    },
+    {
+      "key": "enabler-neoception",
+      "type": "webpage",
+      "title": "Neoception — AXON AAS & Digital Product Passports",
+      "authors_or_org": [
+        "Neoception GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.neoception.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Mannheim; Pepperl+Fuchs spin-off"
+    },
+    {
+      "key": "enabler-sap",
+      "type": "webpage",
+      "title": "SAP Business Network, Green Token & Digital Twin",
+      "authors_or_org": [
+        "SAP SE"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.sap.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified active (HTTP 403 to bot UA)"
+    },
+    {
+      "key": "enabler-siemens",
+      "type": "webpage",
+      "title": "Siemens Xcelerator & Industrial Operations X",
+      "authors_or_org": [
+        "Siemens AG"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.siemens.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "enabler-software-ag-breakup",
+      "type": "webpage",
+      "title": "Software AG Restructuring (ARIS & Adabas & Natural Standalone Entities)",
+      "authors_or_org": [
+        "Software AG"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.softwareag.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; confirmed Silver Lake takeover & carve-outs",
+      "notes": "Merged overlapping-URL dossier refs: [enabler-software-ag-trendminer] Software AG Divestitures of TrendMiner (to Proemion, Apr 2024) & Alfabet (to Bizzdesign, 2024/2025): Confirmed via Verdantix/BusinessWire/Mainsights search citations"
+    },
+    {
+      "key": "enabler-software-ag-ibm",
+      "type": "press_release",
+      "title": "IBM Completes Acquisition of StreamSets and webMethods (€2.13B, Jul 1, 2024)",
+      "authors_or_org": [
+        "IBM Corporation"
+      ],
+      "is_organizational_author": true,
+      "year": 2024,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.ibm.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; closed July 1, 2024"
+    },
+    {
+      "key": "enabler-sovity",
+      "type": "webpage",
+      "title": "sovity — EDC-as-a-Service & Data Sovereignty",
+      "authors_or_org": [
+        "sovity GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://sovity.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Dortmund; Fraunhofer ISST spin-off"
+    },
+    {
+      "key": "enabler-tomorrow-things",
+      "type": "webpage",
+      "title": "Tomorrow Things — Things OS & IIoT Onboarding",
+      "authors_or_org": [
+        "Tomorrow Things GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.tomorrowthings.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200",
+      "notes": "Merged overlapping-URL dossier refs: [enabler-tomorrow-things-imprint] Tomorrow Things Legal Notice (Bundeskanzlerplatz 2, D-53113 Bonn): Imprint verified via site:tomorrowthings.com search"
+    },
+    {
+      "key": "enabler-tsystems",
+      "type": "webpage",
+      "title": "T-Systems — Sovereign Data Spaces & Cloud",
+      "authors_or_org": [
+        "T-Systems International GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.t-systems.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Frankfurt; also verified bosch-digital.com & aws.amazon.com HTTP 200"
+    },
+    {
+      "key": "enabler-twinsity",
+      "type": "webpage",
+      "title": "Twinsity — AI Drone 3D Digital Twin Inspection Platform",
+      "authors_or_org": [
+        "Twinsity Technologies GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.twinsity.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Breuna (near Kassel) HQ"
+    },
+    {
+      "key": "enabler-xitaso",
+      "type": "webpage",
+      "title": "XITASO — Mnestix Digital Twin Solutions",
+      "authors_or_org": [
+        "XITASO GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://xitaso.com",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Augsburg; creator of Eclipse Mnestix"
+    },
+    {
+      "key": "eu-battery-reg-2023",
+      "type": "regulation",
+      "title": "Regulation (EU) 2023/1542 concerning batteries and waste batteries",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2023,
+      "date_accessed": "2026-12-05",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 on EUR-Lex ELI endpoint.",
+      "publication_date": "2023-07-28",
+      "standard_id": "CELEX:32023R1542 (OJ L 191)"
+    },
+    {
+      "key": "eu-cra-2024",
+      "type": "regulation",
+      "title": "Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2024,
+      "date_accessed": "2026-12-05",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 on EUR-Lex ELI endpoint.",
+      "publication_date": "2024-11-20",
+      "standard_id": "CELEX:32024R2847"
+    },
+    {
+      "key": "eu-data-act-2023",
+      "type": "regulation",
+      "title": "Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act)",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2023,
+      "date_accessed": "2026-12-05",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 on EUR-Lex ELI endpoint.",
+      "publication_date": "2023-12-22",
+      "standard_id": "CELEX:32023R2854"
+    },
+    {
+      "key": "eu-dpp-2026-1736",
+      "type": "regulation",
+      "title": "Commission Implementing Decision (EU) 2026/1736 on harmonised standards for the digital product passport drafted in support of Regulation (EU) 2024/1781",
+      "authors_or_org": [
+        "European Commission"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1736/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 on EUR-Lex ELI endpoint; PDF also resolved at OJ:L_202601736. (2026-07-14 (OJ: 2026-07-15))",
+      "publication_date": "2026-07-14",
+      "standard_id": "CELEX:32026D1736 / OJ:L_202601736"
+    },
+    {
+      "key": "eu-espr-2024",
+      "type": "regulation",
+      "title": "Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products (ESPR)",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2024,
+      "date_accessed": "2026-12-05",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 on EUR-Lex ELI endpoint. (2024-06-13 (OJ: 2024-06-28))",
+      "publication_date": "2024-06-13",
+      "standard_id": "CELEX:32024R1781"
+    },
+    {
+      "key": "eu-espr-wp-2025",
+      "type": "report",
+      "title": "Ecodesign for Sustainable Products and Energy Labelling Working Plan 2025–2030",
+      "authors_or_org": [
+        "European Commission"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://green-forum.ec.europa.eu/news/2025-2030-working-plan-2025-07-11_en",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Resolved from europa.eu grounding redirect.",
+      "publication_date": "2025-04-16"
+    },
+    {
+      "key": "gov-bitkom",
+      "type": "webpage",
+      "title": "Bitkom — Germany's Digital Association (English)",
+      "authors_or_org": [
+        "Bitkom e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.bitkom.org/EN",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "gov-bmds",
+      "type": "webpage",
+      "title": "Federal Ministry for Digital Transformation and Government Modernisation (BMDS)",
+      "authors_or_org": [
+        "Bundesministerium für Digitales und Staatsmodernisierung (BMDS)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://bmds.bund.de/en/",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Resolved from bund.de grounding redirect; HEAD returns HTTP 400 to script clients. (Date span: 2025–2026)"
+    },
+    {
+      "key": "gov-bmftr",
+      "type": "webpage",
+      "title": "Federal Ministry of Research, Technology and Space (BMFTR) — Official Portal",
+      "authors_or_org": [
+        "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.bmftr.bund.de/",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified via search_web (site:bmftr.bund.de); HEAD returns HTTP 400 to script clients. (Date span: 2025–2026)"
+    },
+    {
+      "key": "gov-bmwe",
+      "type": "webpage",
+      "title": "Federal Ministry for Economic Affairs and Energy (BMWE) — Official Portal",
+      "authors_or_org": [
+        "Bundesministerium für Wirtschaft und Energie (BMWE)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.bmwe.de/",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified HTTP 200; English portal at bundeswirtschaftsministerium.de confirmed via search_web (automated bot check on HEAD). (Date span: 2025–2026)"
+    },
+    {
+      "key": "gov-din",
+      "type": "webpage",
+      "title": "DIN — German Institute for Standardization",
+      "authors_or_org": [
+        "DIN e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.din.de/en",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "gov-dke",
+      "type": "webpage",
+      "title": "DKE — German Commission for Electrical, Electronic & Information Technologies",
+      "authors_or_org": [
+        "DKE / VDE"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.dke.de/en",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "gov-idta-achema",
+      "type": "presentation",
+      "title": "Standardising Industrial Digital Twin (IDTA ACHEMA Press Conference — 115 members / 17 nations milestone)",
+      "authors_or_org": [
+        "Meik Billmann / IDTA (hosted by R. STAHL)"
+      ],
+      "is_organizational_author": true,
+      "year": 2024,
+      "date_accessed": "2026-12-05",
+      "url": "https://r-stahl.com/fileadmin/user_upload/mitarbeiter/01_DE/01_Home/03_Branchen/08_Innovationen/12_Digitales_Typenschild/Pressekonferenz_ACHEMA/Standardising_Industrial_Digital_Twin_Meik_Billmann_IDTA.pdf",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from r-stahl.com redirect; cited as historical milestone alongside live 142-member directory.",
+      "publication_date": "2024"
+    },
+    {
+      "key": "gov-idta-agm-2026",
+      "type": "press_release",
+      "title": "IDTA General Meeting Re-elects Executive Board",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/en/news-dates/idta-general-meeting-re-elects-executive-board-7695",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200; inspected live text confirming 13-member board elected 2026-06-12.",
+      "publication_date": "2026-06-17",
+      "notes": "Merged overlapping-URL dossier refs: [idta-board-2025] IDTA Board of Directors (2025–2026) & Frankfurt HQ: HTTP 200; 13-member board chaired by Dr. Matthias Bölke (Schneider Electric)"
+    },
+    {
+      "key": "gov-idta-home",
+      "type": "webpage",
+      "title": "Industrial Digital Twin Association (IDTA) — Homepage",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/en/",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "gov-idta-hubs",
+      "type": "webpage",
+      "title": "IDTA International Hubs",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/en/about-idta/internationalhubs",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200; confirmed GIMELEC, Innovalia, Plattform I4.0 Austria, Clemson University.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "gov-idta-imprint",
+      "type": "webpage",
+      "title": "IDTA Legal Notice / Imprint (VR 16747, Frankfurt am Main)",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/en/imprint",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200; directly inspected address & registry entry.",
+      "publication_date": "2026",
+      "standard_id": "VR 16747"
+    },
+    {
+      "key": "gov-idta-members",
+      "type": "webpage",
+      "title": "IDTA Members & Partners Directory",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/en/about-idta/members-idta",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200; counted 142 member logos + 17 partner logos on live page on 2026-12-05.",
+      "publication_date": "2026-12-05",
+      "notes": "Merged overlapping-URL dossier refs: [idta-members] IDTA Official Member Directory (OT / Automation): HTTP 200; verified WAGO, Weidmüller, Pilz, Rittal, Schaeffler, Murrelektronik, BASF, HARTING, SICK | [idta-members-enablers] IDTA Official Member Directory (Software Enablers): HTTP 200; verified CONWEAVER membership; checked Twinsity/Tomorrow Things/Cybus/sovity | [idta-membership] IDTA Membership Growth (2020–2026): 23 (2020) → 45 (2021) → 97 (2023) → 100–115+ (2024–2026)"
+    },
+    {
+      "key": "gov-opc-fx",
+      "type": "webpage",
+      "title": "OPC UA FX (Field eXchange) — Field Level Communications (FLC) Initiative",
+      "authors_or_org": [
+        "OPC Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://opcfoundation.org/flc/",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 on 2026-12-05 (replaced legacy /about/opc-technologies/opc-ua/fx/ path which returned HTTP 404).",
+      "publication_date": "2026"
+    },
+    {
+      "key": "gov-org-erlass-2025",
+      "type": "regulation",
+      "title": "Organisationserlass des Bundeskanzlers vom 6. Mai 2025",
+      "authors_or_org": [
+        "Bundeskanzler / Bundesministerium der Justiz (BGBl.)"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.recht.bund.de/bgbl/1/2025/131/VO.html",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Resolved via search_web grounding redirect; verified restructuring of BMWE, BMFTR, BMDS.",
+      "publication_date": "2025-05-06",
+      "standard_id": "BGBl. 2025 I Nr. 131 / BAnz AT 12.05.2025 B2"
+    },
+    {
+      "key": "gov-org-erlass-pdf",
+      "type": "report",
+      "title": "Organisationserlass des Bundeskanzlers (Official PDF)",
+      "authors_or_org": [
+        "Die Bundesregierung"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.bundesregierung.de/resource/blob/992814/2345476/cdff731d8650c3ea9281853dedf46d2c/2025-05-06-organisationserlass-data.pdf",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Resolved directly from bundesregierung.de grounding redirect.",
+      "publication_date": "2025-05-06",
+      "standard_id": "2025-05-06-organisationserlass"
+    },
+    {
+      "key": "gov-pi40",
+      "type": "webpage",
+      "title": "Plattform Industrie 4.0 — Official English Homepage",
+      "authors_or_org": [
+        "Plattform Industrie 4.0 (BMWE / BMFTR)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.plattform-i40.de/IP/Navigation/EN/Home/home.html",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified via search_web (Radware bot check on automated HEAD).",
+      "publication_date": "2026",
+      "notes": "Merged overlapping-URL dossier refs: [mx-plattform-i40] Plattform Industrie 4.0 — Manufacturing-X Portal & Whitepaper: HTTP 200; confirmed 2022 Whitepaper, 2023 HM concept, funded cohort | [mx-imx-council] International Manufacturing-X (IMX) Council Overview: Verified Jul 2023 initiation, Feb 2024 Paris kick-off, member countries | [ds-textile-negative] European Technology Platform for the Future of Textiles and Clothing: Confirmed no standalone Textile-X project exists in Manufacturing-X"
+    },
+    {
+      "key": "gov-pi40-idta-founding",
+      "type": "press_release",
+      "title": "Weiche Schale, harter Kern – Gründung der Nutzerorganisation Industrial Digital Twin Association (IDTA)",
+      "authors_or_org": [
+        "Plattform Industrie 4.0"
+      ],
+      "is_organizational_author": true,
+      "year": 2020,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.plattform-i40.de/IP/Redaktion/DE/Pressemitteilungen/2020/2020-09-24-Weiche-Schale-harter-Kern_Gruendung-Nutzerorganisation.html",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Resolved from plattform-i40.de redirect; confirms founding on 23 September 2020.",
+      "publication_date": "2020-09-24"
+    },
+    {
+      "key": "gov-sci40",
+      "type": "webpage",
+      "title": "Standardization Council Industrie 4.0 (SCI 4.0)",
+      "authors_or_org": [
+        "DIN, DKE, Bitkom, VDMA, ZVEI"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.sci40.com/",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "gov-umati",
+      "type": "webpage",
+      "title": "umati — universal machine tool interface",
+      "authors_or_org": [
+        "VDMA / umati"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://umati.org/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "gov-vdma",
+      "type": "webpage",
+      "title": "VDMA — Mechanical Engineering Industry Association",
+      "authors_or_org": [
+        "VDMA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.vdma.eu/de/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 (vdma.org redirects here).",
+      "publication_date": "2026",
+      "notes": "Merged overlapping-URL dossier refs: [mx-vdma] VDMA — Mechanical Engineering & Manufacturing-X: HTTP 200; co-author of Bauplanstudie & SCALE-MX co-lead"
+    },
+    {
+      "key": "gov-zvei",
+      "type": "webpage",
+      "title": "ZVEI — Electro and Digital Industry Association",
+      "authors_or_org": [
+        "ZVEI e. V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.zvei.org/en/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026",
+      "notes": "Merged overlapping-URL dossier refs: [mx-zvei] ZVEI — Manufacturing-X & Bauplanstudie: HTTP 200; Aug 2023 Bauplanstudie with VDMA & Fraunhofer"
+    },
+    {
+      "key": "gov-zvei-idta-founding",
+      "type": "press_release",
+      "title": "User organization \"Industrial Digital Twin Association\" founded",
+      "authors_or_org": [
+        "ZVEI e. V."
+      ],
+      "is_organizational_author": true,
+      "year": 2020,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.zvei.org/en/subjects/user-organization-industrial-digital-twin-association-founded",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified HTTP 200; verbatim check confirmed Bitkom + VDMA + ZVEI + 20 companies.",
+      "publication_date": "2020-09",
+      "notes": "Merged overlapping-URL dossier refs: [idta-founders] IDTA Founding Announcement & 23 Founding Members (Sep 23, 2020): HTTP 200; verified complete list of 23 original founding organizations"
+    },
+    {
+      "key": "gov-zvei-pcf",
+      "type": "webpage",
+      "title": "ZVEI-Show-Case PCF@Control Cabinet",
+      "authors_or_org": [
+        "ZVEI e. V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.zvei.org/en/subjects/zvei-show-case-pcfcontrolcabinet",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Resolved from zvei.org grounding redirect. (Date span: 2025–2026)"
+    },
+    {
+      "key": "liaison-cesmii",
+      "type": "webpage",
+      "title": "CESMII — The Smart Manufacturing Institute",
+      "authors_or_org": [
+        "CESMII"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.cesmii.org/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified via search_web (HEAD returns 403 to script clients).",
+      "publication_date": "2026"
+    },
+    {
+      "key": "liaison-dtc-idta",
+      "type": "press_release",
+      "title": "Digital Twin Consortium & IDTA Liaison Announcement",
+      "authors_or_org": [
+        "Digital Twin Consortium"
+      ],
+      "is_organizational_author": true,
+      "year": 2021,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.digitaltwinconsortium.org/press-room/12-02-21/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Resolved from digitaltwinconsortium.org grounding redirect.",
+      "publication_date": "2021-12-02"
+    },
+    {
+      "key": "liaison-lni40",
+      "type": "webpage",
+      "title": "Labs Network Industrie 4.0 e.V. (LNI 4.0)",
+      "authors_or_org": [
+        "LNI 4.0"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://lni40.de/?lang=en",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026",
+      "notes": "Merged overlapping-URL dossier refs: [res-lni40] Labs Network Industrie 4.0 (LNI 4.0) e.V.: HTTP 200; Berlin"
+    },
+    {
+      "key": "liaison-pi40-rri",
+      "type": "press_release",
+      "title": "10 Years of Cooperation: Plattform Industrie 4.0 & RRI",
+      "authors_or_org": [
+        "Plattform Industrie 4.0"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.plattform-i40.de/IP/Redaktion/EN/PressReleases/2025/10yPI40RRI_e.html",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Resolved from plattform-i40.de grounding redirect.",
+      "publication_date": "2025"
+    },
+    {
+      "key": "liaison-rri",
+      "type": "webpage",
+      "title": "Robot Revolution & Industrial IoT Initiative (RRI) — English",
+      "authors_or_org": [
+        "RRI (Japan)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.jmfrri.gr.jp/english/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "liaison-smartfactory",
+      "type": "webpage",
+      "title": "Technologie-Initiative SmartFactory KL e.V.",
+      "authors_or_org": [
+        "SmartFactory-KL"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://smartfactory.de/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026",
+      "notes": "Merged overlapping-URL dossier refs: [res-smartfactory-kl] Technologie-Initiative SmartFactory-KL e.V.: HTTP 200; Kaiserslautern"
+    },
+    {
+      "key": "linkedin-v1-post-2025",
+      "type": "webpage",
+      "title": "Decoded: The Architecture of Germany's Federated Digital Twin Ecosystem (v1 Infographic Post)",
+      "authors_or_org": [
+        "Jannatabadi, Hadi"
+      ],
+      "is_organizational_author": false,
+      "year": 2025,
+      "publication_date": "2025-12-16",
+      "date_accessed": "2026-12-05",
+      "url": "https://www.linkedin.com/posts/hadijannat_digitaltwin-industrie40-manufacturingx-activity-7406612634361561088-JVST",
+      "container_title": "LinkedIn",
+      "source_tier": "community-post",
+      "verified": true,
+      "verification_note": "Resolved via HTTP 301 from https://lnkd.in/p/etSf2D2e on 2026-12-05 (393 reactions, 54 total comments; 6 public comments extracted, 48 login-gated)."
+    },
+    {
+      "key": "mx-bmwe-program",
+      "type": "webpage",
+      "title": "Manufacturing-X Funding Programme & Governance",
+      "authors_or_org": [
+        "Federal Ministry for Economic Affairs and Energy (BMWE / formerly BMWK)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.bundeswirtschaftsministerium.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; ~€140–150M initial core federal funding; Council Germany"
+    },
+    {
+      "key": "mx-guidance-board",
+      "type": "webpage",
+      "title": "Manufacturing-X Guidance Board (MXGB)",
+      "authors_or_org": [
+        "Manufacturing-X Guidance Board"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.mx-guidanceboard.org/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "HTTP 200; canonical distinction of core vs. external-funded X-projects"
+    },
+    {
+      "key": "res-acatech",
+      "type": "webpage",
+      "title": "acatech — National Academy of Science and Engineering",
+      "authors_or_org": [
+        "acatech"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.acatech.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Munich"
+    },
+    {
+      "key": "res-arena2036",
+      "type": "webpage",
+      "title": "ARENA2036 Research Campus Stuttgart",
+      "authors_or_org": [
+        "ARENA2036 e.V. / Univ. of Stuttgart"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://arena2036.de/",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 with valid TLS certificate on apex domain (www.arena2036.de served a self-signed cert on 2026-12-05)."
+    },
+    {
+      "key": "res-dfki",
+      "type": "webpage",
+      "title": "German Research Center for Artificial Intelligence (DFKI)",
+      "authors_or_org": [
+        "DFKI GmbH"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.dfki.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Verified active (HTTP 403 to automated bot UA)"
+    },
+    {
+      "key": "res-dlr",
+      "type": "webpage",
+      "title": "German Aerospace Center (DLR)",
+      "authors_or_org": [
+        "DLR e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.dlr.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Cologne"
+    },
+    {
+      "key": "res-fraunhofer-iee",
+      "type": "webpage",
+      "title": "Fraunhofer IEE — Energy Economics & Energy Systems",
+      "authors_or_org": [
+        "Fraunhofer IEE"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.iee.fraunhofer.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Kassel"
+    },
+    {
+      "key": "res-fraunhofer-iese",
+      "type": "webpage",
+      "title": "Fraunhofer IESE — Experimental Software Engineering",
+      "authors_or_org": [
+        "Fraunhofer IESE"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.iese.fraunhofer.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Kaiserslautern; Eclipse BaSyx lead"
+    },
+    {
+      "key": "res-fraunhofer-iff",
+      "type": "webpage",
+      "title": "Fraunhofer IFF — Factory Operation & Automation",
+      "authors_or_org": [
+        "Fraunhofer IFF"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.iff.fraunhofer.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Magdeburg"
+    },
+    {
+      "key": "res-fraunhofer-iosb",
+      "type": "webpage",
+      "title": "Fraunhofer IOSB & Branch IOSB-INA (Lemgo)",
+      "authors_or_org": [
+        "Fraunhofer IOSB"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.iosb.fraunhofer.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200 (also iosb-ina.fraunhofer.de HTTP 200)"
+    },
+    {
+      "key": "res-fraunhofer-ipa",
+      "type": "webpage",
+      "title": "Fraunhofer IPA — Manufacturing-X & Factory-X Kernel",
+      "authors_or_org": [
+        "Fraunhofer IPA"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.ipa.fraunhofer.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Stuttgart"
+    },
+    {
+      "key": "res-fraunhofer-ipk",
+      "type": "webpage",
+      "title": "Fraunhofer IPK — Digital Twins & Production Systems",
+      "authors_or_org": [
+        "Fraunhofer IPK"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.ipk.fraunhofer.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Berlin"
+    },
+    {
+      "key": "res-fraunhofer-ipt",
+      "type": "webpage",
+      "title": "Fraunhofer IPT — Production Technology",
+      "authors_or_org": [
+        "Fraunhofer IPT"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.ipt.fraunhofer.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Aachen"
+    },
+    {
+      "key": "res-fraunhofer-isst",
+      "type": "webpage",
+      "title": "Fraunhofer ISST — Sovereign Data Spaces",
+      "authors_or_org": [
+        "Fraunhofer ISST"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.isst.fraunhofer.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Dortmund"
+    },
+    {
+      "key": "res-hsu",
+      "type": "webpage",
+      "title": "Helmut Schmidt University — Institute of Automation Technology",
+      "authors_or_org": [
+        "Helmut Schmidt University"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.hsu-hh.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Hamburg"
+    },
+    {
+      "key": "res-ifak",
+      "type": "webpage",
+      "title": "ifak — Institut für Automation und Kommunikation e.V.",
+      "authors_or_org": [
+        "ifak e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.ifak.eu",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Magdeburg",
+      "notes": "Merged overlapping-URL dossier refs: [ds-robot-x] Robot-X Project (13MX003F) — ifak / Manufacturing-X: HTTP 200; Apr 1, 2024 – Jun 30, 2026; grant 13MX003F"
+    },
+    {
+      "key": "res-kit",
+      "type": "webpage",
+      "title": "Karlsruhe Institute of Technology (KIT)",
+      "authors_or_org": [
+        "KIT"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.kit.edu",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Karlsruhe"
+    },
+    {
+      "key": "res-ovgu",
+      "type": "webpage",
+      "title": "Otto von Guericke University Magdeburg",
+      "authors_or_org": [
+        "OVGU Magdeburg"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.ovgu.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200; Magdeburg"
+    },
+    {
+      "key": "res-rwth-iop",
+      "type": "webpage",
+      "title": "Cluster of Excellence \"Internet of Production\" (IoP)",
+      "authors_or_org": [
+        "RWTH Aachen University"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.iop.rwth-aachen.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200 (WZL & FIR also HTTP 200)"
+    },
+    {
+      "key": "res-tu-dresden",
+      "type": "webpage",
+      "title": "TU Dresden & Process-to-Order (P2O) Lab",
+      "authors_or_org": [
+        "Technische Universität Dresden"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://tu-dresden.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "res-tum",
+      "type": "webpage",
+      "title": "Technical University of Munich (TUM)",
+      "authors_or_org": [
+        "Technical University of Munich"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.tum.de",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "HTTP 200"
+    },
+    {
+      "key": "sem-eclass-home",
+      "type": "webpage",
+      "title": "ECLASS Standard — Official Portal",
+      "authors_or_org": [
+        "ECLASS e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://eclass.eu/en",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "sem-eclass-releases",
+      "type": "webpage",
+      "title": "ECLASS Releases (including Release 17.0, published November 30, 2026)",
+      "authors_or_org": [
+        "ECLASS e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://eclass.eu/en/eclass-standard/releases",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from eclass.eu grounding redirect.",
+      "publication_date": "2026-11-30",
+      "standard_id": "ECLASS 17.0"
+    },
+    {
+      "key": "sem-iec-cdd",
+      "type": "dataset",
+      "title": "IEC Common Data Dictionary (IEC CDD)",
+      "authors_or_org": [
+        "IEC (SC 3D)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://cdd.iec.ch/",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Confirmed via search_web (HEAD returns 403 to script clients).",
+      "publication_date": "2026"
+    },
+    {
+      "key": "spec-idta-01001",
+      "type": "specification",
+      "title": "Specification of the Asset Administration Shell Part 1: Metamodel (v3.2.0)",
+      "authors_or_org": [
+        "IDTA (admin-shell-io)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/admin-shell-io/aas-specs-metamodel",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified via GitHub Releases API (v3.2.0, 2026-07-21).",
+      "publication_date": "2026-07-21",
+      "standard_id": "IDTA-01001-3-2-0"
+    },
+    {
+      "key": "spec-idta-01002",
+      "type": "specification",
+      "title": "Specification of the Asset Administration Shell Part 2: Application Programming Interfaces (v3.2.1)",
+      "authors_or_org": [
+        "IDTA (admin-shell-io)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/admin-shell-io/aas-specs-api",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified via GitHub Releases API (v3.2.1, 2026-12-02).",
+      "publication_date": "2026-12-02",
+      "standard_id": "IDTA-01002-3-2-1"
+    },
+    {
+      "key": "spec-idta-01003a",
+      "type": "specification",
+      "title": "Specification of the Asset Administration Shell Part 3a: Data Specification – IEC 61360 (v3.1.1)",
+      "authors_or_org": [
+        "IDTA (admin-shell-io)"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/admin-shell-io/aas-specs-iec61360",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified via GitHub Releases API (v3.1.1, 2025-08-01).",
+      "publication_date": "2025-08-01",
+      "standard_id": "IDTA-01003-a-3-1-1"
+    },
+    {
+      "key": "spec-idta-01003b",
+      "type": "specification",
+      "title": "Specification of the Asset Administration Shell Part 3b: Data Specification – Measurement Units (v3.0.0)",
+      "authors_or_org": [
+        "IDTA (admin-shell-io)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/admin-shell-io/aas-specs-measurement-units",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified via GitHub Releases API (v3.0.0, 2026-07-21).",
+      "publication_date": "2026-07-21",
+      "standard_id": "IDTA-01003-b-3-0-0"
+    },
+    {
+      "key": "spec-idta-01004",
+      "type": "specification",
+      "title": "Specification of the Asset Administration Shell Part 4: Security (v3.1.0)",
+      "authors_or_org": [
+        "IDTA (admin-shell-io)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/admin-shell-io/aas-specs-security",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified via GitHub Releases API (v3.1.0, 2026-07-21).",
+      "publication_date": "2026-07-21",
+      "standard_id": "IDTA-01004-3-1-0"
+    },
+    {
+      "key": "spec-idta-01005",
+      "type": "specification",
+      "title": "Specification of the Asset Administration Shell Part 5: Package File Format (AASX) (v3.2.0)",
+      "authors_or_org": [
+        "IDTA (admin-shell-io)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/admin-shell-io/aas-specs-aasx",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified via GitHub Releases API (v3.2.0, 2026-07-21).",
+      "publication_date": "2026-07-21",
+      "standard_id": "IDTA-01005-3-2-0"
+    },
+    {
+      "key": "spec-idta-02006-pdf",
+      "type": "specification",
+      "title": "IDTA 02006-3-0-1 — Submodel Template: Digital Nameplate for Industrial Equipment",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/wp-content/uploads/2025/10/IDTA-02006-3-0-1_Submodel_Digital-Nameplate.pdf",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from industrialdigitaltwin.org redirect (newer patch 3/0/2 also in GitHub repo).",
+      "publication_date": "2025-10-14",
+      "standard_id": "IDTA 02006-3-0-1"
+    },
+    {
+      "key": "spec-idta-02023-pdf",
+      "type": "specification",
+      "title": "IDTA 02023-1-0 — Submodel Template: Carbon Footprint",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/wp-content/uploads/2025/03/IDTA-02023_Submodel_CarbonFootprint.pdf",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from industrialdigitaltwin.org redirect (patch 1/0/3 in GitHub repo).",
+      "publication_date": "2025-03-25",
+      "standard_id": "IDTA 02023-1-0"
+    },
+    {
+      "key": "spec-idta-02035-2-pdf",
+      "type": "specification",
+      "title": "IDTA 02035-2 — Digital Battery Passport Part 2: Handover Documentation (sample part of 7-part suite)",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2026/02/IDTA-02035-2_DBP-Part-2_HandoverDocumentation.pdf",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from industrialdigitaltwin.org redirect; all 7 parts verified in submodel-templates/published/Digital Battery Passport/.",
+      "publication_date": "2026-02",
+      "standard_id": "IDTA 02035-2"
+    },
+    {
+      "key": "spec-idta-hub",
+      "type": "webpage",
+      "title": "IDTA Content Hub — AAS Specifications",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/en/content-hub/aasspecifications",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "spec-idta-portal",
+      "type": "specification",
+      "title": "Official HTML Specification Portal for the Asset Administration Shell",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.io/aas-specifications/",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "spec-idta-submodels-hub",
+      "type": "webpage",
+      "title": "IDTA Content Hub — AAS Submodels",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://industrialdigitaltwin.org/en/content-hub/submodels",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200.",
+      "publication_date": "2026"
+    },
+    {
+      "key": "spec-idta-submodels-repo",
+      "type": "dataset",
+      "title": "IDTA Registered & Published Submodel Templates Repository (56 published dirs / 58 unique 02xxx base IDs)",
+      "authors_or_org": [
+        "IDTA (admin-shell-io)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/admin-shell-io/submodel-templates",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 & live recursive git tree count on 2026-12-05.",
+      "publication_date": "2026-12-05",
+      "standard_id": "IDTA 02xxx",
+      "notes": "Merged overlapping-URL dossier refs: [tool-smt-repo] IDTA Submodel Templates Repository (admin-shell-io/submodel-templates): HTTP 200; CC-BY-4.0; portal smt-repo.admin-shell-io.com HTTP 200"
+    },
+    {
+      "key": "std-din-dke-99100",
+      "type": "standard",
+      "title": "DIN DKE SPEC 99100:2025-02 — Requirements for data attributes of the battery passport",
+      "authors_or_org": [
+        "DIN / DKE"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from dinmedia.de grounding redirect.",
+      "publication_date": "2025-02",
+      "standard_id": "DIN DKE SPEC 99100:2025-02"
+    },
+    {
+      "key": "std-din-spec-91345",
+      "type": "standard",
+      "title": "DIN SPEC 91345:2016-04 — Reference Architecture Model Industrie 4.0 (RAMI4.0)",
+      "authors_or_org": [
+        "DIN (Deutsches Institut für Normung)"
+      ],
+      "is_organizational_author": true,
+      "year": 2016,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.dinmedia.de/en/technical-rule/din-spec-91345/250940128",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from dinmedia.de grounding redirect.",
+      "publication_date": "2016-04-20",
+      "standard_id": "DIN SPEC 91345:2016-04"
+    },
+    {
+      "key": "std-iec-61360-2",
+      "type": "standard",
+      "title": "IEC 61360-2:2012 — Standard data element types with associated classification scheme – Part 2: EXPRESS dictionary schema",
+      "authors_or_org": [
+        "IEC (SC 3D)"
+      ],
+      "is_organizational_author": true,
+      "year": 2012,
+      "date_accessed": "2026-12-05",
+      "url": "https://webstore.iec.ch/en/publication/19710",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iec.ch grounding redirect (Part 1 Ed. 4.0 July 2017 verified via search_web).",
+      "publication_date": "2012-10-02",
+      "standard_id": "IEC 61360-2:2012 (Ed. 3.0)"
+    },
+    {
+      "key": "std-iec-61406-1",
+      "type": "standard",
+      "title": "IEC 61406-1:2022 — Identification link – Part 1: General requirements",
+      "authors_or_org": [
+        "IEC"
+      ],
+      "is_organizational_author": true,
+      "year": 2022,
+      "date_accessed": "2026-12-05",
+      "url": "https://webstore.iec.ch/en/publication/67673",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iec.ch grounding redirect.",
+      "publication_date": "2022-09-15",
+      "standard_id": "IEC 61406-1:2022"
+    },
+    {
+      "key": "std-iec-61406-2",
+      "type": "standard",
+      "title": "IEC 61406-2:2024 — Identification link – Part 2: Types/models, lots/batches, items and characteristics",
+      "authors_or_org": [
+        "IEC"
+      ],
+      "is_organizational_author": true,
+      "year": 2024,
+      "date_accessed": "2026-12-05",
+      "url": "https://webstore.iec.ch/en/publication/77973",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iec.ch redirect; exact title cross-verified.",
+      "publication_date": "2024-05-08",
+      "standard_id": "IEC 61406-2:2024"
+    },
+    {
+      "key": "std-iec-62541-1",
+      "type": "standard",
+      "title": "IEC TR 62541-1:2020 — OPC Unified Architecture – Part 1: Overview and concepts",
+      "authors_or_org": [
+        "IEC"
+      ],
+      "is_organizational_author": true,
+      "year": 2020,
+      "date_accessed": "2026-12-05",
+      "url": "https://webstore.iec.ch/en/publication/61109",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iec.ch grounding redirect.",
+      "publication_date": "2020-11-18",
+      "standard_id": "IEC TR 62541-1:2020 (Ed. 3.0)"
+    },
+    {
+      "key": "std-iec-62890",
+      "type": "standard",
+      "title": "IEC 62890:2020 — Industrial-process measurement, control and automation – Life-cycle-management for systems and components",
+      "authors_or_org": [
+        "IEC"
+      ],
+      "is_organizational_author": true,
+      "year": 2020,
+      "date_accessed": "2026-12-05",
+      "url": "https://webstore.iec.ch/en/publication/30583",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iec.ch grounding redirect.",
+      "publication_date": "2020-07-22",
+      "standard_id": "IEC 62890:2020"
+    },
+    {
+      "key": "std-iec-63278-1",
+      "type": "standard",
+      "title": "IEC 63278-1:2023 — Asset administration shell for industrial applications – Part 1: Asset Administration Shell structure",
+      "authors_or_org": [
+        "IEC (TC 65 / WG 24)"
+      ],
+      "is_organizational_author": true,
+      "year": 2023,
+      "date_accessed": "2026-12-05",
+      "url": "https://webstore.iec.ch/en/publication/65628",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iec.ch grounding redirect.",
+      "publication_date": "2023-12-14",
+      "standard_id": "IEC 63278-1:2023"
+    },
+    {
+      "key": "std-iec-63278-4",
+      "type": "standard",
+      "title": "IEC 63278-4:2026 — Asset administration shell for industrial applications – Part 4: Applications of Asset Administration Shell",
+      "authors_or_org": [
+        "IEC (TC 65 / WG 24)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://webstore.iec.ch/en/publication/83593",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iec.ch grounding redirect.",
+      "publication_date": "2026-09-17",
+      "standard_id": "IEC 63278-4:2026"
+    },
+    {
+      "key": "std-iec-pas-63088",
+      "type": "standard",
+      "title": "IEC PAS 63088:2017 — Smart manufacturing – Reference architecture model industry 4.0 (RAMI4.0) [Withdrawn 2024-09-27]",
+      "authors_or_org": [
+        "IEC (TC 65)"
+      ],
+      "is_organizational_author": true,
+      "year": 2017,
+      "date_accessed": "2026-12-05",
+      "url": "https://webstore.iec.ch/en/publication/30082",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iec.ch redirect; confirmed withdrawn 2024-09-27.",
+      "publication_date": "2017-03-07",
+      "standard_id": "IEC PAS 63088:2017"
+    },
+    {
+      "key": "std-iso-13584-42",
+      "type": "standard",
+      "title": "ISO 13584-42:2010 — Parts library – Part 42: Description methodology: Methodology for structuring parts families",
+      "authors_or_org": [
+        "ISO (TC 184 / SC 4)"
+      ],
+      "is_organizational_author": true,
+      "year": 2010,
+      "date_accessed": "2026-12-05",
+      "url": "https://standards.iteh.ai/catalog/standards/iso/c88f80d0-f8f5-427d-8694-5772fee824c6/iso-13584-42-2010",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iteh.ai grounding redirect.",
+      "publication_date": "2010-12-08",
+      "standard_id": "ISO 13584-42:2010"
+    },
+    {
+      "key": "std-iso-23247-1",
+      "type": "standard",
+      "title": "ISO 23247-1:2021 — Automation systems and integration — Digital twin framework for manufacturing — Part 1: Overview and general principles",
+      "authors_or_org": [
+        "ISO (TC 184 / SC 4)"
+      ],
+      "is_organizational_author": true,
+      "year": 2021,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.dinmedia.de/en/standard/iso-23247-1/347264480",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from dinmedia.de grounding redirect; ISO/TC 184/SC 4 portal verified at https://committee.iso.org/home/tc184sc4.",
+      "publication_date": "2021-10",
+      "standard_id": "ISO 23247-1:2021"
+    },
+    {
+      "key": "std-iso-23247-2",
+      "type": "standard",
+      "title": "ISO/TC 184/SC 4 Committee Portal (ISO 23247-1..4:2021)",
+      "authors_or_org": [
+        "ISO (TC 184 / SC 4)"
+      ],
+      "is_organizational_author": true,
+      "year": 2021,
+      "date_accessed": "2026-12-05",
+      "url": "https://committee.iso.org/home/tc184sc4",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Verified HTTP 200 on official ISO/TC 184/SC 4 (Industrial Data) portal on 2026-12-05 (replaced erroneous iso.org/committee/54134.html HTTP 404).",
+      "publication_date": "2021-10",
+      "standard_id": "ISO 23247:2021"
+    },
+    {
+      "key": "std-iso-23247-5",
+      "type": "standard",
+      "title": "ISO 23247-5:2026 — Digital twin framework for manufacturing — Part 5: Digital thread for digital twin",
+      "authors_or_org": [
+        "ISO (TC 184 / SC 4)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://standards.iteh.ai/catalog/standards/iso/d17087ab-9836-40e5-a6a4-7f4b9de6565b/iso-23247-5-2026",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iteh.ai grounding redirect.",
+      "publication_date": "2026-06-24",
+      "standard_id": "ISO 23247-5:2026"
+    },
+    {
+      "key": "std-iso-23247-6",
+      "type": "standard",
+      "title": "ISO 23247-6:2026 — Digital twin framework for manufacturing — Part 6: Digital twin composition",
+      "authors_or_org": [
+        "ISO (TC 184 / SC 4)"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://standards.iteh.ai/catalog/standards/iso/cf8cd11a-7f33-4a82-af4d-5425c18fb0d9/iso-23247-6-2026",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from iteh.ai grounding redirect.",
+      "publication_date": "2026-07-14",
+      "standard_id": "ISO 23247-6:2026"
+    },
+    {
+      "key": "std-jtc24-dpp",
+      "type": "webpage",
+      "title": "CEN & CENELEC — Labelling, Traceability & Digital Product Passport (CEN/CLC/JTC 24)",
+      "authors_or_org": [
+        "CEN / CENELEC"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/ecodesign-labelling-and-traceability-of-products/labelling-and-traceability-of-products/",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from cencenelec.eu grounding redirect.",
+      "publication_date": "2026",
+      "standard_id": "Mandate M/604"
+    },
+    {
+      "key": "std-opc-30270",
+      "type": "standard",
+      "title": "OPC 30270 — OPC UA for Asset Administration Shell (I4AAS), Version 1.00",
+      "authors_or_org": [
+        "OPC Foundation, VDMA, ZVEI, IDTA"
+      ],
+      "is_organizational_author": true,
+      "year": 2021,
+      "date_accessed": "2026-12-05",
+      "url": "https://reference.opcfoundation.org/specs/OPC-30270",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from opcfoundation.org redirect; online docs at https://reference.opcfoundation.org/I4AAS/v100/docs/.",
+      "publication_date": "2021-06-04",
+      "standard_id": "OPC 30270 v1.00"
+    },
+    {
+      "key": "std-roadmap-i40-v5",
+      "type": "report",
+      "title": "German Standardization Roadmap Industrie 4.0 — Version 5",
+      "authors_or_org": [
+        "DIN / DKE / SCI 4.0"
+      ],
+      "is_organizational_author": true,
+      "year": 2023,
+      "date_accessed": "2026-12-05",
+      "url": "https://www.dke.de/en/areas-of-work/industry/standardization-roadmap-industry-40",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Resolved from dke.de grounding redirect.",
+      "publication_date": "2023-04"
+    },
+    {
+      "key": "tool-aas-test-engines",
+      "type": "software",
+      "title": "IDTA AAS Test Engines (admin-shell-io/aas-test-engines)",
+      "authors_or_org": [
+        "Industrial Digital Twin Association e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/admin-shell-io/aas-test-engines",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; Apache-2.0; PyPI 1.0.3; online validator HTTP 502 on 2026-12-05",
+      "version": "1.0.3"
+    },
+    {
+      "key": "tool-aas4j",
+      "type": "software",
+      "title": "Eclipse AAS Model for Java (eclipse-aas4j/aas4j)",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-aas4j/aas4j",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; Apache-2.0; 3.0.1 (2026-11-12); eclipse-digitaltwin/aas4j redirects here",
+      "version": "3.0.1",
+      "publication_date": "2026-11-12"
+    },
+    {
+      "key": "tool-aascw",
+      "type": "software",
+      "title": "Eclipse AAS Core Works (eclipse-aascw, migrated from aas-core-works)",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-aascw",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; MIT; 30+ repos for AAS v3.0 & v3.1 across 7 languages"
+    },
+    {
+      "key": "tool-aaspe-explorer",
+      "type": "software",
+      "title": "Eclipse AASX Package Explorer (eclipse-aaspe/package-explorer)",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-aaspe/package-explorer",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; v2025-10-21; Apache-2.0 (LICENSE.md)"
+    },
+    {
+      "key": "tool-aaspe-server",
+      "type": "software",
+      "title": "Eclipse AASX Server (eclipse-aaspe/server)",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-aaspe/server",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; v2023-11-17.alpha; pushed 2026-10-14"
+    },
+    {
+      "key": "tool-basyx-dotnet",
+      "type": "software",
+      "title": "Eclipse BaSyx .NET SDK",
+      "authors_or_org": [
+        "Eclipse Foundation / Bosch Rexroth"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-basyx/basyx-dotnet",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; MIT (code; assets excluded)"
+    },
+    {
+      "key": "tool-basyx-go",
+      "type": "software",
+      "title": "Eclipse BaSyx Go Components",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-basyx/basyx-go-components",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; MIT; pushed 2026-12-04"
+    },
+    {
+      "key": "tool-basyx-java",
+      "type": "software",
+      "title": "Eclipse BaSyx Java Server SDK (v2)",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-basyx/basyx-java-server-sdk",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; MIT; 2.0.0-milestone-17 (2026-11-23)",
+      "version": "2.0.0-milestone-17",
+      "publication_date": "2026-11-23"
+    },
+    {
+      "key": "tool-basyx-python",
+      "type": "software",
+      "title": "Eclipse BaSyx Python SDK",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-basyx/basyx-python-sdk",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; MIT; 2.2.0 (2026-10-02)",
+      "version": "2.2.0",
+      "publication_date": "2026-10-02"
+    },
+    {
+      "key": "tool-basyx-site",
+      "type": "webpage",
+      "title": "Eclipse BaSyx Official Portal & Documentation",
+      "authors_or_org": [
+        "Eclipse Foundation / Fraunhofer IESE"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://eclipse.dev/basyx/",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200 (www.basyx.org also HTTP 200)"
+    },
+    {
+      "key": "tool-basyx-ts",
+      "type": "software",
+      "title": "Eclipse BaSyx TypeScript SDK",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-basyx/basyx-typescript-sdk",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; MIT; pushed 2026-12-01"
+    },
+    {
+      "key": "tool-basyx-webui",
+      "type": "software",
+      "title": "Eclipse BaSyx AAS Web UI",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-basyx/basyx-aas-web-ui",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; MIT; v2-261113 (2026-11-12)"
+    },
+    {
+      "key": "tool-eclipse-dt",
+      "type": "webpage",
+      "title": "Eclipse Digital Twin Top-Level Project",
+      "authors_or_org": [
+        "Eclipse Foundation AISBL"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://projects.eclipse.org/projects/dt",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; umbrella for 8 core AAS/DT projects"
+    },
+    {
+      "key": "tool-eclipse-fa3st",
+      "type": "software",
+      "title": "Eclipse FA³ST Transition Repo (eclipse-fa3st/fa3st-service)",
+      "authors_or_org": [
+        "Eclipse Foundation / Fraunhofer IOSB"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-fa3st/fa3st-service",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; Apache-2.0; pushed 2025-07-02"
+    },
+    {
+      "key": "tool-edc",
+      "type": "software",
+      "title": "Eclipse Dataspace Components Connector (eclipse-edc/Connector)",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-edc/Connector",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; Apache-2.0; v0.18.2 (2026-11-12)",
+      "version": "0.18.2",
+      "publication_date": "2026-11-12"
+    },
+    {
+      "key": "tool-esmf-samm",
+      "type": "specification",
+      "title": "Eclipse ESMF — Semantic Aspect Meta Model (SAMM)",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-esmf/esmf-semantic-aspect-meta-model",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "HTTP 200; MPL-2.0; v2.2.0 (2025-03-11)",
+      "version": "2.2.0",
+      "publication_date": "2025-03-11"
+    },
+    {
+      "key": "tool-esmf-sdk",
+      "type": "software",
+      "title": "Eclipse ESMF SDK (eclipse-esmf/esmf-sdk)",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-esmf/esmf-sdk",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; MPL-2.0; pushed 2026-12-03"
+    },
+    {
+      "key": "tool-faaast-gh",
+      "type": "software",
+      "title": "FA³ST Service (FraunhoferIOSB/FAAAST-Service)",
+      "authors_or_org": [
+        "Fraunhofer IOSB"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/FraunhoferIOSB/FAAAST-Service",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; Apache-2.0; v1.3.0 (2025-10-28); active push 2026-12-03",
+      "version": "1.3.0",
+      "publication_date": "2025-10-28"
+    },
+    {
+      "key": "tool-factoryx-gh",
+      "type": "software",
+      "title": "Factory-X Open-Source Contributions (factory-x-contributions)",
+      "authors_or_org": [
+        "Factory-X Consortium"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/factory-x-contributions",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; factoryx-edc Apache-2.0, **archived** 2026-06-29"
+    },
+    {
+      "key": "tool-mnestix-gh",
+      "type": "software",
+      "title": "Eclipse Mnestix AAS Browser (eclipse-mnestix/mnestix-browser)",
+      "authors_or_org": [
+        "Eclipse Foundation / XITASO"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-mnestix/mnestix-browser",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; MIT; release/mnestix-browser-v2.4.1 (2026-11-02)",
+      "version": "2.4.1",
+      "publication_date": "2026-11-02"
+    },
+    {
+      "key": "tool-tractusx-dtr",
+      "type": "software",
+      "title": "Eclipse Tractus-X Digital Twin Registry (sldt-digital-twin-registry)",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://github.com/eclipse-tractusx/sldt-digital-twin-registry",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; Apache-2.0; digital-twin-registry-0.13.0 (2026-09-01)",
+      "version": "0.13.0",
+      "publication_date": "2026-09-01"
+    },
+    {
+      "key": "tool-tractusx-portal",
+      "type": "webpage",
+      "title": "Eclipse Tractus-X Developer Portal",
+      "authors_or_org": [
+        "Eclipse Foundation"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-05",
+      "url": "https://eclipse-tractusx.github.io/",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "HTTP 200; KITs & Catena-X open-source core"
+    }
+  ]
+}

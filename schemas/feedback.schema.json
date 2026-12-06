@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://german-digital-twin-ecosystem.org/schemas/feedback.schema.json",
+  "title": "Community Feedback Resolution Ledger",
+  "description": "Traceable ledger recording LinkedIn and community feedback on the v1 (2025) German Digital Twin Ecosystem graphic and how each point was resolved in v2.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_version",
+    "last_updated",
+    "feedback_items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+    },
+    "dataset_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+    },
+    "last_updated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "source_post_url": {
+      "oneOf": [
+        { "$ref": "#/$defs/httpUrl" },
+        { "type": "null" }
+      ]
+    },
+    "source_post_date": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?$"
+    },
+    "privacy_note": {
+      "type": ["string", "null"],
+      "description": "Explanation of anonymization or attribution policy for public comments."
+    },
+    "description": {
+      "type": "string"
+    },
+    "feedback_items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/feedbackItem" }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "citationKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*[a-z0-9]$"
+    },
+    "httpUrl": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/$.?#][^\\s]*$"
+    },
+    "feedbackItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "theme",
+        "source_comment_id",
+        "summary",
+        "action_taken",
+        "status",
+        "affected_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^FB-[0-9]{2,3}$",
+          "description": "Stable ledger identifier (e.g. 'FB-01')."
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "factual-correction",
+            "missing-entity",
+            "missing-standard",
+            "missing-submodel",
+            "missing-tool",
+            "terminology-framing",
+            "citations-provenance",
+            "visual-clarity",
+            "governance-scope",
+            "interoperability",
+            "praise-validation",
+            "other"
+          ]
+        },
+        "source_comment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_., -]*$",
+          "description": "Primary comment reference ID (e.g. 'C-01' or 'C-04.1')."
+        },
+        "source_comment_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          },
+          "uniqueItems": true,
+          "description": "Optional full list of comment IDs synthesized into this feedback item."
+        },
+        "contributor_label": {
+          "type": ["string", "null"],
+          "description": "Optional anonymized role label or opted-in attribution."
+        },
+        "severity_or_priority": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Concise synthesis of the feedback point or critique."
+        },
+        "action_taken": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Concrete change made in v2, or rationale if deferred/out of scope."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "addressed",
+            "partially_addressed",
+            "deferred",
+            "out_of_scope"
+          ]
+        },
+        "affected_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" },
+          "description": "IDs of entities, standards, submodels, or tools created/updated by this resolution."
+        },
+        "affected_artifacts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Repository paths affected (e.g. 'viz/index.html', 'citations/REFERENCES.md')."
+        },
+        "citation_keys": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/citationKey" },
+          "description": "Optional supporting citations used to resolve or verify this feedback."
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}
