@@ -1,0 +1,22 @@
+{
+  "duration": 24.0,
+  "fps": 60,
+  "beats": {
+    "hero_intro": 0.0,
+    "roots_govern": 2.5,
+    "heart_cutaway": 6.0,
+    "oss_spine": 10.5,
+    "highway_exchange": 14.0,
+    "canopy_explode": 18.0,
+    "reassemble_finale": 21.5
+  },
+  "descriptions": {
+    "hero_intro": "Establishing 3/4 studio view of the living 5-layer bionic German Digital Twin organism; gentle breath, gimbal turn, turbine spin, vascular flow.",
+    "roots_govern": "Camera sweeps down to Layer 01 Trabecular Root Foundation (BMWE/BMFTR/BMDS, EU DPP/Battery Reg, IEC 63278/ISO 23247, ECLASS 17.0, 3-axis RAMI 4.0 gimbal).",
+    "heart_cutaway": "Push into Layer 02 Thoracic Core; Glass Cutaway engages, 5 AAS v3.2 submodel iris petals unfold open (02006/02023/02035/02099-1/02027), golden signal boluses pulse across OPC UA / I4AAS bridge.",
+    "oss_spine": "Vertical glide up Layer 03 Helical Vascular Spine (Eclipse Digital Twin 15 repos, Create -> Validate -> Host -> View emerald helix + IEC 62890 sapphire arterial duct).",
+    "highway_exchange": "High 3/4 sweep across Layer 04 Sovereign Vascular Membrane (Manufacturing-X: Catena-X LIVE 1,069 pulse, Factory-X articulated arm, Aerospace-X spinning turbofan, energy data-X induction pylon).",
+    "canopy_explode": "Smooth Exploded Bloom separates all 5 layers vertically as 4 bionic canopy petals open (Research 22, OT 30, IT 23, Integrators 6) with descending IEC 62890 golden feedback motes.",
+    "reassemble_finale": "Crisp mechanical-bionic reassembly back to the unified hero organism with final ecosystem summary card (147 Entities, 50 Standards, 58 Templates, 181 Citations, CC-BY-4.0)."
+  }
+}

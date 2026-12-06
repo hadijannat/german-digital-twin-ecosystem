@@ -337,3 +337,50 @@ Inspected via `read_file`: full `1080×1350` still, **`400×500` mobile LinkedIn
 
 
 
+
+---
+
+## 13. Bionic 3D WebGL Teardown & Synced 48 kHz Audio Suite Audit (`#71 → #74`, Post-`747f723`)
+
+**Audit Date:** 2026-12-06  
+**Scope:** Independent read-only verification of `#73` (`@bionic-architect`) and `#74` (`@sound-designer`): interactive `viz/bionic-3d.html`, 4K hero still, 16:9 & 4:5 scored 60 fps MP4s, looping preview GIF, and `bionic-sim/` procedural score/source modules.  
+**Verdict:** **PASS** — **0 critical, 0 high, 0 medium defects** (3 minor non-blocking notes below).
+
+### 13.1 Git Scope & Deliverable Inventory (vs. `747f723`)
+- **Modified tracked files:** `0` (existing canonical dataset, docs, poster suite, and prior visual suites untouched).
+- **New untracked deliverables verified:**
+
+| Deliverable | Dimensions / Format | Size | Key Verified Specs | Status |
+|---|---|---|---|---|
+| `assets/german-digital-twin-ecosystem-2026-bionic-hero.png` | `3840×2160` RGB PNG | `1,244,856 B` (`1.24 MB`) | Clean daylight studio render (`#EEF2F6`), zero clipping | PASS |
+| `assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4` | `1920×1080` H.264 High + AAC-LC | `25,761,332 B` (`24.57 MiB`) | `60/1 fps`, `1440` frames, `24.000 s`, `8,315,160 bps` video + `48 kHz` stereo `258,495 bps` (`1126` frames) audio; `moov < mdat` (`+faststart`); `I = -14.0 LUFS`, `TruePeak = -2.8 dBFS` | PASS |
+| `assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4` | `1080×1350` H.264 High + AAC-LC | `22,329,472 B` (`21.30 MiB`) | `60/1 fps`, `1440` frames, `24.000 s`, `7,171,150 bps` video + `48 kHz` stereo `258,495 bps` (`1126` frames) audio; `moov < mdat` (`+faststart`); `I = -14.0 LUFS`, `TruePeak = -2.8 dBFS` | PASS |
+| `assets/german-digital-twin-ecosystem-2026-bionic-preview.gif` | `768×432` GIF | `4,027,908 B` (`3.84 MiB` / `4.03 MB`) | `69` frames, `loop=0`, uniform `100 ms` (`10 fps`), `6.90 s` (`≤ 4.5 MB` target) | PASS |
+| `viz/bionic-3d.html` | Single-file Three.js WebGL HTML | `850,592 B` (`830.7 KB`) | Offline bundle loading `./data-bundle.js` (`181` citations) | PASS |
+| `bionic-sim/out/bionic-score.wav` *(build intermediate)* | `48000 Hz` 2ch 16-bit WAV | `~4.39 MiB` | `24.000 s`, peak `-2.90 dBFS`, `0` clipped samples, last 100 ms max `0.000000`; `score.py` `ast.parse` OK & reads `timeline.json` dynamically | PASS |
+
+### 13.2 MP4 Container & Loudness Verification
+- **16:9 atom order:** `[('ftyp', 0), ('moov', 32), ('free', 39660), ('mdat', 39668)]` (`moov < mdat` confirmed).
+- **4:5 atom order:** `[('ftyp', 0), ('moov', 32), ('free', 39829), ('mdat', 39837)]` (`moov < mdat` confirmed).
+- **Live `ffmpeg ebur128` measurement (both MP4s):** Integrated loudness **`-14.0 LUFS`**, True Peak **`-2.8 dBFS`**.
+- **Waveform sync visual inspection (`bionic-16x9-wave.png`):** Dynamic swells and transient pulses align cleanly across all 6 beat markers (`2.5`, `6.0`, `10.5`, `14.0`, `18.0`, `21.5 s`), with a clean resolving decay to silence before `24.0 s`.
+
+### 13.3 Factual & Errata Sweep (`bionic-sim/**/*.{js,json,py}`)
+- **`15/15 [OK]`** across all JS, JSON, and Python source files: zero stale `EN 18216-23`/`18216-18223`, `23247-5 Composition`, `AAS Use Cases`, `End-to-End. IoT`, `0200b`, `Harting`/`Trumpf`, `54134`, `CAD (02010)`, `02024`, `OPC ... Transport Layer`, uncontextualized `BMWK`/`BMBF`, or leaked personal commenter names.
+
+### 13.4 Interactive WebGL Audit (`viz/bionic-3d.html`)
+- Tested in headless Chromium (`1440×810`, `--use-gl=angle --use-angle=metal --ignore-gpu-blocklist`) under **both `file://` and `http://127.0.0.1`**:
+  - `hasData = true`, `181` verified citations loaded, WebGL `<canvas>` active, `overflowX = false`.
+  - **`0` console errors, `0` page errors, `0` failed local requests, `0` bad HTTP responses.**
+- Verified interactive controls: `Overview`, `01 Roots`, `02 AAS Heart`, `03 OSS Spine`, `04 Highway`, `05 Canopy`, `Solid`, `Glass`, `Explode`, `Citations (181)`, `AUTO TOUR` handoff to `MANUAL CONTROL · RESUME TOUR`, search filter (`Catena-X` → `ds-catena-x`), `Copy BibTeX` (visually confirmed blue **`Copied ✓`** badge appears in drawer header), and `Close ✕`.
+
+### 13.5 Visual Inspection Summary
+- **4K hero still (`verified_bionic_hero.png`):** Crisp laboratory daylight lighting, soft ground shadow, titanium/ceramic/optical-glass 5-layer organism, balanced low-word Swiss HUD (`147 ENTITIES | 50 STANDARDS | 58 IDTA TEMPLATES | 181 CITATIONS`).
+- **16:9 & 4:5 muxed MP4 contact sheets (`verified_bionic_16x9_sheet.png`, `verified_bionic_4x5_sheet.png`):** All 7 beats (`hero_intro`, `roots_govern`, `heart_cutaway`, `oss_spine`, `highway_exchange`, `canopy_explode`, `reassemble_finale`) render cleanly with accurate v2.0 KPIs (`142`, `v3.2`, `58 IDs`, `02027`, `1,069` Catena-X LIVE, `DIS 26450`, `147 / 50 / 58 / 181`), clean vertical explosion separation, and zero portrait cutoff.
+- **Live interactive view (`verified_bionic_live.png`):** Confirmed glass/exploded `02 AAS Heart` cutaway with OPC UA suspension bridge, crisp leader-line callouts, `MANUAL CONTROL · RESUME TOUR` pill, open `Verified Citations & BibTeX` drawer showing `ds-catena-x`, and `Copied ✓` confirmation pill.
+- **Preview GIF check (`bionic-gif-check.png`):** Clean palette dithering, legible micro-HUD, and smooth 4-tile check at `768×432`.
+
+### 13.6 Minor Non-Blocking Notes
+1. **Pre-commit repo hygiene (recommended for `@repo-architect`):** `bionic-sim/out/` currently holds ~53+ MiB of intermediate build/QA outputs (`bionic-16x9-silent.mp4` `23.81 MiB`, `bionic-4x5-silent.mp4` `20.53 MiB`, `bionic-score.wav` `4.39 MiB`, beat/check sheets, frame dirs), and `bionic-sim/bionic-shared/__pycache__/score.cpython-312.pyc` is present. Add `bionic-sim/out/` to `.gitignore` (or purge intermediates) and drop `__pycache__` before committing.
+2. **MP4 pixel format (`yuvj420p`):** Both scored MP4s report full-range `yuvj420p` rather than limited-range `yuv420p` (`-color_range tv`). Modern browsers and LinkedIn transcode it cleanly and extracted frames show zero washout/clipping; consider `-pix_fmt yuv420p -color_range tv` only if strict legacy QuickTime compatibility is ever requested.
+3. **Minor cosmetic / label nits:** (a) `oss_spine` beat KPI reads `6 LIFECYCLE STAGES` (representing the 6 OSS workflow stages: Create/SDK/Validate/Host/View/Exchange); (b) the `5 Submodel Petals` callout shows `02099` base ID (`02006 · 02023 · 02035 · 02099 · 02027`, cleanly wrapped on 2 lines); (c) the right-side `Verified Citations & BibTeX` overlay drawer overlaps the right edge of the floating bottom control bar & KPI strip while open at `1440×810` (standard overlay-drawer behavior).

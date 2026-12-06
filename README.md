@@ -1,6 +1,6 @@
 # The German Digital Twin Ecosystem — v2.0 (December 2026)
 
-**Verified Open Dataset · Citation Registry · Signature Modern 2026 CGI Redesign · 4 Companion Animated Suites · Pure-Vector Posters · 7-Tab Explorer**
+**Verified Open Dataset · Citation Registry · Interactive 3D Bionic WebGL Cutaway & 60 fps Scored Films · Signature Modern 2026 CGI Redesign · 4 Companion Animated Suites · Pure-Vector Posters · 7-Tab Explorer**
 
 `147 Entities` · `50 Standards & EU Laws` · `25 Curated Submodels (58 IDTA Base IDs)` · `15 OSS Repos` · `181 Verified Citations` · `214 Cross-Layer Relations` · `100% Citation Coverage` · `Dual License: MIT + CC BY 4.0`
 
@@ -13,7 +13,14 @@
 ![The German Digital Twin Ecosystem — Signature Modern 2026 CGI Redesign (Dec 2026)](assets/german-digital-twin-ecosystem-2026-signature.gif)
 
 *Pure raytraced glass/titanium 3D sculpture (`base-signature-3d.jpg`) engineered for instant **`640 px` feed legibility**: **`227` static words (`−80.3%` vs. dense diagrams)**, **`64` custom inline SVG brand marks, flags & icons**, **zero inline bracket clutter**, ultra-light **`1.20 MB` `0`-seam GIF** (`1440 × 810`, `20 fps`, `4.0 s`), and a full offline interactive app with **`91` hotspots (`88` unique targets)**, searchable **`181 Sources` slide-over drawer**, smart left/right popovers (`Copy BibTeX` / `Copy APA`), `Δ '26`, `Tour`, and draggable **`Compare v1` split-curtain**.*  
-**[▶ Launch Signature App (`viz/signature.html`)](viz/signature.html)** · **[Full HD MP4 (`2.11 MB`)](assets/german-digital-twin-ecosystem-2026-signature.mp4)** · **[4K Still (`3.70 MB`)](assets/german-digital-twin-ecosystem-2026-signature.png)** · **[Faithful v2.0 Live (`viz/v2-live.html`)](viz/v2-live.html)** · **[7-Tab Atlas (`viz/index.html`)](viz/index.html)**
+**[▶ Launch Signature App (`viz/signature.html`)](viz/signature.html)** · **[Full HD MP4 (`2.11 MB`)](assets/german-digital-twin-ecosystem-2026-signature.mp4)** · **[4K Still (`3.70 MB`)](assets/german-digital-twin-ecosystem-2026-signature.png)** · **[3D Bionic WebGL (`viz/bionic-3d.html`)](viz/bionic-3d.html)** · **[Faithful v2.0 Live (`viz/v2-live.html`)](viz/v2-live.html)** · **[7-Tab Atlas (`viz/index.html`)](viz/index.html)**
+
+### Co-Flagship: Interactive 3D Bionic WebGL Cutaway & 60 fps Scored Films (`16:9` + `4:5` w/ 48 kHz Audio)
+
+![The German Digital Twin Ecosystem — Interactive 3D Bionic WebGL Teardown Preview (Dec 2026)](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)
+
+*Industrial biomimicry real-time Three.js WebGL cutaway built from reproducible source modules in [`bionic-sim/`](bionic-sim/) paired with a mastered **`48 kHz` procedural stereo score** (`113` cues synced to `timeline.json`, D Dorian → open Dadd9, **`-14.0 LUFS` / `-2.8 dBFS` true peak**, `+faststart`). Spin/zoom in your browser with **`Solid / Glass / Explode`**, **5 subsystem isolations**, **Auto Tour** with instant cursor handoff, and a live searchable **181-citation & BibTeX drawer** — or share native **`60 fps` `24.0 s` sound-on films** in both `16:9` widescreen and `4:5` mobile portrait.*  
+**[▶ Launch 3D Bionic Cutaway (`viz/bionic-3d.html`)](viz/bionic-3d.html)** · **[16:9 60 fps Scored MP4 (`24.6 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4)** · **[4:5 60 fps Scored MP4 (`21.3 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4)** · **[Preview GIF (`3.8 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)** · **[4K Hero Still (`1.24 MB`)](assets/german-digital-twin-ecosystem-2026-bionic-hero.png)**
 
 #### Companion Animated Editions
 
@@ -41,7 +48,18 @@
 | **[Signature Full HD MP4](assets/german-digital-twin-ecosystem-2026-signature.mp4)** | `1920 × 1080` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `2.11 MB` | **#1 widescreen LinkedIn auto-loop video** (crisp `640 px` thumbnail legibility) |
 | **[Signature 4K Still (PNG)](assets/german-digital-twin-ecosystem-2026-signature.png)** | `3840 × 2160` RGB retina frame (`?capture=1&t=0.25`) | `3.70 MB` | Keynote covers, press kits, high-res print & slide decks |
 
-#### (b) Faithful v2.0 Live Remake (`16:9` — Direct v1 Layout + Inline Citations)
+#### (b) Interactive 3D Bionic WebGL Cutaway & 60 fps Scored Films (`16:9` + `4:5` w/ 48 kHz Audio)
+*Real-time Three.js industrial biomimicry teardown driven by deterministic source modules in [`bionic-sim/`](bionic-sim/) (`bionic-shared/{kin,machine,stage,console}.js`, `bionic-film/{main.js,timeline.json}`, `bionic-live/main.js`, `capture-gpu.mjs`) and scored via pure Python 3 stdlib ([`bionic-sim/bionic-shared/score.py`](bionic-sim/bionic-shared/score.py), `113` timeline cues, `-14.0 LUFS` / `-2.8 dBFS` true peak).*
+
+| Artifact | Format / Specs | Size | Best For |
+| :--- | :--- | :---: | :--- |
+| **[Interactive 3D Bionic Cutaway](viz/bionic-3d.html)** | Offline single-file Three.js WebGL (`file://` & HTTP) · Orbit/Zoom · `Solid / Glass / Explode` · `5` subsystem isolations · Auto Tour w/ handoff · `181`-citation & BibTeX drawer | `831 KB` | Interactive 3D engineering teardown, live talks & hands-on exploration |
+| **[16:9 60 fps Scored Film (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4)** | `1920 × 1080` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`8.32 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) | `24.6 MiB` | Widescreen sound-on LinkedIn / YouTube / keynote engineering film |
+| **[4:5 60 fps Scored Film (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4)** | `1080 × 1350` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`7.17 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) | `21.3 MiB` | **Mobile-first `4:5` sound-on LinkedIn portrait engineering film** |
+| **[Bionic Looping Preview GIF](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)** | `768 × 432` · `10 fps` · `6.9 s` (`69` frames, `3.5×` full-tour loop, two-pass palette) | `3.8 MiB` | Inline README / newsletter / chat preview of the 3D tour |
+| **[Bionic 4K Hero Still (PNG)](assets/german-digital-twin-ecosystem-2026-bionic-hero.png)** | `3840 × 2160` RGB daylight bionic studio render | `1.24 MB` | Ultra-clean 4K title slide, press cover & carousel opener |
+
+#### (c) Faithful v2.0 Live Remake (`16:9` — Direct v1 Layout + Inline Citations)
 *Exact wide silhouette of the viral v1 graphic rebuilt atop a clean 3D monument (`base-v2-monument.jpg`, `1376 × 768`) with `55` synced `[N]` citations, direct rooftop pins, fixed v1 errata (incl. `Cumulocity`, `Adopters` header, `IDTA 02027` AIMC, Panel B → Layer 2 arrow, Step 4 spanning all 3 cities), and an offline-ready interactive canvas (`viz/v2-live.html`).*
 
 | Artifact | Format / Specs | Size | Best For |
@@ -51,7 +69,7 @@
 | **[v2.0 Live Full HD MP4](assets/german-digital-twin-ecosystem-2026-v2-live.mp4)** | `1920 × 1080` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `3.62 MB` | Direct "1-year later v1 → v2" LinkedIn HD auto-loop video |
 | **[v2.0 Live 4K Still (PNG)](assets/german-digital-twin-ecosystem-2026-v2-live.png)** | `3840 × 2160` RGB retina frame (`?capture=1&t=0.25`) | `4.83 MB` | Direct drop-in 2026 4K remake of the original v1 poster |
 
-#### (c) Solarpunk Living Tree `4:5` Animated Suite *(Storytelling Metaphor Edition)*
+#### (d) Solarpunk Living Tree `4:5` Animated Suite *(Storytelling Metaphor Edition)*
 *Organic ecosystem metaphor (`base-living-tree.jpg`, roots → trunk/pavilion → glowing boughs → sunlit canopy) layered with pixel-calibrated vector labels, `35` synced `[N]` citations, and 8 seamless periodic animations (root veins, water ripples, spiraling emerald OSS vine, pavilion crystal, golden footbridge orb, aqua bough flows, fireflies, and `IEC 62890` dewdrop return arc).*
 
 | Artifact | Format / Specs | Size | Best For |
@@ -61,7 +79,7 @@
 | **[Living Tree 2× Retina Still (PNG)](assets/german-digital-twin-ecosystem-2026-living-tree.png)** | `2160 × 2700` RGB static frame (`4:5` portrait) | `3.81 MB` | High-res keynote covers & Slide 1 of `4:5` LinkedIn arcs |
 | **[Live Living Tree HTML](assets/poster/living-tree-4x5.html)** | Standalone `1080 × 1350` `60 fps` browser canvas (`?t=p` clock) | `106 KB` | Offline live demos & deterministic frame capture |
 
-#### (d) Bright `4:5` Portrait Editorial Animated Suite *(Mobile-First System Flow)*
+#### (e) Bright `4:5` Portrait Editorial Animated Suite *(Mobile-First System Flow)*
 *ByteByteGo-inspired, zero-sidebar daylight architecture designed for effortless smartphone readability (zero pinch-zooming, 18 bespoke layered SVG icons, `32` synced `[N]` citations, seamless `4.0 s` loop).*
 
 | Artifact | Format / Specs | Size | Best For |
@@ -71,7 +89,7 @@
 | **[Editorial 2× Retina Still (PNG)](assets/german-digital-twin-ecosystem-2026-editorial.png)** | `2160 × 2700` RGB static frame (`4:5` portrait) | `1.75 MB` | Crisp daylight mobile posts, carousels, light-mode decks |
 | **[Live Editorial HTML](assets/poster/editorial-4x5.html)** | Standalone `1080 × 1350` `60 fps` browser canvas (`?t=p` clock) | `156 KB` | Offline live demos & deterministic frame capture |
 
-#### (e) Compact Dark `16:9` Animated 3D Hybrid Suite *(Isometric Diorama + Sidebars)*
+#### (f) Compact Dark `16:9` Animated 3D Hybrid Suite *(Isometric Diorama + Sidebars)*
 *Combines a text-free 3D isometric architectural diorama (`base-diorama-3d.jpg`) with glassmorphic side panels, `55` synced `[N]` citations, and 9 seamlessly looping animated flow systems (marching-ants dashed arrows, glowing data packets, radar pulses).*
 
 | Artifact | Format / Specs | Size | Best For |
@@ -82,7 +100,7 @@
 | **[4K 3D Hybrid Still (PNG)](assets/german-digital-twin-ecosystem-2026-hero-3d.png)** | `3840 × 2160` RGB static frame | `4.57 MB` | Slide decks, LinkedIn multi-image carousels, posters |
 | **[Live Animated HTML](assets/poster/animated-ecosystem.html)** | Standalone `60 fps` browser canvas (`?t=0..1` clock) | `130 KB` | Offline live demos & deterministic frame capture |
 
-#### (f) Pure-Vector Schematic Suite & Interactive Explorer
+#### (g) Pure-Vector Schematic Suite & Interactive Explorer
 
 | Artifact | Format / Specs | Size | Best For |
 | :--- | :--- | :---: | :--- |
@@ -152,6 +170,10 @@ german-digital-twin-ecosystem/
 ├── CODE_OF_CONDUCT.md                 # Contributor Covenant v2.1 summary
 ├── Makefile                           # Targets: all, validate, build, check-urls, self-test, compile
 ├── assets/
+│   ├── german-digital-twin-ecosystem-2026-bionic-16x9.mp4   # 3D Bionic 60 fps scored film (1920×1080, 24.0s, 24.6 MiB)
+│   ├── german-digital-twin-ecosystem-2026-bionic-4x5.mp4    # 3D Bionic 60 fps portrait film (1080×1350, 24.0s, 21.3 MiB)
+│   ├── german-digital-twin-ecosystem-2026-bionic-preview.gif # 3D Bionic looping preview GIF (768×432, 6.9s, 3.8 MiB)
+│   ├── german-digital-twin-ecosystem-2026-bionic-hero.png   # 3D Bionic 4K daylight studio still (3840×2160, 1.24 MB)
 │   ├── german-digital-twin-ecosystem-2026-signature.gif     # #1 Flagship Signature CGI GIF (1440×810, 1.20 MB)
 │   ├── german-digital-twin-ecosystem-2026-signature.mp4     # #1 Flagship Signature CGI MP4 (1920×1080, 2.11 MB)
 │   ├── german-digital-twin-ecosystem-2026-signature.png     # #1 Flagship Signature 4K still (3840×2160, 3.70 MB)
@@ -184,6 +206,19 @@ german-digital-twin-ecosystem/
 │   │   └── delta-card.html                                  # Portrait 4:5 delta card template
 │   └── original-v1/
 │       └── german-digital-twin-ecosystem-v1-2025.jpg        # Archived Dec 2025 v1 graphic
+├── bionic-sim/                        # Reproducible Three.js WebGL 3D teardown & procedural audio source
+│   ├── capture-gpu.mjs                # Deterministic 60 fps Chromium GPU frame capture pipeline
+│   ├── bionic-shared/
+│   │   ├── kin.js                     # Shared kinematic state & beat choreography model
+│   │   ├── machine.js                 # Bionic 3D subsystem geometry (Solid / Glass / Explode)
+│   │   ├── stage.js                   # Daylight studio lighting, rig & camera presets
+│   │   ├── console.js                 # Live telemetry & HUD console module
+│   │   └── score.py                   # Pure Python 3 stdlib 48 kHz procedural score (113 cues, -14 LUFS)
+│   ├── bionic-film/
+│   │   ├── main.js                    # Film render entry point (16:9 & 4:5)
+│   │   └── timeline.json              # Canonical beat & cue timing table driving video + score.py
+│   └── bionic-live/
+│       └── main.js                    # Interactive browser app entry point (bundled → viz/bionic-3d.html)
 ├── data/                              # Canonical JSON sources (single source of truth)
 │   ├── ecosystem.json                 # 147 entities, 46 poster flagships, 214 relations
 │   ├── standards.json                 # 50 standards, IDTA/dataspace specs & EU regulations
@@ -215,6 +250,7 @@ german-digital-twin-ecosystem/
 │   ├── citations.csv
 │   └── feedback.csv
 ├── viz/                               # Offline-ready interactive web apps (no build step)
+│   ├── bionic-3d.html                 # 3D Bionic WebGL cutaway (Solid/Glass/Explode, Auto Tour, 181 refs)
 │   ├── signature.html                 # #1 Flagship Signature CGI app (91 hotspots, 181 Sources drawer)
 │   ├── v2-live.html                   # Faithful v2.0 Live poster (60 hotspots, Compare v1, Tour 1→4)
 │   ├── index.html                     # Full 7-tab Architecture Explorer (all 147 entities)
@@ -251,15 +287,17 @@ make check-urls
 make self-test
 ```
 
-### Viewing the Interactive Apps (`viz/signature.html`, `viz/v2-live.html` & `viz/index.html`)
+### Viewing the Interactive Apps (`viz/bionic-3d.html`, `viz/signature.html`, `viz/v2-live.html` & `viz/index.html`)
 
-- **Offline (zero server, zero CORS issues):** All three apps load the pre-bundled [`viz/data-bundle.js`](viz/data-bundle.js) (`window.ECOSYSTEM_DATA`), so double-click any file directly via `file://`:
-  - **[`viz/signature.html`](viz/signature.html)** *(Flagship)* — Low-text, logo-first raytraced CGI 2026 redesign (`91` hotspots / `88` unique targets, `64` inline SVG marks, smart left/right popovers with BibTeX/APA copy, searchable `181 Sources` slide-over drawer, `Δ '26`, `Tour`, and draggable `Compare v1` split-curtain).
+- **Offline (zero server, zero CORS issues):** All four apps load the pre-bundled [`viz/data-bundle.js`](viz/data-bundle.js) (`window.ECOSYSTEM_DATA`), so double-click any file directly via `file://`:
+  - **[`viz/bionic-3d.html`](viz/bionic-3d.html)** *(3D WebGL Co-Flagship, `831 KB`)* — Offline single-file Three.js industrial biomimicry cutaway with Orbit/Zoom, `Solid / Glass / Explode` modes, `5` subsystem isolations, Auto Tour with instant cursor handoff, and a live searchable `181`-citation & BibTeX drawer.
+  - **[`viz/signature.html`](viz/signature.html)** *(Flagship CGI Diagram)* — Low-text, logo-first raytraced CGI 2026 redesign (`91` hotspots / `88` unique targets, `64` inline SVG marks, smart left/right popovers with BibTeX/APA copy, searchable `181 Sources` slide-over drawer, `Δ '26`, `Tour`, and draggable `Compare v1` split-curtain).
   - **[`viz/v2-live.html`](viz/v2-live.html)** — Faithful animated v2.0 Live remake preserving the wide v1 layout (`60` clickable hotspots, `55` inline `[N]` citations, `16` `Δ v1→v2` pins, draggable `Compare v1` split-curtain, `Tour 1→4`).
   - **[`viz/index.html`](viz/index.html)** — Full 7-tab Architecture Explorer (all `147` entities, relation graph arcs, AAS v3.2 anatomy, OSS toolkit, `IEC 62890` lifecycle, dataspace maturity matrix, feedback ledger, and `181` citations with dark/light toggle).
 - **Local HTTP server (or GitHub Pages):**
   ```bash
   python3 -m http.server 8080
+  # 3D Bionic WebGL cutaway:      http://localhost:8080/viz/bionic-3d.html
   # #1 Flagship Signature CGI:    http://localhost:8080/viz/signature.html
   # Faithful v2.0 Live poster:    http://localhost:8080/viz/v2-live.html
   # Full 7-tab Explorer:          http://localhost:8080/viz/
@@ -304,7 +342,7 @@ GitHub exposes a native **"Cite this repository"** button via [`CITATION.cff`](C
 ## Licensing & Provenance
 
 - **Dual License ([`LICENSE`](LICENSE)):**
-  - **MIT License** — code, JSON Schemas, build/validation scripts, `Makefile`, and interactive explorer source (`scripts/`, `schemas/`, `viz/`).
+  - **MIT License** — code, JSON Schemas, build/validation scripts, `Makefile`, 3D teardown source, and interactive explorer source (`scripts/`, `schemas/`, `viz/`, `bionic-sim/`).
   - **CC BY 4.0** — curated datasets, bibliography, documentation, CSV exports, posters, and archived graphics (`data/`, `citations/`, `docs/`, `exports/`, `assets/`).
 - **Third-Party Marks:** Organization names, standard designations (IEC, ISO, DIN, IDTA, ECLASS, OPC UA, Eclipse), and product names belong to their respective owners and are used solely for descriptive and scholarly identification.
 - **v1 Provenance:** The original December 2025 graphic is preserved verbatim at [`assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg`](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg).

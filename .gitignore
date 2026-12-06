@@ -31,3 +31,7 @@ url-audit-report.md
 # Local-only un-anonymized community feedback archive (public anonymized ledger
 # lives in data/feedback.json and docs/feedback-resolution.md)
 research/linkedin_feedback.md
+
+# Intermediate 3D WebGL bionic teardown renders (~66 MB silent MP4s, WAV, sheets, frames)
+bionic-sim/out/
+
