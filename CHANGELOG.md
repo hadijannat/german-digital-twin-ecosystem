@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **2026 edition of the v1 poster** (`assets/german-digital-twin-ecosystem-2026-v3.png`, `3840 × 2160`, `5.43 MB`): last year's v1 layout rebuilt with 2026 names.
+  - Made in Antigravity from the v1 image (`assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg`): a newly generated 3D base with no text in it, with every label typed on top. The build scripts stayed in Antigravity; only the PNG is in the repo.
+  - All `46` names are the `featured_in_poster` entities of `data/ecosystem.json`, including the 2026 changes (BMWE, BMFTR, BMDS; Cumulocity for Software AG; EU Data Act, EU Battery Regulation, ESPR / DPP; Transfer-X; Mobility Data Space as a sibling data space).
+  - Checked at full size: no label overlaps, no fake logos or QR codes, no garbled text on building facades.
+- **Bionic films v2 — dark studio redesign** (`bionic-sim/bionic-film-v2/{main.js,look.js,hud.js}`): new `16:9` (`assets/german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4`, `1920 × 1080`, `25.0 MiB`) and `4:5` (`assets/german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4`, `1080 × 1350`, `23.0 MiB`) films, both `60 fps`, `24.0 s`, `1,440` frames, `-14.0 LUFS` / `-2.8 dBFS`.
+  - Same machine, pose maths, beat times and procedural score as the original films; `bionic-shared/` and `bionic-film/` are unchanged, and the original films are kept.
+  - New look applied from outside the shared stage (dark navy studio, strip-light reflections, rim light, light bloom, dithered backdrop); a pale `ink` look is available via `globalThis.__LOOK = 'ink'`.
+  - New overlay: segmented progress bar with a layer counter, one plain-language headline and a row of figures per beat, and leader-line labels placed so that no label covers the part it names.
+  - New camera path with a slow push-in and orbit on every beat; the capture size picks the layout (`900x1125` for `4:5`, `1600x900` for `16:9`, both at `--dpr 1.2`).
+  - Only the Catena-X figure counts up (`182` → `1,069`); every other figure is shown at its dataset value on every frame.
+
+---
+
 ## [2.0.0] — 2026-12-05
 
 Complete scholarly and engineering overhaul superseding the December 2025 v1 infographic (`v1.0.0`), verified live on **`2026-12-05`**. Every one of the **38 entities** present in the v1 graphic is explicitly accounted for (`19 retained`, `15 updated`, `2 renamed`, `1 split_or_divested`, `1 contextualized`), joined by **`109` newly verified entities** (`147` total distinct entities), **`214` directed cross-layer relations**, **`50` standards & EU regulations**, **`25` curated IDTA submodel templates**, **`15` open-source toolkit repositories**, and **`181` unique verified citations** (**100% coverage**).

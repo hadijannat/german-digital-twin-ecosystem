@@ -20,7 +20,14 @@
 ![The German Digital Twin Ecosystem — Interactive 3D Bionic WebGL Teardown Preview (Dec 2026)](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)
 
 *Industrial biomimicry real-time Three.js WebGL cutaway built from reproducible source modules in [`bionic-sim/`](bionic-sim/) paired with a mastered **`48 kHz` procedural stereo score** (`113` cues synced to `timeline.json`, D Dorian → open Dadd9, **`-14.0 LUFS` / `-2.8 dBFS` true peak**, `+faststart`). Spin/zoom in your browser with **`Solid / Glass / Explode`**, **5 subsystem isolations**, **Auto Tour** with instant cursor handoff, and a live searchable **181-citation & BibTeX drawer** — or share native **`60 fps` `24.0 s` sound-on films** in both `16:9` widescreen and `4:5` mobile portrait.*  
-**[▶ Launch 3D Bionic Cutaway (`viz/bionic-3d.html`)](viz/bionic-3d.html)** · **[16:9 60 fps Scored MP4 (`24.6 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4)** · **[4:5 60 fps Scored MP4 (`21.3 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4)** · **[Preview GIF (`3.8 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)** · **[4K Hero Still (`1.24 MB`)](assets/german-digital-twin-ecosystem-2026-bionic-hero.png)**
+**[▶ Launch 3D Bionic Cutaway (`viz/bionic-3d.html`)](viz/bionic-3d.html)** · **[16:9 v2 Film (`25.0 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4)** · **[4:5 v2 Film (`23.0 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4)** · [16:9 original (`24.6 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4) · [4:5 original (`21.3 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4) · **[Preview GIF (`3.8 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)** · **[4K Hero Still (`1.24 MB`)](assets/german-digital-twin-ecosystem-2026-bionic-hero.png)**
+
+### 2026 Edition of the Original v1 Poster (`16:9` 4K Still)
+
+![The German Digital Twin Ecosystem 2026 — last year's v1 poster rebuilt with 2026 names (Dec 2026)](assets/german-digital-twin-ecosystem-2026-v3.png)
+
+*Last year's v1 layout rebuilt for 2026: bedrock, the hexagon around IDTA, the Manufacturing-X deck, three districts, the digital thread, steps 1–4 and side panels A–C. The 3D base has no text in it; every label is typed on top, and all `46` names come from the `featured_in_poster` entities in [`data/ecosystem.json`](data/ecosystem.json) (BMWE, BMFTR and BMDS for the ministries, Cumulocity for Software AG, EU Data Act, Battery Regulation and ESPR / DPP on the bedrock).*  
+**[4K Still (`5.43 MB`)](assets/german-digital-twin-ecosystem-2026-v3.png)** · [Original v1 (2025)](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg)
 
 #### Companion Animated Editions
 
@@ -49,11 +56,14 @@
 | **[Signature 4K Still (PNG)](assets/german-digital-twin-ecosystem-2026-signature.png)** | `3840 × 2160` RGB retina frame (`?capture=1&t=0.25`) | `3.70 MB` | Keynote covers, press kits, high-res print & slide decks |
 
 #### (b) Interactive 3D Bionic WebGL Cutaway & 60 fps Scored Films (`16:9` + `4:5` w/ 48 kHz Audio)
-*Real-time Three.js industrial biomimicry teardown driven by deterministic source modules in [`bionic-sim/`](bionic-sim/) (`bionic-shared/{kin,machine,stage,console}.js`, `bionic-film/{main.js,timeline.json}`, `bionic-live/main.js`, `capture-gpu.mjs`) and scored via pure Python 3 stdlib ([`bionic-sim/bionic-shared/score.py`](bionic-sim/bionic-shared/score.py), `113` timeline cues, `-14.0 LUFS` / `-2.8 dBFS` true peak).*
+*Real-time Three.js industrial biomimicry teardown driven by deterministic source modules in [`bionic-sim/`](bionic-sim/) (`bionic-shared/{kin,machine,stage,console}.js`, `bionic-film/{main.js,timeline.json}`, `bionic-live/main.js`, `capture-gpu.mjs`) and scored via pure Python 3 stdlib ([`bionic-sim/bionic-shared/score.py`](bionic-sim/bionic-shared/score.py), `113` timeline cues, `-14.0 LUFS` / `-2.8 dBFS` true peak).*  
+*The **v2 films** are a redesign of the same machine, beat times and score ([`bionic-sim/bionic-film-v2/`](bionic-sim/bionic-film-v2/)): dark studio look, plain-language headlines, larger leader-line labels and a segmented progress bar. The original pale-studio films, the preview GIF and the hero still are kept as they were.*
 
 | Artifact | Format / Specs | Size | Best For |
 | :--- | :--- | :---: | :--- |
 | **[Interactive 3D Bionic Cutaway](viz/bionic-3d.html)** | Offline single-file Three.js WebGL (`file://` & HTTP) · Orbit/Zoom · `Solid / Glass / Explode` · `5` subsystem isolations · Auto Tour w/ handoff · `181`-citation & BibTeX drawer | `831 KB` | Interactive 3D engineering teardown, live talks & hands-on exploration |
+| **[16:9 v2 Film — dark studio redesign (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4)** | `1920 × 1080` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`8.45 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) · text in a left column, machine on the right | `25.0 MiB` | **Recommended widescreen film** for LinkedIn / YouTube / keynotes |
+| **[4:5 v2 Film — dark studio redesign (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4)** | `1080 × 1350` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`7.75 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) · headline and figures under the machine | `23.0 MiB` | **Recommended mobile-first LinkedIn portrait film** |
 | **[16:9 60 fps Scored Film (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4)** | `1920 × 1080` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`8.32 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) | `24.6 MiB` | Widescreen sound-on LinkedIn / YouTube / keynote engineering film |
 | **[4:5 60 fps Scored Film (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4)** | `1080 × 1350` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`7.17 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) | `21.3 MiB` | **Mobile-first `4:5` sound-on LinkedIn portrait engineering film** |
 | **[Bionic Looping Preview GIF](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)** | `768 × 432` · `10 fps` · `6.9 s` (`69` frames, `3.5×` full-tour loop, two-pass palette) | `3.8 MiB` | Inline README / newsletter / chat preview of the 3D tour |
@@ -170,6 +180,8 @@ german-digital-twin-ecosystem/
 ├── CODE_OF_CONDUCT.md                 # Contributor Covenant v2.1 summary
 ├── Makefile                           # Targets: all, validate, build, check-urls, self-test, compile
 ├── assets/
+│   ├── german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4 # 3D Bionic v2 film, dark studio redesign (1920×1080, 24.0s, 25.0 MiB)
+│   ├── german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4 # 3D Bionic v2 portrait film, dark studio redesign (1080×1350, 24.0s, 23.0 MiB)
 │   ├── german-digital-twin-ecosystem-2026-bionic-16x9.mp4   # 3D Bionic 60 fps scored film (1920×1080, 24.0s, 24.6 MiB)
 │   ├── german-digital-twin-ecosystem-2026-bionic-4x5.mp4    # 3D Bionic 60 fps portrait film (1080×1350, 24.0s, 21.3 MiB)
 │   ├── german-digital-twin-ecosystem-2026-bionic-preview.gif # 3D Bionic looping preview GIF (768×432, 6.9s, 3.8 MiB)
@@ -193,6 +205,7 @@ german-digital-twin-ecosystem/
 │   ├── german-digital-twin-ecosystem-2026.png               # 4K pure-vector schematic poster (3840×2160)
 │   ├── german-digital-twin-ecosystem-2026.svg               # Standalone scalable vector poster
 │   ├── german-digital-twin-ecosystem-2026.pdf               # Print-ready PDF poster
+│   ├── german-digital-twin-ecosystem-2026-v3.png            # 2026 edition of the v1 poster, 4K still (3840×2160, 5.43 MB)
 │   ├── v1-to-v2-delta-card.png                              # Portrait delta summary card (1920×2400)
 │   ├── poster/
 │   │   ├── base-signature-3d.jpg                            # Raytraced glass/titanium 3D CGI base (1376×768, 643 KB)
@@ -217,6 +230,10 @@ german-digital-twin-ecosystem/
 │   ├── bionic-film/
 │   │   ├── main.js                    # Film render entry point (16:9 & 4:5)
 │   │   └── timeline.json              # Canonical beat & cue timing table driving video + score.py
+│   ├── bionic-film-v2/
+│   │   ├── main.js                    # v2 film entry point (16:9 & 4:5): wording, camera path
+│   │   ├── look.js                    # Stage looks applied from outside: noir (dark, default) & ink (pale)
+│   │   └── hud.js                     # v2 overlay: progress bar, headline, figures, leader-line labels
 │   └── bionic-live/
 │       └── main.js                    # Interactive browser app entry point (bundled → viz/bionic-3d.html)
 ├── data/                              # Canonical JSON sources (single source of truth)
