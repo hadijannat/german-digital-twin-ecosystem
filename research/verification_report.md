@@ -297,6 +297,43 @@ Inspected via `read_file`: full `1080×1350` still, **`400×500` mobile LinkedIn
 - **Rollup math verified:** Research Engine `8 + 14 = 22` (`18` academia + `4` testbeds); Adopters `8 + 22 = 30`; Enablers `7` pinned `it-enablers` towers (+ `Siemens*` dual cross-ref) `+ 16 = 23` (footnote cites adjacent `Twinsity [67]`); Layer 3 `4` hubs `+ 22 spaces = 26` L3 (`+ Transfer-X = 27` surveyed); Panel B `6 + 52 = 58` IDTA `02xxx` IDs.
 - **Visual & `5×` motion-heatmap inspection:** Reviewed 4K still + 4 zoomed quadrants + `1200px` thumb + interactive popover + `Compare v1` + `Tour 1→4` + real encoded GIF `f00`/`f40` + MP4 `f060` + `5×` diff heatmaps (`f00→f20` & `f79→f00`). Opaque backing boxes added cleanly behind `TOOLKIT → OSS SPINE` and `CI/CD` pills; missing v1 `Adopters` header restored; Panel B pointer routed straight from Layer 2 blue nested cube; Step 4 collector spans all 3 top cities; all 8 animated systems active including both `IEC 61406` QR laser-scan shimmers, thick 3D silver pipes, `Catena-X` LIVE radar ring, left emerald OSS Spine pillar, twin opposing Digital Thread beam, and golden-amber `I4AAS` suspension bridge deck flows.
 
+---
+
+## 12. Signature Modern 2026 Redesign Audit (`#62 → #64`, Post-`f2b5a02`)
+
+- **Audit date:** `2026-12-06`
+- **Owner:** `signature-designer`
+- **Scope isolation (`git status --short` vs `f2b5a02`):** **0 modified tracked files** — all existing pure-vector, compact 3D hybrid, bright 4:5 editorial, Solarpunk Living Tree, and faithful `v2-live` suites, `viz/index.html`, `viz/v2-live.html`, `viz/data-bundle.js`, `data/`, and `docs/` remain 100% untouched. Only the **6 new owned files** are added; **`0` stray files** (`__pycache__`, `.pyc`, `.DS_Store`, `.tmp`); `ast.parse(scripts/render_signature.py)` clean with **`0` warnings**; `assets/poster/base-signature-3d.jpg` (`1376×768`) byte-identical to source generated Cinema 4D raytraced artwork.
+- **Verdict:** **PASS — 0 critical, 0 high, 0 medium defects** *(both `#63` coordinator checks verified resolved in exported assets)*
+
+### 12.1 Verified Artifacts, Dimensions, Sizes & Loop Parameters
+
+| Artifact | Format / Codec | Dimensions | File Size | Frame / Loop Spec | Seamlessness / Quality |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `assets/german-digital-twin-ecosystem-2026-signature.png` | RGB PNG (`2×` 4K still, `?capture=1&t=0.25`) | `3840 × 2160` | `3,698,473 B` (`3.70 MB` / `3.53 MiB`) | Static frame | Full + 4 zoomed quadrants + `1200×675` & `640×360` LinkedIn thumbs inspected |
+| `assets/german-digital-twin-ecosystem-2026-signature.gif` | GIF89a (`255` colors, Bayer 3, `+transdiff`) | `1440 × 810` | `1,199,903 B` (`1.20 MB` / `1.14 MiB`, `< 1/3` of `4.0 MB` cap!) | `80` frames, `50 ms` uniform (`20 fps`), **`4.000 s`**, `loop=0` | `f00→f01 mad=0.089935`, `mean_step=0.107295`, **wrap `f79→f00 mad=0.101206` (`0.943×` mean step!)**; **ALL 80 frames × 4 `60×60` corners: `max_mad=0.000000`, `max_px=0`** |
+| `assets/german-digital-twin-ecosystem-2026-signature.mp4` | `H.264` High, `yuv420p` | `1920 × 1080` | `2,111,576 B` (`2.11 MB` / `2.01 MiB`) | `360` frames, `30/1 fps`, **`12.000 s`** (`3×` `120`-frame `4.0 s` loop) | **`moov` atom at byte `32` before `mdat` (`4971`) (`+faststart`)**; `f0 vs f120/f240 mad=0.6711/0.6721`, **`wrap f359→f0 corner=0.0000`** |
+| `viz/signature.html` | Offline-ready interactive HTML/SVG/JS | Responsive `16:9` (`1920×1080`) | `173,772 B` | Live 60 fps + `?capture=1&t=p` + `window.setPhase(p)` | Playwright `file://` & `http://127.0.0.1`: **`0` console errors/warnings, `0` page errors, `0` failed local requests, `0` bad HTTP, `0` overflow** |
+| `assets/poster/base-signature-3d.jpg` | JPEG (raytraced 3D sculpture) | `1376 × 768` | `657,970 B` | Source backdrop | Byte-identical to approved source sculpture |
+| `scripts/render_signature.py` | Python 3 generator | — | `169,037 B` | Deterministic renderer | `ast.parse` clean (`0` `SyntaxWarning`s); no `__pycache__` |
+
+### 12.2 Art-Direction, Source Hygiene & `#63` Check Verification
+- **`#63` check 1 (`?capture=1` chrome suppression):** Confirmed **`visBtns=0, hintVis=False`** in Playwright AND visually verified in 4K PNG, GIF, and MP4 (both top-left `"Click any mark for verified citations"` pill and top-right toolbar completely absent).
+- **`#63` check 2 (EU tile precision):** Visually and regex-verified exact **`EN 18216, 18219–23`** (excluding unassigned `18217`/`18218`).
+- **Word sparsity & zero bracket soup:** `?capture=1` canvas holds `275` whitespace-separated tokens incl. `·` bullets (`227` words, **−80.3%** vs `v2-live`), **`0` `[N]` bracket citations on the static poster face** (`brackets=[]`), full `1:1` `[1..181]` citations housed cleanly inside interactive popovers and the searchable `181 Sources` drawer.
+- **Zero emojis / zero external image hotlinks:** Verified `emoji_chars=[]`, `ext_imgs=[]` — `100%` self-contained inline SVG logos, flags, QR matrix, and icons.
+- **Errata & privacy (`11/11` clean):** No stale `EN 18216–23`, no `23247-5` composition swap, no `AAS Use Cases`, no `End-to-End. IoT`, no `0200b`, no `Harting`/`Trumpf` casing issues, no `54134`, no `CAD (02010)`, no leaked commenter names.
+- **Dynamic rollup math verified:** `RESEARCH (22)` = `3` Fraunhofer (`IOSB·IESE·ISST`) + `RWTH` + `TUM` + `ARENA2036` + `TU Dresden` + `SmartFactory-KL` (`8`) `+ 14 = 22`; `INDUSTRY · OT (30)` = `8 + 22 = 30`; `SOFTWARE · IT (23)` = `7 + 16 = 23`; `INTEGRATORS · 6` = `6`; Global pill = `IndustryApps`, `DTC`, `RRI`, `+1` (`CESMII`) = `4`; Layer 3 = `4` hubs `+ 22 spaces = 26` L3 (`+ Transfer-X = 27 surveyed`); `AAS v3.2` submodels = `5` shown (`02006`, `02023`, `02035`, `02099-1`, `02027`) `+ 53 SMTs = 58`.
+
+### 12.3 Interactive & Visual Verification (`file://` & `http://127.0.0.1`, `1440×810`)
+- **`91` hotspot elements / `88` unique targets** loaded against `window.ECOSYSTEM_DATA`; smart left/right popover docking confirmed (`Cumulocity GmbH` docks left cleanly with `Copy All BibTeX` + per-citation `Copy BibTeX`/`Copy APA`/`Open ↗`, toast `Copied 2 BibTeX entries`). Individually verified `cumulocity`, `sap`, `idta`, `catena-x`, `iec-63278`, `oss-validate`, `jtc24-ens` popovers, `Esc` dismiss, **`Δ '26`** toggle (clean non-overlapping micro-pills: `MBO '25`, `NEW +6`, `C-04/05`, `1st! CI`, `5.9x ↑`, `v3.2`, `142`, `MOD/SEC`, `fka BMWK`, `fka BMBF`, `NEW '25`, `NEW LAW`, `Pt.4 '26`, `Pt.5-6`), **`Compare v1`** split-curtain (`1024×558` archived v1 JPEG loaded), **`Tour`**, and **`181 Sources`** searchable slide-over drawer.
+- **Visual & `5×` motion-heatmap inspection:** Reviewed 4K still + 4 zoomed quadrants + `640×360` mobile/feed thumbnail (every brand badge crisp & readable!) + interactive popover + `Compare v1` + `181 Sources` + `Δ '26` + real encoded GIF `f00`/`f40` + MP4 `f060` + `5×` diff heatmaps (`f00→f20` & `f79→f00`). All subtle optical animation paths verified active & zero-boiling (`max_px=0` across all 80 frames).
+
+### 12.4 Minor Non-Blocking Cosmetic Observations (Signature Suite)
+1. **`ZVEI` chip sub-label:** Displays ultra-minimal 1-word `ELECTRO` (matching `VDMA / MACHINERY` & `bitkom / DIGITAL`); full 2021 rebrand (*Electro & Digital Industry*) is preserved inside its interactive popover.
+2. **Toolbar `Δ '26` button:** Shows a small inline triangle SVG icon alongside the literal `Δ '26` glyph (`△ Δ '26`). Cosmetic only.
+
+
 
 
 

@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>German Digital Twin Ecosystem 2026 — Signature Modern</title>
+<style>
+  :root {
+    --bg: #040A0F;
+    --glass: rgba(8, 16, 27, 0.84);
+    --glass-border: rgba(148, 163, 184, 0.24);
+    --ink: #F1F6FA;
+    --muted: #8EA6BA;
+    --cyan: #38BDF8;
+    --emerald: #34D399;
+    --amber: #FBBF24;
+    --violet: #A78BFA;
+    --font-sans: "Avenir Next", "DIN Alternate", "Neue Haas Grotesk Display", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "PT Mono", "SFMono-Regular", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #app {
+    position: relative;
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg);
+  }
+
+  #stage-wrap {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  body.capture-mode #stage-wrap {
+    width: 100vw; height: 100vh;
+  }
+  body.capture-mode .ui-chrome,
+  body.capture-mode #popover,
+  body.capture-mode #sources-drawer,
+  body.capture-mode #tour-bar,
+  body.capture-mode #compare-overlay,
+  body.capture-mode #toast,
+  body.capture-mode #delta-pins-layer {
+    display: none !important;
+  }
+
+  #poster-svg {
+    display: block;
+    width: 100%; height: 100%;
+    user-select: none;
+  }
+
+  /* SVG Typography classes */
+  .hero-bold {
+    font-family: var(--font-sans);
+    font-size: 47px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    fill: #F4F8FC;
+  }
+  .hero-light {
+    font-family: var(--font-sans);
+    font-size: 47px;
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    fill: #BFD8EA;
+  }
+  .hero-sub {
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    fill: #8EA8BE;
+  }
+  .tier-head {
+    font-family: var(--font-sans);
+    font-size: 13.2px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+  }
+  .count-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .brand-main {
+    font-family: var(--font-sans);
+    font-weight: 700;
+  }
+  .brand-micro {
+    font-family: var(--font-mono);
+    font-size: 8.1px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .more-badge {
+    font-family: var(--font-mono);
+    font-size: 12.2px;
+    font-weight: 800;
+  }
+  .micro-label {
+    font-family: var(--font-sans);
+    font-size: 9.8px;
+    font-weight: 700;
+  }
+  .pill-brand {
+    font-family: var(--font-sans);
+    font-size: 11.4px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .lip-bold {
+    font-family: var(--font-sans);
+    font-size: 11.6px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .lip-code {
+    font-family: var(--font-mono);
+    font-size: 9.0px;
+    font-weight: 700;
+  }
+  .bridge-word {
+    font-family: var(--font-sans);
+    font-weight: 800;
+  }
+  .bridge-sub {
+    font-family: var(--font-sans);
+    font-size: 7.9px;
+    font-weight: 700;
+    letter-spacing: 0.20em;
+    opacity: 0.88;
+  }
+  .stone-title {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    fill: #0D1824;
+    letter-spacing: 0.01em;
+  }
+  .stone-sub-bold {
+    font-family: var(--font-sans);
+    font-size: 11.2px;
+    font-weight: 700;
+  }
+  .stone-code {
+    font-family: var(--font-mono);
+    font-size: 9.4px;
+    font-weight: 700;
+    fill: #334155;
+  }
+  .stone-code-sm {
+    font-family: var(--font-mono);
+    font-size: 9.2px;
+    font-weight: 800;
+    fill: #0F172A;
+  }
+  .std-sq {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    fill: #FFFFFF;
+    letter-spacing: 0.05em;
+  }
+  .dock-head {
+    font-family: var(--font-sans);
+    font-size: 12.2px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+  .dock-title {
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .dock-sub {
+    font-family: var(--font-mono);
+    font-size: 9.0px;
+    font-weight: 600;
+  }
+  .smt-name {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .lc-lbl {
+    font-family: var(--font-sans);
+    font-size: 10.6px;
+    font-weight: 700;
+  }
+
+  /* Interactive Hotspot hover/focus */
+  .hotspot {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.18s ease, filter 0.18s ease;
+  }
+  body:not(.capture-mode) .hotspot:hover .badge-bg,
+  body:not(.capture-mode) .hotspot:focus-visible .badge-bg {
+    stroke: #FFFFFF;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+  }
+  body:not(.capture-mode) .hotspot:hover .stone-bg,
+  body:not(.capture-mode) .hotspot.stone-chip:hover rect {
+    stroke: #0284C7;
+    stroke-width: 1.4;
+  }
+  body:not(.capture-mode) .hotspot.bridge-mark:hover rect,
+  body:not(.capture-mode) .hotspot.mini-pill:hover rect,
+  body:not(.capture-mode) .hotspot.lc-quad:hover rect {
+    stroke: #F8FAFC;
+    stroke-width: 1.45;
+  }
+  body:not(.capture-mode) .hotspot.active-hs .badge-bg,
+  body:not(.capture-mode) .hotspot.active-hs > rect:first-of-type {
+    stroke: #38BDF8 !important;
+    stroke-width: 1.9 !important;
+  }
+
+  /* Tour dimming */
+  .tour-layer { transition: opacity 0.35s ease; }
+  #poster-svg.tour-active .tour-layer { opacity: 0.18; }
+  #poster-svg.tour-active .tour-layer.tour-focus { opacity: 1; }
+  #delta-pins-layer { transition: opacity 0.25s ease; }
+  #delta-pins-layer.visible { opacity: 1; }
+
+  /* Whisper-quiet floating top-right toolbar (compact so 2026 pill always stays clear) */
+  #toolbar {
+    position: absolute;
+    top: 10px; right: 12px;
+    z-index: 30;
+    display: flex; align-items: center; gap: 2px;
+    padding: 3px 5px;
+    border-radius: 999px;
+    background: rgba(6, 14, 24, 0.76);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+  .tb-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 24px; padding: 0 7.5px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: #CBD5E1;
+    font-family: var(--font-sans);
+    font-size: 10.2px; font-weight: 600;
+    letter-spacing: 0.015em;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tb-btn:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+  .tb-btn.active {
+    background: rgba(56, 189, 248, 0.20);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #E0F2FE;
+  }
+  .tb-btn svg { width: 11.5px; height: 11.5px; flex-shrink: 0; }
+  .tb-sep { width: 1px; height: 13px; background: rgba(148, 163, 184, 0.22); margin: 0 1px; }
+
+  /* Subtle top-left hint pill */
+  #hint-pill {
+    position: absolute;
+    top: 14px; left: 18px;
+    z-index: 20;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(6, 14, 24, 0.58);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    color: #7D97AD;
+    font-size: 10.4px; font-weight: 600;
+    letter-spacing: 0.03em;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+  }
+  #hint-pill .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #38BDF8; box-shadow: 0 0 8px #38BDF8;
+  }
+
+  /* Compare v1 draggable split-curtain overlay */
+  #compare-overlay {
+    position: absolute; inset: 0;
+    z-index: 25;
+    display: none;
+    user-select: none;
+    cursor: ew-resize;
+  }
+  #compare-overlay.open { display: block; }
+  #compare-v1-clip {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    background: #060D14;
+    clip-path: inset(0 50% 0 0);
+  }
+  #compare-v1-img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    background: #0B1219;
+  }
+  #compare-divider {
+    position: absolute; top: 0; bottom: 0; left: 50%;
+    width: 2px; background: #38BDF8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+    transform: translateX(-1px);
+    pointer-events: none;
+  }
+  #compare-handle {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(5, 16, 28, 0.92);
+    border: 2px solid #38BDF8;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    color: #E0F2FE;
+  }
+  .compare-tag {
+    position: absolute; bottom: 52px;
+    padding: 5px 12px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    background: rgba(5, 14, 24, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    pointer-events: none;
+  }
+  #compare-tag-left { left: 22px; color: #FCD34D; }
+  #compare-tag-right { right: 22px; color: #7DD3FC; }
+
+  /* Interactive Popover Card */
+  #popover {
+    position: fixed;
+    top: 56px; right: 18px;
+    width: min(412px, calc(100vw - 32px));
+    max-height: calc(100vh - 80px);
+    z-index: 50;
+    display: none;
+    flex-direction: column;
+    border-radius: 16px;
+    background: rgba(7, 15, 26, 0.94);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  #popover.open { display: flex; animation: popIn 0.18s cubic-bezier(.16,1,.3,1); }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  #pop-accent { height: 3px; width: 100%; background: var(--cyan); }
+  #pop-head {
+    padding: 14px 16px 12px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  #pop-kicker {
+    font-family: var(--font-mono); font-size: 9.6px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em; color: #7DD3FC;
+    margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .status-pill {
+    padding: 1.5px 6.5px; border-radius: 999px;
+    font-size: 8.6px; font-weight: 800; letter-spacing: 0.06em;
+  }
+  .st-added { background: rgba(16,185,129,0.22); color: #6EE7B7; border: 1px solid rgba(52,211,153,0.45); }
+  .st-updated { background: rgba(56,189,248,0.20); color: #7DD3FC; border: 1px solid rgba(56,189,248,0.45); }
+  .st-renamed, .st-split_or_divested { background: rgba(245,158,11,0.22); color: #FCD34D; border: 1px solid rgba(251,191,36,0.45); }
+  .st-retained { background: rgba(148,163,184,0.16); color: #CBD5E1; border: 1px solid rgba(148,163,184,0.35); }
+  #pop-title { font-size: 18px; font-weight: 800; color: #F8FAFC; line-height: 1.22; }
+  #pop-sub { font-size: 11.5px; color: #8EA6BA; margin-top: 2px; }
+  #pop-close {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(255, 255, 255, 0.04);
+    color: #CBD5E1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  #pop-close:hover { background: rgba(255,255,255,0.14); color: #FFF; }
+
+  #pop-body {
+    padding: 14px 16px 16px;
+    overflow-y: auto;
+    font-size: 12.6px; line-height: 1.52; color: #CBD5E1;
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .pop-tagline { font-size: 13px; font-weight: 600; color: #E2F1FC; }
+  .pop-delta {
+    padding: 9px 11px; border-radius: 9px;
+    background: rgba(245, 158, 11, 0.10);
+    border: 1px solid rgba(251, 191, 36, 0.30);
+    font-size: 11.6px; color: #FEF3C7;
+  }
+  .pop-delta strong { color: #FCD34D; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+  .pop-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pop-drill {
+    padding: 4px 9px; border-radius: 7px;
+    background: rgba(15, 28, 44, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #E2E8F0; font-size: 11.2px; font-weight: 600;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .pop-drill:hover { border-color: #38BDF8; color: #FFFFFF; background: rgba(14, 165, 233, 0.18); }
+  .pop-meta-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding-top: 2px;
+  }
+  .pop-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.4px; font-weight: 700; color: #38BDF8;
+    text-decoration: none; padding: 5px 10px; border-radius: 8px;
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32);
+  }
+  .pop-link:hover { background: rgba(56, 189, 248, 0.24); color: #E0F2FE; }
+
+  .cit-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 9.8px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.11em; color: #7DD3FC;
+    padding-top: 6px; border-top: 1px solid rgba(148, 163, 184, 0.15);
+  }
+  .cit-card {
+    padding: 8px 10px; border-radius: 9px;
+    background: rgba(11, 22, 36, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11.2px; line-height: 1.42;
+  }
+  .cit-title { color: #F1F5F9; font-weight: 600; }
+  .cit-num {
+    display: inline-block; padding: 0 5px; margin-right: 4px;
+    border-radius: 4px; background: rgba(56, 189, 248, 0.20);
+    color: #7DD3FC; font-family: var(--font-mono); font-size: 10px; font-weight: 800;
+  }
+  .cit-meta { color: #8EA6BA; font-size: 10.3px; margin-top: 2px; }
+  .cit-actions { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .copy-btn {
+    padding: 3px 8px; border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(255, 255, 255, 0.05);
+    color: #CBD5E1; font-family: var(--font-mono);
+    font-size: 9.4px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { border-color: #38BDF8; color: #FFFFFF; background: rgba(56, 189, 248, 0.18); }
+
+  /* Sources Slide-Over Drawer (181 Citations) */
+  #sources-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(490px, 100vw);
+    z-index: 60;
+    display: none; flex-direction: column;
+    background: rgba(5, 12, 22, 0.96);
+    border-left: 1px solid rgba(56, 189, 248, 0.30);
+    backdrop-filter: blur(24px);
+    box-shadow: -16px 0 56px rgba(0, 0, 0, 0.72);
+  }
+  #sources-drawer.open { display: flex; }
+  #src-head {
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  #src-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #src-search {
+    width: 100%; height: 34px; padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(12, 24, 38, 0.9);
+    color: #F8FAFC; font-family: var(--font-sans); font-size: 12.5px;
+    outline: none;
+  }
+  #src-search:focus { border-color: #38BDF8; }
+  #src-list {
+    flex: 1; overflow-y: auto; padding: 12px 16px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  /* Guided Tour Bar */
+  #tour-bar {
+    position: fixed; bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 45;
+    display: none; align-items: center; gap: 12px;
+    padding: 8px 14px; border-radius: 999px;
+    background: rgba(6, 15, 26, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.65);
+    max-width: calc(100vw - 32px);
+  }
+  #tour-bar.open { display: flex; }
+  #tour-step-badge {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 800;
+    padding: 3px 8px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.22); color: #7DD3FC;
+  }
+  #tour-text { font-size: 12.2px; font-weight: 600; color: #F1F5F9; white-space: nowrap; }
+
+  /* Toast notification */
+  #toast {
+    position: fixed; bottom: 22px; right: 22px;
+    z-index: 80;
+    padding: 9px 15px; border-radius: 10px;
+    background: rgba(6, 78, 59, 0.94);
+    border: 1px solid rgba(52, 211, 153, 0.65);
+    color: #ECFDF5;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    opacity: 0; pointer-events: none;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage-wrap">
+    <!-- Subtle interactive discovery hint (hidden in ?capture=1) -->
+    <div id="hint-pill" class="ui-chrome">
+      <span class="dot"></span>
+      <span>Click any mark for verified citations</span>
+    </div>
+
+    <!-- Whisper-quiet floating glass toolbar (auto-hidden in ?capture=1) -->
+    <nav id="toolbar" class="ui-chrome" aria-label="Interactive controls">
+      <button id="btn-play" class="tb-btn" title="Pause / Play animation (Space)">
+        <svg id="ico-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/></svg>
+        <svg id="ico-play" viewBox="0 0 16 16" fill="currentColor" style="display:none"><polygon points="4,2.5 13.5,8 4,13.5"/></svg>
+        <span id="lbl-play">Pause</span>
+      </button>
+      <div class="tb-sep"></div>
+      <button id="btn-delta" class="tb-btn" title="Toggle verified 2025 → 2026 delta markers">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="8,2.2 14,13.2 2,13.2" stroke-linejoin="round"/></svg>
+        <span>&Delta; '26</span>
+      </button>
+      <button id="btn-compare" class="tb-btn" title="Compare against original v1 (2025)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.6"/><line x1="8" y1="1.5" x2="8" y2="14.5"/></svg>
+        <span>Compare v1</span>
+      </button>
+      <button id="btn-tour" class="tb-btn" title="Guided 01 → 04 architectural tour">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+        <span>Tour</span>
+      </button>
+      <div class="tb-sep"></div>
+      <button id="btn-sources" class="tb-btn" title="Search all 181 verified citations">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3,2.5 H11.5 A1.5,1.5 0 0,1 13,4 V13.5 H4.5 A1.5,1.5 0 0,1 3,12 Z"/><line x1="5.8" y1="6" x2="10.4" y2="6"/><line x1="5.8" y1="9" x2="10.4" y2="9"/></svg>
+        <span>181 Sources</span>
+      </button>
+    </nav>
+
+    <!-- Draggable split-curtain comparison vs original v1 (2025) -->
+    <div id="compare-overlay" aria-label="Split curtain comparison">
+      <div id="compare-v1-clip">
+        <img id="compare-v1-img" src="../assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg" alt="Original v1 infographic (Dec 2025)"/>
+      </div>
+      <div id="compare-divider">
+        <div id="compare-handle">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6,5 L2.5,9 L6,13 M12,5 L15.5,9 L12,13"/>
+          </svg>
+        </div>
+      </div>
+      <div id="compare-tag-left" class="compare-tag">v1 · DEC 2025</div>
+      <div id="compare-tag-right" class="compare-tag">SIGNATURE · DEC 2026</div>
+    </div>
+
+    <!-- Master 1920x1080 16:9 Vector + Raytraced 3D Sculpture SVG -->
+    <svg id="poster-svg" viewBox="0 0 1920 1080" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep obsidian-slate gallery backdrop strictly matching base-signature-3d.jpg borders (#040A0F) -->
+        <radialGradient id="studio-aura" cx="50%" cy="56%" r="48%">
+          <stop offset="0%" stop-color="#0B1B28" stop-opacity="0.95"/>
+          <stop offset="55%" stop-color="#061018" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#040A0F" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Dual-axis smooth feathered edge mask so base-signature-3d.jpg melts seamlessly (ZERO seam!) -->
+        <linearGradient id="mask-h" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#000"/>
+          <stop offset="5.5%" stop-color="#FFF"/>
+          <stop offset="94.5%" stop-color="#FFF"/>
+          <stop offset="100%" stop-color="#000"/>
+        </linearGradient>
+        <linearGradient id="mask-v" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#000"/>
+          <stop offset="3.2%" stop-color="#FFF"/>
+          <stop offset="94.0%" stop-color="#FFF"/>
+          <stop offset="100%" stop-color="#000"/>
+        </linearGradient>
+        <mask id="feather-v" maskContentUnits="objectBoundingBox">
+          <rect width="1" height="1" fill="url(#mask-v)"/>
+        </mask>
+        <mask id="feather-mask" maskContentUnits="objectBoundingBox">
+          <rect width="1" height="1" fill="url(#mask-h)" mask="url(#feather-v)"/>
+        </mask>
+
+        <!-- Top specular glass sheens & accent bars -->
+        <linearGradient id="badge-sheen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="accent-emerald" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#34D399" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#34D399" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="accent-amber" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="accent-violet" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#A78BFA" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#C4B5FD" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="accent-cyan" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="sap-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00A8FF"/>
+          <stop offset="100%" stop-color="#0066CC"/>
+        </linearGradient>
+        <linearGradient id="pill-2026" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(56,189,248,0.28)"/>
+          <stop offset="100%" stop-color="rgba(14,165,233,0.08)"/>
+        </linearGradient>
+
+        <!-- Radial photon orb & volumetric glow gradients (pure zero-bleed gradients keep outer corners bit-identical!) -->
+        <radialGradient id="orb-cyan">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+          <stop offset="28%" stop-color="#A5F3FC" stop-opacity="0.92"/>
+          <stop offset="62%" stop-color="#22D3EE" stop-opacity="0.42"/>
+          <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="orb-emerald">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+          <stop offset="30%" stop-color="#A7F3D0" stop-opacity="0.92"/>
+          <stop offset="65%" stop-color="#10B981" stop-opacity="0.42"/>
+          <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="orb-gold">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+          <stop offset="30%" stop-color="#FDE68A" stop-opacity="0.94"/>
+          <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.44"/>
+          <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="orb-violet">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#DDD6FE" stop-opacity="0.88"/>
+          <stop offset="70%" stop-color="#8B5CF6" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="crystal-aura">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42"/>
+          <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="rod-tip-cap">
+          <stop offset="0%" stop-color="#ECFEFF" stop-opacity="0.95"/>
+          <stop offset="35%" stop-color="#34D399" stop-opacity="0.58"/>
+          <stop offset="100%" stop-color="#040A0F" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="beam-up-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+          <stop offset="28%" stop-color="#7DD3FC" stop-opacity="0.82"/>
+          <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="beam-dn-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+          <stop offset="72%" stop-color="#FDE68A" stop-opacity="0.82"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+        </linearGradient>
+        <linearGradient id="shimmer-v" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#67E8F9" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#67E8F9" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#67E8F9" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="qr-scan-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="qr-clip">
+          <rect x="1136" y="346" width="48" height="48" rx="3"/>
+        </clipPath>
+        <clipPath id="prism-clip">
+          <rect x="944" y="498" width="32" height="398"/>
+        </clipPath>
+      </defs>
+
+      <!-- 0. PURE STATIC DARK OBSIDIAN GALLERY BACKDROP (keeps all 4 corners bit-identical: corner_mad = 0.000000!) -->
+      <rect width="1920" height="1080" fill="#040A0F"/>
+      <ellipse cx="960" cy="605" rx="790" ry="435" fill="url(#studio-aura)"/>
+
+      <!-- 1. RAYTRACED 3D ARCHITECTURAL SCULPTURE (Cinema 4D Redshift, smoothly edge-feathered — ZERO seam!) -->
+      <image id="base-3d-img"
+             href="../assets/poster/base-signature-3d.jpg"
+             x="254" y="260" width="1412" height="788"
+             preserveAspectRatio="none"
+             mask="url(#feather-mask)"/>
+
+      <!-- Subtle bottom-border floor vignette to guarantee invisible transition into footer -->
+      <rect x="240" y="1004" width="1440" height="52" fill="#040A0F" opacity="0.72" pointer-events="none"/>
+
+      <!-- 2. HERO HEADER (Airy editorial display title + single refined subtitle) -->
+      <g id="hero-header">
+        <text x="916" y="54" text-anchor="middle">
+          <tspan class="hero-bold">German Digital Twin </tspan><tspan class="hero-light">Ecosystem</tspan>
+        </text>
+        <!-- Sleek brushed-glass 2026 pill -->
+        <rect x="1282" y="21" width="90" height="36" rx="18"
+              fill="url(#pill-2026)" stroke="rgba(125,211,252,0.62)" stroke-width="1.2"/>
+        <text x="1327" y="45.5" text-anchor="middle"
+              font-family="'JetBrains Mono',monospace" font-size="18.5" font-weight="800"
+              letter-spacing="0.06em" fill="#E0F2FE">2026</text>
+        <!-- Delicate hairline accent underline -->
+        <line x1="760" y1="67" x2="1160" y2="67" stroke="url(#accent-cyan)" stroke-width="1" opacity="0.6"/>
+        <!-- ONE airy single-line subtitle -->
+        <text x="960" y="86.5" text-anchor="middle" class="hero-sub">
+          FEDERATED ARCHITECTURE  ·  OPEN STANDARDS  ·  SOVEREIGN DATA SPACES
+        </text>
+      </g>
+
+      <!-- 3. SEAMLESS LIVE OPTICAL ANIMATION LAYER (strictly local bounds — 100% periodic p in [0,1)) -->
+      <g id="anim-layer" pointer-events="none">
+        <!-- 3A. Subtle vertical shimmer beams rising from the 4 Layer 3 pads toward Layer 4 pavilions -->
+        <rect id="shim-0" x="524" y="498" width="4" height="68" fill="url(#shimmer-v)" opacity="0.09"/>
+        <rect id="shim-1" x="815" y="498" width="4" height="50" fill="url(#shimmer-v)" opacity="0.09"/>
+        <rect id="shim-2" x="1104" y="498" width="4" height="68" fill="url(#shimmer-v)" opacity="0.09"/>
+        <rect id="shim-3" x="1402" y="498" width="4" height="46" fill="url(#shimmer-v)" opacity="0.09"/>
+
+        <!-- 3B. Sleek minimal bidirectional dotted arcs between Tier 4 glass pavilions (R&D <-> OT, OT <-> IT) -->
+        <path id="t4-arc-l" d="M 692,458 Q 748,434 804,458" fill="none" stroke="rgba(110,231,183,0.42)" stroke-width="1.35" stroke-dasharray="3 6"/>
+        <path id="t4-arc-r" d="M 1116,458 Q 1172,434 1228,458" fill="none" stroke="rgba(196,181,253,0.42)" stroke-width="1.35" stroke-dasharray="3 6"/>
+        <circle id="t4-orb-l1" cx="748" cy="420" r="6.5" fill="url(#orb-emerald)"/>
+        <circle id="t4-orb-l2" cx="748" cy="420" r="5.5" fill="url(#orb-gold)"/>
+        <circle id="t4-orb-r1" cx="1172" cy="420" r="6.5" fill="url(#orb-gold)"/>
+        <circle id="t4-orb-r2" cx="1172" cy="420" r="6.0" fill="url(#orb-violet)"/>
+
+        <!-- 3C. Central Vertical Sapphire Prism Column — twin opposing light pulses (UP cyan / DOWN amber) -->
+        <g clip-path="url(#prism-clip)">
+          <rect id="prism-up-1" x="951.5" y="700" width="5.2" height="58" rx="2.6" fill="url(#beam-up-grad)"/>
+          <rect id="prism-up-2" x="951.5" y="520" width="5.2" height="46" rx="2.6" fill="url(#beam-up-grad)" opacity="0.72"/>
+          <rect id="prism-dn-1" x="963.5" y="580" width="5.2" height="58" rx="2.6" fill="url(#beam-dn-grad)"/>
+          <rect id="prism-dn-2" x="963.5" y="780" width="5.2" height="46" rx="2.6" fill="url(#beam-dn-grad)" opacity="0.72"/>
+        </g>
+
+        <!-- 3D. Far-Left Vertical Emerald Optical Glass Rod (378.6,944.2 -> 366.7,546.7) + horizontal tap from OSS dock -->
+        <path d="M 192,696 L 371,696" fill="none" stroke="rgba(52,211,153,0.36)" stroke-width="1.4"/>
+        <path id="oss-tap-dash" d="M 192,696 L 371,696" fill="none" stroke="#6EE7B7" stroke-width="1.5" stroke-dasharray="5 9"/>
+        <circle id="oss-tap-orb" cx="280" cy="696" r="8" fill="url(#orb-emerald)"/>
+        <circle cx="371.2" cy="696" r="5" fill="url(#orb-emerald)"/>
+        <!-- Soft top-tip glowing emerald cap -->
+        <circle id="rod-cap" cx="366.7" cy="546.7" r="14" fill="url(#rod-tip-cap)"/>
+        <!-- Subtle rod spine dashes + 3 rising emerald photon pearls -->
+        <line id="rod-dash" x1="378.6" y1="942" x2="366.7" y2="549" stroke="rgba(167,243,208,0.52)" stroke-width="1.4" stroke-dasharray="6 14"/>
+        <circle id="rod-orb-0" cx="374" cy="840" r="10" fill="url(#orb-emerald)"/>
+        <circle id="rod-orb-1" cx="371" cy="700" r="10" fill="url(#orb-emerald)"/>
+        <circle id="rod-orb-2" cx="368" cy="590" r="10" fill="url(#orb-emerald)"/>
+
+        <!-- 3E. Catena-X LIVE expanding emerald radar ripple rings under jade-glass car (525.9, 609.0) -->
+        <ellipse id="cx-ring-0" cx="525.9" cy="604" rx="72" ry="18" fill="none" stroke="#34D399" stroke-width="2.0" opacity="0.6"/>
+        <ellipse id="cx-ring-1" cx="525.9" cy="604" rx="88" ry="22" fill="none" stroke="#6EE7B7" stroke-width="1.4" opacity="0.3"/>
+
+        <!-- 3F. Layer 3 — 3 Mirrored Liquid-Chrome Curved Conduits (pixel-calibrated cubic Béziers!) -->
+        <path id="cond-1" d="M 562.5,624.8 C 594.1,643.6 712.8,643.6 750.4,625.8"
+              fill="none" stroke="rgba(165,243,252,0.58)" stroke-width="1.9" stroke-dasharray="7 11" stroke-linecap="round"/>
+        <path id="cond-2" d="M 861.1,625.8 C 898.7,643.6 1021.3,643.6 1060.9,625.8"
+              fill="none" stroke="rgba(165,243,252,0.58)" stroke-width="1.9" stroke-dasharray="7 11" stroke-linecap="round"/>
+        <path id="cond-3" d="M 1163.7,594.2 C 1202.3,576.4 1316.0,576.4 1353.5,594.2"
+              fill="none" stroke="rgba(186,230,253,0.62)" stroke-width="1.9" stroke-dasharray="7 11" stroke-linecap="round"/>
+        <!-- Gliding bright cyan/white plasma orbs + soft trails (2 per conduit) -->
+        <circle id="c1-t0" r="7.5" fill="url(#orb-cyan)" opacity="0.6"/>
+        <circle id="c1-o0" r="13.5" fill="url(#orb-cyan)"/>
+        <circle id="c1-t1" r="6.5" fill="url(#orb-emerald)" opacity="0.58"/>
+        <circle id="c1-o1" r="11.5" fill="url(#orb-emerald)"/>
+
+        <circle id="c2-t0" r="7.5" fill="url(#orb-cyan)" opacity="0.6"/>
+        <circle id="c2-o0" r="13.5" fill="url(#orb-cyan)"/>
+        <circle id="c2-t1" r="6.5" fill="url(#orb-cyan)" opacity="0.55"/>
+        <circle id="c2-o1" r="11.5" fill="url(#orb-cyan)"/>
+
+        <circle id="c3-t0" r="7.5" fill="url(#orb-cyan)" opacity="0.6"/>
+        <circle id="c3-o0" r="13.5" fill="url(#orb-cyan)"/>
+        <circle id="c3-t1" r="6.5" fill="url(#orb-cyan)" opacity="0.55"/>
+        <circle id="c3-o1" r="11.5" fill="url(#orb-cyan)"/>
+
+        <!-- 3G. Central Sapphire Crystal Aperture — volumetric breathing aura + rotating crosshair arcs + 2 sparkles -->
+        <circle id="crys-aura" cx="960" cy="750" r="92" fill="url(#crystal-aura)" opacity="0.7"/>
+        <g id="crys-bezel" transform="translate(960,750)">
+          <path d="M -68,-26 A 73,73 0 0,1 -26,-68" fill="none" stroke="rgba(125,211,252,0.52)" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M 26,-68 A 73,73 0 0,1 68,-26" fill="none" stroke="rgba(125,211,252,0.52)" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M 68,26 A 73,73 0 0,1 26,68" fill="none" stroke="rgba(125,211,252,0.52)" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M -26,68 A 73,73 0 0,1 -68,26" fill="none" stroke="rgba(125,211,252,0.52)" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+        <!-- 2 delicate 4-point prism sparkles at crystal corners -->
+        <g id="spark-0" transform="translate(935,725)">
+          <path d="M 0,-11 L 1.8,-1.8 L 11,0 L 1.8,1.8 L 0,11 L -1.8,1.8 L -11,0 L -1.8,-1.8 Z" fill="#FFFFFF"/>
+        </g>
+        <g id="spark-1" transform="translate(987,764)">
+          <path d="M 0,-9 L 1.5,-1.5 L 9,0 L 1.5,1.5 L 0,9 L -1.5,1.5 L -9,0 L -1.5,-1.5 Z" fill="#E0F2FE"/>
+        </g>
+
+        <!-- 3H. Delicate glowing cyan optical circuit conduit from central aperture straight to AAS v3.2 chip -->
+        <path d="M 1034,712 L 1068,690 L 1628,690 Q 1666,690 1666,652 L 1666,516 Q 1666,486 1694,486 L 1712,486"
+              fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1.35"/>
+        <path id="aas-wire-dash" d="M 1034,712 L 1068,690 L 1628,690 Q 1666,690 1666,652 L 1666,516 Q 1666,486 1694,486 L 1712,486"
+              fill="none" stroke="#7DD3FC" stroke-width="1.45" stroke-dasharray="6 14" opacity="0.72"/>
+        <circle id="aas-wire-orb" cx="1350" cy="690" r="8.5" fill="url(#orb-cyan)"/>
+        <circle cx="1034" cy="712" r="3.4" fill="#7DD3FC"/>
+
+        <!-- 3I. Calatrava Cable-Stayed Suspension Bridge bidirectional flow (1177.5,816.6 -> 1600.7,762.3) -->
+        <line id="cal-dash" x1="1177.5" y1="816.6" x2="1600.7" y2="762.3"
+              stroke="rgba(253,230,138,0.62)" stroke-width="1.8" stroke-dasharray="6 12" stroke-linecap="round"/>
+        <circle id="cal-orb-r" cx="1350" cy="794" r="10.5" fill="url(#orb-gold)"/>
+        <circle id="cal-orb-l" cx="1450" cy="781" r="9.0" fill="url(#orb-cyan)"/>
+      </g>
+
+      <!-- 4. LAYER 4 FLOATING LOGO BADGE GRIDS + INTEGRATORS BAR + IEC 61406 QR NAMEPLATE -->
+      
+    <g id="tier4-research" class="tour-layer" data-layer="4">
+      <rect x="270" y="102" width="444" height="136" rx="14"
+            fill="rgba(7,15,24,0.72)" stroke="rgba(52,211,153,0.34)" stroke-width="1.1"/>
+      <rect x="288" y="102" width="408" height="2" rx="1" fill="url(#accent-emerald)"/>
+      <!-- Header -->
+      <circle cx="290" cy="121" r="3.6" fill="#34D399"/>
+      <text x="301" y="126" class="tier-head" fill="#D1FAE5">RESEARCH</text>
+      <rect x="666" y="111" width="34" height="19" rx="9.5" fill="rgba(52,211,153,0.18)" stroke="rgba(52,211,153,0.52)" stroke-width="0.9"/>
+      <text x="683" y="124.5" text-anchor="middle" class="count-pill" fill="#6EE7B7">22</text>
+      <!-- Subtle downward anchor tick -->
+      <path d="M 486.0,238 L 492.0,243 L 498.0,238" fill="none" stroke="rgba(52,211,153,0.55)" stroke-width="1.2"/>
+    
+<g class="hotspot logo-badge" data-hs="fraunhofer-group" role="button" tabindex="0" aria-label="Fraunhofer Institutes"><rect class="badge-bg" x="282.0" y="137.0" width="170.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(52,211,153,0.34)" stroke-width="1"/><rect x="283.0" y="138.0" width="168.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(294,147)">
+        <rect x="0" y="0" width="22" height="22" rx="4.5" fill="#179C7D"/>
+        <path d="M 4,6.5 L 18,4 L 18,7.2 L 4,9.7 Z" fill="#FFFFFF"/>
+        <path d="M 4,11.6 L 18,9.1 L 18,12.3 L 4,14.8 Z" fill="#FFFFFF" opacity="0.9"/>
+        <path d="M 4,16.7 L 14,14.9 L 14,18.1 L 4,19.9 Z" fill="#FFFFFF" opacity="0.78"/>
+      </g>
+      <text x="324" y="157.5" class="brand-main" font-size="14.5" fill="#F1F8F6">Fraunhofer</text>
+      <text x="324" y="170.5" class="brand-micro" fill="#6EE7B7">IOSB · IESE · ISST</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="rwth-aachen" role="button" tabindex="0" aria-label="RWTH Aachen University"><rect class="badge-bg" x="460.0" y="137.0" width="120.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(96,165,250,0.30)" stroke-width="1"/><rect x="461.0" y="138.0" width="118.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(471,147)">
+        <rect x="0" y="0" width="22" height="22" rx="4.5" fill="#00549F"/>
+        <rect x="4" y="4.5" width="7" height="4.5" fill="#FFFFFF"/>
+        <rect x="4" y="10.8" width="11" height="4.5" fill="#93C5FD"/>
+        <rect x="12.5" y="4.5" width="5.5" height="4.5" fill="#60A5FA"/>
+        <rect x="4" y="16.8" width="14" height="2.2" fill="#FFFFFF"/>
+      </g>
+      <text x="501" y="158" class="brand-main" font-size="15" letter-spacing="0.04em" fill="#F1F5F9">RWTH</text>
+      <text x="501" y="170.5" class="brand-micro" fill="#94A3B8">Aachen</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="tu-munich" role="button" tabindex="0" aria-label="Technical University of Munich"><rect class="badge-bg" x="588.0" y="137.0" width="114.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(96,165,250,0.30)" stroke-width="1"/><rect x="589.0" y="138.0" width="112.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(600,147.5)">
+        <rect x="0" y="0" width="38" height="21" rx="4" fill="#3070B3"/>
+        <path d="M 4.5,5.5 H 14.5 V 14.2 H 17.5 V 5.5 H 20.5 V 16.5 H 11.5 V 7.8 H 8.8 V 16.5 H 6.0 V 7.8 H 4.5 Z
+                 M 22.8,5.5 H 33.5 V 16.5 H 30.8 V 7.8 H 29.1 V 16.5 H 26.7 V 7.8 H 25.4 V 16.5 H 22.8 Z" fill="#FFFFFF"/>
+      </g>
+      <text x="646" y="162.5" class="brand-main" font-size="15.5" letter-spacing="0.05em" fill="#F1F5F9">TUM</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="uni-stuttgart-arena2036" role="button" tabindex="0" aria-label="ARENA2036"><rect class="badge-bg" x="282.0" y="188.0" width="125.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(52,211,153,0.30)" stroke-width="1"/><rect x="283.0" y="189.0" width="123.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(299.5,209)">
+        <polygon points="0,-9.5 8.2,-4.8 8.2,4.8 0,9.5 -8.2,4.8 -8.2,-4.8" fill="none" stroke="#34D399" stroke-width="1.8"/>
+        <circle r="3.2" fill="#6EE7B7"/>
+        <circle cx="8.2" cy="-4.8" r="1.7" fill="#A7F3D0"/>
+      </g>
+      <text x="315" y="213" class="brand-main" font-size="13.2" letter-spacing="0.01em" fill="#F1F8F6">ARENA2036</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="tu-dresden" role="button" tabindex="0" aria-label="TU Dresden"><rect class="badge-bg" x="413.0" y="188.0" width="115.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(96,165,250,0.28)" stroke-width="1"/><rect x="414.0" y="189.0" width="113.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(422.5,198)">
+        <path d="M 11,0 L 21,3.5 V 11.8 C 21,17.2 16.6,20.8 11,22.2 C 5.4,20.8 1,17.2 1,11.8 V 3.5 Z" fill="#0B4F8A" stroke="#60A5FA" stroke-width="0.9"/>
+        <path d="M 6,8 H 16 M 11,8 V 16.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+      </g>
+      <text x="449" y="208.5" class="brand-main" font-size="12.4" fill="#F1F5F9">TU Dresden</text>
+      <text x="449" y="221" class="brand-micro" fill="#94A3B8">TUD</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="smartfactory-kl" role="button" tabindex="0" aria-label="SmartFactory-KL"><rect class="badge-bg" x="534.0" y="188.0" width="120.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(52,211,153,0.30)" stroke-width="1"/><rect x="535.0" y="189.0" width="118.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(550.5,209)">
+        <circle r="7.2" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="3.2 2.4"/>
+        <circle r="3.4" fill="#10B981"/>
+      </g>
+      <text x="565" y="208.5" class="brand-main" font-size="11.8" fill="#F1F8F6">SmartFactory</text>
+      <text x="565" y="221" class="brand-micro" fill="#6EE7B7">KL · Testbed</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="more-research" role="button" tabindex="0" aria-label="View 14 more research entities"><rect class="badge-bg" x="660.0" y="188.0" width="42.0" height="42.0" rx="9" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.45)" stroke-width="1"/><rect x="661.0" y="189.0" width="40.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <text x="681" y="213.5" text-anchor="middle" class="more-badge" fill="#6EE7B7">+14</text>
+    </g>
+</g>
+
+    <g id="tier4-ot" class="tour-layer" data-layer="4">
+      <rect x="736" y="102" width="448" height="136" rx="14"
+            fill="rgba(14,13,18,0.74)" stroke="rgba(245,158,11,0.36)" stroke-width="1.1"/>
+      <rect x="754" y="102" width="412" height="2" rx="1" fill="url(#accent-amber)"/>
+      <circle cx="756" cy="121" r="3.6" fill="#F59E0B"/>
+      <text x="767" y="126" class="tier-head" fill="#FEF3C7">INDUSTRY · OT</text>
+      <rect x="1136" y="111" width="34" height="19" rx="9.5" fill="rgba(245,158,11,0.18)" stroke="rgba(245,158,11,0.52)" stroke-width="0.9"/>
+      <text x="1153" y="124.5" text-anchor="middle" class="count-pill" fill="#FCD34D">30</text>
+      <path d="M 954.0,238 L 960.0,243 L 966.0,238" fill="none" stroke="rgba(245,158,11,0.55)" stroke-width="1.2"/>
+    
+<g class="hotspot logo-badge" data-hs="festo" role="button" tabindex="0" aria-label="Festo"><rect class="badge-bg" x="748.0" y="137.0" width="94.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(0,145,220,0.42)" stroke-width="1"/><rect x="749.0" y="138.0" width="92.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <rect x="757" y="148" width="76" height="20" rx="3.5" fill="#0091DC"/>
+      <text x="795" y="162.5" text-anchor="middle" class="brand-main" font-size="13.5" font-weight="800" letter-spacing="0.11em" fill="#FFFFFF">FESTO</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="bosch" role="button" tabindex="0" aria-label="Bosch (dual OT+IT)"><rect class="badge-bg" x="848.0" y="137.0" width="108.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(239,68,68,0.38)" stroke-width="1"/><rect x="849.0" y="138.0" width="106.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(866,158)">
+        <circle r="9.2" fill="none" stroke="#CBD5E1" stroke-width="1.9"/>
+        <path d="M -5.8,-4.5 H -2.6 V 4.5 H -5.8 A 6.6,6.6 0 0,1 -5.8,-4.5 Z" fill="#94A3B8"/>
+        <path d="M 5.8,-4.5 H 2.6 V 4.5 H 5.8 A 6.6,6.6 0 0,0 5.8,-4.5 Z" fill="#94A3B8"/>
+        <line x1="-2.6" y1="0" x2="2.6" y2="0" stroke="#E2E8F0" stroke-width="2.2"/>
+      </g>
+      <text x="881" y="162.5" class="brand-main" font-size="14" font-weight="800" letter-spacing="0.04em" fill="#FF3B47">BOSCH<tspan fill="#FCD34D" font-size="11" dy="-3">*</tspan></text>
+    </g>
+<g class="hotspot logo-badge" data-hs="siemens" role="button" tabindex="0" aria-label="Siemens (dual OT+IT)"><rect class="badge-bg" x="962.0" y="137.0" width="106.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(0,185,185,0.40)" stroke-width="1"/><rect x="963.0" y="138.0" width="104.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <rect x="972" y="146" width="86" height="2.4" rx="1.2" fill="#00B3B3"/>
+      <text x="1015" y="163.5" text-anchor="middle" class="brand-main" font-size="13.5" font-weight="800" letter-spacing="0.09em" fill="#00D4C8">SIEMENS<tspan fill="#FCD34D" font-size="10.5" dy="-3">*</tspan></text>
+    </g>
+<g class="hotspot logo-badge" data-hs="phoenix-contact" role="button" tabindex="0" aria-label="Phoenix Contact"><rect class="badge-bg" x="1074.0" y="137.0" width="98.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(0,152,161,0.40)" stroke-width="1"/><rect x="1075.0" y="138.0" width="96.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(1083,148.5)">
+        <rect x="0" y="0" width="19" height="19" rx="3.5" fill="#0098A1"/>
+        <circle cx="9.5" cy="9.5" r="4.5" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+        <rect x="8.2" y="2.8" width="2.6" height="4" fill="#FFFFFF"/>
+      </g>
+      <text x="1107" y="162" class="brand-main" font-size="12.2" font-weight="800" letter-spacing="0.02em" fill="#ECFEFF">PHOENIX</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="sick" role="button" tabindex="0" aria-label="SICK AG"><rect class="badge-bg" x="748.0" y="188.0" width="82.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(56,189,248,0.34)" stroke-width="1"/><rect x="749.0" y="189.0" width="80.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(758,200)">
+        <rect x="0" y="0" width="5" height="18" rx="1.2" fill="#0099E5"/>
+        <rect x="7" y="4" width="4" height="14" rx="1.1" fill="#38BDF8"/>
+      </g>
+      <text x="776" y="213.5" class="brand-main" font-size="14" font-weight="800" letter-spacing="0.06em" fill="#E0F2FE">SICK</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="harting" role="button" tabindex="0" aria-label="HARTING"><rect class="badge-bg" x="836.0" y="188.0" width="98.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(245,158,11,0.38)" stroke-width="1"/><rect x="837.0" y="189.0" width="96.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(844,200)">
+        <rect x="0" y="0" width="18" height="18" rx="3.2" fill="#F59E0B"/>
+        <rect x="3.5" y="4" width="4" height="10" rx="0.8" fill="#0B2D6B"/>
+        <rect x="10.5" y="4" width="4" height="10" rx="0.8" fill="#0B2D6B"/>
+        <rect x="6" y="7.5" width="6" height="3" fill="#0B2D6B"/>
+      </g>
+      <text x="867" y="213" class="brand-main" font-size="12.2" font-weight="800" letter-spacing="0.02em" fill="#FEF3C7">HARTING</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="trumpf" role="button" tabindex="0" aria-label="TRUMPF"><rect class="badge-bg" x="940.0" y="188.0" width="96.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(59,130,246,0.38)" stroke-width="1"/><rect x="941.0" y="189.0" width="94.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(949,200)">
+        <rect x="0" y="0" width="18" height="18" rx="3.2" fill="#0042B8"/>
+        <path d="M 5.5,4.8 L 13,9 L 5.5,13.2" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="972" y="213" class="brand-main" font-size="12.3" font-weight="800" letter-spacing="0.03em" fill="#DBEAFE">TRUMPF</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="lenze" role="button" tabindex="0" aria-label="Lenze"><rect class="badge-bg" x="1042.0" y="188.0" width="82.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(59,130,246,0.34)" stroke-width="1"/><rect x="1043.0" y="189.0" width="80.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(1057,209)">
+        <circle r="7.5" fill="#0050A0"/>
+        <circle cx="2.2" cy="-2" r="2.8" fill="#38BDF8"/>
+      </g>
+      <text x="1071" y="213.5" class="brand-main" font-size="13.5" font-weight="700" fill="#E0F2FE">Lenze</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="more-ot" role="button" tabindex="0" aria-label="View 22 more OT adopters"><rect class="badge-bg" x="1130.0" y="188.0" width="42.0" height="42.0" rx="9" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.48)" stroke-width="1"/><rect x="1131.0" y="189.0" width="40.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <text x="1151" y="213.5" text-anchor="middle" class="more-badge" fill="#FCD34D">+22</text>
+    </g>
+</g>
+
+    <g id="tier4-it" class="tour-layer" data-layer="4">
+      <rect x="1206" y="102" width="444" height="136" rx="14"
+            fill="rgba(12,10,24,0.74)" stroke="rgba(167,139,250,0.36)" stroke-width="1.1"/>
+      <rect x="1224" y="102" width="408" height="2" rx="1" fill="url(#accent-violet)"/>
+      <circle cx="1226" cy="121" r="3.6" fill="#A78BFA"/>
+      <text x="1237" y="126" class="tier-head" fill="#EDE9FE">SOFTWARE · IT</text>
+      <rect x="1602" y="111" width="34" height="19" rx="9.5" fill="rgba(167,139,250,0.18)" stroke="rgba(167,139,250,0.52)" stroke-width="0.9"/>
+      <text x="1619" y="124.5" text-anchor="middle" class="count-pill" fill="#DDD6FE">23</text>
+      <path d="M 1422.0,238 L 1428.0,243 L 1434.0,238" fill="none" stroke="rgba(167,139,250,0.55)" stroke-width="1.2"/>
+    
+<g class="hotspot logo-badge" data-hs="sap" role="button" tabindex="0" aria-label="SAP SE"><rect class="badge-bg" x="1218.0" y="137.0" width="106.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(0,145,255,0.45)" stroke-width="1"/><rect x="1219.0" y="138.0" width="104.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(1239,145)">
+        <polygon points="0,0 64,0 44,26 0,26" fill="url(#sap-grad)"/>
+        <text x="23" y="18.8" text-anchor="middle" class="brand-main" font-size="16" font-weight="900" letter-spacing="0.03em" fill="#FFFFFF">SAP</text>
+      </g>
+    </g>
+<g class="hotspot logo-badge" data-hs="microsoft" role="button" tabindex="0" aria-label="Microsoft"><rect class="badge-bg" x="1332.0" y="137.0" width="140.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(148,163,184,0.34)" stroke-width="1"/><rect x="1333.0" y="138.0" width="138.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(1349,148)">
+        <rect x="0" y="0" width="9.2" height="9.2" fill="#F25022"/>
+        <rect x="10.8" y="0" width="9.2" height="9.2" fill="#7FBA00"/>
+        <rect x="0" y="10.8" width="9.2" height="9.2" fill="#00A4EF"/>
+        <rect x="10.8" y="10.8" width="9.2" height="9.2" fill="#FFB900"/>
+      </g>
+      <text x="1378" y="162.5" class="brand-main" font-size="14.8" font-weight="600" fill="#F8FAFC">Microsoft</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="cumulocity" role="button" tabindex="0" aria-label="Cumulocity (MBO ex-Software AG 2025)"><rect class="badge-bg" x="1480.0" y="137.0" width="158.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(167,139,250,0.46)" stroke-width="1"/><rect x="1481.0" y="138.0" width="156.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(1501,158)">
+        <ellipse rx="9.5" ry="5.5" transform="rotate(-32)" fill="none" stroke="#A78BFA" stroke-width="1.7"/>
+        <ellipse rx="9.5" ry="5.5" transform="rotate(32)" fill="none" stroke="#22D3EE" stroke-width="1.7"/>
+        <circle r="2.7" fill="#F5F3FF"/>
+      </g>
+      <text x="1517" y="157" class="brand-main" font-size="13.8" fill="#F5F3FF">Cumulocity</text>
+      <rect x="1517" y="161" width="66" height="12.5" rx="6.2" fill="rgba(245,158,11,0.22)" stroke="rgba(251,191,36,0.65)" stroke-width="0.75"/>
+      <text x="1550" y="169.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.8" font-weight="700" fill="#FCD34D">ex-SAG '25</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="xitaso" role="button" tabindex="0" aria-label="XITASO"><rect class="badge-bg" x="1218.0" y="188.0" width="86.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(34,211,238,0.34)" stroke-width="1"/><rect x="1219.0" y="189.0" width="84.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(1232,209)">
+        <polygon points="-6.5,-6.5 -1.8,-6.5 6.5,6.5 1.8,6.5" fill="#22D3EE"/>
+        <polygon points="6.5,-6.5 1.8,-6.5 -6.5,6.5 -1.8,6.5" fill="#38BDF8" opacity="0.78"/>
+      </g>
+      <text x="1244" y="213" class="brand-main" font-size="12.0" font-weight="800" letter-spacing="0.03em" fill="#E0F2FE">XITASO</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="tomorrow-things" role="button" tabindex="0" aria-label="Tomorrow Things"><rect class="badge-bg" x="1310.0" y="188.0" width="96.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(167,139,250,0.34)" stroke-width="1"/><rect x="1311.0" y="189.0" width="94.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(1323.5,209)">
+        <path d="M 0,-7.5 L 2,-2 L 7.5,0 L 2,2 L 0,7.5 L -2,2 L -7.5,0 L -2,-2 Z" fill="#C4B5FD"/>
+        <circle r="2.1" fill="#22D3EE"/>
+      </g>
+      <text x="1336" y="207.5" class="brand-main" font-size="11.2" fill="#F5F3FF">Tomorrow</text>
+      <text x="1336" y="219.8" class="brand-main" font-size="11.2" font-weight="500" fill="#C4B5FD">Things</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="sovity" role="button" tabindex="0" aria-label="sovity"><rect class="badge-bg" x="1412.0" y="188.0" width="72.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(129,140,248,0.36)" stroke-width="1"/><rect x="1413.0" y="189.0" width="70.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(1424.5,209)">
+        <path d="M 0,-7.5 L 6.2,-4.8 V 1.1 C 6.2,5 3.4,7.4 0,8.5 C -3.4,7.4 -6.2,5 -6.2,1.1 V -4.8 Z" fill="none" stroke="#818CF8" stroke-width="1.75"/>
+        <circle r="2.1" fill="#A5B4FC"/>
+      </g>
+      <text x="1436" y="213" class="brand-main" font-size="12.5" font-weight="700" fill="#E0E7FF">sovity</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="conweaver" role="button" tabindex="0" aria-label="CONWEAVER"><rect class="badge-bg" x="1490.0" y="188.0" width="104.0" height="42.0" rx="9" fill="rgba(10,18,29,0.82)" stroke="rgba(167,139,250,0.34)" stroke-width="1"/><rect x="1491.0" y="189.0" width="102.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <g transform="translate(1503.5,209)">
+        <polygon points="0,-6.2 6.2,4.8 -6.2,4.8" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+        <circle cx="0" cy="-6.2" r="2.0" fill="#38BDF8"/>
+        <circle cx="6.2" cy="4.8" r="2.0" fill="#C4B5FD"/>
+        <circle cx="-6.2" cy="4.8" r="2.0" fill="#C4B5FD"/>
+      </g>
+      <text x="1515" y="212.8" class="brand-main" font-size="9.9" font-weight="800" letter-spacing="0.01em" fill="#EDE9FE">CONWEAVER</text>
+    </g>
+<g class="hotspot logo-badge" data-hs="more-it" role="button" tabindex="0" aria-label="View 16 more IT enablers"><rect class="badge-bg" x="1600.0" y="188.0" width="38.0" height="42.0" rx="9" fill="rgba(139,92,246,0.16)" stroke="rgba(167,139,250,0.48)" stroke-width="1"/><rect x="1601.0" y="189.0" width="36.0" height="17.6" rx="8" fill="url(#badge-sheen)" pointer-events="none"/>
+      <text x="1619" y="213.5" text-anchor="middle" class="more-badge" fill="#DDD6FE">+16</text>
+    </g>
+</g>
+
+    <g id="tier4-integrators" class="tour-layer" data-layer="4">
+      <rect x="420" y="247" width="1080" height="28" rx="14"
+            fill="rgba(9,16,26,0.72)" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+      <text x="438" y="264.5" class="micro-label" fill="#94A3B8" letter-spacing="0.14em">INTEGRATORS · 6</text>
+      <line x1="562" y1="253" x2="562" y2="269" stroke="rgba(148,163,184,0.25)" stroke-width="0.9"/>
+    
+
+        <g class="hotspot mini-pill" data-hs="accenture" transform="translate(574,247)" role="button" tabindex="0" aria-label="Accenture">
+          <rect x="0" y="3" width="106" height="22" rx="11" fill="rgba(15,24,38,0.68)" stroke="rgba(148,163,184,0.18)" stroke-width="0.75"/>
+          <path d="M 8,9 L 15,14 L 8,19" fill="none" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="22" y="18" class="pill-brand" fill="#F1F5F9">Accenture</text>
+          
+        </g>
+
+        <g class="hotspot mini-pill" data-hs="capgemini" transform="translate(686,247)" role="button" tabindex="0" aria-label="Capgemini">
+          <rect x="0" y="3" width="108" height="22" rx="11" fill="rgba(15,24,38,0.68)" stroke="rgba(148,163,184,0.18)" stroke-width="0.75"/>
+          <path d="M 11.5,8 C 7.5,11 7,17 11.5,19 C 16,17 15.5,11 11.5,8 Z" fill="none" stroke="#22D3EE" stroke-width="1.8"/>
+          <text x="22" y="18" class="pill-brand" fill="#E0F2FE">Capgemini</text>
+          
+        </g>
+
+        <g class="hotspot mini-pill" data-hs="mhp" transform="translate(800,247)" role="button" tabindex="0" aria-label="MHP">
+          <rect x="0" y="3" width="72" height="22" rx="11" fill="rgba(15,24,38,0.68)" stroke="rgba(148,163,184,0.18)" stroke-width="0.75"/>
+          <polygon points="8,18 12,10 15.5,10 11.5,18" fill="#60A5FA"/><polygon points="13.5,18 17.5,10 20,10 16,18" fill="#CBD5E1"/>
+          <text x="25" y="18" class="pill-brand" fill="#F1F5F9">MHP</text>
+          
+        </g>
+
+        <g class="hotspot mini-pill" data-hs="msg-systems" transform="translate(878,247)" role="button" tabindex="0" aria-label="msg">
+          <rect x="0" y="3" width="68" height="22" rx="11" fill="rgba(15,24,38,0.68)" stroke="rgba(148,163,184,0.18)" stroke-width="0.75"/>
+          <rect x="8" y="10.5" width="7.5" height="7.5" rx="1.6" fill="#E11D48"/>
+          <text x="21" y="18" class="pill-brand" fill="#F8FAFC">msg</text>
+          
+        </g>
+
+        <g class="hotspot mini-pill" data-hs="bearingpoint" transform="translate(952,247)" role="button" tabindex="0" aria-label="BearingPoint">
+          <rect x="0" y="3" width="118" height="22" rx="11" fill="rgba(15,24,38,0.68)" stroke="rgba(148,163,184,0.18)" stroke-width="0.75"/>
+          <path d="M 8,17 A 6,6 0 0,1 16,11" fill="none" stroke="#FB923C" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="15.5" r="2" fill="#FDBA74"/>
+          <text x="23" y="18" class="pill-brand" fill="#F1F5F9">BearingPoint</text>
+          
+        </g>
+
+        <g class="hotspot mini-pill" data-hs="deloitte" transform="translate(1076,247)" role="button" tabindex="0" aria-label="Deloitte">
+          <rect x="0" y="3" width="92" height="22" rx="11" fill="rgba(15,24,38,0.68)" stroke="rgba(148,163,184,0.18)" stroke-width="0.75"/>
+          
+          <text x="14" y="18" class="pill-brand" fill="#F8FAFC">Deloitte</text>
+          <circle cx="71" cy="16.8" r="2.5" fill="#86BC25"/>
+        </g>
+
+      <line x1="1182" y1="252" x2="1182" y2="270" stroke="rgba(56,189,248,0.34)" stroke-width="1"/>
+      <g transform="translate(1202,261)" fill="none" stroke="#38BDF8" stroke-width="1.2">
+        <circle r="7.2"/>
+        <ellipse rx="3.4" ry="7.2"/>
+        <line x1="-7.2" y1="0" x2="7.2" y2="0"/>
+      </g>
+      <g class="hotspot mini-pill" data-hs="industryapps" transform="translate(1217,247)" role="button" tabindex="0" aria-label="IndustryApps">
+        <rect x="0" y="3" width="108" height="22" rx="11" fill="rgba(14,165,233,0.12)" stroke="rgba(56,189,248,0.30)" stroke-width="0.75"/>
+        <text x="54" y="18" text-anchor="middle" class="pill-brand" fill="#BAE6FD">IndustryApps</text>
+      </g>
+      <g class="hotspot mini-pill" data-hs="digital-twin-consortium" transform="translate(1332,247)" role="button" tabindex="0" aria-label="Digital Twin Consortium">
+        <rect x="0" y="3" width="54" height="22" rx="11" fill="rgba(14,165,233,0.12)" stroke="rgba(56,189,248,0.30)" stroke-width="0.75"/>
+        <text x="27" y="18" text-anchor="middle" class="pill-brand" fill="#BAE6FD">DTC</text>
+      </g>
+      <g class="hotspot mini-pill" data-hs="rri-japan" transform="translate(1393,247)" role="button" tabindex="0" aria-label="Robot Revolution Initiative (Japan)">
+        <rect x="0" y="3" width="50" height="22" rx="11" fill="rgba(14,165,233,0.12)" stroke="rgba(56,189,248,0.30)" stroke-width="0.75"/>
+        <text x="25" y="18" text-anchor="middle" class="pill-brand" fill="#BAE6FD">RRI</text>
+      </g>
+      <g class="hotspot mini-pill" data-hs="cesmii" transform="translate(1449,247)" role="button" tabindex="0" aria-label="CESMII (USA)">
+        <rect x="0" y="3" width="38" height="22" rx="11" fill="rgba(14,165,233,0.10)" stroke="rgba(56,189,248,0.24)" stroke-width="0.75"/>
+        <text x="19" y="17.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.2" font-weight="700" fill="#7DD3FC">+1</text>
+      </g>
+    </g>
+    
+
+    <g class="hotspot tour-layer" data-hs="iec-61406" data-layer="4" role="button" tabindex="0" aria-label="IEC 61406 Digital Nameplate QR Identification Link">
+      <!-- Subtle laser dock pin straight to copper silo shoulder -->
+      <path d="M 1094,414 L 1110,398 L 1126,398" fill="none" stroke="rgba(251,191,36,0.68)" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+      <circle cx="1094" cy="414" r="3.0" fill="#FBBF24"/>
+      <rect class="badge-bg" x="1126" y="336" width="68" height="82" rx="10"
+            fill="rgba(7,14,24,0.88)" stroke="rgba(56,189,248,0.58)" stroke-width="1.15"/>
+      <!-- Precision corner viewfinders -->
+      <path d="M 1133,349 V 343 H 1139 M 1181,343 H 1187 V 349
+               M 1133,390 V 396 H 1139 M 1181,396 H 1187 V 390"
+            fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round"/>
+      <g clip-path="url(#qr-clip)">
+        <rect x="1136" y="346" width="48" height="48" rx="3" fill="rgba(12,26,42,0.92)"/>
+        <rect x="1138.00" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1141.38" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1144.77" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1148.15" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1168.46" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1171.85" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1175.23" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="348.00" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="351.38" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="351.38" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="351.38" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1161.69" y="351.38" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="351.38" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="351.38" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="354.77" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1144.77" y="354.77" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="354.77" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="354.77" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1161.69" y="354.77" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="354.77" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1171.85" y="354.77" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="354.77" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="358.15" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="358.15" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="358.15" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1161.69" y="358.15" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="358.15" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="358.15" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1141.38" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1144.77" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1148.15" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1161.69" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1168.46" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1171.85" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1175.23" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="361.54" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="364.92" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="364.92" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1171.85" y="364.92" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1175.23" y="364.92" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="368.31" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1144.77" y="368.31" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="368.31" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="368.31" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="368.31" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1171.85" y="368.31" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="368.31" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1154.92" y="371.69" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1161.69" y="371.69" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1168.46" y="371.69" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1175.23" y="371.69" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="371.69" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="375.08" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1141.38" y="375.08" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1144.77" y="375.08" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1148.15" y="375.08" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="375.08" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="375.08" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="375.08" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1171.85" y="375.08" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1175.23" y="375.08" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="378.46" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="378.46" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1154.92" y="378.46" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1161.69" y="378.46" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1168.46" y="378.46" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1171.85" y="378.46" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="378.46" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="381.85" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1144.77" y="381.85" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="381.85" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="381.85" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="381.85" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1171.85" y="381.85" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="381.85" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="385.23" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="385.23" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1154.92" y="385.23" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="385.23" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="385.23" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1168.46" y="385.23" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1175.23" y="385.23" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1138.00" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1141.38" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1144.77" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1148.15" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1151.54" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1158.31" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1165.08" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1171.85" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1175.23" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/><rect x="1178.62" y="388.62" width="3.13" height="3.13" rx="0.45" fill="#E2F4FF"/>
+        <!-- Animated optical laser scan bar -->
+        <rect id="qr-scan-glow" x="1135" y="356" width="50" height="8" fill="url(#qr-scan-grad)"/>
+        <line id="qr-scan-line" x1="1135" y1="360" x2="1185" y2="360" stroke="#38BDF8" stroke-width="1.7"/>
+      </g>
+      <text x="1160.0" y="408.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.6" font-weight="700" letter-spacing="0.03em" fill="#BAE6FD">IEC 61406</text>
+    </g>
+    
+
+      <!-- 5. LAYER 3 LIQUID-GLASS DATASPACE PILLS + FRONT CYAN LIP RIBBON -->
+      <g id="tier3-labels" class="tour-layer" data-layer="3">
+
+        <g class="hotspot ds-pill" data-hs="catena-x" role="button" tabindex="0" aria-label="Catena-X (LIVE · 1,069)">
+          <rect class="badge-bg" x="444.9" y="616" width="162" height="41" rx="12"
+                fill="rgba(5,16,26,0.84)" stroke="rgba(52,211,153,0.62)" stroke-width="1.25"/>
+          <rect x="445.9" y="617" width="160" height="17" rx="11" fill="url(#badge-sheen)" pointer-events="none"/>
+          <g transform="translate(465.9,636.5)"><circle r="9.5" fill="rgba(16,185,129,0.18)" stroke="#34D399" stroke-width="1.4"/>
+            <path d="M -5,-5 L 5,5 M 5,-5 L -5,5" stroke="#6EE7B7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle r="2.1" fill="#FFFFFF"/></g>
+          <text x="483.9" y="635.5" class="brand-main" font-size="14.2" font-weight="800" fill="#F8FAFC">Catena-X</text>
+          <circle id="cx-live-dot" cx="488.9" cy="646.8" r="3.4" fill="#10B981"/><text x="496.9" y="650" font-family="'JetBrains Mono',monospace" font-size="10.2" font-weight="700" letter-spacing="0.03em" fill="#6EE7B7">LIVE · 1,069</text>
+        </g>
+
+        <g class="hotspot ds-pill" data-hs="factory-x" role="button" tabindex="0" aria-label="Factory-X (€153M)">
+          <rect class="badge-bg" x="735.6" y="616" width="162" height="41" rx="12"
+                fill="rgba(5,16,26,0.84)" stroke="rgba(45,212,191,0.56)" stroke-width="1.25"/>
+          <rect x="736.6" y="617" width="160" height="17" rx="11" fill="url(#badge-sheen)" pointer-events="none"/>
+          <g transform="translate(756.6,636.5)"><circle r="8.6" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="3.5 2.5"/>
+            <path d="M -4,-4 L 4,4 M 4,-4 L -4,4" stroke="#99F6E4" stroke-width="2.1" stroke-linecap="round"/></g>
+          <text x="774.6" y="635.5" class="brand-main" font-size="14.2" font-weight="800" fill="#F8FAFC">Factory-X</text>
+          <polygon points="778.6,643.5 782.1,647 778.6,650.5 775.1,647" fill="#2DD4BF"/><text x="787.6" y="650" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="700" letter-spacing="0.03em" fill="#2DD4BF">€153M</text>
+        </g>
+
+        <g class="hotspot ds-pill" data-hs="aerospace-x" role="button" tabindex="0" aria-label="Aerospace-X (€56M)">
+          <rect class="badge-bg" x="1024.4" y="616" width="162" height="41" rx="12"
+                fill="rgba(5,16,26,0.84)" stroke="rgba(56,189,248,0.56)" stroke-width="1.25"/>
+          <rect x="1025.4" y="617" width="160" height="17" rx="11" fill="url(#badge-sheen)" pointer-events="none"/>
+          <g transform="translate(1045.4,636.5)"><polygon points="0,-9 8.5,6.5 0,3 -8.5,6.5" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M -3.5,-1 L 3.5,5 M 3.5,-1 L -3.5,5" stroke="#BAE6FD" stroke-width="1.6" stroke-linecap="round"/></g>
+          <text x="1063.4" y="635.5" class="brand-main" font-size="14.2" font-weight="800" fill="#F8FAFC">Aerospace-X</text>
+          <polygon points="1067.4,643.5 1070.9,647 1067.4,650.5 1063.9,647" fill="#38BDF8"/><text x="1076.4" y="650" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="700" letter-spacing="0.03em" fill="#38BDF8">€56M</text>
+        </g>
+
+        <g class="hotspot ds-pill" data-hs="energy-data-x" role="button" tabindex="0" aria-label="energy data-X (€9.5M)">
+          <rect class="badge-bg" x="1323.0" y="616" width="162" height="41" rx="12"
+                fill="rgba(5,16,26,0.84)" stroke="rgba(125,211,252,0.56)" stroke-width="1.25"/>
+          <rect x="1324.0" y="617" width="160" height="17" rx="11" fill="url(#badge-sheen)" pointer-events="none"/>
+          <g transform="translate(1344.0,636.5)"><circle r="9.2" fill="rgba(56,189,248,0.14)" stroke="#7DD3FC" stroke-width="1.3"/>
+            <polygon points="1,-6.5 -4.5,0.8 -0.2,0.8 -1.5,6.5 4.8,-1.2 0.4,-1.2" fill="#E0F2FE"/></g>
+          <text x="1362.0" y="635.5" class="brand-main" font-size="14.2" font-weight="800" fill="#F8FAFC">energy data-X</text>
+          <polygon points="1366.0,643.5 1369.5,647 1366.0,650.5 1362.5,647" fill="#7DD3FC"/><text x="1375.0" y="650" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="700" letter-spacing="0.03em" fill="#7DD3FC">€9.5M</text>
+        </g>
+
+      <rect x="465" y="660" width="990" height="22.5" rx="11.2"
+            fill="rgba(4,22,34,0.86)" stroke="rgba(56,189,248,0.44)" stroke-width="0.95"/>
+      <rect x="495" y="660" width="930" height="1.2" fill="rgba(165,243,252,0.55)"/>
+
+      <g class="hotspot lip-item" data-hs="manufacturing-x" role="button" tabindex="0" aria-label="Manufacturing-X">
+        <text x="537" y="675" text-anchor="middle" class="lip-bold" fill="#E0F2FE">Manufacturing-X</text>
+      </g>
+      <circle cx="606" cy="671.2" r="1.8" fill="#38BDF8" opacity="0.6"/>
+
+      <g class="hotspot lip-item" data-hs="eclipse-edc" role="button" tabindex="0" aria-label="Eclipse EDC">
+        <g transform="translate(625.0,671.2)">
+      <circle cx="-0.62" cy="0" r="6.08" fill="#F7941E"/>
+      <circle cx="0.87" cy="0" r="5.21" fill="#2C2255"/>
+      <line x1="-3.22" y1="-1.80" x2="5.46" y2="-1.80" stroke="#E2E8F0" stroke-width="0.87" stroke-linecap="round"/>
+      <line x1="-3.72" y1="0" x2="5.89" y2="0" stroke="#FFFFFF" stroke-width="0.93" stroke-linecap="round"/>
+      <line x1="-3.22" y1="1.80" x2="5.46" y2="1.80" stroke="#E2E8F0" stroke-width="0.87" stroke-linecap="round"/>
+    </g>
+        <text x="637" y="675" class="lip-bold" fill="#F8FAFC">EDC</text>
+      </g>
+      <circle cx="677" cy="671.2" r="1.8" fill="#38BDF8" opacity="0.6"/>
+
+      <g class="hotspot lip-item" data-hs="eclipse-dsp" role="button" tabindex="0" aria-label="Eclipse DSP ISO/IEC DIS 26450">
+        <text x="689" y="675" class="lip-bold" fill="#F8FAFC">DSP</text>
+        <rect x="720" y="664" width="68" height="14.5" rx="7.2" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.45)" stroke-width="0.7"/>
+        <text x="754" y="674.2" text-anchor="middle" class="lip-code" fill="#7DD3FC">DIS 26450</text>
+      </g>
+      <circle cx="801" cy="671.2" r="1.8" fill="#38BDF8" opacity="0.6"/>
+
+      <g class="hotspot lip-item" data-hs="eclipse-dcp" role="button" tabindex="0" aria-label="Eclipse DCP">
+        <text x="813" y="675" class="lip-bold" fill="#E0F2FE">DCP</text>
+      </g>
+      <circle cx="853" cy="671.2" r="1.8" fill="#38BDF8" opacity="0.6"/>
+
+      <g class="hotspot lip-item" data-hs="gaia-x" role="button" tabindex="0" aria-label="Gaia-X 3.0 Danube">
+        <text x="865" y="675" class="lip-bold" fill="#E0F2FE">Gaia-X <tspan fill="#7DD3FC" font-weight="600">3.0</tspan></text>
+      </g>
+      <circle cx="949" cy="671.2" r="1.8" fill="#38BDF8" opacity="0.6"/>
+
+      <g class="hotspot lip-item" data-hs="eclipse-tractus-x" role="button" tabindex="0" aria-label="Eclipse Tractus-X">
+        <text x="961" y="675" class="lip-bold" fill="#E0F2FE">Tractus-X</text>
+      </g>
+      <circle cx="1038" cy="671.2" r="1.8" fill="#38BDF8" opacity="0.6"/>
+
+      <g class="hotspot lip-item" data-hs="more-dataspaces" role="button" tabindex="0" aria-label="View 22 additional dataspaces">
+        <rect x="1051" y="663.6" width="84" height="15.2" rx="7.6" fill="rgba(34,211,238,0.18)" stroke="rgba(34,211,238,0.55)" stroke-width="0.8"/>
+        <text x="1093" y="674.3" text-anchor="middle" class="lip-code" fill="#A5F3FC">+22 spaces</text>
+      </g>
+
+      <line x1="1151" y1="665" x2="1151" y2="677.5" stroke="rgba(125,211,252,0.32)" stroke-width="0.9"/>
+      <text x="1167" y="674.6" font-family="'Avenir Next','Helvetica Neue',sans-serif" font-size="10.0" font-weight="600" letter-spacing="0.055em" fill="#93CBE0">
+        <tspan class="hotspot" data-hs="hcdp">HCDP</tspan>  ·  <tspan class="hotspot" data-hs="mobility-data-space">MDS</tspan>  ·  <tspan class="hotspot" data-hs="rox">RoX</tspan>  ·  <tspan class="hotspot" data-hs="transfer-x">Transfer-X</tspan>
+      </text>
+    </g>
+
+      <!-- 6. LAYER 2 TITANIUM BRIDGE ICONIC LOGOTYPES -->
+      
+    <g id="tier2-bridge" class="tour-layer" data-layer="2">
+      <!-- ZVEI seated cleanly inside left outer dark arch bay (550, 756) -->
+      <g class="hotspot bridge-mark" data-hs="zvei" transform="translate(550,756)" role="button" tabindex="0" aria-label="ZVEI Electro and Digital Industry Association">
+        <rect x="-44" y="-21" width="88" height="42" rx="9.5" fill="rgba(5,12,20,0.74)" stroke="rgba(56,189,248,0.34)" stroke-width="0.95"/>
+        <g transform="translate(-32,-7.5)">
+          <rect x="0" y="0" width="6.2" height="6.2" rx="1.2" fill="#0095DB"/>
+          <rect x="0" y="8.6" width="6.2" height="6.2" rx="1.2" fill="#38BDF8"/>
+          <rect x="8.2" y="4.3" width="5.2" height="6.2" rx="1.2" fill="#BAE6FD"/>
+        </g>
+        <text x="-12" y="2" class="bridge-word" font-size="17.8" letter-spacing="0.07em" fill="#F8FAFC">ZVEI</text>
+        <text x="0" y="14.5" text-anchor="middle" class="bridge-sub" fill="#7DD3FC">ELECTRO</text>
+      </g>
+
+      <!-- VDMA seated cleanly inside left inner dark arch bay (689, 750) -->
+      <g class="hotspot bridge-mark" data-hs="vdma" transform="translate(689,750)" role="button" tabindex="0" aria-label="VDMA Mechanical Engineering Association">
+        <rect x="-53" y="-22" width="106" height="44" rx="9.5" fill="rgba(5,12,20,0.74)" stroke="rgba(251,191,36,0.34)" stroke-width="0.95"/>
+        <g transform="translate(-38,0)" fill="none" stroke-linecap="round">
+          <path d="M -2,-8.5 A 9.5,9.5 0 0,1 -2,8.5" stroke="#F59E0B" stroke-width="2.1"/>
+          <path d="M 3,-5.8 A 6.2,6.2 0 0,1 3,5.8" stroke="#FCD34D" stroke-width="1.9"/>
+          <circle cx="1.5" cy="0" r="1.8" fill="#FEF3C7"/>
+        </g>
+        <text x="-23" y="2" class="bridge-word" font-size="18.2" letter-spacing="0.06em" fill="#F8FAFC">VDMA</text>
+        <text x="0" y="15.2" text-anchor="middle" class="bridge-sub" fill="#FCD34D">MACHINERY</text>
+      </g>
+
+      <!-- Floating AAS v3.2 halo tag cleanly above central refractive glass cube -->
+      <g class="hotspot bridge-mark" data-hs="idta-01001" transform="translate(960,699)" role="button" tabindex="0" aria-label="AAS v3.2 Metamodel (IDTA-01001)">
+        <rect x="-44" y="-10.5" width="88" height="21" rx="10.5" fill="rgba(4,20,36,0.88)" stroke="rgba(56,189,248,0.72)" stroke-width="1.1"/>
+        <circle cx="-31" cy="0" r="2.7" fill="#38BDF8"/>
+        <text x="4" y="3.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="800" letter-spacing="0.05em" fill="#E0F2FE">AAS v3.2</text>
+      </g>
+
+      <!-- IDTA centerpiece seated boldly beneath the central refractive cube -->
+      <g class="hotspot bridge-mark" data-hs="idta" transform="translate(960,813)" role="button" tabindex="0" aria-label="IDTA — Industrial Digital Twin Association (142 Members)">
+        <rect x="-74" y="-22" width="148" height="44" rx="11" fill="rgba(5,16,30,0.90)" stroke="rgba(56,189,248,0.68)" stroke-width="1.35"/>
+        <rect x="-73" y="-21" width="146" height="17" rx="10" fill="url(#badge-sheen)" pointer-events="none"/>
+        <!-- Iconic blue-white digital-twin nested diamond mark -->
+        <g transform="translate(-44,0)">
+          <polygon points="0,-12 12,0 0,12 -12,0" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.1"/>
+          <polygon points="0,-6.2 6.2,0 0,6.2 -6.2,0" fill="#FFFFFF"/>
+        </g>
+        <text x="-21" y="1" class="bridge-word" font-size="20.5" letter-spacing="0.10em" fill="#FFFFFF">IDTA</text>
+        <text x="15" y="14.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" font-weight="700" fill="#7DD3FC">142 Members</text>
+      </g>
+
+      <!-- bitkom seated cleanly in open dark bay right of center-right X-truss (1214, 748) -->
+      <g class="hotspot bridge-mark" data-hs="bitkom" transform="translate(1214,748)" role="button" tabindex="0" aria-label="Bitkom Digital Association">
+        <rect x="-55" y="-22" width="110" height="44" rx="9.5" fill="rgba(5,12,20,0.74)" stroke="rgba(34,211,238,0.34)" stroke-width="0.95"/>
+        <circle cx="-16" cy="-10" r="2.6" fill="#22D3EE"/>
+        <text x="0" y="3" text-anchor="middle" class="bridge-word" font-size="19.2" font-weight="800" letter-spacing="-0.01em" fill="#F8FAFC">bit<tspan fill="#67E8F9">kom</tspan></text>
+        <text x="0" y="15.5" text-anchor="middle" class="bridge-sub" fill="#67E8F9">DIGITAL</text>
+      </g>
+
+      <!-- OPC Foundation / OPC UA · I4AAS seated cleanly below the right Calatrava suspension bridge -->
+      <g class="hotspot bridge-mark" data-hs="opc-foundation" transform="translate(1494,822)" role="button" tabindex="0" aria-label="OPC Foundation — OPC UA, I4AAS (IEC 62541)">
+        <rect x="-89" y="-24" width="178" height="48" rx="11" fill="rgba(6,15,26,0.90)" stroke="rgba(251,191,36,0.52)" stroke-width="1.2"/>
+        <!-- Multi-node concentric OPC UA emblem -->
+        <g transform="translate(-64,0)">
+          <circle r="11" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+          <circle r="5.2" fill="none" stroke="#FBBF24" stroke-width="1.5"/>
+          <circle r="2.2" fill="#FFFFFF"/>
+          <circle cx="0" cy="-11" r="2.2" fill="#7DD3FC"/>
+          <circle cx="9.5" cy="5.5" r="2.2" fill="#FCD34D"/>
+          <circle cx="-9.5" cy="5.5" r="2.2" fill="#7DD3FC"/>
+        </g>
+        <text x="-43" y="-0.5" class="bridge-word" font-size="13.8" letter-spacing="0.035em" fill="#FFFFFF">OPC UA <tspan fill="#FCD34D">·</tspan> I4AAS</text>
+        <text x="-43" y="13.8" font-family="'JetBrains Mono',monospace" font-size="9.2" font-weight="700" fill="#93C5FD">IEC 62541</text>
+      </g>
+    </g>
+
+      <!-- 7. LAYER 1 HONED LIMESTONE PLINTH HIGH-CONTRAST MUSEUM PLAQUES -->
+      
+    <g id="tier1-plinth" class="tour-layer" data-layer="1">
+      <!-- Razor-thin glowing X / Y / Z micro-axis arrows hugging the front-left glass RAMI cube (609, 886) -->
+      <g class="rami-axes" pointer-events="none">
+        <!-- Z (Layers — vertical up left edge) -->
+        <line x1="572" y1="918" x2="572" y2="852" stroke="#38BDF8" stroke-width="1.4"/>
+        <polygon points="572,846 568.8,853.5 575.2,853.5" fill="#7DD3FC"/>
+        <text x="564" y="854" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="9.2" font-weight="800" fill="#0C4A6E" paint-order="stroke" stroke="rgba(241,246,251,0.9)" stroke-width="2.6">Z</text>
+        <!-- X (Hierarchy — front-right) -->
+        <line x1="609" y1="933" x2="653" y2="921" stroke="#38BDF8" stroke-width="1.4"/>
+        <polygon points="658,919.6 650.2,918.6 652,924.8" fill="#7DD3FC"/>
+        <text x="661" y="925" font-family="'JetBrains Mono',monospace" font-size="9.2" font-weight="800" fill="#0C4A6E" paint-order="stroke" stroke="rgba(241,246,251,0.9)" stroke-width="2.6">X</text>
+        <!-- Y (Life Cycle — front-left) -->
+        <line x1="609" y1="933" x2="571" y2="921" stroke="#0EA5E9" stroke-width="1.4"/>
+        <polygon points="566,919.4 572,924.8 573.8,918.6" fill="#38BDF8"/>
+        <text x="562" y="927" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="9.2" font-weight="800" fill="#0C4A6E" paint-order="stroke" stroke="rgba(241,246,251,0.9)" stroke-width="2.6">Y</text>
+      </g>
+
+      <!-- Invisible clickable hitzone over the 3D RAMI ice cube too -->
+      <rect class="hotspot" data-hs="rami-40" x="572" y="852" width="76" height="80" rx="8" fill="transparent" role="button" tabindex="0" aria-label="RAMI 4.0 3D Cube"/>
+
+      <!-- PLAQUE 1: RAMI 4.0 (left of ice cube, x=404..554) -->
+      <g class="hotspot stone-tile" data-hs="rami-40" role="button" tabindex="0" aria-label="RAMI 4.0 — DIN SPEC 91345">
+        <rect class="stone-bg" x="404" y="906" width="150" height="60" rx="10"
+              fill="rgba(241,246,251,0.88)" stroke="rgba(13,24,36,0.22)" stroke-width="1"/>
+        <line x1="554" y1="932" x2="570" y2="920" stroke="rgba(14,116,144,0.55)" stroke-width="1.1"/>
+        <g transform="translate(425,936)" fill="none" stroke="#0369A1" stroke-width="1.5">
+          <polygon points="0,-10 9,-5 9,5 0,10 -9,5 -9,-5"/>
+          <path d="M -9,-5 L 0,0 L 9,-5 M 0,0 V 10"/>
+        </g>
+        <text x="444" y="933" class="stone-title" font-size="16">RAMI 4.0</text>
+        <text x="444" y="949" class="stone-code">DIN SPEC 91345</text>
+      </g>
+
+      <!-- PLAQUE 2: GERMAN FEDERAL MINISTRIES + PLATTFORM I4.0 (x=670..944) -->
+      <g class="stone-group">
+        <rect x="670" y="906" width="274" height="60" rx="10"
+              fill="rgba(241,246,251,0.89)" stroke="rgba(13,24,36,0.22)" stroke-width="1"/>
+        <!-- Crisp German Federal Flag vertical stripe on left -->
+        <clipPath id="de-flag-clip"><rect x="678" y="916" width="6.5" height="40" rx="2.5"/></clipPath>
+        <g clip-path="url(#de-flag-clip)">
+          <rect x="678" y="916" width="6.5" height="13.4" fill="#111827"/>
+          <rect x="678" y="929.4" width="6.5" height="13.3" fill="#DC2626"/>
+          <rect x="678" y="942.7" width="6.5" height="13.3" fill="#FACC15"/>
+        </g>
+        <!-- Minimal geometric Bundesadler icon -->
+        <g transform="translate(702.0,929.0) scale(1.050)" fill="#111827">
+      <circle cx="0" cy="-7.2" r="2.1"/>
+      <polygon points="1.8,-7.8 4.1,-7.2 1.8,-6.3"/>
+      <path d="M -2.2,-4.6 L 2.2,-4.6 L 2.8,4.0 L 0,7.8 L -2.8,4.0 Z"/>
+      <path d="M -2.4,-4.0 L -9.6,-5.8 L -8.8,-3.5 L -3.2,-2.2 L -9.2,-1.6 L -8.2,0.5 L -3.1,0.5 L -7.6,2.2 L -6.3,3.8 L -2.6,2.4 Z"/>
+      <path d="M 2.4,-4.0 L 9.6,-5.8 L 8.8,-3.5 L 3.2,-2.2 L 9.2,-1.6 L 8.2,0.5 L 3.1,0.5 L 7.6,2.2 L 6.3,3.8 L 2.6,2.4 Z"/>
+      <path d="M -1.6,5.8 L -3.5,8.8 L -1.2,8.2 L 0,9.8 L 1.2,8.2 L 3.5,8.8 L 1.6,5.8 Z"/>
+    </g>
+
+        <!-- BMWE · BMFTR · BMDS '25 -->
+        <g class="hotspot stone-chip" data-hs="bmwe" role="button" tabindex="0" aria-label="BMWE Federal Ministry">
+          <rect x="719" y="914" width="57" height="22" rx="5.5" fill="rgba(13,24,36,0.07)"/>
+          <text x="747.5" y="929.5" text-anchor="middle" class="stone-title" font-size="13.2">BMWE</text>
+        </g>
+        <g class="hotspot stone-chip" data-hs="bmftr" role="button" tabindex="0" aria-label="BMFTR Federal Ministry">
+          <rect x="781" y="914" width="62" height="22" rx="5.5" fill="rgba(13,24,36,0.07)"/>
+          <text x="812" y="929.5" text-anchor="middle" class="stone-title" font-size="13.2">BMFTR</text>
+        </g>
+        <g class="hotspot stone-chip" data-hs="bmds" role="button" tabindex="0" aria-label="BMDS Federal Digital Ministry (new May 2025)">
+          <rect x="848" y="914" width="86" height="22" rx="5.5" fill="rgba(217,119,6,0.12)" stroke="rgba(180,83,9,0.34)" stroke-width="0.75"/>
+          <text x="875" y="929.5" text-anchor="middle" class="stone-title" font-size="13.2">BMDS</text>
+          <rect x="903" y="917.5" width="26" height="14.5" rx="7.2" fill="#D97706"/>
+          <text x="916" y="927.6" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#FFFFFF">'25</text>
+        </g>
+
+        <!-- Plattform I4.0 sub-row -->
+        <g class="hotspot stone-chip" data-hs="plattform-industrie-40" role="button" tabindex="0" aria-label="Plattform Industrie 4.0">
+          <rect x="719" y="940" width="215" height="19" rx="5" fill="rgba(2,132,199,0.09)"/>
+          <g transform="translate(733,949.5)">
+            <rect x="-4.5" y="-4.5" width="9" height="9" fill="none" stroke="#0369A1" stroke-width="1.2"/>
+            <circle cx="-4.5" cy="-4.5" r="1.9" fill="#0284C7"/>
+            <circle cx="4.5" cy="-4.5" r="1.9" fill="#0284C7"/>
+            <circle cx="-4.5" cy="4.5" r="1.9" fill="#0284C7"/>
+            <circle cx="4.5" cy="4.5" r="1.9" fill="#0F172A"/>
+          </g>
+          <text x="747" y="953.2" class="stone-sub-bold" fill="#0C4A6E">Plattform I4.0</text>
+          <text x="924" y="953" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="600" fill="#475569">DE · GOV</text>
+        </g>
+      </g>
+
+      <!-- PLAQUE 3: EU FLAG (12 STARS) + REGULATIONS + 6 JTC 24 ENs (x=964..1280) -->
+      <g class="stone-group">
+        <rect x="964" y="906" width="316" height="60" rx="10"
+              fill="rgba(241,246,251,0.89)" stroke="rgba(13,24,36,0.22)" stroke-width="1"/>
+        <g class="eu-flag"><rect x="974.0" y="917.0" width="42.0" height="28.0" rx="3.5" fill="#003399" stroke="rgba(13,24,36,0.22)" stroke-width="0.75"/><polygon points="995.00,919.72 995.43,921.03 996.81,921.03 995.69,921.84 996.12,923.16 995.00,922.35 993.88,923.16 994.31,921.84 993.19,921.03 994.57,921.03" fill="#FFCC00"/><polygon points="999.69,920.97 1000.12,922.29 1001.50,922.29 1000.38,923.10 1000.81,924.42 999.69,923.60 998.57,924.42 999.00,923.10 997.88,922.29 999.26,922.29" fill="#FFCC00"/><polygon points="1003.12,924.41 1003.55,925.72 1004.93,925.72 1003.82,926.53 1004.24,927.85 1003.12,927.04 1002.00,927.85 1002.43,926.53 1001.31,925.72 1002.70,925.72" fill="#FFCC00"/><polygon points="1004.38,929.10 1004.81,930.41 1006.19,930.41 1005.07,931.22 1005.50,932.54 1004.38,931.73 1003.26,932.54 1003.69,931.22 1002.57,930.41 1003.95,930.41" fill="#FFCC00"/><polygon points="1003.12,933.79 1003.55,935.10 1004.93,935.10 1003.82,935.91 1004.24,937.23 1003.12,936.42 1002.00,937.23 1002.43,935.91 1001.31,935.10 1002.70,935.10" fill="#FFCC00"/><polygon points="999.69,937.22 1000.12,938.53 1001.50,938.53 1000.38,939.35 1000.81,940.66 999.69,939.85 998.57,940.66 999.00,939.35 997.88,938.53 999.26,938.53" fill="#FFCC00"/><polygon points="995.00,938.48 995.43,939.79 996.81,939.79 995.69,940.60 996.12,941.92 995.00,941.11 993.88,941.92 994.31,940.60 993.19,939.79 994.57,939.79" fill="#FFCC00"/><polygon points="990.31,937.22 990.74,938.53 992.12,938.53 991.00,939.35 991.43,940.66 990.31,939.85 989.19,940.66 989.62,939.35 988.50,938.53 989.88,938.53" fill="#FFCC00"/><polygon points="986.88,933.79 987.30,935.10 988.69,935.10 987.57,935.91 988.00,937.23 986.88,936.42 985.76,937.23 986.18,935.91 985.07,935.10 986.45,935.10" fill="#FFCC00"/><polygon points="985.62,929.10 986.05,930.41 987.43,930.41 986.31,931.22 986.74,932.54 985.62,931.73 984.50,932.54 984.93,931.22 983.81,930.41 985.19,930.41" fill="#FFCC00"/><polygon points="986.88,924.41 987.30,925.72 988.69,925.72 987.57,926.53 988.00,927.85 986.88,927.04 985.76,927.85 986.18,926.53 985.07,925.72 986.45,925.72" fill="#FFCC00"/><polygon points="990.31,920.97 990.74,922.29 992.12,922.29 991.00,923.10 991.43,924.42 990.31,923.60 989.19,924.42 989.62,923.10 988.50,922.29 989.88,922.29" fill="#FFCC00"/></g>
+        <g class="hotspot stone-chip" data-hs="jtc24-ens" role="button" tabindex="0" aria-label="6 CEN/CLC/JTC 24 Harmonised DPP Standards">
+          <rect x="973" y="948" width="92" height="13" rx="6.5" fill="#003399"/>
+          <text x="1019" y="957.2" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.7" font-weight="700" fill="#FFEB80">6 JTC 24 ENs</text>
+        </g>
+
+        <g class="hotspot stone-chip" data-hs="eu-espr" role="button" tabindex="0" aria-label="EU ESPR / Digital Product Passport">
+          <rect x="1025" y="914" width="92" height="23" rx="5.5" fill="rgba(0,51,153,0.10)" stroke="rgba(0,51,153,0.22)" stroke-width="0.7"/>
+          <text x="1071" y="929.8" text-anchor="middle" class="stone-title" font-size="12.2">ESPR · DPP</text>
+        </g>
+        <g class="hotspot stone-chip" data-hs="eu-battery-regulation" role="button" tabindex="0" aria-label="EU Battery Regulation">
+          <rect x="1123" y="914" width="94" height="23" rx="5.5" fill="rgba(13,24,36,0.07)"/>
+          <text x="1170" y="929.8" text-anchor="middle" class="stone-title" font-size="12.0">Battery Reg</text>
+        </g>
+        <g class="hotspot stone-chip" data-hs="eu-cyber-resilience-act" role="button" tabindex="0" aria-label="EU Cyber Resilience Act (CRA)">
+          <rect x="1223" y="914" width="47" height="23" rx="5.5" fill="rgba(13,24,36,0.07)"/>
+          <text x="1246.5" y="929.8" text-anchor="middle" class="stone-title" font-size="12.2">CRA</text>
+        </g>
+
+        <g class="hotspot stone-chip" data-hs="eu-data-act" role="button" tabindex="0" aria-label="EU Data Act">
+          <rect x="1072" y="941" width="74" height="20" rx="5" fill="rgba(13,24,36,0.07)"/>
+          <text x="1109" y="954.8" text-anchor="middle" class="stone-sub-bold" fill="#0F172A">Data Act</text>
+        </g>
+        <g class="hotspot stone-chip" data-hs="jtc24-ens" role="button" tabindex="0" aria-label="EN 18216, 18219–23 DPP Standards">
+          <text x="1212" y="954.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="700" fill="#1E3A8A">EN 18216, 18219–23</text>
+        </g>
+      </g>
+
+      <!-- PLAQUE 4: ICONIC SQUARE STANDARD BADGES (IEC / ISO / ECLASS / CDD) (x=1298..1554) -->
+      <g class="stone-group">
+        <rect x="1298" y="906" width="256" height="60" rx="10"
+              fill="rgba(241,246,251,0.89)" stroke="rgba(13,24,36,0.22)" stroke-width="1"/>
+        <!-- IEC -->
+        <g class="hotspot stone-chip" data-hs="iec-63278" role="button" tabindex="0" aria-label="IEC 63278 Asset Administration Shell">
+          <rect x="1307" y="913" width="54" height="31" rx="5.5" fill="#0060A9"/>
+          <text x="1334" y="934" text-anchor="middle" class="std-sq" font-size="14.5">IEC</text>
+          <text x="1334" y="957" text-anchor="middle" class="stone-code-sm">63278</text>
+        </g>
+        <!-- ISO -->
+        <g class="hotspot stone-chip" data-hs="iso-23247" role="button" tabindex="0" aria-label="ISO 23247 Digital Twin Framework">
+          <rect x="1368" y="913" width="54" height="31" rx="5.5" fill="#0B3D91"/>
+          <text x="1395" y="934" text-anchor="middle" class="std-sq" font-size="14.5">ISO</text>
+          <text x="1395" y="957" text-anchor="middle" class="stone-code-sm">23247</text>
+        </g>
+        <!-- ECLASS -->
+        <g class="hotspot stone-chip" data-hs="eclass" role="button" tabindex="0" aria-label="ECLASS v17.0 Semantic Dictionary">
+          <rect x="1429" y="913" width="68" height="31" rx="5.5" fill="#0F766E"/>
+          <text x="1463" y="933.2" text-anchor="middle" class="std-sq" font-size="12.2" letter-spacing="0.04em">ECLASS</text>
+          <text x="1463" y="957" text-anchor="middle" class="stone-code-sm">v17.0</text>
+        </g>
+        <!-- CDD -->
+        <g class="hotspot stone-chip" data-hs="iec-cdd" role="button" tabindex="0" aria-label="IEC Common Data Dictionary (CDD)">
+          <rect x="1504" y="913" width="42" height="31" rx="5.5" fill="#1E293B"/>
+          <text x="1525" y="933.2" text-anchor="middle" class="std-sq" font-size="11.5">CDD</text>
+          <text x="1525" y="957" text-anchor="middle" class="stone-code-sm">IEC</text>
+        </g>
+      </g>
+
+      <!-- Front dark beveled plinth edge inscription (y=985.5 centered on dark stone riser) -->
+      <text x="960" y="988.5" text-anchor="middle"
+            font-family="'Avenir Next','DIN Alternate','Helvetica Neue',sans-serif"
+            font-size="10.8" font-weight="700" letter-spacing="0.30em" fill="#CBD5E1" opacity="0.92">
+        FEDERATED   ·   OPEN STANDARDS   ·   SOVEREIGN SEMANTICS   ·   FULL LIFECYCLE
+      </text>
+    </g>
+
+      <!-- 8. 3 WHISPER-LIGHT FLOATING GLASS DOCKS + ELEVATION RAIL -->
+      
+    <!-- Left Floating Dock: OSS STACK -->
+    <g id="dock-oss" class="tour-layer" data-layer="oss">
+      <rect x="24" y="384" width="168" height="496" rx="16"
+            fill="rgba(7,15,24,0.74)" stroke="rgba(52,211,153,0.34)" stroke-width="1.1"/>
+      <rect x="42" y="384" width="132" height="2" rx="1" fill="url(#accent-emerald)"/>
+      <g class="hotspot" data-hs="eclipse-digital-twin" role="button" tabindex="0" aria-label="Eclipse Digital Twin Top-Level Project">
+        <g transform="translate(49.0,410.0)">
+      <circle cx="-0.92" cy="0" r="9.02" fill="#F7941E"/>
+      <circle cx="1.29" cy="0" r="7.73" fill="#2C2255"/>
+      <line x1="-4.78" y1="-2.67" x2="8.10" y2="-2.67" stroke="#E2E8F0" stroke-width="1.29" stroke-linecap="round"/>
+      <line x1="-5.52" y1="0" x2="8.74" y2="0" stroke="#FFFFFF" stroke-width="1.38" stroke-linecap="round"/>
+      <line x1="-4.78" y1="2.67" x2="8.10" y2="2.67" stroke="#E2E8F0" stroke-width="1.29" stroke-linecap="round"/>
+    </g>
+        <text x="65" y="409" class="dock-head" fill="#D1FAE5">OSS STACK</text>
+        <text x="65" y="421" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="600" fill="#6EE7B7">Eclipse · IDTA</text>
+        <rect x="154" y="398" width="26" height="18" rx="9" fill="rgba(52,211,153,0.18)" stroke="rgba(52,211,153,0.52)" stroke-width="0.85"/>
+        <text x="167" y="410.5" text-anchor="middle" class="count-pill" font-size="10.2" fill="#6EE7B7">15</text>
+      </g>
+      
+        <g id="oss-stage-0" class="hotspot dock-item" data-hs="oss-create" role="button" tabindex="0" aria-label="OSS Stage 1: Create (AASPE)">
+          <rect class="oss-box badge-bg" x="36" y="438" width="144" height="52" rx="11"
+                fill="rgba(11,20,31,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.95"/>
+          <rect id="oss-pulse-0" x="36" y="438" width="144" height="52" rx="11"
+                fill="none" stroke="#34D399" stroke-width="1.8" opacity="0" pointer-events="none"/>
+          <circle cx="58" cy="464" r="14" fill="rgba(5,14,24,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.9"/>
+          <g transform="translate(58,464)"><path d="M -5.5,5.5 L -3.5,-1 L 3.5,-6.5 L 6.5,-3.5 L 1,3.5 Z" fill="none" stroke="#BAE6FD" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="1.5" y1="-4.5" x2="4.5" y2="-1.5" stroke="#38BDF8" stroke-width="1.4"/>
+            <circle cx="-4.8" cy="4.8" r="1.1" fill="#38BDF8"/></g>
+          <text x="80" y="461" class="dock-title" fill="#F1F5F9">Create</text>
+          <text x="80" y="476" class="dock-sub" fill="#8FA8BD">AASPE</text>
+          
+        </g>
+            <path id="oss-chev-0" d="M 103.0,496.5 L 108.0,502.0 L 113.0,496.5"
+                  fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+        <g id="oss-stage-1" class="hotspot dock-item" data-hs="oss-sdk" role="button" tabindex="0" aria-label="OSS Stage 2: SDK (Core)">
+          <rect class="oss-box badge-bg" x="36" y="509" width="144" height="52" rx="11"
+                fill="rgba(11,20,31,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.95"/>
+          <rect id="oss-pulse-1" x="36" y="509" width="144" height="52" rx="11"
+                fill="none" stroke="#34D399" stroke-width="1.8" opacity="0" pointer-events="none"/>
+          <circle cx="58" cy="535" r="14" fill="rgba(5,14,24,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.9"/>
+          <g transform="translate(58,535)"><rect x="-6.5" y="-6.5" width="5.5" height="5.5" rx="1.2" fill="none" stroke="#C4B5FD" stroke-width="1.4"/>
+            <rect x="1" y="-6.5" width="5.5" height="5.5" rx="1.2" fill="#818CF8" opacity="0.7"/>
+            <rect x="-6.5" y="1" width="5.5" height="5.5" rx="1.2" fill="#A78BFA" opacity="0.7"/>
+            <rect x="1" y="1" width="5.5" height="5.5" rx="1.2" fill="none" stroke="#C4B5FD" stroke-width="1.4"/></g>
+          <text x="80" y="532" class="dock-title" fill="#F1F5F9">SDK</text>
+          <text x="80" y="547" class="dock-sub" fill="#8FA8BD">Core</text>
+          
+        </g>
+            <path id="oss-chev-1" d="M 103.0,567.5 L 108.0,573.0 L 113.0,567.5"
+                  fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+        <g id="oss-stage-2" class="hotspot dock-item" data-hs="oss-validate" role="button" tabindex="0" aria-label="OSS Stage 3: Validate (CI · Test)">
+          <rect class="oss-box badge-bg" x="36" y="580" width="144" height="52" rx="11"
+                fill="rgba(16,185,129,0.18)" stroke="rgba(52,211,153,0.72)" stroke-width="1.35"/>
+          <rect id="oss-pulse-2" x="36" y="580" width="144" height="52" rx="11"
+                fill="none" stroke="#34D399" stroke-width="1.8" opacity="0" pointer-events="none"/>
+          <circle cx="58" cy="606" r="14" fill="rgba(5,14,24,0.78)" stroke="rgba(52,211,153,0.72)" stroke-width="0.9"/>
+          <g transform="translate(58,606)"><path d="M 0,-7.8 L 6.8,-4.8 V 1.2 C 6.8,5.2 3.8,7.8 0,9.2 C -3.8,7.8 -6.8,5.2 -6.8,1.2 V -4.8 Z" fill="rgba(16,185,129,0.28)" stroke="#34D399" stroke-width="1.6"/>
+            <path d="M -3,0.6 L -0.8,2.8 L 3.5,-2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="80" y="603" class="dock-title" fill="#D1FAE5">Validate</text>
+          <text x="80" y="618" class="dock-sub" fill="#6EE7B7">CI · Test</text>
+          <rect x="142" y="589" width="26" height="14" rx="7" fill="#10B981"/><path d="M 150.5,596 L 153.5,598.8 L 159,593.2" fill="none" stroke="#042F2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+            <path id="oss-chev-2" d="M 103.0,638.5 L 108.0,644.0 L 113.0,638.5"
+                  fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+        <g id="oss-stage-3" class="hotspot dock-item" data-hs="oss-host" role="button" tabindex="0" aria-label="OSS Stage 4: Host (BaSyx · FA³ST)">
+          <rect class="oss-box badge-bg" x="36" y="651" width="144" height="52" rx="11"
+                fill="rgba(11,20,31,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.95"/>
+          <rect id="oss-pulse-3" x="36" y="651" width="144" height="52" rx="11"
+                fill="none" stroke="#34D399" stroke-width="1.8" opacity="0" pointer-events="none"/>
+          <circle cx="58" cy="677" r="14" fill="rgba(5,14,24,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.9"/>
+          <g transform="translate(58,677)"><rect x="-7" y="-6" width="14" height="5" rx="1.4" fill="none" stroke="#7DD3FC" stroke-width="1.4"/>
+            <rect x="-7" y="1" width="14" height="5" rx="1.4" fill="none" stroke="#7DD3FC" stroke-width="1.4"/>
+            <circle cx="-3.8" cy="-3.5" r="1.1" fill="#38BDF8"/>
+            <circle cx="-3.8" cy="3.5" r="1.1" fill="#34D399"/></g>
+          <text x="80" y="674" class="dock-title" fill="#F1F5F9">Host</text>
+          <text x="80" y="689" class="dock-sub" fill="#8FA8BD">BaSyx · FA³ST</text>
+          
+        </g>
+            <path id="oss-chev-3" d="M 103.0,709.5 L 108.0,715.0 L 113.0,709.5"
+                  fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+        <g id="oss-stage-4" class="hotspot dock-item" data-hs="oss-view" role="button" tabindex="0" aria-label="OSS Stage 5: View (Mnestix)">
+          <rect class="oss-box badge-bg" x="36" y="722" width="144" height="52" rx="11"
+                fill="rgba(11,20,31,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.95"/>
+          <rect id="oss-pulse-4" x="36" y="722" width="144" height="52" rx="11"
+                fill="none" stroke="#34D399" stroke-width="1.8" opacity="0" pointer-events="none"/>
+          <circle cx="58" cy="748" r="14" fill="rgba(5,14,24,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.9"/>
+          <g transform="translate(58,748)"><path d="M -7.5,0 C -4.8,-5.2 4.8,-5.2 7.5,0 C 4.8,5.2 -4.8,5.2 -7.5,0 Z" fill="none" stroke="#A5F3FC" stroke-width="1.45"/>
+            <circle r="2.6" fill="#22D3EE"/></g>
+          <text x="80" y="745" class="dock-title" fill="#F1F5F9">View</text>
+          <text x="80" y="760" class="dock-sub" fill="#8FA8BD">Mnestix</text>
+          
+        </g>
+            <path id="oss-chev-4" d="M 103.0,780.5 L 108.0,786.0 L 113.0,780.5"
+                  fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+        <g id="oss-stage-5" class="hotspot dock-item" data-hs="oss-exchange" role="button" tabindex="0" aria-label="OSS Stage 6: Share (EDC)">
+          <rect class="oss-box badge-bg" x="36" y="793" width="144" height="52" rx="11"
+                fill="rgba(11,20,31,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.95"/>
+          <rect id="oss-pulse-5" x="36" y="793" width="144" height="52" rx="11"
+                fill="none" stroke="#34D399" stroke-width="1.8" opacity="0" pointer-events="none"/>
+          <circle cx="58" cy="819" r="14" fill="rgba(5,14,24,0.78)" stroke="rgba(148,163,184,0.24)" stroke-width="0.9"/>
+          <g transform="translate(58,819)"><circle cx="-4.8" cy="0" r="2.6" fill="none" stroke="#6EE7B7" stroke-width="1.5"/>
+            <circle cx="4.8" cy="-3.8" r="2.3" fill="#34D399"/>
+            <circle cx="4.8" cy="3.8" r="2.3" fill="#38BDF8"/>
+            <line x1="-2.4" y1="-1" x2="2.6" y2="-3" stroke="#94A3B8" stroke-width="1.2"/>
+            <line x1="-2.4" y1="1" x2="2.6" y2="3" stroke="#94A3B8" stroke-width="1.2"/></g>
+          <text x="80" y="816" class="dock-title" fill="#F1F5F9">Share</text>
+          <text x="80" y="831" class="dock-sub" fill="#8FA8BD">EDC</text>
+          
+        </g>
+      <!-- Emerald tap node socket on right edge of dock -->
+      <circle cx="192" cy="696" r="4" fill="#042F2E" stroke="#34D399" stroke-width="1.5"/>
+    </g>
+
+    <!-- Whisper-light Swiss Architectural Elevation Rail -->
+    <g id="elevation-rail">
+      <line x1="228" y1="392" x2="228" y2="948" stroke="rgba(148,163,184,0.18)" stroke-width="0.8"/>
+        <g transform="translate(228,412)" pointer-events="none">
+          <line x1="0" y1="0" x2="10" y2="0" stroke="#6EE7B7" stroke-width="1.1" opacity="0.65"/>
+          <circle cx="0" cy="0" r="2.2" fill="#6EE7B7" opacity="0.85"/>
+          <text x="15" y="-2" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#6EE7B7" opacity="0.88">04</text>
+          <text x="15" y="10" font-family="'Avenir Next','Helvetica Neue',sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.16em" fill="#8FA8BD" opacity="0.78">APPS</text>
+        </g>
+        <g transform="translate(228,614)" pointer-events="none">
+          <line x1="0" y1="0" x2="10" y2="0" stroke="#67E8F9" stroke-width="1.1" opacity="0.65"/>
+          <circle cx="0" cy="0" r="2.2" fill="#67E8F9" opacity="0.85"/>
+          <text x="15" y="-2" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#67E8F9" opacity="0.88">03</text>
+          <text x="15" y="10" font-family="'Avenir Next','Helvetica Neue',sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.16em" fill="#8FA8BD" opacity="0.78">DATA</text>
+        </g>
+        <g transform="translate(228,756)" pointer-events="none">
+          <line x1="0" y1="0" x2="10" y2="0" stroke="#93C5FD" stroke-width="1.1" opacity="0.65"/>
+          <circle cx="0" cy="0" r="2.2" fill="#93C5FD" opacity="0.85"/>
+          <text x="15" y="-2" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#93C5FD" opacity="0.88">02</text>
+          <text x="15" y="10" font-family="'Avenir Next','Helvetica Neue',sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.16em" fill="#8FA8BD" opacity="0.78">CORE</text>
+        </g>
+        <g transform="translate(228,928)" pointer-events="none">
+          <line x1="0" y1="0" x2="10" y2="0" stroke="#CBD5E1" stroke-width="1.1" opacity="0.65"/>
+          <circle cx="0" cy="0" r="2.2" fill="#CBD5E1" opacity="0.85"/>
+          <text x="15" y="-2" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#CBD5E1" opacity="0.88">01</text>
+          <text x="15" y="10" font-family="'Avenir Next','Helvetica Neue',sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.16em" fill="#8FA8BD" opacity="0.78">BASE</text>
+        </g>
+    </g>
+
+    <!-- Right-Top Floating Chip: AAS v3.2 Submodel Tree -->
+    <g id="dock-aas" class="tour-layer" data-layer="2">
+      <rect x="1712" y="342" width="184" height="294" rx="16"
+            fill="rgba(7,16,28,0.76)" stroke="rgba(56,189,248,0.38)" stroke-width="1.1"/>
+      <rect x="1730" y="342" width="148" height="2" rx="1" fill="url(#accent-cyan)"/>
+      <!-- Cyan optical socket on left edge -->
+      <circle cx="1712" cy="486" r="4" fill="#082F49" stroke="#38BDF8" stroke-width="1.5"/>
+      <!-- Header + Nested Cube root -->
+      <g class="hotspot" data-hs="idta-01001" role="button" tabindex="0" aria-label="AAS v3.2 Metamodel (IDTA 01001)">
+        <g transform="translate(1736,378)">
+          <polygon points="0,-14 12.2,-7 12.2,7 0,14 -12.2,7 -12.2,-7" fill="rgba(14,165,233,0.22)" stroke="#38BDF8" stroke-width="1.4"/>
+          <polygon points="0,-7 6.1,-3.5 6.1,3.5 0,7 -6.1,3.5 -6.1,-3.5" fill="#7DD3FC" opacity="0.85"/>
+        </g>
+        <text x="1757" y="375" class="dock-head" font-size="13.5" fill="#E0F2FE">AAS v3.2</text>
+        <text x="1757" y="388" font-family="'JetBrains Mono',monospace" font-size="8.6" font-weight="600" fill="#7DD3FC">IDTA 01001</text>
+      </g>
+      <text x="1757" y="408" font-family="'Avenir Next',sans-serif" font-size="8.4" font-weight="700" letter-spacing="0.16em" fill="#64748B">SUBMODELS</text>
+      <line x1="1736" y1="404" x2="1736" y2="574" stroke="rgba(56,189,248,0.48)" stroke-width="1.3"/>
+        <line x1="1736" y1="434" x2="1748" y2="434" stroke="#38BDF8" stroke-width="1.2" opacity="0.65"/>
+        <circle cx="1736" cy="434" r="2.1" fill="#38BDF8"/>
+        <g class="hotspot smt-row" data-hs="idta-02006-digital-nameplate" role="button" tabindex="0" aria-label="IDTA 02006 Nameplate">
+          <rect class="badge-bg" x="1748" y="420" width="136" height="28" rx="8"
+                fill="rgba(10,20,33,0.82)" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+          <rect x="1748" y="426" width="2.4" height="16" rx="1.2" fill="#38BDF8"/>
+          <g transform="translate(1763,434)"><rect x="-4.5" y="-4.5" width="3.5" height="3.5" fill="#7DD3FC"/><rect x="1" y="-4.5" width="3.5" height="3.5" fill="#7DD3FC"/><rect x="-4.5" y="1" width="3.5" height="3.5" fill="#7DD3FC"/><rect x="1.5" y="1.5" width="2.8" height="2.8" fill="#FFFFFF"/></g>
+          <text x="1775" y="437.5" class="smt-name" fill="#F1F5F9">Nameplate</text>
+          <text x="1877" y="437.3" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="8.6" font-weight="700" fill="#38BDF8">02006</text>
+        </g>
+        <line x1="1736" y1="469" x2="1748" y2="469" stroke="#34D399" stroke-width="1.2" opacity="0.65"/>
+        <circle cx="1736" cy="469" r="2.1" fill="#34D399"/>
+        <g class="hotspot smt-row" data-hs="idta-02023-carbon-footprint" role="button" tabindex="0" aria-label="IDTA 02023 PCF">
+          <rect class="badge-bg" x="1748" y="455" width="136" height="28" rx="8"
+                fill="rgba(10,20,33,0.82)" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+          <rect x="1748" y="461" width="2.4" height="16" rx="1.2" fill="#34D399"/>
+          <g transform="translate(1763,469)"><path d="M -4,4 C -4,-3 1,-6 5,-5 C 5,1 2,5 -4,4 Z" fill="none" stroke="#6EE7B7" stroke-width="1.4"/><line x1="-4" y1="4" x2="2.5" y2="-2" stroke="#34D399" stroke-width="1.1"/></g>
+          <text x="1775" y="472.5" class="smt-name" fill="#F1F5F9">PCF</text>
+          <text x="1877" y="472.3" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="8.6" font-weight="700" fill="#34D399">02023</text>
+        </g>
+        <line x1="1736" y1="504" x2="1748" y2="504" stroke="#FBBF24" stroke-width="1.2" opacity="0.65"/>
+        <circle cx="1736" cy="504" r="2.1" fill="#FBBF24"/>
+        <g class="hotspot smt-row" data-hs="idta-02035-digital-battery-passport" role="button" tabindex="0" aria-label="IDTA 02035 Battery">
+          <rect class="badge-bg" x="1748" y="490" width="136" height="28" rx="8"
+                fill="rgba(10,20,33,0.82)" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+          <rect x="1748" y="496" width="2.4" height="16" rx="1.2" fill="#FBBF24"/>
+          <g transform="translate(1763,504)"><rect x="-5.2" y="-3.2" width="9.2" height="6.4" rx="1.2" fill="none" stroke="#FCD34D" stroke-width="1.3"/><rect x="4" y="-1.6" width="1.8" height="3.2" rx="0.5" fill="#FCD34D"/><rect x="-3.4" y="-1.6" width="5.2" height="3.2" fill="#FBBF24"/></g>
+          <text x="1775" y="507.5" class="smt-name" fill="#F1F5F9">Battery</text>
+          <text x="1877" y="507.3" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="8.6" font-weight="700" fill="#FBBF24">02035</text>
+        </g>
+        <line x1="1736" y1="539" x2="1748" y2="539" stroke="#A78BFA" stroke-width="1.2" opacity="0.65"/>
+        <circle cx="1736" cy="539" r="2.1" fill="#A78BFA"/>
+        <g class="hotspot smt-row" data-hs="idta-02099-1-digital-product-passport" role="button" tabindex="0" aria-label="IDTA 02099-1 DPP">
+          <rect class="badge-bg" x="1748" y="525" width="136" height="28" rx="8"
+                fill="rgba(10,20,33,0.82)" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+          <rect x="1748" y="531" width="2.4" height="16" rx="1.2" fill="#A78BFA"/>
+          <g transform="translate(1763,539)"><rect x="-4.2" y="-5.2" width="8.4" height="10.4" rx="1.4" fill="none" stroke="#C4B5FD" stroke-width="1.35"/><circle cx="0" cy="-0.5" r="2.2" fill="none" stroke="#DDD6FE" stroke-width="1.1"/></g>
+          <text x="1775" y="542.5" class="smt-name" fill="#F1F5F9">DPP</text>
+          <text x="1877" y="542.3" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="8.6" font-weight="700" fill="#A78BFA">02099-1</text>
+        </g>
+        <line x1="1736" y1="574" x2="1748" y2="574" stroke="#22D3EE" stroke-width="1.2" opacity="0.65"/>
+        <circle cx="1736" cy="574" r="2.1" fill="#22D3EE"/>
+        <g class="hotspot smt-row" data-hs="idta-02027-asset-interfaces-mapping" role="button" tabindex="0" aria-label="IDTA 02027 AIMC">
+          <rect class="badge-bg" x="1748" y="560" width="136" height="28" rx="8"
+                fill="rgba(10,20,33,0.82)" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+          <rect x="1748" y="566" width="2.4" height="16" rx="1.2" fill="#22D3EE"/>
+          <g transform="translate(1763,574)"><circle cx="-3.8" cy="0" r="2" fill="#22D3EE"/><circle cx="3.8" cy="0" r="2" fill="#A5F3FC"/><line x1="-1.8" y1="0" x2="1.8" y2="0" stroke="#E0F2FE" stroke-width="1.5"/></g>
+          <text x="1775" y="577.5" class="smt-name" fill="#F1F5F9">AIMC</text>
+          <text x="1877" y="577.3" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="8.6" font-weight="700" fill="#22D3EE">02027</text>
+        </g>
+      <!-- Footer pill: +53 SMTs -->
+      <g class="hotspot" data-hs="more-smts" role="button" tabindex="0" aria-label="View 58 published IDTA Submodel Templates">
+        <rect class="badge-bg" x="1728" y="600" width="152" height="24" rx="12"
+              fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.45)" stroke-width="0.9"/>
+        <text x="1804.0" y="615.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10.2" font-weight="700" fill="#BAE6FD">+53 SMTs  <tspan fill="#7DD3FC" opacity="0.8">(58)</tspan></text>
+      </g>
+    </g>
+
+    <!-- Right-Bottom Floating Dial: LIFECYCLE (IEC 62890) -->
+    <g id="dock-lifecycle" class="tour-layer" data-layer="1">
+      <rect x="1712" y="682" width="184" height="266" rx="16"
+            fill="rgba(10,15,24,0.76)" stroke="rgba(251,191,36,0.32)" stroke-width="1.1"/>
+      <rect x="1730" y="682" width="148" height="2" rx="1" fill="url(#accent-amber)"/>
+      <g class="hotspot" data-hs="iec-62890" role="button" tabindex="0" aria-label="IEC 62890 Lifecycle Management">
+        <circle cx="1733" cy="706" r="3.4" fill="#FBBF24"/>
+        <text x="1744" y="710" class="dock-head" fill="#FEF3C7">LIFECYCLE</text>
+        <text x="1744" y="723" font-family="'JetBrains Mono',monospace" font-size="8.6" font-weight="600" fill="#FCD34D">IEC 62890</text>
+      </g>
+
+      <!-- Subtle static track & radial separators -->
+      <g transform="translate(1804.0,840.0)">
+        <circle r="45" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="6"/>
+        <circle r="34" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="0.8" stroke-dasharray="2.5 3.5"/>
+        <!-- 4 subtle quad divider ticks -->
+        <line x1="0" y1="-50" x2="0" y2="-40" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <line x1="40" y1="0" x2="50" y2="0" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <line x1="0" y1="40" x2="0" y2="50" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <line x1="-50" y1="0" x2="-40" y2="0" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <!-- Animated rotating 4-quadrant luminous arc group (clockwise TL:cyan -> TR:amber -> BR:emerald -> BL:violet) -->
+        <g id="lc-ring-spin">
+          <path d="M -45,-5 A 45,45 0 0,1 -5,-45" fill="none" stroke="#38BDF8" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M 5,-45 A 45,45 0 0,1 45,-5" fill="none" stroke="#FBBF24" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M 45,5 A 45,45 0 0,1 5,45" fill="none" stroke="#34D399" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M -5,45 A 45,45 0 0,1 -45,5" fill="none" stroke="#A78BFA" stroke-width="4.2" stroke-linecap="round"/>
+        </g>
+        <!-- Orbiting luminous telemetry bead -->
+        <circle id="lc-bead-glow" cx="0" cy="-45" r="8" fill="#FDE68A" opacity="0.45"/>
+        <circle id="lc-bead" cx="0" cy="-45" r="3.8" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.2"/>
+        <!-- Center emblem -->
+        <polygon points="0,-13 11,0 0,13 -11,0" fill="rgba(14,165,233,0.16)" stroke="#7DD3FC" stroke-width="1.1"/>
+        <polygon points="0,-6 5.2,0 0,6 -5.2,0" fill="#F8FAFC"/>
+      </g>
+
+      <!-- 4 symmetric clockwise quadrant icon badges (1:Type TL -> 2:Batch TR -> 3:Instance BR -> 4:Circular BL) -->
+      <!-- Delicate radial ticks tying each corner pill to its colored quadrant -->
+      <line x1="1772.0" y1="808.0" x2="1760.0" y2="796.0" stroke="rgba(56,189,248,0.45)" stroke-width="1"/>
+      <line x1="1836.0" y1="808.0" x2="1848.0" y2="796.0" stroke="rgba(251,191,36,0.45)" stroke-width="1"/>
+      <line x1="1836.0" y1="872.0" x2="1848.0" y2="884.0" stroke="rgba(52,211,153,0.45)" stroke-width="1"/>
+      <line x1="1772.0" y1="872.0" x2="1760.0" y2="884.0" stroke="rgba(167,139,250,0.45)" stroke-width="1"/>
+
+      <!-- 1. Top-Left: Type (cyan) -->
+      <g id="lc-q-0" class="hotspot lc-quad" data-hs="lc-type" transform="translate(1761,760)" role="button" tabindex="0" aria-label="Lifecycle Phase 1: Type">
+        <rect x="-37" y="-12" width="74" height="24" rx="12" fill="rgba(10,22,38,0.92)" stroke="rgba(56,189,248,0.52)" stroke-width="0.95"/>
+        <path d="M -21,-4.5 L -25,4.2 M -21,-4.5 L -17,4.2 M -23.5,1.2 H -18.5" fill="none" stroke="#38BDF8" stroke-width="1.35" stroke-linecap="round"/>
+        <text x="6" y="3.5" text-anchor="middle" class="lc-lbl" fill="#BAE6FD">Type</text>
+      </g>
+      <!-- 2. Top-Right: Batch (amber) -->
+      <g id="lc-q-1" class="hotspot lc-quad" data-hs="lc-batch" transform="translate(1847,760)" role="button" tabindex="0" aria-label="Lifecycle Phase 2: Batch">
+        <rect x="-37" y="-12" width="74" height="24" rx="12" fill="rgba(26,19,9,0.92)" stroke="rgba(251,191,36,0.52)" stroke-width="0.95"/>
+        <rect x="-26" y="-4.5" width="6.5" height="6.5" rx="1" fill="none" stroke="#FBBF24" stroke-width="1.2"/>
+        <rect x="-23" y="-1.8" width="6.5" height="6.5" rx="1" fill="rgba(251,191,36,0.35)" stroke="#FCD34D" stroke-width="1"/>
+        <text x="7" y="3.5" text-anchor="middle" class="lc-lbl" fill="#FEF3C7">Batch</text>
+      </g>
+      <!-- 3. Bottom-Right: Instance (emerald) -->
+      <g id="lc-q-2" class="hotspot lc-quad" data-hs="lc-instance" transform="translate(1847,920)" role="button" tabindex="0" aria-label="Lifecycle Phase 3: Instance">
+        <rect x="-41" y="-12" width="82" height="24" rx="12" fill="rgba(8,26,22,0.92)" stroke="rgba(52,211,153,0.52)" stroke-width="0.95"/>
+        <rect x="-31" y="-4" width="8" height="8" rx="1.4" fill="none" stroke="#34D399" stroke-width="1.25"/>
+        <circle cx="-27" cy="0" r="1.6" fill="#6EE7B7"/>
+        <text x="8" y="3.5" text-anchor="middle" class="lc-lbl" fill="#D1FAE5">Instance</text>
+      </g>
+      <!-- 4. Bottom-Left: Circular (violet) -->
+      <g id="lc-q-3" class="hotspot lc-quad" data-hs="lc-circular" transform="translate(1761,920)" role="button" tabindex="0" aria-label="Lifecycle Phase 4: Circular / End-of-Life">
+        <rect x="-39" y="-12" width="78" height="24" rx="12" fill="rgba(20,14,34,0.92)" stroke="rgba(167,139,250,0.52)" stroke-width="0.95"/>
+        <path d="M -27,-1 A 4.2,4.2 0 1,1 -22.8,3.2" fill="none" stroke="#A78BFA" stroke-width="1.35" stroke-linecap="round"/>
+        <polygon points="-24.5,3.2 -21.2,1.6 -21.8,5" fill="#C4B5FD"/>
+        <text x="7" y="3.5" text-anchor="middle" class="lc-lbl" fill="#EDE9FE">Circular</text>
+      </g>
+    </g>
+
+      <!-- 9. INTERACTIVE Δ '26 OVERLAY PINS (hidden by default & in ?capture=1) -->
+      <g id="delta-pins-layer" opacity="0" pointer-events="none">
+        <g transform="translate(1532,134)">
+          <rect x="-29.4" y="-9.5" width="58.8" height="18" rx="9" fill="#F59E0B" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">MBO '25</text>
+        </g>
+        <g transform="translate(960,240)">
+          <rect x="-26.2" y="-9.5" width="52.4" height="18" rx="9" fill="#34D399" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">NEW +6</text>
+        </g>
+        <g transform="translate(1272,240)">
+          <rect x="-29.4" y="-9.5" width="58.8" height="18" rx="9" fill="#38BDF8" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">C-04/05</text>
+        </g>
+        <g transform="translate(526,610)">
+          <rect x="-26.2" y="-9.5" width="52.4" height="18" rx="9" fill="#10B981" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">5.9× ↑</text>
+        </g>
+        <g transform="translate(960,683)">
+          <rect x="-20.0" y="-9.5" width="40.0" height="18" rx="9" fill="#38BDF8" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">v3.2</text>
+        </g>
+        <g transform="translate(1038,792)">
+          <rect x="-20.0" y="-9.5" width="40.0" height="18" rx="9" fill="#38BDF8" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">142</text>
+        </g>
+        <g transform="translate(1545,796)">
+          <rect x="-29.4" y="-9.5" width="58.8" height="18" rx="9" fill="#F59E0B" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">MOD/SEC</text>
+        </g>
+        <g transform="translate(748,902)">
+          <rect x="-32.6" y="-9.5" width="65.2" height="18" rx="9" fill="#F59E0B" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">fka BMWK</text>
+        </g>
+        <g transform="translate(812,902)">
+          <rect x="-32.6" y="-9.5" width="65.2" height="18" rx="9" fill="#F59E0B" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">fka BMBF</text>
+        </g>
+        <g transform="translate(898,902)">
+          <rect x="-29.4" y="-9.5" width="58.8" height="18" rx="9" fill="#10B981" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">NEW '25</text>
+        </g>
+        <g transform="translate(1072,902)">
+          <rect x="-29.4" y="-9.5" width="58.8" height="18" rx="9" fill="#38BDF8" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">NEW LAW</text>
+        </g>
+        <g transform="translate(1334,902)">
+          <rect x="-32.6" y="-9.5" width="65.2" height="18" rx="9" fill="#38BDF8" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">Pt.4 '26</text>
+        </g>
+        <g transform="translate(1395,902)">
+          <rect x="-26.2" y="-9.5" width="52.4" height="18" rx="9" fill="#38BDF8" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">Pt.5-6</text>
+        </g>
+        <g transform="translate(108,574)">
+          <rect x="-29.4" y="-9.5" width="58.8" height="18" rx="9" fill="#10B981" stroke="#040A0F" stroke-width="1.4"/>
+          <text y="2.8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.2" font-weight="800" fill="#04101A">1st! CI</text>
+        </g></g>
+
+      <!-- 10. SLEEK GLASS FOOTER LINE (dynamically built from data/*.json) -->
+      <g id="poster-footer">
+        <rect x="270" y="1026" width="1380" height="32" rx="16"
+              fill="rgba(7,15,24,0.70)" stroke="rgba(148,163,184,0.18)" stroke-width="0.85"/>
+        <text x="960" y="1046.2" text-anchor="middle"
+              font-family="'Avenir Next','Helvetica Neue',sans-serif"
+              font-size="11.6" font-weight="600" letter-spacing="0.045em" fill="#9BB2C5">
+          147 Entities  ·  50 Standards  ·  58 Templates  ·  15 OSS  ·  181 Verified Citations (citations/REFERENCES.md)  ·  *Dual OT+IT  ·  CC-BY-4.0  ·  Dec 2026
+        </text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- Guided Tour Bar -->
+<div id="tour-bar" class="ui-chrome" role="region" aria-label="Guided architectural tour">
+  <span id="tour-step-badge">01 / 05</span>
+  <span id="tour-text">Base — Bedrock Policy, EU Laws &amp; Standards</span>
+  <button id="tour-prev" class="tb-btn">Prev</button>
+  <button id="tour-next" class="tb-btn active">Next</button>
+  <button id="tour-done" class="tb-btn">Done</button>
+</div>
+
+<!-- Interactive Detail Popover (Exact numbered [N] citations + Copy BibTeX / APA) -->
+<aside id="popover" role="dialog" aria-modal="false" aria-labelledby="pop-title">
+  <div id="pop-accent"></div>
+  <div id="pop-head">
+    <div>
+      <div id="pop-kicker"></div>
+      <h2 id="pop-title"></h2>
+      <div id="pop-sub"></div>
+    </div>
+    <button id="pop-close" aria-label="Close popover" title="Close (Esc)">
+      <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="2.5" y1="2.5" x2="11.5" y2="11.5"/><line x1="11.5" y1="2.5" x2="2.5" y2="11.5"/>
+      </svg>
+    </button>
+  </div>
+  <div id="pop-body"></div>
+</aside>
+
+<!-- Slide-Over 181 Verified Citations Drawer -->
+<aside id="sources-drawer" role="dialog" aria-modal="false" aria-label="Verified Citations">
+  <div id="src-head">
+    <div id="src-head-row">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0.12em;color:#7DD3FC;text-transform:uppercase">citations/REFERENCES.md · 1:1 Synced</div>
+        <div style="font-size:16.5px;font-weight:800;color:#F8FAFC;margin-top:2px">181 Verified Citations</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <a href="./index.html" class="tb-btn active" title="Open full interactive explorer">Full Explorer</a>
+        <button id="src-close" class="tb-btn" aria-label="Close citations drawer">Close</button>
+      </div>
+    </div>
+    <input id="src-search" type="search" placeholder="Filter by [N], title, org, year, or citation key..."/>
+  </div>
+  <div id="src-list"></div>
+</aside>
+
+<!-- Toast Notification -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Verified offline dataset bundle -->
+<script src="./data-bundle.js"></script>
+<script>
+(function() {
+  "use strict";
+
+  const STATS = {"entities_total": 147, "standards_total": 50, "smt_unique_total": 58, "smt_dirs_total": 56, "smt_curated_total": 25, "smt_more": 53, "oss_total": 15, "citations_total": 181, "research_total": 22, "research_more": 14, "ot_total": 30, "ot_more": 22, "it_total": 23, "it_more": 16, "integrators_total": 6, "dataspaces_total": 26, "dataspaces_more": 22, "idta_members": 142, "catenax_orgs": "1,069", "fx_vol": "\u20ac153M", "ax_vol": "\u20ac56M", "ex_vol": "\u20ac9.5M", "jtc24_count": 6};
+  const params = new URLSearchParams(window.location.search);
+  const isCapture = params.get("capture") === "1";
+  const initialT = parseFloat(params.get("t"));
+  if (isCapture) document.body.classList.add("capture-mode");
+
+  // =========================================================================
+  // 1. EXACT PERIODIC SEAMLESS ANIMATION ENGINE — window.setPhase(p), p∈[0,1)
+  // =========================================================================
+  const TWO_PI = Math.PI * 2;
+  const el = id => document.getElementById(id);
+
+  function cubicPt(p0, p1, p2, p3, t) {
+    const m = 1 - t, m2 = m * m, t2 = t * t;
+    return [
+      m2*m*p0[0] + 3*m2*t*p1[0] + 3*m*t2*p2[0] + t2*t*p3[0],
+      m2*m*p0[1] + 3*m2*t*p1[1] + 3*m*t2*p2[1] + t2*t*p3[1]
+    ];
+  }
+  function quadPt(p0, p1, p2, t) {
+    const m = 1 - t;
+    return [
+      m*m*p0[0] + 2*m*t*p1[0] + t*t*p2[0],
+      m*m*p0[1] + 2*m*t*p1[1] + t*t*p2[1]
+    ];
+  }
+  function setXY(node, x, y) {
+    if (!node) return;
+    node.setAttribute("cx", x.toFixed(2));
+    node.setAttribute("cy", y.toFixed(2));
+  }
+
+  const C1 = [[562.5,624.8], [594.1,643.6], [712.8,643.6], [750.4,625.8]];
+  const C2 = [[861.1,625.8], [898.7,643.6], [1021.3,643.6], [1060.9,625.8]];
+  const C3 = [[1163.7,594.2], [1202.3,576.4], [1316.0,576.4], [1353.5,594.2]];
+  const T4L = [[692,458], [748,434], [804,458]];
+  const T4R = [[1116,458], [1172,434], [1228,458]];
+
+  // Polyline approximation for optical circuit conduit to AAS v3.2 chip
+  const AAS_PTS = [
+    [1034,712], [1068,690], [1628,690], [1647,685], [1660,672], [1666,652],
+    [1666,516], [1670,500], [1680,490], [1694,486], [1712,486]
+  ];
+  const AAS_CUM = [0];
+  for (let i = 1; i < AAS_PTS.length; i++) {
+    const dx = AAS_PTS[i][0] - AAS_PTS[i-1][0];
+    const dy = AAS_PTS[i][1] - AAS_PTS[i-1][1];
+    AAS_CUM.push(AAS_CUM[i-1] + Math.hypot(dx, dy));
+  }
+  const AAS_LEN = AAS_CUM[AAS_CUM.length - 1];
+  function samplePoly(pts, cum, total, u) {
+    const d = ((u % 1) + 1) % 1 * total;
+    for (let i = 1; i < cum.length; i++) {
+      if (d <= cum[i]) {
+        const seg = (d - cum[i-1]) / Math.max(1e-6, cum[i] - cum[i-1]);
+        return [
+          pts[i-1][0] + seg * (pts[i][0] - pts[i-1][0]),
+          pts[i-1][1] + seg * (pts[i][1] - pts[i-1][1])
+        ];
+      }
+    }
+    return pts[pts.length - 1];
+  }
+
+  const dom = {
+    shims: [0,1,2,3].map(i => el("shim-" + i)),
+    t4ArcL: el("t4-arc-l"), t4ArcR: el("t4-arc-r"),
+    t4L1: el("t4-orb-l1"), t4L2: el("t4-orb-l2"),
+    t4R1: el("t4-orb-r1"), t4R2: el("t4-orb-r2"),
+    prismUp1: el("prism-up-1"), prismUp2: el("prism-up-2"),
+    prismDn1: el("prism-dn-1"), prismDn2: el("prism-dn-2"),
+    ossTapDash: el("oss-tap-dash"), ossTapOrb: el("oss-tap-orb"),
+    rodCap: el("rod-cap"), rodDash: el("rod-dash"),
+    rodOrbs: [0,1,2].map(i => el("rod-orb-" + i)),
+    ossPulses: [0,1,2,3,4,5].map(i => el("oss-pulse-" + i)),
+    ossChevs: [0,1,2,3,4].map(i => el("oss-chev-" + i)),
+    cxRing0: el("cx-ring-0"), cxRing1: el("cx-ring-1"), cxDot: el("cx-live-dot"),
+    cond1: el("cond-1"), cond2: el("cond-2"), cond3: el("cond-3"),
+    c1o0: el("c1-o0"), c1t0: el("c1-t0"), c1o1: el("c1-o1"), c1t1: el("c1-t1"),
+    c2o0: el("c2-o0"), c2t0: el("c2-t0"), c2o1: el("c2-o1"), c2t1: el("c2-t1"),
+    c3o0: el("c3-o0"), c3t0: el("c3-t0"), c3o1: el("c3-o1"), c3t1: el("c3-t1"),
+    crysAura: el("crys-aura"), crysBezel: el("crys-bezel"),
+    spark0: el("spark-0"), spark1: el("spark-1"),
+    aasWireDash: el("aas-wire-dash"), aasWireOrb: el("aas-wire-orb"),
+    calDash: el("cal-dash"), calOrbR: el("cal-orb-r"), calOrbL: el("cal-orb-l"),
+    qrGlow: el("qr-scan-glow"), qrLine: el("qr-scan-line"),
+    lcSpin: el("lc-ring-spin"), lcBead: el("lc-bead"), lcBeadGlow: el("lc-bead-glow"),
+    lcQuads: [0,1,2,3].map(i => el("lc-q-" + i)),
+  };
+
+  function orbFade(u) {
+    // Smooth fade-in/out at conduit endpoints so wrap is completely invisible
+    return Math.sin(Math.PI * u) ** 0.55;
+  }
+
+  window.setPhase = function(rawP) {
+    const p = ((rawP % 1) + 1) % 1;
+
+    // 1. Layer 3 three curved chrome conduits (dash pattern 7+11=18, shift by 3*18=54)
+    const cOff = (-p * 54).toFixed(2);
+    dom.cond1.setAttribute("stroke-dashoffset", cOff);
+    dom.cond2.setAttribute("stroke-dashoffset", cOff);
+    dom.cond3.setAttribute("stroke-dashoffset", cOff);
+
+    function placeCond(pts, oNode, tNode, u, dir) {
+      const uu = dir > 0 ? u : (1 - u);
+      const ut = dir > 0 ? Math.max(0, u - 0.045) : Math.min(1, 1 - u + 0.045);
+      const [x, y] = cubicPt(pts[0], pts[1], pts[2], pts[3], uu);
+      const [tx, ty] = cubicPt(pts[0], pts[1], pts[2], pts[3], ut);
+      const op = orbFade(u);
+      setXY(oNode, x, y); oNode.setAttribute("opacity", op.toFixed(3));
+      setXY(tNode, tx, ty); tNode.setAttribute("opacity", (op * 0.55).toFixed(3));
+    }
+    placeCond(C1, dom.c1o0, dom.c1t0, p, 1);
+    placeCond(C1, dom.c1o1, dom.c1t1, (p + 0.5) % 1, -1);
+    placeCond(C2, dom.c2o0, dom.c2t0, (p + 0.22) % 1, 1);
+    placeCond(C2, dom.c2o1, dom.c2t1, (p + 0.72) % 1, -1);
+    placeCond(C3, dom.c3o0, dom.c3t0, (p + 0.44) % 1, 1);
+    placeCond(C3, dom.c3o1, dom.c3t1, (p + 0.94) % 1, -1);
+
+    // 2. Catena-X LIVE expanding emerald ripple rings + pulsing live dot
+    [dom.cxRing0, dom.cxRing1].forEach((r, idx) => {
+      const u = (p + idx * 0.5) % 1;
+      r.setAttribute("rx", (66 + u * 34).toFixed(2));
+      r.setAttribute("ry", (15.5 + u * 9.5).toFixed(2));
+      r.setAttribute("opacity", (Math.sin(Math.PI * u) * (1 - u * 0.55) * 0.78).toFixed(3));
+    });
+    if (dom.cxDot) {
+      const pulse = 0.5 + 0.5 * Math.sin(TWO_PI * p * 2);
+      dom.cxDot.setAttribute("r", (2.9 + pulse * 1.1).toFixed(2));
+      dom.cxDot.setAttribute("opacity", (0.72 + pulse * 0.28).toFixed(3));
+    }
+
+    // 3. Central vertical sapphire prism column (UP cyan / DOWN gold, clipped 498..896)
+    const span = 456; // 398 + 58
+    dom.prismUp1.setAttribute("y", (896 - p * span).toFixed(2));
+    dom.prismUp2.setAttribute("y", (896 - ((p + 0.5) % 1) * span).toFixed(2));
+    dom.prismDn1.setAttribute("y", (440 + ((p + 0.15) % 1) * span).toFixed(2));
+    dom.prismDn2.setAttribute("y", (440 + ((p + 0.65) % 1) * span).toFixed(2));
+
+    // 4. Far-left emerald optical glass rod + horizontal tap + 6 OSS stage cascade
+    dom.ossTapDash.setAttribute("stroke-dashoffset", (-p * 42).toFixed(2)); // 3*(5+9)
+    const tapX = 192 + p * (371 - 192);
+    setXY(dom.ossTapOrb, tapX, 696);
+    dom.ossTapOrb.setAttribute("opacity", orbFade(p).toFixed(3));
+
+    dom.rodDash.setAttribute("stroke-dashoffset", (-p * 60).toFixed(2)); // 3*(6+14)
+    const capB = 0.72 + 0.28 * Math.sin(TWO_PI * p * 2);
+    dom.rodCap.setAttribute("opacity", capB.toFixed(3));
+    dom.rodCap.setAttribute("r", (12.5 + 3.0 * Math.sin(TWO_PI * p * 2)).toFixed(2));
+
+    dom.rodOrbs.forEach((orb, idx) => {
+      const u = (p + idx / 3) % 1;
+      const rx = 378.6 + u * (366.7 - 378.6);
+      const ry = 942 + u * (548 - 942);
+      setXY(orb, rx, ry);
+      orb.setAttribute("opacity", (orbFade(u) * 0.95).toFixed(3));
+    });
+
+    const activePos = p * 6;
+    dom.ossPulses.forEach((rect, i) => {
+      const dist = Math.min(Math.abs(activePos - i), 6 - Math.abs(activePos - i));
+      const glow = Math.max(0, 1 - dist * 1.15);
+      rect.setAttribute("opacity", (glow * 0.72).toFixed(3));
+    });
+    dom.ossChevs.forEach((ch, i) => {
+      const w = 0.5 + 0.5 * Math.sin(TWO_PI * (p - i / 6));
+      ch.setAttribute("opacity", (0.28 + w * 0.68).toFixed(3));
+    });
+
+    // 5. Central sapphire crystal breathing aura + quarter-turn bezel (exact 4-fold 90deg symmetry!) + sparkles
+    const cBreath = 0.5 + 0.5 * Math.sin(TWO_PI * p);
+    dom.crysAura.setAttribute("opacity", (0.48 + cBreath * 0.42).toFixed(3));
+    dom.crysAura.setAttribute("r", (84 + cBreath * 16).toFixed(2));
+    dom.crysBezel.setAttribute("transform", `translate(960,750) rotate(${(p * 90).toFixed(2)})`);
+
+    const s0 = Math.max(0, Math.sin(TWO_PI * (p + 0.12))) ** 3;
+    const s1 = Math.max(0, Math.sin(TWO_PI * (p + 0.62))) ** 3;
+    dom.spark0.setAttribute("opacity", (0.12 + s0 * 0.88).toFixed(3));
+    dom.spark0.setAttribute("transform", `translate(935,725) scale(${(0.45 + s0 * 0.75).toFixed(3)}) rotate(${(s0 * 22).toFixed(1)})`);
+    dom.spark1.setAttribute("opacity", (0.10 + s1 * 0.86).toFixed(3));
+    dom.spark1.setAttribute("transform", `translate(987,764) scale(${(0.45 + s1 * 0.72).toFixed(3)}) rotate(${(-s1 * 22).toFixed(1)})`);
+
+    // 6. Cyan optical wire from crystal aperture -> right-top AAS v3.2 chip (dash 6+14=20, shift 6*20=120)
+    dom.aasWireDash.setAttribute("stroke-dashoffset", (-p * 120).toFixed(2));
+    const [wx, wy] = samplePoly(AAS_PTS, AAS_CUM, AAS_LEN, p);
+    setXY(dom.aasWireOrb, wx, wy);
+    dom.aasWireOrb.setAttribute("opacity", orbFade(p).toFixed(3));
+
+    // 7. Calatrava suspension bridge bidirectional flow (dash 6+12=18, shift 4*18=72)
+    dom.calDash.setAttribute("stroke-dashoffset", (-p * 72).toFixed(2));
+    const cr = p, cl = (p + 0.5) % 1;
+    setXY(dom.calOrbR, 1177.5 + cr * (1600.7 - 1177.5), 816.6 + cr * (762.3 - 816.6));
+    dom.calOrbR.setAttribute("opacity", orbFade(cr).toFixed(3));
+    setXY(dom.calOrbL, 1600.7 - cl * (1600.7 - 1177.5), 762.3 - cl * (762.3 - 816.6));
+    dom.calOrbL.setAttribute("opacity", orbFade(cl).toFixed(3));
+
+    // 8. Tier 4 pavilion dotted cross-arcs + subtle vertical shimmers
+    dom.t4ArcL.setAttribute("stroke-dashoffset", (-p * 27).toFixed(2));
+    dom.t4ArcR.setAttribute("stroke-dashoffset", (p * 27).toFixed(2));
+    const [lx1, ly1] = quadPt(T4L[0], T4L[1], T4L[2], p);
+    const [lx2, ly2] = quadPt(T4L[2], T4L[1], T4L[0], (p + 0.5) % 1);
+    setXY(dom.t4L1, lx1, ly1); dom.t4L1.setAttribute("opacity", (orbFade(p) * 0.88).toFixed(3));
+    setXY(dom.t4L2, lx2, ly2); dom.t4L2.setAttribute("opacity", (orbFade((p + 0.5) % 1) * 0.85).toFixed(3));
+    const [rx1, ry1] = quadPt(T4R[0], T4R[1], T4R[2], (p + 0.25) % 1);
+    const [rx2, ry2] = quadPt(T4R[2], T4R[1], T4R[0], (p + 0.75) % 1);
+    setXY(dom.t4R1, rx1, ry1); dom.t4R1.setAttribute("opacity", (orbFade((p + 0.25) % 1) * 0.88).toFixed(3));
+    setXY(dom.t4R2, rx2, ry2); dom.t4R2.setAttribute("opacity", (orbFade((p + 0.75) % 1) * 0.85).toFixed(3));
+
+    dom.shims.forEach((sh, i) => {
+      const v = 0.04 + 0.11 * (0.5 + 0.5 * Math.sin(TWO_PI * (p + i * 0.25)));
+      sh.setAttribute("opacity", v.toFixed(3));
+    });
+
+    // 9. IEC 61406 QR Nameplate smooth optical laser scan glint (y in 348..392)
+    const scanU = 0.5 - 0.5 * Math.cos(TWO_PI * p);
+    const scanY = 348 + scanU * 44;
+    dom.qrLine.setAttribute("y1", scanY.toFixed(2));
+    dom.qrLine.setAttribute("y2", scanY.toFixed(2));
+    dom.qrGlow.setAttribute("y", (scanY - 4).toFixed(2));
+
+    // 10. Right-Bottom LIFECYCLE 4-quadrant rotating dial + orbiting telemetry bead (r=45, clockwise TL->TR->BR->BL)
+    const deg = p * 360;
+    dom.lcSpin.setAttribute("transform", `rotate(${deg.toFixed(2)})`);
+    const bAng = (p * TWO_PI) - Math.PI; // start 9:00 sweeping clockwise through TL(Type)->TR(Batch)->BR(Instance)->BL(Circular)
+    const bx = Math.cos(bAng) * 45, by = Math.sin(bAng) * 45;
+    setXY(dom.lcBead, bx, by);
+    setXY(dom.lcBeadGlow, bx, by);
+    const qIdx = Math.floor((p % 1) * 4);
+    dom.lcQuads.forEach((q, i) => {
+      q.setAttribute("opacity", i === qIdx ? "1" : "0.76");
+    });
+  };
+
+  // Run loop or freeze at deterministic capture phase
+  let playing = !isCapture;
+  let phase = Number.isFinite(initialT) ? initialT : 0.25;
+  const LOOP_MS = 4000;
+  let lastTs = null;
+  window.setPhase(phase);
+
+  function tick(ts) {
+    if (lastTs !== null && playing) {
+      phase = (phase + (ts - lastTs) / LOOP_MS) % 1;
+      window.setPhase(phase);
+    }
+    lastTs = ts;
+    requestAnimationFrame(tick);
+  }
+  if (!isCapture) requestAnimationFrame(tick);
+
+  // =========================================================================
+  // 2. DATA LOOKUP & 1:1 VERIFIED CITATION RESOLVER (citations/REFERENCES.md)
+  // =========================================================================
+  const DATA = window.ECOSYSTEM_DATA || {};
+  const entitiesById = Object.fromEntries((DATA.entities || []).map(e => [e.id, e]));
+  const standardsById = Object.fromEntries((DATA.standards || []).map(s => [s.id, s]));
+  const submodelsById = Object.fromEntries((DATA.submodels || []).map(s => [s.id, s]));
+  const toolsById = Object.fromEntries((DATA.tools || []).map(t => [t.id, t]));
+  const stagesById = Object.fromEntries((DATA.toolkit_stages || []).map(s => [s.id, s]));
+  const rawIndexMap = DATA.citation_index_map || {};
+  const lowerIndexMap = {};
+  for (const [k, v] of Object.entries(rawIndexMap)) lowerIndexMap[k.toLowerCase()] = v;
+  const citsByKey = {};
+  (DATA.citations || []).forEach(c => {
+    citsByKey[c.key] = c;
+    citsByKey[c.key.toLowerCase()] = c;
+  });
+
+  function citIndex(key) {
+    if (!key) return null;
+    return rawIndexMap[key] ?? lowerIndexMap[key.toLowerCase()] ?? null;
+  }
+
+  function formatAuthors(c) {
+    const a = c.authors_or_org;
+    if (Array.isArray(a)) return a.join(", ");
+    return a || "Unknown";
+  }
+
+  function buildBibTeX(c) {
+    const OB = String.fromCharCode(123), CB = String.fromCharCode(125);
+    const idx = citIndex(c.key);
+    const btype = (c.type === "standard" || c.type === "regulation") ? "techreport" : "misc";
+    const org = formatAuthors(c).replace(/[{}]/g, "");
+    const title = (c.title || c.key).replace(/[{}]/g, "");
+    const auth = c.is_organizational_author ? (OB + OB + org + CB + CB) : (OB + org + CB);
+    const out = [
+      "@" + btype + OB + c.key + ",",
+      "  author = " + auth + ",",
+      "  title = " + OB + OB + title + CB + CB + ",",
+      "  year = " + OB + (c.year || 2026) + CB + ","
+    ];
+    if (c.url) out.push("  howpublished = " + OB + "\\url" + OB + c.url + CB + CB + ",");
+    out.push("  note = " + OB + "Ref [" + (idx || "?") + "]" + (c.date_accessed ? "; accessed " + c.date_accessed : "") + CB);
+    out.push(CB);
+    return out.join("\n");
+  }
+
+  function buildAPA(c) {
+    const org = formatAuthors(c);
+    const yr = c.year || "n.d.";
+    const title = c.title || c.key;
+    const url = c.url ? " " + c.url : "";
+    const acc = c.date_accessed ? ` (Accessed ${c.date_accessed}).` : ".";
+    return `${org} (${yr}). ${title}.${url}${acc}`;
+  }
+
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = el("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function copyText(txt, label) {
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("Copied " + label); }
+      catch { showToast("Copy ready: " + label); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast("Copied " + label), fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // Aggregate / custom curated hotspot builders
+  const SHOWN_RESEARCH = new Set(["fraunhofer-iosb","fraunhofer-iese","fraunhofer-isst","rwth-aachen","tu-munich","uni-stuttgart-arena2036","tu-dresden","smartfactory-kl"]);
+  const SHOWN_OT = new Set(["festo","bosch","siemens","phoenix-contact","sick","harting","trumpf","lenze"]);
+  const SHOWN_IT = new Set(["sap","microsoft","cumulocity","xitaso","tomorrow-things","sovity","conweaver"]);
+  const SHOWN_DS = new Set(["catena-x","factory-x","aerospace-x","energy-data-x"]);
+
+  function resolveHotspot(id) {
+    if (entitiesById[id]) {
+      const e = entitiesById[id];
+      const accentMap = {
+        "1-bedrock": "#94A3B8", "2-core-governance": "#38BDF8",
+        "3-dataspace-infra": "#22D3EE", "4-ecosystem-apps": "#A78BFA", "cross-cutting": "#34D399"
+      };
+      let accent = accentMap[e.layer] || "#38BDF8";
+      if (e.district === "academia-research" || e.district === "testbeds-networks") accent = "#34D399";
+      if (e.district === "ot-adopters") accent = "#F59E0B";
+      return {
+        accent,
+        kicker: (e.district || "").replace(/-/g, " "),
+        status: e.v1_status || "retained",
+        title: e.name,
+        sub: [e.german_name, e.hq_location, e.maturity].filter(Boolean).join(" · "),
+        tagline: e.tagline,
+        body: e.role_summary,
+        delta: e.v1_note,
+        url: e.url,
+        citKeys: e.citation_keys || []
+      };
+    }
+    if (submodelsById[id]) {
+      const s = submodelsById[id];
+      return {
+        accent: "#38BDF8",
+        kicker: "IDTA Submodel Template · " + (s.idta_number || ""),
+        status: s.v1_status || "updated",
+        title: s.name,
+        sub: [s.version ? "v" + s.version : "", s.status, s.domain_group].filter(Boolean).join(" · "),
+        tagline: s.semantic_role || s.dpp_note || "",
+        body: s.notes || s.dpp_note || "",
+        delta: s.v1_note,
+        url: s.url || s.repo_url,
+        citKeys: s.citation_keys || []
+      };
+    }
+    if (standardsById[id]) {
+      const s = standardsById[id];
+      return {
+        accent: "#60A5FA",
+        kicker: "Standard · " + (s.code || s.id),
+        status: s.v1_status || "updated",
+        title: s.title || s.name,
+        sub: [s.issuing_body, s.status, s.publication_date].filter(Boolean).join(" · "),
+        tagline: s.summary || "",
+        body: s.aas_relevance || "",
+        delta: s.v1_note,
+        url: s.url,
+        citKeys: s.citation_keys || []
+      };
+    }
+    if (toolsById[id]) {
+      const t = toolsById[id];
+      const langs = Array.isArray(t.languages) ? t.languages.join("/") : (t.languages || "");
+      return {
+        accent: "#34D399",
+        kicker: "Open-Source Tool · " + (t.stage || ""),
+        status: t.v1_status || "updated",
+        title: t.name,
+        sub: [t.maintainer, t.license, langs].filter(Boolean).join(" · "),
+        tagline: t.summary || "",
+        body: [t.aas_spec_support ? "Spec support: " + t.aas_spec_support : "", t.notes || ""].filter(Boolean).join(" "),
+        delta: t.v1_note,
+        url: t.repo_url || t.url,
+        citKeys: t.citation_keys || []
+      };
+    }
+    // Custom grouped cards
+    if (id === "fraunhofer-group") {
+      const fIds = ["fraunhofer-iosb","fraunhofer-iese","fraunhofer-isst","fraunhofer-ipa","fraunhofer-ipt","fraunhofer-ipk","fraunhofer-iff","fraunhofer-iee"];
+      const items = fIds.map(x => entitiesById[x]).filter(Boolean);
+      const keys = [...new Set(items.slice(0,3).flatMap(x => x.citation_keys || []))];
+      return {
+        accent: "#34D399", kicker: "Research Engine · 8 Institutes", status: "retained",
+        title: "Fraunhofer-Gesellschaft (AAS & Dataspace Institutes)",
+        sub: "Core authors of BaSyx (IESE), FA³ST (IOSB), and IDS/EDC (ISST)",
+        tagline: "Three flagship Fraunhofer institutes anchor Germany's open-source digital twin & dataspace stack.",
+        body: "Select any individual Fraunhofer institute below to inspect its verified profile and numbered citations:",
+        drills: items.map(x => ({ id: x.id, label: x.short_name || x.name })),
+        citKeys: keys
+      };
+    }
+    if (id === "more-research") {
+      const items = (DATA.entities || []).filter(e => (e.district === "academia-research" || e.district === "testbeds-networks") && !SHOWN_RESEARCH.has(e.id));
+      return {
+        accent: "#34D399", kicker: `Research & Testbeds · +${items.length} More`, status: "added",
+        title: `Additional Research Institutes & Testbeds (${items.length})`,
+        sub: `${STATS.research_total} total verified entities (18 Academia + 4 Testbeds)`,
+        tagline: "Click any organization below to view full details & verified citations.",
+        drills: items.map(x => ({ id: x.id, label: x.short_name || x.name })),
+        citKeys: []
+      };
+    }
+    if (id === "more-ot") {
+      const items = (DATA.entities || []).filter(e => e.district === "ot-adopters" && !SHOWN_OT.has(e.id));
+      return {
+        accent: "#F59E0B", kicker: `Industry · OT · +${items.length} More`, status: "added",
+        title: `Additional Hardware / OT Adopters (${items.length})`,
+        sub: `${STATS.ot_total} total verified industrial hardware & automation adopters`,
+        tagline: "Click any manufacturer below to inspect its AAS & dataspace profile.",
+        drills: items.map(x => ({ id: x.id, label: x.short_name || x.name })),
+        citKeys: []
+      };
+    }
+    if (id === "more-it") {
+      const items = (DATA.entities || []).filter(e => e.district === "it-enablers" && !SHOWN_IT.has(e.id));
+      return {
+        accent: "#A78BFA", kicker: `Software · IT · +${items.length} More`, status: "added",
+        title: `Additional Software / IT / Cloud Enablers (${items.length})`,
+        sub: `${STATS.it_total} total verified software, platform & connector providers`,
+        tagline: "Click any enabler below to inspect its profile & verified citations.",
+        drills: items.map(x => ({ id: x.id, label: x.short_name || x.name })),
+        citKeys: []
+      };
+    }
+    if (id === "more-dataspaces") {
+      const items = (DATA.entities || []).filter(e => (e.district === "manufacturing-x-dataspaces" || e.district === "sibling-dataspaces") && !SHOWN_DS.has(e.id));
+      return {
+        accent: "#22D3EE", kicker: `Sovereign Data Spaces · +${items.length} More`, status: "added",
+        title: `Additional Sector Dataspaces (${items.length})`,
+        sub: `${STATS.dataspaces_total} total (14 Manufacturing-X/MXGB + 12 Sibling Dataspaces)`,
+        tagline: "Select any dataspace to view grant scope, maturity & citations.",
+        drills: items.map(x => ({ id: x.id, label: x.short_name || x.name })),
+        citKeys: []
+      };
+    }
+    if (id === "more-smts") {
+      const items = DATA.submodels || [];
+      return {
+        accent: "#38BDF8", kicker: `IDTA 02xxx Catalog · ${STATS.smt_unique_total} Unique Base IDs`, status: "updated",
+        title: `Published Submodel Templates (${STATS.smt_unique_total} base IDs / ${STATS.smt_dirs_total} dirs)`,
+        sub: "admin-shell-io/submodel-templates · 25 high-impact templates curated in detail",
+        tagline: "Note errata guardrails: IDTA 02027 = AIMC (not 02024); IDTA 02026 = 3D Models (not 02010).",
+        drills: items.map(x => ({ id: x.id, label: `${x.idta_number || ""} ${x.short_name || x.name}` })),
+        citKeys: []
+      };
+    }
+    if (id === "jtc24-ens") {
+      const items = (DATA.standards || []).filter(s => /^en-182\d\d/.test(s.id));
+      const keys = [...new Set(items.slice(0,6).flatMap(x => x.citation_keys || []))];
+      return {
+        accent: "#60A5FA", kicker: "CEN/CLC/JTC 24 · Decision (EU) 2026/1736", status: "added",
+        title: `${STATS.jtc24_count} Harmonised EU DPP Standards (EN 18216, 18219–23)`,
+        sub: "EN 18216, EN 18219, EN 18220, EN 18221, EN 18222, EN 18223 (exact list — not 18217/18)",
+        tagline: "Core harmonised European standards underpinning the ESPR Digital Product Passport.",
+        body: "Click any standard below to inspect its exact scope and verified references (incl. companion EN 18239 & EN 18246):",
+        drills: items.map(x => ({ id: x.id, label: x.code || x.short_name || x.id })),
+        citKeys: keys
+      };
+    }
+    if (id === "iec-63278") {
+      const items = (DATA.standards || []).filter(s => s.id.startsWith("iec-63278"));
+      return {
+        accent: "#0077CC", kicker: "International Standard · IEC TC 65", status: "updated",
+        title: "IEC 63278 — Asset Administration Shell Series",
+        sub: "Parts 1–5 · IEC 63278-4:2026 (Part 4: Applications)",
+        tagline: "International standardization of the IDTA AAS specification (Part 1 Structure, Part 4 Applications published 2026).",
+        delta: "Updated to include IEC 63278-4:2026 (Applications of Asset Administration Shell).",
+        drills: items.map(x => ({ id: x.id, label: x.code || x.short_name || x.id })),
+        citKeys: [...new Set(items.flatMap(x => x.citation_keys || []))]
+      };
+    }
+    if (id === "iso-23247") {
+      const items = (DATA.standards || []).filter(s => s.id.startsWith("iso-23247"));
+      return {
+        accent: "#2563EB", kicker: "International Standard · ISO TC 184/SC 4", status: "updated",
+        title: "ISO 23247 — Digital Twin Framework for Manufacturing",
+        sub: "Parts 1–6 · Expanded 2026 with Digital Thread & Composition",
+        tagline: "Complementary manufacturing digital twin framework spanning Parts 1–6.",
+        delta: "Added ISO 23247-5:2026 (Digital thread for digital twin) & ISO 23247-6:2026 (Digital twin composition).",
+        drills: items.map(x => ({ id: x.id, label: x.code || x.short_name || x.id })),
+        citKeys: [...new Set(items.flatMap(x => x.citation_keys || []))]
+      };
+    }
+    if (id === "iec-61406") {
+      const items = (DATA.standards || []).filter(s => s.id.startsWith("iec-61406"));
+      return {
+        accent: "#38BDF8", kicker: "Physical Data Carrier · Identification Link", status: "updated",
+        title: "IEC 61406 — Physical-to-Digital Identification Link",
+        sub: "Part 1:2022 & Part 2:2024 (Types, Batches, Serialized Items)",
+        tagline: "Standardized QR / DataMatrix / RFID URI linking physical industrial equipment straight to its AAS & DPP.",
+        drills: items.map(x => ({ id: x.id, label: x.code || x.short_name || x.id })),
+        citKeys: [...new Set(items.flatMap(x => x.citation_keys || []))]
+      };
+    }
+    if (id.startsWith("oss-")) {
+      const stKey = id.replace("oss-", "");
+      const stage = stagesById[stKey] || { label: stKey, description: "" };
+      const items = (DATA.tools || []).filter(t => t.stage === stKey);
+      return {
+        accent: "#34D399", kicker: "Open-Source Workflow Stage", status: stKey === "validate" ? "updated" : "retained",
+        title: stage.label,
+        sub: `${items.length} verified open-source tool${items.length === 1 ? "" : "s"}`,
+        tagline: stage.description,
+        delta: stKey === "validate" ? "Workflow fix vs v1: Validate / Test runs BEFORE & alongside Host (and inside CI/CD pipelines) using AAS Test Engines." : "",
+        drills: items.map(x => ({ id: x.id, label: x.short_name || x.name })),
+        citKeys: [...new Set(items.flatMap(x => x.citation_keys || []))]
+      };
+    }
+    if (id.startsWith("lc-")) {
+      const s = standardsById["iec-62890"] || {};
+      const meta = {
+        "lc-type": ["1 · Type (Engineering)", "Product design, CAD/3D (IDTA 02026), Technical Data (02003), Simulation & capabilities before serial manufacturing."],
+        "lc-batch": ["2 · Batch / Lot (Manufacturing)", "Production order, lot-level material declarations, inspection docs & IEC 61406-2 batch links."],
+        "lc-instance": ["3 · Instance (Operations)", "Serialized physical asset in operation with live OPC UA telemetry, maintenance logs, PCF (02023) & Digital Nameplate (02006)."],
+        "lc-circular": ["4 · Circular (End-of-Life & Reuse)", "EU ESPR Digital Product Passport (02099-1), Battery Passport (02035), repairability, dismantling & recycling loops."]
+      }[id];
+      return {
+        accent: "#FBBF24", kicker: "IEC 62890 Lifecycle Phase", status: "updated",
+        title: meta[0], sub: "IEC 62890:2020 · Full Asset Value Stream",
+        tagline: meta[1],
+        url: s.url,
+        citKeys: s.citation_keys || []
+      };
+    }
+    return null;
+  }
+
+  // Render Popover
+  let activeHsEl = null;
+  function openPopover(id, triggerEl) {
+    const info = resolveHotspot(id);
+    if (!info) return;
+    if (activeHsEl) activeHsEl.classList.remove("active-hs");
+    activeHsEl = triggerEl || document.querySelector(`.hotspot[data-hs="${id}"]`);
+    if (activeHsEl) activeHsEl.classList.add("active-hs");
+
+    el("sources-drawer").classList.remove("open");
+    el("pop-accent").style.background = info.accent || "#38BDF8";
+    const stCls = "st-" + (info.status || "retained");
+    const stLbl = (info.status || "retained").replace(/_/g, " ").toUpperCase();
+    el("pop-kicker").innerHTML = `<span>${escHtml(info.kicker)}</span><span class="status-pill ${stCls}">${escHtml(stLbl)}</span>`;
+    el("pop-title").textContent = info.title || id;
+    el("pop-sub").textContent = info.sub || "";
+
+    const parts = [];
+    if (info.tagline) parts.push(`<div class="pop-tagline">${escHtml(info.tagline)}</div>`);
+    if (info.body) parts.push(`<div>${escHtml(info.body)}</div>`);
+    if (info.delta) parts.push(`<div class="pop-delta"><strong>v1 &rarr; v2 Verified Delta</strong>${escHtml(info.delta)}</div>`);
+    if (info.drills && info.drills.length) {
+      parts.push(`<div class="pop-list">${info.drills.map(d =>
+        `<button class="pop-drill" data-drill="${escHtml(d.id)}">${escHtml(d.label)}</button>`
+      ).join("")}</div>`);
+    }
+    if (info.url) {
+      parts.push(`<div class="pop-meta-row"><a class="pop-link" href="${escHtml(info.url)}" target="_blank" rel="noopener noreferrer">Official Source &nearr;</a></div>`);
+    }
+
+    // Verified numbered citations sorted strictly by citation index [1..181]
+    const resolvedCits = [...new Set(info.citKeys || [])]
+      .map(k => ({ key: k, idx: citIndex(k), c: citsByKey[k] || citsByKey[k.toLowerCase()] }))
+      .filter(x => x.c)
+      .sort((a, b) => (a.idx || 999) - (b.idx || 999));
+
+    if (resolvedCits.length) {
+      parts.push(`<div class="cit-head"><span>Verified Citations (${resolvedCits.length})</span>${
+        resolvedCits.length > 1 ? `<button class="copy-btn" data-copy-all="1">Copy All BibTeX</button>` : ""
+      }</div>`);
+      resolvedCits.forEach(item => {
+        const c = item.c;
+        parts.push(`
+        <div class="cit-card">
+          <div class="cit-title"><span class="cit-num">[${item.idx ?? "?"}]</span>${escHtml(c.title)}</div>
+          <div class="cit-meta">${escHtml(formatAuthors(c))} · ${escHtml(c.year || "")} · <code>${escHtml(c.key)}</code></div>
+          <div class="cit-actions">
+            <button class="copy-btn" data-bib="${escHtml(c.key)}">Copy BibTeX</button>
+            <button class="copy-btn" data-apa="${escHtml(c.key)}">Copy APA</button>
+            ${c.url ? `<a class="copy-btn" href="${escHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:#7DD3FC">Open &nearr;</a>` : ""}
+          </div>
+        </div>`);
+      });
+    }
+
+    const bodyEl = el("pop-body");
+    bodyEl.innerHTML = parts.join("");
+    bodyEl.querySelectorAll("[data-drill]").forEach(btn => {
+      btn.addEventListener("click", () => openPopover(btn.getAttribute("data-drill")));
+    });
+    bodyEl.querySelectorAll("[data-bib]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.getAttribute("data-bib");
+        const c = citsByKey[k];
+        if (c) copyText(buildBibTeX(c), `BibTeX [${citIndex(k)}]`);
+      });
+    });
+    bodyEl.querySelectorAll("[data-apa]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.getAttribute("data-apa");
+        const c = citsByKey[k];
+        if (c) copyText(buildAPA(c), `APA [${citIndex(k)}]`);
+      });
+    });
+    const allBtn = bodyEl.querySelector("[data-copy-all]");
+    if (allBtn) {
+      allBtn.addEventListener("click", () => {
+        const allBib = resolvedCits.map(x => buildBibTeX(x.c)).join("\n\n");
+        copyText(allBib, `${resolvedCits.length} BibTeX entries`);
+      });
+    }
+
+    const popEl = el("popover");
+    if (activeHsEl && activeHsEl.getBoundingClientRect) {
+      const br = activeHsEl.getBoundingClientRect();
+      const midX = br.left + br.width / 2;
+      if (midX > window.innerWidth * 0.54) {
+        popEl.style.left = "18px"; popEl.style.right = "auto";
+      } else {
+        popEl.style.right = "18px"; popEl.style.left = "auto";
+      }
+    }
+    popEl.classList.add("open");
+  }
+
+  function closePopover() {
+    el("popover").classList.remove("open");
+    if (activeHsEl) { activeHsEl.classList.remove("active-hs"); activeHsEl = null; }
+  }
+
+  // Bind all SVG hotspots (click + Enter/Space keyboard)
+  document.querySelectorAll(".hotspot[data-hs]").forEach(node => {
+    node.addEventListener("click", ev => {
+      ev.stopPropagation();
+      openPopover(node.getAttribute("data-hs"), node);
+    });
+    node.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openPopover(node.getAttribute("data-hs"), node);
+      }
+    });
+  });
+  el("pop-close").addEventListener("click", closePopover);
+  el("poster-svg").addEventListener("click", ev => {
+    if (!ev.target.closest(".hotspot")) closePopover();
+  });
+
+  // =========================================================================
+  // 3. TOOLBAR CONTROLS: Pause, Δ '26, Compare v1, Tour, 181 Sources
+  // =========================================================================
+  function togglePlay() {
+    playing = !playing;
+    el("ico-pause").style.display = playing ? "" : "none";
+    el("ico-play").style.display = playing ? "none" : "";
+    el("lbl-play").textContent = playing ? "Pause" : "Play";
+    el("btn-play").classList.toggle("active", !playing);
+  }
+  el("btn-play").addEventListener("click", togglePlay);
+
+  // Δ '26 toggle
+  el("btn-delta").addEventListener("click", () => {
+    const on = el("delta-pins-layer").classList.toggle("visible");
+    el("btn-delta").classList.toggle("active", on);
+  });
+
+  // Compare v1 split-curtain slider
+  let comparePct = 50;
+  let dragging = false;
+  const compEl = el("compare-overlay");
+  function setComparePct(pct) {
+    comparePct = Math.max(2, Math.min(98, pct));
+    el("compare-v1-clip").style.clipPath = `inset(0 ${(100 - comparePct).toFixed(2)}% 0 0)`;
+    el("compare-divider").style.left = `${comparePct.toFixed(2)}%`;
+  }
+  function toggleCompare(force) {
+    const open = typeof force === "boolean" ? force : !compEl.classList.contains("open");
+    compEl.classList.toggle("open", open);
+    el("btn-compare").classList.toggle("active", open);
+    if (open) { closePopover(); setComparePct(comparePct); }
+  }
+  el("btn-compare").addEventListener("click", () => toggleCompare());
+  function updateDrag(clientX) {
+    const rect = el("stage-wrap").getBoundingClientRect();
+    setComparePct(((clientX - rect.left) / rect.width) * 100);
+  }
+  compEl.addEventListener("pointerdown", ev => { dragging = true; compEl.setPointerCapture(ev.pointerId); updateDrag(ev.clientX); });
+  compEl.addEventListener("pointermove", ev => { if (dragging) updateDrag(ev.clientX); });
+  compEl.addEventListener("pointerup", () => { dragging = false; });
+
+  // Guided Tour (01 BASE -> 02 CORE -> 03 DATA -> 04 APPS -> OSS)
+  const TOUR_STEPS = [
+    { layer: "1", badge: "01 / 05", text: "01 BASE — German Ministries (BMWE, BMFTR, BMDS '25), EU Laws & Standards" },
+    { layer: "2", badge: "02 / 05", text: "02 CORE — IDTA (142), AAS v3.2, ZVEI · VDMA · Bitkom & OPC UA Bridge" },
+    { layer: "3", badge: "03 / 05", text: "03 DATA — Catena-X LIVE (1,069), Factory-X, Aerospace-X, energy data-X" },
+    { layer: "4", badge: "04 / 05", text: "04 APPS — Research (22), Industry OT (30), Software IT (23) & Integrators (6)" },
+    { layer: "oss", badge: "05 / 05", text: "OSS STACK — 15 Open-Source Tools (Validate runs BEFORE Host in CI/CD)" },
+  ];
+  let tourIdx = -1;
+  function applyTour(idx) {
+    tourIdx = idx;
+    const svg = el("poster-svg");
+    const active = idx >= 0 && idx < TOUR_STEPS.length;
+    svg.classList.toggle("tour-active", active);
+    el("tour-bar").classList.toggle("open", active);
+    el("btn-tour").classList.toggle("active", active);
+    document.querySelectorAll(".tour-layer").forEach(g => {
+      g.classList.toggle("tour-focus", active && g.getAttribute("data-layer") === TOUR_STEPS[idx].layer);
+    });
+    if (active) {
+      el("tour-step-badge").textContent = TOUR_STEPS[idx].badge;
+      el("tour-text").textContent = TOUR_STEPS[idx].text;
+    }
+  }
+  el("btn-tour").addEventListener("click", () => applyTour(tourIdx >= 0 ? -1 : 0));
+  el("tour-prev").addEventListener("click", () => applyTour((tourIdx + TOUR_STEPS.length - 1) % TOUR_STEPS.length));
+  el("tour-next").addEventListener("click", () => applyTour((tourIdx + 1) % TOUR_STEPS.length));
+  el("tour-done").addEventListener("click", () => applyTour(-1));
+
+  // 181 Sources Slide-Over Drawer
+  const sortedCits = [...(DATA.citations || [])]
+    .map(c => ({ c, idx: citIndex(c.key) || 999 }))
+    .sort((a, b) => a.idx - b.idx);
+
+  function renderSources(query) {
+    const q = (query || "").trim().toLowerCase();
+    const list = q
+      ? sortedCits.filter(({ c, idx }) =>
+          String(idx) === q.replace(/[\[\]]/g, "") ||
+          (c.key || "").toLowerCase().includes(q) ||
+          (c.title || "").toLowerCase().includes(q) ||
+          formatAuthors(c).toLowerCase().includes(q) ||
+          String(c.year || "").includes(q))
+      : sortedCits;
+    const container = el("src-list");
+    container.innerHTML = list.map(({ c, idx }) => `
+      <div class="cit-card">
+        <div class="cit-title"><span class="cit-num">[${idx}]</span>${escHtml(c.title)}</div>
+        <div class="cit-meta">${escHtml(formatAuthors(c))} · ${escHtml(c.year || "")} · <code>${escHtml(c.key)}</code></div>
+        <div class="cit-actions">
+          <button class="copy-btn" data-sbib="${escHtml(c.key)}">Copy BibTeX</button>
+          <button class="copy-btn" data-sapa="${escHtml(c.key)}">Copy APA</button>
+          ${c.url ? `<a class="copy-btn" href="${escHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:#7DD3FC">Open &nearr;</a>` : ""}
+        </div>
+      </div>`).join("") || '<div style="color:#8EA6BA;padding:24px;text-align:center">No matching citations.</div>';
+    container.querySelectorAll("[data-sbib]").forEach(b => b.addEventListener("click", () => {
+      const k = b.getAttribute("data-sbib");
+      copyText(buildBibTeX(citsByKey[k]), `BibTeX [${citIndex(k)}]`);
+    }));
+    container.querySelectorAll("[data-sapa]").forEach(b => b.addEventListener("click", () => {
+      const k = b.getAttribute("data-sapa");
+      copyText(buildAPA(citsByKey[k]), `APA [${citIndex(k)}]`);
+    }));
+  }
+
+  let sourcesRendered = false;
+  function toggleSources(force) {
+    const dr = el("sources-drawer");
+    const open = typeof force === "boolean" ? force : !dr.classList.contains("open");
+    if (open) {
+      closePopover();
+      if (!sourcesRendered) { renderSources(""); sourcesRendered = true; }
+    }
+    dr.classList.toggle("open", open);
+    el("btn-sources").classList.toggle("active", open);
+    if (open) setTimeout(() => el("src-search").focus(), 40);
+  }
+  el("btn-sources").addEventListener("click", () => toggleSources());
+  el("src-close").addEventListener("click", () => toggleSources(false));
+  el("src-search").addEventListener("input", ev => renderSources(ev.target.value));
+
+  // Global keyboard shortcuts
+  window.addEventListener("keydown", ev => {
+    if (ev.key === "Escape") {
+      closePopover();
+      toggleSources(false);
+      toggleCompare(false);
+      if (tourIdx >= 0) applyTour(-1);
+    } else if (ev.key === " " && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "BUTTON") {
+      ev.preventDefault();
+      togglePlay();
+    } else if (tourIdx >= 0 && ev.key === "ArrowRight") {
+      applyTour((tourIdx + 1) % TOUR_STEPS.length);
+    } else if (tourIdx >= 0 && ev.key === "ArrowLeft") {
+      applyTour((tourIdx + TOUR_STEPS.length - 1) % TOUR_STEPS.length);
+    }
+  });
+})();
+</script>
+</body>
+</html>
