@@ -22,12 +22,15 @@
 *Industrial biomimicry real-time Three.js WebGL cutaway built from reproducible source modules in [`bionic-sim/`](bionic-sim/) paired with a mastered **`48 kHz` procedural stereo score** (`113` cues synced to `timeline.json`, D Dorian → open Dadd9, **`-14.0 LUFS` / `-2.8 dBFS` true peak**, `+faststart`). Spin/zoom in your browser with **`Solid / Glass / Explode`**, **5 subsystem isolations**, **Auto Tour** with instant cursor handoff, and a live searchable **181-citation & BibTeX drawer** — or share native **`60 fps` `24.0 s` sound-on films** in both `16:9` widescreen and `4:5` mobile portrait.*  
 **[▶ Launch 3D Bionic Cutaway (`viz/bionic-3d.html`)](viz/bionic-3d.html)** · **[16:9 v2 Film (`25.0 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4)** · **[4:5 v2 Film (`23.0 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4)** · [16:9 original (`24.6 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4) · [4:5 original (`21.3 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4) · **[Preview GIF (`3.8 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)** · **[4K Hero Still (`1.24 MB`)](assets/german-digital-twin-ecosystem-2026-bionic-hero.png)**
 
-### 2026 Edition of the Original v1 Poster (`16:9` 4K Still)
+### 2026 Edition of the Original v1 Poster (`16:9` 4K Still & Animated)
 
 ![The German Digital Twin Ecosystem 2026 — last year's v1 poster rebuilt with 2026 names (Dec 2026)](assets/german-digital-twin-ecosystem-2026-v3.png)
 
 *Last year's v1 layout rebuilt for 2026: bedrock, the hexagon around IDTA, the Manufacturing-X deck, three districts, the digital thread, steps 1–4 and side panels A–C. The 3D base has no text in it; every label is typed on top, and all `46` names come from the `featured_in_poster` entities in [`data/ecosystem.json`](data/ecosystem.json) (BMWE, BMFTR and BMDS for the ministries, Cumulocity for Software AG, EU Data Act, Battery Regulation and ESPR / DPP on the bedrock).*  
 **[4K Still (`5.43 MB`)](assets/german-digital-twin-ecosystem-2026-v3.png)** · [Original v1 (2025)](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg)
+
+*Animated edition: the 3D base stays fixed and only light moves. One signal walks the four stages in order: bedrock, up the digital thread into the AAS cube, along the four Manufacturing-X pipelines to the dataspace domes, then up into the three districts. Panel A's toolkit cards and panel C's lifecycle ring follow. A 4 s guided intro leads into a seamless 8 s loop, with a stage caption sized for the LinkedIn feed.*  
+**[▶ Live Page (`viz/v3-live.html`)](viz/v3-live.html)** · **[Full HD MP4 (`3.25 MB`, `12 s`)](assets/german-digital-twin-ecosystem-2026-v3-live.mp4)** · **[Loop GIF (`1.11 MB`, `8 s`)](assets/german-digital-twin-ecosystem-2026-v3-live.gif)**
 
 #### Companion Animated Editions
 
@@ -206,10 +209,13 @@ german-digital-twin-ecosystem/
 │   ├── german-digital-twin-ecosystem-2026.svg               # Standalone scalable vector poster
 │   ├── german-digital-twin-ecosystem-2026.pdf               # Print-ready PDF poster
 │   ├── german-digital-twin-ecosystem-2026-v3.png            # 2026 edition of the v1 poster, 4K still (3840×2160, 5.43 MB)
+│   ├── german-digital-twin-ecosystem-2026-v3-live.mp4       # Animated v3 poster (1920×1080, 30 fps, 12.0s: 4s intro + 8s loop, 3.25 MB)
+│   ├── german-digital-twin-ecosystem-2026-v3-live.gif       # Animated v3 8s loop (1280×720, 15 fps, 1.11 MB)
 │   ├── v1-to-v2-delta-card.png                              # Portrait delta summary card (1920×2400)
 │   ├── poster/
 │   │   ├── base-signature-3d.jpg                            # Raytraced glass/titanium 3D CGI base (1376×768, 643 KB)
 │   │   ├── base-v2-monument.jpg                             # Clean wide v2 3D monument artwork (1376×768, 0.66 MB)
+│   │   ├── base-v3-plate.png                                # Text-free 3D base of the v3 poster (1376×768, 1.38 MB)
 │   │   ├── living-tree-4x5.html                             # Live 60 fps Living Tree 4:5 canvas (?t=p clock)
 │   │   ├── base-living-tree.jpg                             # Text-free Solarpunk Living Tree art (896×1200, 0.72 MB)
 │   │   ├── editorial-4x5.html                               # Live 60 fps bright 4:5 editorial canvas (?t=p clock)
@@ -254,6 +260,7 @@ german-digital-twin-ecosystem/
 │   ├── render_editorial.py            # Bright 4:5 mobile-first editorial GIF/MP4/PNG builder
 │   ├── render_living_tree.py          # Solarpunk Living Tree 4:5 animated GIF/MP4/PNG builder
 │   ├── render_v2_live.py              # Faithful v2.0 Live interactive HTML + GIF/MP4/PNG builder
+│   ├── render_v3_live.py              # Animated v3 poster: steps viz/v3-live.html frame by frame → MP4 + GIF
 │   └── render_signature.py            # Signature Modern 2026 CGI interactive + GIF/MP4/PNG builder
 ├── citations/                         # Auto-generated bibliography (do not hand-edit)
 │   ├── REFERENCES.md                  # Numbered [1]–[181] table + IEEE + APA 7th lists
@@ -270,6 +277,8 @@ german-digital-twin-ecosystem/
 │   ├── bionic-3d.html                 # 3D Bionic WebGL cutaway (Solid/Glass/Explode, Auto Tour, 181 refs)
 │   ├── signature.html                 # #1 Flagship Signature CGI app (91 hotspots, 181 Sources drawer)
 │   ├── v2-live.html                   # Faithful v2.0 Live poster (60 hotspots, Compare v1, Tour 1→4)
+│   ├── v3-live.html                   # Animated v3 poster page (labels as HTML over the v3 base)
+│   ├── v3-live.js                     # Its light layer: window.setTime(t) clock, ?capture=1, Space pauses
 │   ├── index.html                     # Full 7-tab Architecture Explorer (all 147 entities)
 │   ├── styles.css
 │   ├── app.js
@@ -310,6 +319,7 @@ make self-test
   - **[`viz/bionic-3d.html`](viz/bionic-3d.html)** *(3D WebGL Co-Flagship, `831 KB`)* — Offline single-file Three.js industrial biomimicry cutaway with Orbit/Zoom, `Solid / Glass / Explode` modes, `5` subsystem isolations, Auto Tour with instant cursor handoff, and a live searchable `181`-citation & BibTeX drawer.
   - **[`viz/signature.html`](viz/signature.html)** *(Flagship CGI Diagram)* — Low-text, logo-first raytraced CGI 2026 redesign (`91` hotspots / `88` unique targets, `64` inline SVG marks, smart left/right popovers with BibTeX/APA copy, searchable `181 Sources` slide-over drawer, `Δ '26`, `Tour`, and draggable `Compare v1` split-curtain).
   - **[`viz/v2-live.html`](viz/v2-live.html)** — Faithful animated v2.0 Live remake preserving the wide v1 layout (`60` clickable hotspots, `55` inline `[N]` citations, `16` `Δ v1→v2` pins, draggable `Compare v1` split-curtain, `Tour 1→4`).
+  - **[`viz/v3-live.html`](viz/v3-live.html)** — Animated 2026 edition of the v1 poster. It needs no data bundle, fits any window, pauses on `Space`, and shows the settled poster when the system asks for reduced motion. Re-export the MP4 and GIF with `python3 scripts/render_v3_live.py` (Playwright + ffmpeg).
   - **[`viz/index.html`](viz/index.html)** — Full 7-tab Architecture Explorer (all `147` entities, relation graph arcs, AAS v3.2 anatomy, OSS toolkit, `IEC 62890` lifecycle, dataspace maturity matrix, feedback ledger, and `181` citations with dark/light toggle).
 - **Local HTTP server (or GitHub Pages):**
   ```bash

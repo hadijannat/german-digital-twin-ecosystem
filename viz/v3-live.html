@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>The German Digital Twin Ecosystem 2026 — Live</title>
+<meta charset="utf-8" />
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #0B131E;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Avenir Next", "Helvetica Neue", sans-serif;
+    color: #F8FAFC;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background:
+      radial-gradient(ellipse 68% 62% at 50% 56%, rgba(22, 42, 68, 0.72) 0%, rgba(12, 20, 31, 0.95) 68%, #09101A 100%);
+    overflow: hidden;
+  }
+
+  /* Subtle ambient architectural grid in deep background margins */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.026) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.026) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, transparent 40%, rgba(0,0,0,0.85) 100%);
+    -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, transparent 40%, rgba(0,0,0,0.85) 100%);
+    pointer-events: none;
+  }
+
+  /* Base 3D Monument seamlessly edge-feathered into the canvas */
+  .monument-wrap {
+    position: absolute;
+    left: 225px;
+    top: 232px;
+    width: 1440px;
+    height: 804px;
+    pointer-events: none;
+  }
+  .monument-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: contrast(1.04) saturate(1.07);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, black 7%, black 94%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 6%, black 96%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .floor-glow {
+    position: absolute;
+    left: 430px;
+    top: 990px;
+    width: 1030px;
+    height: 55px;
+    background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.14) 0%, transparent 72%);
+    pointer-events: none;
+  }
+
+  /* ==================== HEADER ==================== */
+  .header {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 20;
+  }
+  .title {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2EEFF 75%, #BBD5F5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 18px rgba(56, 189, 248, 0.24));
+  }
+  .subtitle-main {
+    margin-top: 7px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #CBD5E1;
+    letter-spacing: 0.005em;
+  }
+  .subtitle-pills {
+    margin-top: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 5px 18px;
+    border-radius: 999px;
+    background: rgba(15, 25, 42, 0.76);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    backdrop-filter: blur(10px);
+    font-size: 13.2px;
+    color: #CBD5E1;
+  }
+  .subtitle-pills b {
+    color: #38BDF8;
+    font-weight: 700;
+  }
+  .pill-sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(148, 163, 184, 0.45);
+  }
+
+  /* ==================== OVERLAY SVG LAYER ==================== */
+  .overlay-svg {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  /* ==================== DISTRICT HEADERS ==================== */
+  .district-header {
+    position: absolute;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 25;
+  }
+  .district-title {
+    font-size: 19.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.08;
+  }
+  .district-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    opacity: 0.9;
+  }
+  .dist-green .district-title { color: #4ADE80; text-shadow: 0 0 18px rgba(74, 222, 128, 0.48); }
+  .dist-green .district-sub { color: #A7F3D0; }
+  .dist-amber .district-title { color: #FBBF24; text-shadow: 0 0 18px rgba(251, 191, 36, 0.48); }
+  .dist-amber .district-sub { color: #FDE68A; }
+  .dist-violet .district-title { color: #C084FC; text-shadow: 0 0 18px rgba(192, 132, 252, 0.52); }
+  .dist-violet .district-sub { color: #E9D5FF; }
+
+  /* ==================== FLOATING BUILDING LABELS ==================== */
+  .bldg-label {
+    position: absolute;
+    z-index: 26;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    color: #F8FAFC;
+    white-space: nowrap;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(11, 19, 32, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
+  }
+  .bldg-label.right { transform: translate(-100%, -50%); }
+  .bldg-label.left { transform: translate(0, -50%); }
+  .bldg-label.center { transform: translate(-50%, -50%); }
+  .bldg-label.green { border-color: rgba(74, 222, 128, 0.42); }
+  .bldg-label.amber { border-color: rgba(251, 191, 36, 0.44); }
+  .bldg-label.violet { border-color: rgba(192, 132, 252, 0.46); }
+
+  /* ==================== DATASPACE DOME CALLOUTS ==================== */
+  .dome-label {
+    position: absolute;
+    z-index: 26;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: rgba(9, 18, 32, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.46);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(56, 189, 248, 0.16);
+    white-space: nowrap;
+  }
+  .dome-label .d-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #F0F9FF;
+    line-height: 1.15;
+  }
+  .dome-label .d-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #7DD3FC;
+    letter-spacing: 0.02em;
+  }
+
+  /* Sibling dataspace badge (e.g. Mobility Data Space) */
+  .sibling-label {
+    position: absolute;
+    z-index: 26;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgba(11, 22, 42, 0.88);
+    border: 1px dashed rgba(96, 165, 250, 0.65);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.52), 0 0 12px rgba(56, 189, 248, 0.14);
+    white-space: nowrap;
+  }
+  .sibling-label .s-name {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #E0F2FE;
+    line-height: 1.15;
+  }
+  .sibling-label .s-sub {
+    font-size: 9.6px;
+    font-weight: 600;
+    color: #93C5FD;
+    letter-spacing: 0.02em;
+  }
+
+  /* Isometric-aligned deck labels */
+  .deck-edge-label {
+    position: absolute;
+    z-index: 22;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: #BAE6FD;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.9), 0 2px 6px rgba(0,0,0,0.95);
+    white-space: nowrap;
+  }
+  .deck-rail-pill {
+    position: absolute;
+    z-index: 24;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(8, 22, 38, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.44);
+    font-size: 11.8px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #E0F2FE;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  }
+  .deck-rail-pill span { color: #38BDF8; margin: 0 5px; }
+
+  /* ==================== CENTRAL SPINE & AAS ==================== */
+  .aas-cube-tag {
+    position: absolute;
+    left: 945px;
+    top: 678px;
+    transform: translate(-50%, -50%);
+    z-index: 28;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #FFFFFF;
+    text-shadow: 0 0 16px rgba(56, 189, 248, 1), 0 0 32px rgba(14, 165, 233, 0.9), 0 2px 4px rgba(0, 15, 35, 0.88);
+  }
+  .digital-thread-pill {
+    position: absolute;
+    left: 945px;
+    top: 562px;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    z-index: 26;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(7, 25, 43, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.58);
+    font-size: 10.8px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #E0F2FE;
+    white-space: nowrap;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.38);
+  }
+  .idta-plaque {
+    position: absolute;
+    left: 945px;
+    top: 798px;
+    transform: translate(-50%, -50%);
+    width: 116px;
+    height: 50px;
+    z-index: 28;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(14, 34, 62, 0.94) 0%, rgba(10, 22, 42, 0.97) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.58);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.3), inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+  .idta-plaque .idta-main {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #FFFFFF;
+    line-height: 1.02;
+  }
+  .idta-plaque .idta-sub {
+    font-size: 7.3px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #93C5FD;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Open-source spine badge straddling lower cyan column cleanly below bedrock cards */
+  .oss-spine-badge {
+    position: absolute;
+    left: 945px;
+    top: 917px;
+    transform: translate(-50%, -50%);
+    z-index: 29;
+    padding: 5px 15px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(7, 30, 52, 0.95) 0%, rgba(8, 20, 36, 0.98) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.72), 0 0 18px rgba(56, 189, 248, 0.28);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .oss-spine-badge .oss-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #38BDF8;
+    line-height: 1.15;
+  }
+  .oss-spine-badge .oss-sub {
+    font-size: 10.2px;
+    font-weight: 600;
+    color: #E2E8F0;
+    margin-top: 1px;
+  }
+
+  /* ==================== LAYER 2 ASSOCIATIONS & BRIDGE ==================== */
+  .assoc-badge {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 25;
+    padding: 7px 16px;
+    border-radius: 8px;
+    background: rgba(11, 20, 34, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.36);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    text-align: center;
+    min-width: 102px;
+  }
+  .assoc-badge .a-name {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #F8FAFC;
+    line-height: 1.05;
+  }
+  .assoc-badge .a-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #94A3B8;
+    margin-top: 2px;
+    letter-spacing: 0.03em;
+  }
+  .bridge-pill {
+    position: absolute;
+    left: 1365px;
+    top: 780px;
+    transform: translate(-50%, -50%) rotate(-19deg);
+    z-index: 24;
+    padding: 2px 10px;
+    border-radius: 4px;
+    background: rgba(15, 25, 42, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.38);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #E2E8F0;
+    text-transform: uppercase;
+  }
+  .opc-badge {
+    position: absolute;
+    left: 1528px;
+    top: 702px;
+    transform: translate(-50%, -50%);
+    z-index: 26;
+    padding: 7px 13px;
+    border-radius: 8px;
+    background: rgba(11, 20, 34, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.62);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .opc-badge .o-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #F8FAFC;
+    line-height: 1.15;
+  }
+  .opc-badge .o-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #94A3B8;
+    margin-top: 1px;
+  }
+
+  /* ==================== LAYER 1 BEDROCK ==================== */
+  .rami-label {
+    position: absolute;
+    left: 530px;
+    top: 946px;
+    transform: translate(-50%, -50%);
+    z-index: 26;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(10, 18, 30, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .rami-label .r-main {
+    font-size: 14.5px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #F8FAFC;
+    line-height: 1.1;
+  }
+  .rami-label .r-sub {
+    font-size: 9.2px;
+    font-weight: 600;
+    color: #94A3B8;
+    letter-spacing: 0.03em;
+  }
+
+  /* Federal Ministry plaques (subtle black-red-gold top bar) */
+  .bedrock-group {
+    position: absolute;
+    z-index: 26;
+    display: flex;
+    gap: 6px;
+  }
+  .ministry-card {
+    width: 82px;
+    padding: 8px 5px 7px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, rgba(16, 28, 46, 0.94) 0%, rgba(10, 18, 30, 0.96) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.58);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .de-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1E293B 0%, #1E293B 33%, #DC2626 33%, #DC2626 66%, #EAB308 66%, #EAB308 100%);
+  }
+  .eu-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1D4ED8 0%, #2563EB 72%, #FACC15 72%, #FACC15 100%);
+  }
+  .ministry-card .m-code {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+    line-height: 1.1;
+  }
+  .ministry-card .m-desc {
+    margin-top: 3px;
+    font-size: 8.6px;
+    font-weight: 600;
+    color: #94A3B8;
+    line-height: 1.18;
+  }
+
+  .eu-card {
+    width: 88px;
+    padding: 8px 5px 7px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, rgba(15, 29, 58, 0.95) 0%, rgba(10, 19, 38, 0.97) 100%);
+    border: 1px solid rgba(96, 165, 250, 0.40);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.58);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .eu-card .e-title {
+    font-size: 11.4px;
+    font-weight: 800;
+    color: #F8FAFC;
+    line-height: 1.15;
+  }
+  .eu-card .e-sub {
+    margin-top: 3px;
+    font-size: 8.4px;
+    font-weight: 600;
+    color: #93C5FD;
+    line-height: 1.15;
+  }
+
+  .plattform-title {
+    position: absolute;
+    left: 945px;
+    top: 960px;
+    transform: translate(-50%, -50%);
+    z-index: 27;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #F8FAFC;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 18px rgba(56, 189, 248, 0.28);
+    white-space: nowrap;
+  }
+
+  .standards-cluster {
+    position: absolute;
+    left: 1368px;
+    top: 904px;
+    transform: translate(-50%, -50%);
+    z-index: 26;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .std-row {
+    display: flex;
+    gap: 6px;
+  }
+  .std-tile {
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: rgba(13, 24, 42, 0.94);
+    border: 1px solid rgba(148, 163, 184, 0.36);
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.55);
+  }
+  .std-tile .s-main {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.1;
+  }
+  .std-tile .s-sub {
+    font-size: 8.5px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+  .semantics-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(15, 25, 42, 0.90);
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    font-size: 10px;
+    font-weight: 700;
+    color: #CBD5E1;
+    white-space: nowrap;
+  }
+  .semantics-pill b { color: #7DD3FC; }
+
+  .bedrock-footer {
+    position: absolute;
+    left: 945px;
+    top: 1000px;
+    transform: translate(-50%, -50%);
+    z-index: 28;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    color: #CBD5E1;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.88);
+    white-space: nowrap;
+  }
+
+  /* ==================== 1-4 STORY PATH ==================== */
+  .story-step {
+    position: absolute;
+    z-index: 28;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    width: 158px;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FB7185 0%, #E11D48 100%);
+    border: 2px solid #FFE4E6;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 16px rgba(244, 63, 94, 0.74), 0 3px 8px rgba(0,0,0,0.6);
+  }
+  .step-text .st-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.15;
+  }
+  .step-text .st-desc {
+    margin-top: 2px;
+    font-size: 10.6px;
+    font-weight: 500;
+    color: #CBD5E1;
+    line-height: 1.25;
+  }
+
+  /* ==================== SIDE HUD PANELS A, B, C ==================== */
+  .hud-panel {
+    position: absolute;
+    z-index: 28;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(16, 28, 46, 0.85) 0%, rgba(10, 18, 32, 0.92) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.30);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: 17px 14px 15px;
+  }
+  .panel-letter {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+    border: 1.5px solid #38BDF8;
+    color: #E0F2FE;
+    font-size: 13.5px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+  .panel-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .panel-kicker {
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #38BDF8;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Panel A flow cards */
+  .toolkit-flow {
+    margin-top: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tk-card {
+    padding: 9px 8px;
+    border-radius: 9px;
+    background: rgba(15, 27, 45, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    text-align: center;
+  }
+  .tk-stage {
+    font-size: 9.8px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #38BDF8;
+  }
+  .tk-tool {
+    margin-top: 2px;
+    font-size: 12.6px;
+    font-weight: 800;
+    color: #F8FAFC;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .tk-note {
+    margin-top: 2px;
+    font-size: 10.2px;
+    font-weight: 500;
+    color: #94A3B8;
+  }
+  .tk-arrow {
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Panel B AAS tree */
+  .aas-box {
+    margin-top: 11px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: rgba(11, 22, 38, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+  }
+  .aas-sec-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #38BDF8;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .aas-sec-val {
+    margin-top: 3px;
+    font-size: 11.8px;
+    font-weight: 600;
+    color: #E2E8F0;
+    line-height: 1.3;
+  }
+  .submodel-list {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sm-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    background: rgba(20, 35, 58, 0.80);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .sm-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sm-name {
+    font-size: 11.8px;
+    font-weight: 700;
+    color: #F8FAFC;
+    line-height: 1.15;
+  }
+  .sm-code {
+    font-size: 10px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+  .panel-b-foot {
+    margin-top: 10px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: rgba(56, 189, 248, 0.09);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    font-size: 10.6px;
+    font-weight: 600;
+    color: #BAE6FD;
+    text-align: center;
+  }
+
+  /* Panel C Lifecycle */
+  .lifecycle-wrap {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .lc-node-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #F8FAFC;
+  }
+  .lc-node-sub {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #94A3B8;
+    margin-top: 1px;
+  }
+  .lc-ring {
+    margin: 7px 0;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="bg-grid"></div>
+  <div class="floor-glow"></div>
+
+  <!-- PRISTINE 3D ISOMETRIC MONUMENT BASE -->
+  <div class="monument-wrap">
+    <img class="monument-img" src="../assets/poster/base-v3-plate.png" alt="3D Digital Twin Monument" />
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1 class="title">The German Digital Twin Ecosystem 2026</h1>
+    <div class="subtitle-main">Federated industrial interoperability — from political consensus &amp; EU mandates to sovereign dataspaces.</div>
+    <div class="subtitle-pills">
+      <span><b>Standard:</b> Asset Administration Shell (AAS)</span>
+      <span class="pill-sep"></span>
+      <span><b>Governance:</b> IDTA</span>
+      <span class="pill-sep"></span>
+      <span><b>Highway:</b> Manufacturing-X</span>
+      <span class="pill-sep"></span>
+      <span><b>Open-Source Spine:</b> Eclipse Digital Twin</span>
+    </div>
+  </header>
+
+  <!-- VECTOR LEADER LINES, GLOWING DOTS, 1-4 RED STORY PATH & PANEL CONNECTORS -->
+  <svg class="overlay-svg" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="redGlow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="4" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <filter id="cyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="3" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <marker id="redArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#FB7185" />
+      </marker>
+    </defs>
+
+    <!-- ===== 1 -> 2 -> 3 -> 4 CORAL-RED STORY PATH (Vertical glowing spine at x=270) ===== -->
+    <path d="M 270 924 L 270 778" stroke="#F43F5E" stroke-width="2.4" stroke-dasharray="5 5" opacity="0.82" filter="url(#redGlow)" />
+    <path d="M 270 738 L 270 622" stroke="#F43F5E" stroke-width="2.4" stroke-dasharray="5 5" opacity="0.82" filter="url(#redGlow)" />
+    <path d="M 270 582 L 270 426" stroke="#F43F5E" stroke-width="2.4" stroke-dasharray="5 5" opacity="0.82" filter="url(#redGlow)" />
+
+    <!-- Story connectors pointing cleanly onto each monument tier -->
+    <!-- Step 1 -> Bedrock -->
+    <path d="M 424 948 L 468 948 L 494 926" stroke="#FB7185" stroke-width="2" marker-end="url(#redArrow)" filter="url(#redGlow)" />
+    <!-- Step 2 -> Hexagonal Governance Ring -->
+    <path d="M 424 762 L 456 762 L 474 748" stroke="#FB7185" stroke-width="2" marker-end="url(#redArrow)" filter="url(#redGlow)" />
+    <!-- Step 3 -> Dataspace Mesh Deck left edge -->
+    <path d="M 424 606 L 448 606 L 464 606" stroke="#FB7185" stroke-width="2" marker-end="url(#redArrow)" filter="url(#redGlow)" />
+    <!-- Step 4 -> City Layer green platform -->
+    <path d="M 420 412 L 436 412 L 450 424" stroke="#FB7185" stroke-width="2" marker-end="url(#redArrow)" filter="url(#redGlow)" />
+
+    <!-- ===== RESEARCH ENGINE (GREEN) LEADER LINES ===== -->
+    <!-- Fraunhofer IOSB -> tall back-center green tower (578, 296) -->
+    <polyline points="444,238 542,238 575,294" stroke="#4ADE80" stroke-width="1.5" opacity="0.88" />
+    <circle cx="575" cy="294" r="3.5" fill="#4ADE80" />
+    <!-- Fraunhofer IESE -> tall left-mid green tower (510, 330) -->
+    <polyline points="416,278 484,278 510,328" stroke="#4ADE80" stroke-width="1.5" opacity="0.88" />
+    <circle cx="510" cy="328" r="3.5" fill="#4ADE80" />
+    <!-- Fraunhofer ISST -> far-left building (458, 368) -->
+    <polyline points="396,318 434,318 458,366" stroke="#4ADE80" stroke-width="1.5" opacity="0.88" />
+    <circle cx="458" cy="366" r="3.5" fill="#4ADE80" />
+    <!-- ARENA2036 -> right-back green tower (636, 338) -->
+    <polyline points="682,238 656,238 636,336" stroke="#4ADE80" stroke-width="1.5" opacity="0.88" />
+    <circle cx="636" cy="336" r="3.5" fill="#4ADE80" />
+    <!-- Transfer-X -> far-right green building (702, 386) -->
+    <polyline points="714,346 704,346 702,386" stroke="#4ADE80" stroke-width="1.5" opacity="0.88" />
+    <circle cx="702" cy="386" r="3.5" fill="#4ADE80" />
+    <!-- RWTH Aachen (below green left) -> front-left green lab (524, 424) -->
+    <polyline points="478,480 510,480 524,432" stroke="#4ADE80" stroke-width="1.5" opacity="0.88" />
+    <circle cx="524" cy="432" r="3.5" fill="#4ADE80" />
+    <!-- SmartFactory-KL (below green right) -> front-right green building (648, 418) -->
+    <polyline points="664,458 656,458 650,422" stroke="#4ADE80" stroke-width="1.5" opacity="0.88" />
+    <circle cx="650" cy="422" r="3.5" fill="#4ADE80" />
+
+    <!-- ===== ADOPTERS (AMBER) LEADER LINES ===== -->
+    <!-- Siemens -> back-left amber factory (892, 334) -->
+    <polyline points="846,262 878,296 892,334" stroke="#FBBF24" stroke-width="1.5" opacity="0.9" />
+    <circle cx="892" cy="334" r="3.5" fill="#FBBF24" />
+    <!-- Bosch -> back-center amber factory (945, 326) -->
+    <line x1="945" y1="252" x2="945" y2="326" stroke="#FBBF24" stroke-width="1.5" opacity="0.9" />
+    <circle cx="945" cy="326" r="3.5" fill="#FBBF24" />
+    <!-- Festo -> back-right amber factory (998, 334) -->
+    <polyline points="1044,262 1012,296 998,334" stroke="#FBBF24" stroke-width="1.5" opacity="0.9" />
+    <circle cx="998" cy="334" r="3.5" fill="#FBBF24" />
+    <!-- Phoenix Contact -> front-left amber hall (838, 370) -->
+    <polyline points="814,312 838,342 838,370" stroke="#FBBF24" stroke-width="1.5" opacity="0.9" />
+    <circle cx="838" cy="370" r="3.5" fill="#FBBF24" />
+    <!-- TRUMPF -> front-right amber hall (1054, 376) -->
+    <polyline points="1078,312 1054,344 1054,376" stroke="#FBBF24" stroke-width="1.5" opacity="0.9" />
+    <circle cx="1054" cy="376" r="3.5" fill="#FBBF24" />
+
+    <!-- ===== ENABLERS (VIOLET) LEADER LINES ===== -->
+    <!-- Microsoft -> left-back violet tower (1254, 324) -->
+    <polyline points="1220,248 1244,248 1254,322" stroke="#C084FC" stroke-width="1.5" opacity="0.9" />
+    <circle cx="1254" cy="322" r="3.5" fill="#C084FC" />
+    <!-- SAP -> tallest center-back skyscraper (1318, 294) -->
+    <polyline points="1442,244 1348,244 1320,292" stroke="#C084FC" stroke-width="1.5" opacity="0.9" />
+    <circle cx="1320" cy="292" r="3.5" fill="#C084FC" />
+    <!-- Cumulocity -> right-back slanted tower (1370, 330) -->
+    <polyline points="1458,288 1394,288 1370,328" stroke="#C084FC" stroke-width="1.5" opacity="0.9" />
+    <circle cx="1370" cy="328" r="3.5" fill="#C084FC" />
+    <!-- XITASO -> far-right violet tower (1424, 366) -->
+    <polyline points="1474,334 1442,334 1424,364" stroke="#C084FC" stroke-width="1.5" opacity="0.9" />
+    <circle cx="1424" cy="364" r="3.5" fill="#C084FC" />
+    <!-- Accenture -> front-right violet building (1388, 412) -->
+    <polyline points="1464,386 1418,386 1392,408" stroke="#C084FC" stroke-width="1.5" opacity="0.9" />
+    <circle cx="1392" cy="408" r="3.5" fill="#C084FC" />
+
+    <!-- ===== DATASPACE DOME POINTERS ===== -->
+    <!-- Catena-X -> car dome (556, 578) -->
+    <polyline points="498,534 522,534 538,558" stroke="#38BDF8" stroke-width="1.6" filter="url(#cyanGlow)" />
+    <circle cx="538" cy="558" r="3.5" fill="#38BDF8" />
+    <!-- Mobility Data Space (sibling space) -> mesh node near Catena-X (632, 560) -->
+    <line x1="632" y1="533" x2="632" y2="560" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="3 3" filter="url(#cyanGlow)" />
+    <circle cx="632" cy="560" r="4.5" fill="#0B162A" stroke="#60A5FA" stroke-width="1.8" />
+    <circle cx="632" cy="560" r="2" fill="#BAE6FD" />
+    <!-- Factory-X -> robot dome (756, 544) -->
+    <polyline points="804,510 780,510 764,524" stroke="#38BDF8" stroke-width="1.6" filter="url(#cyanGlow)" />
+    <circle cx="764" cy="524" r="3.5" fill="#38BDF8" />
+    <!-- Aerospace-X -> turbine dome (1118, 544) -->
+    <polyline points="1166,504 1142,504 1128,522" stroke="#38BDF8" stroke-width="1.6" filter="url(#cyanGlow)" />
+    <circle cx="1128" cy="522" r="3.5" fill="#38BDF8" />
+    <!-- Energy Data-X -> power pylon dome (1340, 574) -->
+    <polyline points="1442,542 1396,542 1372,562" stroke="#38BDF8" stroke-width="1.6" filter="url(#cyanGlow)" />
+    <circle cx="1372" cy="562" r="3.5" fill="#38BDF8" />
+
+    <!-- ===== OPC FOUNDATION POINTER TO CIRCULAR PAD (1528, 755) ===== -->
+    <line x1="1528" y1="726" x2="1528" y2="748" stroke="#94A3B8" stroke-width="1.6" />
+    <circle cx="1528" cy="748" r="3.5" fill="#38BDF8" />
+
+    <!-- ===== SIDE PANEL CONNECTOR LINES ===== -->
+    <!-- Panel B -> Dataspace Deck -->
+    <path d="M 1636 592 L 1468 592" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.6" />
+    <circle cx="1468" cy="592" r="3.5" fill="#38BDF8" opacity="0.82" />
+    <!-- Panel B <-> Panel C vertical dashed relation -->
+    <line x1="1761" y1="670" x2="1761" y2="764" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.45" />
+  </svg>
+
+  <!-- ==================== LAYER 4: DISTRICT HEADERS ==================== -->
+  <div class="district-header dist-green" style="left: 565px; top: 174px;">
+    <div class="district-title">Research Engine</div>
+    <div class="district-sub">Academia &amp; Testbeds</div>
+  </div>
+  <div class="district-header dist-amber" style="left: 945px; top: 174px;">
+    <div class="district-title">Adopters</div>
+    <div class="district-sub">Hardware &amp; OT</div>
+  </div>
+  <div class="district-header dist-violet" style="left: 1325px; top: 174px;">
+    <div class="district-title">Enablers</div>
+    <div class="district-sub">Software, IT &amp; Integrators</div>
+  </div>
+
+  <!-- ==================== LAYER 4: BUILDING LABELS (100% ecosystem.json featured_in_poster=true) ==================== -->
+  <!-- Research Engine (Green — all 7 featured academia & testbed entities, zero overlap!) -->
+  <div class="bldg-label right green" style="left: 440px; top: 238px;">Fraunhofer IOSB</div>
+  <div class="bldg-label right green" style="left: 412px; top: 278px;">Fraunhofer IESE</div>
+  <div class="bldg-label right green" style="left: 392px; top: 318px;">Fraunhofer ISST</div>
+  <div class="bldg-label left green"  style="left: 686px; top: 238px;">ARENA2036</div>
+  <div class="bldg-label left green"  style="left: 716px; top: 346px;">Transfer-X</div>
+  <div class="bldg-label right green" style="left: 474px; top: 480px;">RWTH Aachen</div>
+  <div class="bldg-label left green"  style="left: 668px; top: 458px;">SmartFactory-KL</div>
+
+  <!-- Adopters (Amber — all 5 featured OT adopters, clean fan above plaza!) -->
+  <div class="bldg-label center amber" style="left: 846px; top: 250px;">Siemens</div>
+  <div class="bldg-label center amber" style="left: 945px; top: 238px;">Bosch</div>
+  <div class="bldg-label center amber" style="left: 1044px; top: 250px;">Festo</div>
+  <div class="bldg-label center amber" style="left: 814px; top: 298px;">Phoenix Contact</div>
+  <div class="bldg-label center amber" style="left: 1078px; top: 298px;">TRUMPF</div>
+
+  <!-- Enablers (Violet — all 5 featured IT enablers & integrators, Cumulocity replaces Software AG!) -->
+  <div class="bldg-label right violet" style="left: 1216px; top: 248px;">Microsoft</div>
+  <div class="bldg-label left violet"  style="left: 1446px; top: 244px;">SAP</div>
+  <div class="bldg-label left violet"  style="left: 1462px; top: 288px;">Cumulocity</div>
+  <div class="bldg-label left violet"  style="left: 1478px; top: 334px;">XITASO</div>
+  <div class="bldg-label left violet"  style="left: 1468px; top: 386px;">Accenture</div>
+
+  <!-- ==================== LAYER 3: DATASPACE MESH DECK ==================== -->
+  <div class="dome-label" style="left: 404px; top: 512px;">
+    <div class="d-name">Catena-X</div>
+    <div class="d-sub">Automotive</div>
+  </div>
+  <div class="sibling-label" style="left: 562px; top: 496px;">
+    <div class="s-name">Mobility Data Space</div>
+    <div class="s-sub">Sibling Space · Mobility</div>
+  </div>
+  <div class="dome-label" style="left: 808px; top: 488px;">
+    <div class="d-name">Factory-X</div>
+    <div class="d-sub">Production</div>
+  </div>
+  <div class="dome-label" style="left: 1170px; top: 482px;">
+    <div class="d-name">Aerospace-X</div>
+    <div class="d-sub">Aviation</div>
+  </div>
+  <div class="dome-label" style="left: 1446px; top: 520px;">
+    <div class="d-name">Energy Data-X</div>
+    <div class="d-sub">Power Grid</div>
+  </div>
+
+  <!-- Isometric-aligned Manufacturing-X deck bevel labels -->
+  <div class="deck-edge-label" style="left: 446px; top: 646px; transform: rotate(20.5deg) skewX(20.5deg);">Manufacturing-X</div>
+  <div class="deck-edge-label" style="left: 1294px; top: 646px; transform: rotate(-20.5deg) skewX(-20.5deg);">Manufacturing-X</div>
+
+  <!-- Dataspace building-block pills on deck rails -->
+  <div class="deck-rail-pill" style="left: 690px; top: 616px; transform: translate(-50%, -50%) rotate(-14deg);">
+    Eclipse EDC<span>·</span>Tractus-X
+  </div>
+  <div class="deck-rail-pill" style="left: 1200px; top: 616px; transform: translate(-50%, -50%) rotate(14deg);">
+    IDSA<span>·</span>Gaia-X<span>·</span>Eclipse DSP
+  </div>
+
+  <!-- ==================== CENTRAL DIGITAL THREAD, AAS CUBE, IDTA & OSS SPINE ==================== -->
+  <div class="digital-thread-pill">Digital Thread</div>
+  <div class="aas-cube-tag">AAS</div>
+  <div class="idta-plaque">
+    <div class="idta-main">IDTA</div>
+    <div class="idta-sub">Industrial Digital Twin</div>
+  </div>
+  <div class="oss-spine-badge">
+    <div class="oss-title">Eclipse Digital Twin</div>
+    <div class="oss-sub">BaSyx · AASX Package Explorer · Eclipse EDC · Tractus-X</div>
+  </div>
+
+  <!-- ==================== LAYER 2: GOVERNANCE CORE & BRIDGE ==================== -->
+  <div class="assoc-badge" style="left: 562px; top: 742px;">
+    <div class="a-name">ZVEI</div>
+    <div class="a-sub">Electronics</div>
+  </div>
+  <div class="assoc-badge" style="left: 746px; top: 750px;">
+    <div class="a-name">VDMA</div>
+    <div class="a-sub">Machinery</div>
+  </div>
+  <div class="assoc-badge" style="left: 1144px; top: 750px;">
+    <div class="a-name">Bitkom</div>
+    <div class="a-sub">Digital</div>
+  </div>
+  <div class="bridge-pill">Bridge</div>
+  <div class="opc-badge">
+    <div class="o-name">OPC Foundation</div>
+    <div class="o-sub">OPC UA · I4AAS Transport</div>
+  </div>
+
+  <!-- ==================== LAYER 1: STONE BEDROCK ==================== -->
+  <div class="rami-label">
+    <div class="r-main">RAMI 4.0</div>
+    <div class="r-sub">DIN SPEC 91345</div>
+  </div>
+
+  <!-- German Federal Ministries (2026: BMWE, BMFTR, BMDS) — left of central spine -->
+  <div class="bedrock-group" style="left: 636px; top: 828px;">
+    <div class="ministry-card">
+      <div class="de-bar"></div>
+      <div class="m-code">BMWE</div>
+      <div class="m-desc">Economic Affairs &amp; Energy</div>
+    </div>
+    <div class="ministry-card">
+      <div class="de-bar"></div>
+      <div class="m-code">BMFTR</div>
+      <div class="m-desc">Research, Tech &amp; Space</div>
+    </div>
+    <div class="ministry-card">
+      <div class="de-bar"></div>
+      <div class="m-code">BMDS</div>
+      <div class="m-desc">Digital Transformation</div>
+    </div>
+  </div>
+
+  <!-- EU Regulatory Bedrock (2026: EU Data Act, EU Battery Reg., ESPR / DPP) — right of central spine -->
+  <div class="bedrock-group" style="left: 996px; top: 828px;">
+    <div class="eu-card">
+      <div class="eu-bar"></div>
+      <div class="e-title">EU Data Act</div>
+      <div class="e-sub">IoT Data Access</div>
+    </div>
+    <div class="eu-card">
+      <div class="eu-bar"></div>
+      <div class="e-title">EU Battery<br/>Regulation</div>
+      <div class="e-sub">Battery Passport</div>
+    </div>
+    <div class="eu-card">
+      <div class="eu-bar"></div>
+      <div class="e-title">ESPR / DPP</div>
+      <div class="e-sub">Digital Product Passport</div>
+    </div>
+  </div>
+
+  <div class="plattform-title">Plattform Industrie 4.0</div>
+
+  <!-- International Standards & Semantic Dictionaries (far right bedrock, cleanly separated!) -->
+  <div class="standards-cluster">
+    <div class="std-row">
+      <div class="std-tile">
+        <div class="s-main">IEC 63278</div>
+        <div class="s-sub">AAS Standard</div>
+      </div>
+      <div class="std-tile">
+        <div class="s-main">ISO 23247</div>
+        <div class="s-sub">DT Framework</div>
+      </div>
+    </div>
+    <div class="semantics-pill"><b>ECLASS</b> &nbsp;·&nbsp; <b>IEC CDD</b> &nbsp;Semantics</div>
+  </div>
+
+  <div class="bedrock-footer">Built on political consensus, EU regulation, and international standards</div>
+
+  <!-- ==================== 1-4 NUMBERED STORY PATH ==================== -->
+  <div class="story-step" style="left: 256px; top: 394px;">
+    <div class="step-num">4</div>
+    <div class="step-text">
+      <div class="st-title">Ecosystem City</div>
+      <div class="st-desc">Research, adopters &amp; enablers build apps</div>
+    </div>
+  </div>
+  <div class="story-step" style="left: 256px; top: 588px;">
+    <div class="step-num">3</div>
+    <div class="step-text">
+      <div class="st-title">Dataspace Highway</div>
+      <div class="st-desc">Manufacturing-X sovereign sharing</div>
+    </div>
+  </div>
+  <div class="story-step" style="left: 256px; top: 744px;">
+    <div class="step-num">2</div>
+    <div class="step-text">
+      <div class="st-title">Core &amp; Governance</div>
+      <div class="st-desc">IDTA stewards the open AAS standard</div>
+    </div>
+  </div>
+  <div class="story-step" style="left: 256px; top: 930px;">
+    <div class="step-num">1</div>
+    <div class="step-text">
+      <div class="st-title">Start · Bedrock</div>
+      <div class="st-desc">Policy, EU mandates &amp; global standards</div>
+    </div>
+  </div>
+
+  <!-- ==================== SIDE PANEL A: DEVELOPER'S TOOLKIT ==================== -->
+  <aside class="hud-panel" style="left: 26px; top: 374px; width: 214px;">
+    <div class="panel-letter">A</div>
+    <div class="panel-title">Developer's Toolkit</div>
+    <div class="panel-kicker">Eclipse Digital Twin</div>
+    <div class="toolkit-flow">
+      <div class="tk-card">
+        <div class="tk-stage">Create</div>
+        <div class="tk-tool">AASX Package Explorer</div>
+        <div class="tk-note">AAS Editor &amp; Modeling</div>
+      </div>
+      <div class="tk-arrow">
+        <svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1V13M7 13L3 9M7 13L11 9" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tk-card">
+        <div class="tk-stage">Host</div>
+        <div class="tk-tool">Eclipse BaSyx</div>
+        <div class="tk-note">AAS Middleware &amp; Server</div>
+      </div>
+      <div class="tk-arrow">
+        <svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1V13M7 13L3 9M7 13L11 9" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tk-card">
+        <div class="tk-stage">Connect</div>
+        <div class="tk-tool">Eclipse EDC &amp; Tractus-X</div>
+        <div class="tk-note">Sovereign Dataspace Stack</div>
+      </div>
+      <div class="tk-arrow">
+        <svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1V13M7 13L3 9M7 13L11 9" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tk-card">
+        <div class="tk-stage">View</div>
+        <div class="tk-tool">Eclipse Mnestix</div>
+        <div class="tk-note">AAS Browser &amp; Portal</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== SIDE PANEL B: AAS STRUCTURE ==================== -->
+  <aside class="hud-panel" style="left: 1636px; top: 298px; width: 250px;">
+    <div class="panel-letter">B</div>
+    <div class="panel-title">Structure of the AAS</div>
+    <div class="panel-kicker">Asset Administration Shell</div>
+
+    <div class="aas-box">
+      <div class="aas-sec-title">Header</div>
+      <div class="aas-sec-val">Unique Global ID (URI / IRDI)<br/><span style="color:#94A3B8;font-size:10.5px;">Asset &amp; Shell Identification</span></div>
+    </div>
+
+    <div class="aas-box" style="margin-top: 9px;">
+      <div class="aas-sec-title">Body · Submodels</div>
+      <div class="submodel-list">
+        <div class="sm-item">
+          <div class="sm-icon" style="background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56,189,248,0.4);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+          </div>
+          <div>
+            <div class="sm-name">Digital Nameplate</div>
+            <div class="sm-code">IDTA 02006</div>
+          </div>
+        </div>
+        <div class="sm-item">
+          <div class="sm-icon" style="background: rgba(74, 222, 128, 0.16); border: 1px solid rgba(74,222,128,0.4);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </div>
+          <div>
+            <div class="sm-name">Carbon Footprint</div>
+            <div class="sm-code">IDTA 02023 (PCF)</div>
+          </div>
+        </div>
+        <div class="sm-item">
+          <div class="sm-icon" style="background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251,191,36,0.4);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="sm-name">Digital Product Passport</div>
+            <div class="sm-code">ESPR · IDTA 02099</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-b-foot">Semantic IDs: ECLASS &amp; IEC CDD</div>
+  </aside>
+
+  <!-- ==================== SIDE PANEL C: LIFECYCLE SYNC ==================== -->
+  <aside class="hud-panel" style="left: 1636px; top: 766px; width: 250px;">
+    <div class="panel-letter">C</div>
+    <div class="panel-title">Lifecycle Sync</div>
+    <div class="panel-kicker">IEC 62890 Digital Thread</div>
+
+    <div class="lifecycle-wrap">
+      <div>
+        <div class="lc-node-title" style="color:#7DD3FC;">Type (Design Phase)</div>
+        <div class="lc-node-sub">Blueprint data flows to product</div>
+      </div>
+
+      <svg class="lc-ring" width="116" height="92" viewBox="0 0 116 92" fill="none">
+        <defs>
+          <linearGradient id="topArc" x1="18" y1="24" x2="98" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8"/>
+            <stop offset="100%" stop-color="#34D399"/>
+          </linearGradient>
+          <linearGradient id="botArc" x1="98" y1="68" x2="18" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FBBF24"/>
+            <stop offset="100%" stop-color="#FB7185"/>
+          </linearGradient>
+        </defs>
+        <path d="M 24 40 A 35 35 0 0 1 90 34" stroke="url(#topArc)" stroke-width="6.5" stroke-linecap="round"/>
+        <polygon points="94,42 96,26 82,34" fill="#34D399"/>
+        <path d="M 92 52 A 35 35 0 0 1 26 58" stroke="url(#botArc)" stroke-width="6.5" stroke-linecap="round"/>
+        <polygon points="22,50 20,66 34,58" fill="#FB7185"/>
+        <circle cx="58" cy="46" r="18" fill="rgba(15,28,46,0.9)" stroke="rgba(56,189,248,0.35)" stroke-width="1.2"/>
+        <text x="58" y="44" text-anchor="middle" fill="#E0F2FE" font-size="9" font-weight="800">AAS</text>
+        <text x="58" y="54" text-anchor="middle" fill="#7DD3FC" font-size="7.2" font-weight="700">SYNC</text>
+      </svg>
+
+      <div>
+        <div class="lc-node-title" style="color:#FDE68A;">Instance (Operations)</div>
+        <div class="lc-node-sub">Live field data flows back</div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+<script src="v3-live.js"></script>
+</body>
+</html>
