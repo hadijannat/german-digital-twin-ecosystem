@@ -158,4 +158,42 @@ Verified independently using headless **Playwright Chromium** (`node --check viz
 2. **External third-party site conditions (`2026-12-05`):** `semiconductor-x.com` returned HTTP `500` and `validation-service.admin-shell-io.com` returned HTTP `502` (both live origin outages, documented with fallbacks); `9` portals return HTTP `403` and `3` `plattform-i40.de` URLs redirect to Radware bot-check on scripted UAs; `global.abb` times out on scripted `urllib` HEAD (live HTTP `200` with Chrome UA).
 3. **Unfilled release placeholders (intentional):** `<REPO_URL>` / `<EXPLORER_URL>` in `docs/linkedin-post.md` and commented ORCID / `repository-code` / Zenodo DOI entries in `CITATION.cff` await the live GitHub publication URL.
 4. **Cosmetic note on Delta Card §4 tier box:** Shows `Official / SDO: 66 / 47` and `Consortia / OSS: 45 / 22` (`= 180`), omitting explicit listing of the `1` `community-post` (`[104]`) that brings `Sources Verified` right above it to `181/181`. Non-blocking.
-5. **Cosmetic note on `docs/linkedin-post.md` Option A heading:** Says `(~1,850 chars)` while updated copy post-`#21` is `1,890` chars (`~1,890` chars). Non-blocking.
+5. **Cosmetic note on `docs/linkedin-post.md` Option A heading:** Says `(~1,850 chars)` while updated copy post-`#21` is `1,890` chars (`~1,890` chars). *(Resolved in ship-prep commit `c5f5497`.)*
+
+---
+
+## 8. Animated 3D Hybrid Suite Audit (`#38 → #39`, Post-`c5f5497`)
+
+- **Audit date:** `2026-12-06`
+- **Owner:** `poster-designer`
+- **Scope isolation (`git status --short` vs `c5f5497`):** **0 modified tracked files** — existing pure-vector `german-digital-twin-ecosystem-2026.{png,svg,pdf}` and `v1-to-v2-delta-card.png` remain 100% untouched. Only the **7 new owned files** are added; `0` stray temp/`__pycache__`/`.pyc` files; `ast.parse(scripts/render_animated.py)` clean; `assets/poster/base-diorama-3d.jpg` byte-identical to source `1376×768` text-free diorama.
+- **Verdict:** **PASS — 0 critical, 0 high, 0 medium defects**
+
+### 8.1 Verified Artifacts, Dimensions, Sizes & Loop Parameters
+
+| Artifact | Format / Codec | Dimensions | File Size | Frame / Loop Spec | Seamlessness / Quality |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `assets/german-digital-twin-ecosystem-2026-animated.gif` | GIF89a (`256` colors, Bayer 3) | `1440 × 810` | `2,499,708 B` (`2.50 MB` / `2.38 MiB`, target `≤ 12 MB`) | `80` frames, `50 ms` uniform (`20 fps`), **`4.000 s`**, `loop=0` | Adjacent `mad`: `0.246` (`f00→f01`), `0.266` (`f39→f40`), `0.254` (`f78→f79`); **wrap `f79→f00` `mad=0.240`** (`changed=1.10%`); **corner stillness `0.0000`** (zero dither boiling!) |
+| `assets/german-digital-twin-ecosystem-2026-animated-web.gif` | GIF89a (`192` colors, Bayer 4) | `1200 × 675` | `1,835,921 B` (`1.84 MB` / `1.75 MiB`, target `≤ 4.5 MB`) | `80` frames, `50 ms` uniform (`20 fps`), **`4.000 s`**, `loop=0` | Adjacent `mad`: `0.245` (`f00→f01`); **wrap `f79→f00` `mad=0.246`**; **corner stillness `0.0000`** |
+| `assets/german-digital-twin-ecosystem-2026-animated.mp4` | `H.264` High, `yuv420p` | `1920 × 1080` | `2,985,038 B` (`2.99 MB` / `2.85 MiB`) | `360` frames, `30/1 fps`, **`12.000 s`** (`3×` `4.0 s` loop) | **`moov` atom at byte `32` before `mdat` (`5207`) (`+faststart`)**; internal loop seams `f119→f120 mad=0.2078`, `f239→f240 mad=0.2055` (`corner_mad=0.0000`); `f0 vs f120/f240 mad=0.356/0.368` (imperceptible CRF-18 QP variance; end-of-GOP `f359→f0 corner_mad=0.796` < 1 LSB) |
+| `assets/german-digital-twin-ecosystem-2026-hero-3d.png` | RGB PNG (4K still, `t=0.25`) | `3840 × 2160` | `4,570,136 B` (`4.57 MB` / `4.36 MiB`) | Static frame | Full + 4 zoomed quadrants + center diorama crop inspected |
+| `assets/poster/animated-ecosystem.html` | Self-contained HTML/SVG/CSS | `1920 × 1080` | `129,909 B` | Live 60 fps + `window.setPhase(p)` | Playwright `file://`: **`0` console errors, `0` page errors, `0` failed requests**, diorama loaded (`1396×779`) |
+| `assets/poster/base-diorama-3d.jpg` | JPEG (text-free 3D art) | `1376 × 768` | `693,606 B` | Source backdrop | Byte-identical to approved generated diorama |
+| `scripts/render_animated.py` | Python 3 generator | — | `118,318 B` | Deterministic renderer | `ast.parse` clean; no `__pycache__` left behind |
+
+### 8.2 Programmatic Citation Sync & Factual Checks (`animated-ecosystem.html`)
+- **Inline citations:** **`55` unique `[N]`** (`133` total occurrences, sorted `11×5` full footer grid, **`0` out-of-range**, **`0` `only_in_footer`**, **`0` `only_in_body`**) verified **1:1 against `citations/REFERENCES.md`**.
+- **Previously resolved factual items confirmed baked in:** `[150] IEC 63278-4:2026 AAS Applications`, `[155] ISO 23247-5:2026 Digital Thread`, `[156] ISO 23247-6:2026 DT Composition`, `EN 18216, 18219–23`, zero v1 typos (`HARTING`, `TRUMPF`, no `End-to-End. IoT`, no `0200b`, no `54134`, no `CAD (02010)`).
+- **Dynamic rollup chip math verified:** Research `8 + 14 = 22` (`18` academia + `4` testbeds), OT Adopters `8 + 22 = 30`, IT Enablers `7 + 16 = 23` (plus `Siemens Xcelerator*` dual cross-ref), Layer 3 Dataspaces `11 + 16 = 27` (`14` MX + `12` sibling + `1` Transfer-X), Submodels `6 + 52 = 58` unique IDs in IDTA repo `[141]`.
+
+### 8.3 Visual & Motion-Heatmap Verification
+Inspected via `read_file`: 4K Hero 3D still (`full` + `NW`/`NE`/`SW`/`SE` zoomed quadrants + `center` diorama crop), real encoded flagship GIF frames (`f00`, `f20`, `f40`), web GIF (`f20`), MP4 (`f060`), and `5×`-amplified pixel-diff heatmaps (`f00→f20` and wrap `f79→f00`):
+- **Seamless studio blending:** Feathered dual-axis dark vignette blends `base-diorama-3d.jpg` into `#050912` with zero visible rectangle edge.
+- **All 9 animated motion layers confirmed active & pixel-locked:** Red Thread `1→4` ascending orb & full-width L4 collector bracket spanning all 3 islands; elevated emerald OSS Spine (`C-03`) + 3 horizontal feed arrows; curved Layer 3 silver-pipe cyan flows + `Catena-X` expanding LIVE radar ripples; `L3 ⇄ L4` city-to-dataspace vertical/curved arrows; `R&D ⇄ OT` & `OT ⇄ IT` bidirectional cross-district arrows; central Digital Thread twin opposing streams (`Type→Inst` UP / `Live Ops` DOWN); `ZVEI`/`VDMA`/`bitkom` → 3D AAS crystal arcs + pulsing halo + golden-amber bidirectional arrows on the 3D silver suspension bridge to `OPC Foundation`; 4 chrome-pillar upward bedrock flows; Panel A glowing stage wave + CI/CD loop-back, continuous `L2 AAS Core → Panel B` cyan pointer from the 3D crystal, and Panel C rotating circular arcs + orbiting telemetry beads.
+- **Post-quantization quality:** Solid black `0.0000` background in amplified diff heatmaps confirms zero dither boiling; crisp vector text across both `1440×810` and `1200×675` GIFs.
+
+### 8.4 Minor Non-Blocking Cosmetic Observations (Animated Suite)
+1. **`TOOLKIT → OSS` pill:** The vertical dashed red Red Thread stroke passes slightly behind the translucent pill (`O` in `TOOLKIT`); an opaque `#050912` pill backing would further isolate the label.
+2. **Panel A `CI/CD` micro-label:** Vertical `CI/CD` text sits directly on top of the right-margin emerald loop-back dashed arrow.
+3. **Panel B `IDTA 02099-1` label:** Compact card abbreviates title as `Digital Product Pass` (vs full `Digital Product Passport`).
+

@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
+  <title>The German Digital Twin Ecosystem — v2.0 (2026) Live Hybrid 3D Architecture</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #050912;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: #050912;
+      overflow: hidden;
+    }
+    svg {
+      display: block;
+      width: 1920px;
+      height: 1080px;
+    }
+  </style>
+</head>
+<body>
+<div id="stage">
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <!-- Studio Backdrop seamlessly matching measured corner color #050912 of base-diorama-3d.jpg -->
+    <radialGradient id="studioBg" cx="52.2%" cy="54%" r="58%">
+      <stop offset="0%" stop-color="#0B1B2B"/>
+      <stop offset="38%" stop-color="#07111D"/>
+      <stop offset="72%" stop-color="#050A14"/>
+      <stop offset="100%" stop-color="#040810"/>
+    </radialGradient>
+
+    <!-- Soft feathered 4-edge alpha mask so base-diorama-3d.jpg melts with ZERO rectangle seam -->
+    <linearGradient id="fadeH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="11%" stop-color="#FFFFFF"/>
+      <stop offset="89%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="fadeV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="7%" stop-color="#FFFFFF"/>
+      <stop offset="91%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="maskH">
+      <rect x="304" y="178" width="1396" height="779" fill="url(#fadeH)"/>
+    </mask>
+    <mask id="maskV">
+      <rect x="304" y="178" width="1396" height="779" fill="url(#fadeV)"/>
+    </mask>
+
+    <!-- Header & Glass Panel Gradients -->
+    <linearGradient id="headerBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1928" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#070F1B" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="headerRule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22F2E6" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#22F2E6" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#ECFEFF" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#22F2E6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#22F2E6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#E2EDF8"/>
+      <stop offset="100%" stop-color="#96BCD9"/>
+    </linearGradient>
+    <linearGradient id="glassPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A1524" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#050C16" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="siRibbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#260E18" stop-opacity="0.90"/>
+      <stop offset="50%" stop-color="#171126" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#091D29" stop-opacity="0.90"/>
+    </linearGradient>
+
+    <!-- Pulsing AAS Crystal Ambient Aura -->
+    <radialGradient id="crystalGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A5F3FC" stop-opacity="0.65"/>
+      <stop offset="35%" stop-color="#22F2E6" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#0EA5E9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Glowing Packet Gradients -->
+    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="38%" stop-color="#67E8F9"/>
+      <stop offset="75%" stop-color="#14E0D4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#14E0D4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#6EE7B7"/>
+      <stop offset="75%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#FDE68A"/>
+      <stop offset="75%" stop-color="#F59E0B" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#DDD6FE"/>
+      <stop offset="75%" stop-color="#8B5CF6" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbCrimson" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="38%" stop-color="#FDA4AF"/>
+      <stop offset="74%" stop-color="#FF4D6D" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#FF4D6D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crisp Gaussian Glow Filters -->
+    <filter id="glowSm" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+    <filter id="pillShadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+
+    <!-- Directional Arrowhead Markers -->
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1,1.6 L8.8,5 L1,8.4 L2.8,5 Z" fill="#67E8F9"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1,1.6 L8.8,5 L1,8.4 L2.8,5 Z" fill="#34D399"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1,1.6 L8.8,5 L1,8.4 L2.8,5 Z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1,1.6 L8.8,5 L1,8.4 L2.8,5 Z" fill="#C4B5FD"/>
+    </marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M1,1.6 L8.8,5 L1,8.4 L2.8,5 Z" fill="#FF4D6D"/>
+    </marker>
+    <marker id="arrIce" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M1,1.8 L8.5,5 L1,8.2 L2.7,5 Z" fill="#BAE6FD"/>
+    </marker>
+    <marker id="arrSteel" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M1,1.8 L8.5,5 L1,8.2 L2.7,5 Z" fill="#7DD3FC"/>
+    </marker>
+
+    <!-- Subtle coordinate background pattern -->
+    <pattern id="microGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#38BDF8" stroke-opacity="0.028" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <!-- 1. SEAMLESS DARK STUDIO CANVAS -->
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#studioBg)"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#microGrid)"/>
+
+  <!-- 2. EMBEDDED 100% TEXT-FREE 3D ISOMETRIC DIORAMA (DUAL-AXIS FEATHERED MASK = ZERO SEAM!) -->
+  <g mask="url(#maskH)">
+    <g mask="url(#maskV)">
+      <image href="base-diorama-3d.jpg" x="304" y="178" width="1396" height="779" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+  </g>
+  <!-- Subtle outer bottom-edge studio vignette so plinth ambient shadow merges smoothly into #050912 -->
+  <ellipse cx="1002" cy="952" rx="460" ry="26" fill="#050912" fill-opacity="0.62" filter="url(#glowSoft)"/>
+
+  <!-- Outer Monograph Precision Frame & Corner L-Brackets -->
+  <rect x="9" y="8" width="1902" height="1064" rx="10" fill="none" stroke="#1E293B" stroke-width="1.0"/>
+  <path d="M9,28 L9,12 Q9,8 13,8 L30,8" fill="none" stroke="#22F2E6" stroke-width="1.9"/>
+  <path d="M1890,8 L1907,8 Q1911,8 1911,12 L1911,28" fill="none" stroke="#22F2E6" stroke-width="1.9"/>
+  <path d="M9,1052 L9,1068 Q9,1072 13,1072 L30,1072" fill="none" stroke="#22F2E6" stroke-width="1.9"/>
+  <path d="M1890,1072 L1907,1072 Q1911,1072 1911,1068 L1911,1052" fill="none" stroke="#22F2E6" stroke-width="1.9"/>
+
+  <!-- =================================================================== -->
+  <!-- 3. ANIMATED DYNAMIC GLOWS & MARCHING-ANTS FLOW LAYER (PIXEL-LOCKED!) -->
+  <!-- =================================================================== -->
+  <g id="animated-flows">
+
+    <!-- 3A. Layer 2 AAS Octahedral Crystal pulsing ambient halo + orbiting sparks -->
+    <circle id="crystal-halo" cx="1002" cy="628" r="72" fill="url(#crystalGlow)" opacity="0.55"/>
+    <ellipse id="crystal-ring" cx="1002" cy="694" rx="70" ry="27" fill="none" stroke="#22F2E6" stroke-width="1.8" stroke-opacity="0.5"/>
+    <g id="crystal-sparks">
+      <circle class="c-spark" data-phase="0.00" r="3.2" fill="#ECFEFF" filter="url(#glowSm)"/>
+      <circle class="c-spark" data-phase="0.3333" r="2.7" fill="#67E8F9" filter="url(#glowSm)"/>
+      <circle class="c-spark" data-phase="0.6667" r="2.9" fill="#A5F3FC" filter="url(#glowSm)"/>
+    </g>
+
+    <!-- 3B. Catena-X LIVE expanding emerald radar ripple rings centered on EV car pad (692, y(522)) -->
+    <ellipse class="live-ripple" data-offset="0.0" cx="692" cy="534" rx="50" ry="18" fill="none" stroke="#22C55E" stroke-width="2.4"/>
+    <ellipse class="live-ripple" data-offset="0.5" cx="692" cy="534" rx="50" ry="18" fill="none" stroke="#4ADE80" stroke-width="2.1"/>
+    <ellipse cx="692" cy="534" rx="52" ry="19" fill="none" stroke="#22C55E" stroke-width="1.9" stroke-opacity="0.88"/>
+
+    <!-- Subtle maturity ring halos on the other 3 holographic hubs -->
+    <ellipse cx="904" cy="504" rx="50" ry="17.5" fill="none" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5 3" stroke-opacity="0.72"/>
+    <ellipse cx="1103" cy="504" rx="50" ry="17.5" fill="none" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5 3" stroke-opacity="0.72"/>
+    <ellipse cx="1312" cy="534" rx="50" ry="18" fill="none" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5 3" stroke-opacity="0.72"/>
+
+    <!-- 3C. Layer 1 Chrome-Pillar Upward Bedrock Flows (all 4 foreground pillars!) -->
+    <g id="l1-pillar-flows" opacity="0.88">
+      <path class="march" data-period="12" data-cycles="2" data-dir="1" d="M 758,730 L 758,682" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrSteel)"/>
+      <path class="march" data-period="12" data-cycles="2" data-dir="1" d="M 856,784 L 856,728" fill="none" stroke="#7DD3FC" stroke-width="2.3" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrSteel)"/>
+      <path class="march" data-period="12" data-cycles="2" data-dir="1" d="M 1146,784 L 1146,728" fill="none" stroke="#7DD3FC" stroke-width="2.3" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrSteel)"/>
+      <path class="march" data-period="12" data-cycles="2" data-dir="1" d="M 1244,730 L 1244,682" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrSteel)"/>
+    </g>
+
+    <!-- 3D. Layer 2 Governance Flows (ZVEI / VDMA / Bitkom -> AAS Octahedral Crystal) -->
+    <g id="l2-gov-flows">
+      <path d="M 672,656 Q 815,624 942,627" fill="none" stroke="#38BDF8" stroke-width="5.0" stroke-opacity="0.16"/>
+      <path id="path-gov-zvei" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 672,656 Q 815,624 942,627" fill="none" stroke="#BAE6FD" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrIce)"/>
+
+      <path d="M 672,688 Q 820,668 944,634" fill="none" stroke="#FBBF24" stroke-width="5.0" stroke-opacity="0.16"/>
+      <path id="path-gov-vdma" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 672,688 Q 820,668 944,634" fill="none" stroke="#E0F2FE" stroke-width="2.3" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrIce)"/>
+
+      <path d="M 672,720 Q 832,708 952,644" fill="none" stroke="#22D3EE" stroke-width="5.0" stroke-opacity="0.16"/>
+      <path id="path-gov-bitkom" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 672,720 Q 832,708 952,644" fill="none" stroke="#BAE6FD" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrIce)"/>
+    </g>
+
+    <!-- 3E. Layer 2 Golden-Amber Bidirectional Suspension Bridge Flows (riding the ACTUAL 3D bridge!) -->
+    <g id="l2-bridge-flows">
+      <path d="M 1195,701 L 1421,612" fill="none" stroke="#F59E0B" stroke-width="7.0" stroke-opacity="0.24" filter="url(#glowSoft)"/>
+      <path id="path-bridge-out" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 1195,701 L 1421,612" fill="none" stroke="#FDE68A" stroke-width="2.5" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrAmber)"/>
+      <path id="path-bridge-in" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 1424,619 L 1199,708" fill="none" stroke="#F59E0B" stroke-width="2.3" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrAmber)"/>
+    </g>
+
+    <!-- 3F. Layer 3 Sovereign Highway Silver-Pipe Flows (EXACT 3D curved pipes!) -->
+    <g id="l3-pipe-flows">
+      <!-- Soft glow underlays -->
+      <path d="M 730,520 L 800,491 Q 826,479 860,491" fill="none" stroke="#34D399" stroke-width="6.5" stroke-opacity="0.22"/>
+      <path d="M 876,524 L 824,548 Q 785,566 734,548" fill="none" stroke="#22F2E6" stroke-width="6.5" stroke-opacity="0.20"/>
+      <path d="M 938,520 Q 1002,552 1066,520" fill="none" stroke="#22F2E6" stroke-width="7.0" stroke-opacity="0.24"/>
+      <path d="M 1144,491 Q 1178,479 1206,491 L 1278,522" fill="none" stroke="#22F2E6" stroke-width="6.5" stroke-opacity="0.22"/>
+      <path d="M 1268,548 Q 1226,566 1184,550 L 1130,524" fill="none" stroke="#38BDF8" stroke-width="6.5" stroke-opacity="0.20"/>
+
+      <!-- Crisp marching-ants dashed paths -->
+      <path id="path-l3-lu" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 730,520 L 800,491 Q 826,479 860,491" fill="none" stroke="#6EE7B7" stroke-width="2.6" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrEmerald)"/>
+      <path id="path-l3-ll" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 876,524 L 824,548 Q 785,566 734,548" fill="none" stroke="#67E8F9" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrCyan)"/>
+      <path id="path-l3-mr" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 938,520 Q 1002,552 1066,520" fill="none" stroke="#22F2E6" stroke-width="2.6" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrCyan)"/>
+      <path id="path-l3-ml" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 1066,524 Q 1002,557 938,524" fill="none" stroke="#7DD3FC" stroke-width="2.0" stroke-dasharray="7 7" stroke-linecap="round" marker-end="url(#arrCyan)"/>
+      <path id="path-l3-ru" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 1144,491 Q 1178,479 1206,491 L 1278,522" fill="none" stroke="#22F2E6" stroke-width="2.6" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrCyan)"/>
+      <path id="path-l3-rl" class="march" data-period="14" data-cycles="3" data-dir="1" d="M 1268,548 Q 1226,566 1184,550 L 1130,524" fill="none" stroke="#67E8F9" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrCyan)"/>
+    </g>
+
+    <!-- 3G. Central Digital Thread Twin Opposing Vertical Telemetry Streams -->
+    <g id="digital-thread-streams">
+      <path id="path-dt-up" class="march" data-period="14" data-cycles="4" data-dir="1" d="M 995,582 L 995,401" fill="none" stroke="#A5F3FC" stroke-width="2.6" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrCyan)"/>
+      <path id="path-dt-dn" class="march" data-period="14" data-cycles="4" data-dir="1" d="M 1009,401 L 1009,582" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrAmber)"/>
+      <!-- Compact readable Digital Thread pill -->
+      <rect x="955" y="468" width="94" height="17" rx="3.5" fill="#041524" fill-opacity="0.88" stroke="#22F2E6" stroke-opacity="0.72" stroke-width="0.8"/>
+      <text x="1002" y="479" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" font-weight="700" letter-spacing="0.4" fill="#ECFEFF">DIGITAL THREAD [148]</text>
+      <text x="989" y="448" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.5" font-weight="700" fill="#67E8F9">▲ TYPE→INST</text>
+      <text x="1015" y="448" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.5" font-weight="700" fill="#FDE68A">LIVE OPS ▼</text>
+    </g>
+
+    <!-- 3H. Vertical L3 <-> L4 City-to-Dataspace Dashed Arrows -->
+    <g id="l3-l4-vertical-flows">
+      <path id="path-l34-eu" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 684,500 L 684,453" fill="none" stroke="#34D399" stroke-width="2.6" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#arrEmerald)"/>
+      <path id="path-l34-ed" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 704,453 L 704,500" fill="none" stroke="#6EE7B7" stroke-width="2.1" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrEmerald)"/>
+
+      <path id="path-l34-vu" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 1299,498 L 1299,453" fill="none" stroke="#A78BFA" stroke-width="2.6" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#arrViolet)"/>
+      <path id="path-l34-vd" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 1319,453 L 1319,498" fill="none" stroke="#DDD6FE" stroke-width="2.1" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrViolet)"/>
+
+      <path id="path-l34-al" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 904,438 Q 920,402 958,386" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrAmber)"/>
+      <path id="path-l34-ar" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 1100,454 Q 1084,408 1046,386" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrAmber)"/>
+    </g>
+
+    <!-- 3I. Horizontal Cross-District Marching-Ants Arrows (between floating 3D cities!) -->
+    <g id="cross-district-flows">
+      <path id="path-xd-lc" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 796,277 L 860,277" fill="none" stroke="#34D399" stroke-width="2.8" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#arrEmerald)"/>
+      <path id="path-xd-cl" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 860,290 L 796,290" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#arrAmber)"/>
+      <rect x="805" y="259" width="46" height="12.5" rx="2.5" fill="#061918" fill-opacity="0.90" stroke="#34D399" stroke-opacity="0.65" stroke-width="0.65"/>
+      <text x="828" y="267.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.8" font-weight="700" fill="#6EE7B7">R&amp;D ⇄ OT</text>
+
+      <path id="path-xd-cr" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 1142,277 L 1206,277" fill="none" stroke="#FBBF24" stroke-width="2.8" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#arrAmber)"/>
+      <path id="path-xd-rc" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 1206,290 L 1142,290" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#arrViolet)"/>
+      <rect x="1151" y="259" width="46" height="12.5" rx="2.5" fill="#170E2B" fill-opacity="0.90" stroke="#A78BFA" stroke-opacity="0.65" stroke-width="0.65"/>
+      <text x="1174" y="267.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.8" font-weight="700" fill="#DDD6FE">OT ⇄ IT</text>
+    </g>
+
+    <!-- 3J. Electric Cyan Marching-Ants Pointer: 3D L2 AAS Crystal -> Panel B (fixes v1!) -->
+    <g id="aas-to-panel-b">
+      <circle cx="1058" cy="628" r="4.8" fill="#22F2E6" stroke="#FFFFFF" stroke-width="1.2" filter="url(#glowSm)"/>
+      <path d="M 1058,628 L 1094,568 L 1468,568 L 1516,546 L 1592,546" fill="none" stroke="#22F2E6" stroke-width="6.5" stroke-opacity="0.20"/>
+      <path id="path-aas-b" class="march" data-period="14" data-cycles="4" data-dir="1" d="M 1058,628 L 1094,568 L 1468,568 L 1516,546 L 1592,546" fill="none" stroke="#67E8F9" stroke-width="2.6" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrCyan)"/>
+      <rect x="1454" y="552" width="128" height="13.5" rx="3" fill="#041928" fill-opacity="0.95" stroke="#22F2E6" stroke-opacity="0.82" stroke-width="0.75"/>
+      <text x="1518" y="561.2" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" font-weight="700" fill="#A5F3FC">L2 AAS CORE → PANEL B</text>
+    </g>
+
+    <!-- 3K. Elevated Emerald Open-Source Spine (C-03) with animated vertical rail + horizontal feeds -->
+    <g id="oss-spine">
+      <rect x="415" y="198" width="21" height="698" rx="5" fill="#051F1A" fill-opacity="0.88" stroke="#34D399" stroke-opacity="0.78" stroke-width="1.25"/>
+      <path id="path-oss-rail" class="march" data-period="14" data-cycles="4" data-dir="1" d="M 425.5,888 L 425.5,208" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="8 6" stroke-opacity="0.8" marker-end="url(#arrEmerald)"/>
+      <!-- Crisp rotated labels sitting cleanly on opaque mini pill caps -->
+      <rect x="417.5" y="255" width="16" height="174" rx="2.5" fill="#041A15" fill-opacity="0.92"/>
+      <text x="428" y="342" text-anchor="middle" transform="rotate(-90 428 342)" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.4" font-weight="700" letter-spacing="0.95" fill="#6EE7B7">OSS SPINE · ECLIPSE DIGITAL TWIN</text>
+      <rect x="417.5" y="618" width="16" height="140" rx="2.5" fill="#041A15" fill-opacity="0.92"/>
+      <text x="428" y="688" text-anchor="middle" transform="rotate(-90 428 688)" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" font-weight="700" letter-spacing="0.85" fill="#A7F3D0">15 OSS REPOS · C-03 [172]</text>
+
+      <!-- Animated horizontal connection FROM Panel A into OSS Spine (empty corridor y=412) -->
+      <path id="path-pa-oss" class="march" data-period="12" data-cycles="2" data-dir="1" d="M 320,412 L 411,412" fill="none" stroke="#34D399" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrEmerald)"/>
+      <rect x="331" y="395" width="70" height="12.5" rx="2.5" fill="#041E18" stroke="#34D399" stroke-opacity="0.68" stroke-width="0.65"/>
+      <text x="366" y="403.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.35" font-weight="700" fill="#6EE7B7">TOOLKIT → OSS</text>
+
+      <!-- 3 Animated Horizontal Feed Arrows tapping L4, L3, L2 -->
+      <path class="march" data-period="12" data-cycles="2" data-dir="1" d="M 436,352 L 542,352" fill="none" stroke="#34D399" stroke-width="2.1" stroke-dasharray="7 5" marker-end="url(#arrEmerald)"/>
+      <path class="march" data-period="12" data-cycles="2" data-dir="1" d="M 436,538 L 552,538" fill="none" stroke="#34D399" stroke-width="2.1" stroke-dasharray="7 5" marker-end="url(#arrEmerald)"/>
+      <path class="march" data-period="12" data-cycles="2" data-dir="1" d="M 436,688 L 460,688" fill="none" stroke="#34D399" stroke-width="2.1" stroke-dasharray="7 5" marker-end="url(#arrEmerald)"/>
+      <circle cx="436" cy="352" r="3.0" fill="#6EE7B7"/>
+      <circle cx="436" cy="538" r="3.0" fill="#6EE7B7"/>
+      <circle cx="436" cy="688" r="3.0" fill="#6EE7B7"/>
+    </g>
+
+    <!-- 3L. Red Thread 1 -> 2 -> 3 -> 4 (bold crimson marching dashed spine + Step 4 collector!) -->
+    <g id="red-thread-flows">
+      <path d="M 352,852 L 352,111 L 1322,111" fill="none" stroke="#FF4D6D" stroke-width="7.0" stroke-opacity="0.20"/>
+      <path id="path-rt-trunk" class="march" data-period="16" data-cycles="4" data-dir="1" d="M 352,852 L 352,111 L 1322,111" fill="none" stroke="#FF4D6D" stroke-width="2.7" stroke-dasharray="10 6" stroke-linecap="round"/>
+      <!-- Step 4 fan-out arrows to ALL 3 floating city islands (fixing v1 bug!) -->
+      <path d="M 682,111 L 682,119" fill="none" stroke="#FF4D6D" stroke-width="2.2" marker-end="url(#arrCrimson)"/>
+      <path d="M 1002,111 L 1002,119" fill="none" stroke="#FF4D6D" stroke-width="2.2" marker-end="url(#arrCrimson)"/>
+      <path d="M 1322,111 L 1322,119" fill="none" stroke="#FF4D6D" stroke-width="2.2" marker-end="url(#arrCrimson)"/>
+      <!-- Upward directional pointers on L1, L2, L3 -->
+      <path class="march" data-period="10" data-cycles="2" data-dir="1" d="M 364,840 L 444,840" fill="none" stroke="#FF4D6D" stroke-width="1.9" stroke-dasharray="5 5" marker-end="url(#arrCrimson)"/>
+      <path class="march" data-period="10" data-cycles="2" data-dir="1" d="M 364,692 L 411,692" fill="none" stroke="#FF4D6D" stroke-width="1.9" stroke-dasharray="5 5" marker-end="url(#arrCrimson)"/>
+      <path class="march" data-period="10" data-cycles="2" data-dir="1" d="M 364,534 L 411,534" fill="none" stroke="#FF4D6D" stroke-width="1.9" stroke-dasharray="5 5" marker-end="url(#arrCrimson)"/>
+      <!-- Red Thread Badges 1..4 -->
+      <g><circle cx="352" cy="214" r="13.5" fill="#6F1024" stroke="#FF4D6D" stroke-width="2.0" filter="url(#pillShadow)"/><text x="352" y="218.8" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4</text><rect x="327" y="230" width="50" height="12" rx="2.5" fill="#1E0810" fill-opacity="0.92" stroke="#FF4D6D" stroke-opacity="0.62" stroke-width="0.6"/><text x="352" y="238.4" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.55" font-weight="700" fill="#FDA4AF">L4 · CITY</text></g><g><circle cx="352" cy="534" r="13.5" fill="#6F1024" stroke="#FF4D6D" stroke-width="2.0" filter="url(#pillShadow)"/><text x="352" y="538.8" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3</text><rect x="327" y="550" width="50" height="12" rx="2.5" fill="#1E0810" fill-opacity="0.92" stroke="#FF4D6D" stroke-opacity="0.62" stroke-width="0.6"/><text x="352" y="558.4" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.55" font-weight="700" fill="#FDA4AF">L3 · MX</text></g><g><circle cx="352" cy="692" r="13.5" fill="#6F1024" stroke="#FF4D6D" stroke-width="2.0" filter="url(#pillShadow)"/><text x="352" y="696.8" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2</text><rect x="327" y="708" width="50" height="12" rx="2.5" fill="#1E0810" fill-opacity="0.92" stroke="#FF4D6D" stroke-opacity="0.62" stroke-width="0.6"/><text x="352" y="716.4" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.55" font-weight="700" fill="#FDA4AF">L2 · CORE</text></g><g><circle cx="352" cy="840" r="13.5" fill="#6F1024" stroke="#FF4D6D" stroke-width="2.0" filter="url(#pillShadow)"/><text x="352" y="844.8" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1</text><rect x="327" y="856" width="50" height="12" rx="2.5" fill="#1E0810" fill-opacity="0.92" stroke="#FF4D6D" stroke-opacity="0.62" stroke-width="0.6"/><text x="352" y="864.4" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.55" font-weight="700" fill="#FDA4AF">L1 · BASE</text></g>
+      <rect x="344.5" y="742" width="15" height="62" rx="2.5" fill="#210811" stroke="#FF4D6D" stroke-opacity="0.7" stroke-width="0.65"/>
+      <text x="354.3" y="773" text-anchor="middle" transform="rotate(-90 354.3 773)" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.7" font-weight="700" letter-spacing="0.8" fill="#FDA4AF">RED THREAD</text>
+    </g>
+
+    <!-- 3M. GLIDING GLOWING DATA PACKET ORBS (driven by JS getPointAtLength!) -->
+    <g id="data-packets">
+      <!-- L3 silver pipes -->
+      <circle class="packet" data-path="path-l3-lu" data-cycles="2" data-offset="0.00" r="8.0" fill="url(#orbEmerald)"/>
+      <circle class="packet" data-path="path-l3-lu" data-cycles="2" data-offset="0.50" r="6.5" fill="url(#orbEmerald)"/>
+      <circle class="packet" data-path="path-l3-ll" data-cycles="2" data-offset="0.25" r="7.0" fill="url(#orbCyan)"/>
+      <circle class="packet" data-path="path-l3-mr" data-cycles="2" data-offset="0.10" r="8.2" fill="url(#orbCyan)"/>
+      <circle class="packet" data-path="path-l3-ml" data-cycles="2" data-offset="0.60" r="6.2" fill="url(#orbCyan)"/>
+      <circle class="packet" data-path="path-l3-ru" data-cycles="2" data-offset="0.30" r="7.8" fill="url(#orbCyan)"/>
+      <circle class="packet" data-path="path-l3-rl" data-cycles="2" data-offset="0.75" r="6.8" fill="url(#orbCyan)"/>
+
+      <!-- L2 suspension bridge bidirectional golden packets -->
+      <circle class="packet" data-path="path-bridge-out" data-cycles="2" data-offset="0.00" r="8.5" fill="url(#orbAmber)"/>
+      <circle class="packet" data-path="path-bridge-out" data-cycles="2" data-offset="0.50" r="6.5" fill="url(#orbAmber)"/>
+      <circle class="packet" data-path="path-bridge-in" data-cycles="2" data-offset="0.25" r="8.0" fill="url(#orbAmber)"/>
+
+      <!-- L2 governance intake packets -->
+      <circle class="packet" data-path="path-gov-zvei" data-cycles="1" data-offset="0.00" r="7.0" fill="url(#orbCyan)"/>
+      <circle class="packet" data-path="path-gov-vdma" data-cycles="1" data-offset="0.33" r="7.5" fill="url(#orbAmber)"/>
+      <circle class="packet" data-path="path-gov-bitkom" data-cycles="1" data-offset="0.66" r="7.0" fill="url(#orbCyan)"/>
+
+      <!-- Central Digital Thread opposing telemetry orbs -->
+      <circle class="packet" data-path="path-dt-up" data-cycles="2" data-offset="0.00" r="8.0" fill="url(#orbCyan)"/>
+      <circle class="packet" data-path="path-dt-up" data-cycles="2" data-offset="0.50" r="6.5" fill="url(#orbCyan)"/>
+      <circle class="packet" data-path="path-dt-dn" data-cycles="2" data-offset="0.25" r="7.5" fill="url(#orbAmber)"/>
+
+      <!-- L3 <-> L4 vertical packets -->
+      <circle class="packet" data-path="path-l34-eu" data-cycles="2" data-offset="0.15" r="6.5" fill="url(#orbEmerald)"/>
+      <circle class="packet" data-path="path-l34-vu" data-cycles="2" data-offset="0.45" r="6.5" fill="url(#orbViolet)"/>
+      <circle class="packet" data-path="path-l34-al" data-cycles="2" data-offset="0.20" r="6.0" fill="url(#orbAmber)"/>
+      <circle class="packet" data-path="path-l34-ar" data-cycles="2" data-offset="0.70" r="6.0" fill="url(#orbAmber)"/>
+
+      <!-- Cross-district horizontal city packets -->
+      <circle class="packet" data-path="path-xd-lc" data-cycles="2" data-offset="0.00" r="6.6" fill="url(#orbEmerald)"/>
+      <circle class="packet" data-path="path-xd-cl" data-cycles="2" data-offset="0.50" r="6.0" fill="url(#orbAmber)"/>
+      <circle class="packet" data-path="path-xd-cr" data-cycles="2" data-offset="0.25" r="6.6" fill="url(#orbAmber)"/>
+      <circle class="packet" data-path="path-xd-rc" data-cycles="2" data-offset="0.75" r="6.0" fill="url(#orbViolet)"/>
+
+      <!-- L2 AAS Crystal -> Panel B pointer orbs -->
+      <circle class="packet" data-path="path-aas-b" data-cycles="2" data-offset="0.00" r="8.2" fill="url(#orbCyan)"/>
+      <circle class="packet" data-path="path-aas-b" data-cycles="2" data-offset="0.50" r="7.0" fill="url(#orbCyan)"/>
+
+      <!-- Red Thread ascending hero crimson orb -->
+      <circle class="packet" data-path="path-rt-trunk" data-cycles="1" data-offset="0.00" r="10.0" fill="url(#orbCrimson)"/>
+      <circle class="packet" data-path="path-rt-trunk" data-cycles="1" data-offset="0.50" r="7.5" fill="url(#orbCrimson)"/>
+
+      <!-- OSS Spine ascending emerald orb -->
+      <circle class="packet" data-path="path-oss-rail" data-cycles="1" data-offset="0.25" r="7.5" fill="url(#orbEmerald)"/>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 4. FLOATING GLASSMORPHIC VECTOR LABELS (NON-OBSTRUCTING, RAZOR-SHARP) -->
+  <!-- =================================================================== -->
+  <g id="floating-labels" filter="url(#pillShadow)">
+
+    <!-- LAYER 4: 3 Floating District Header + Entity Pills (cleanly ABOVE 3D skylines!) -->
+    <!-- 4a. Research Engine (Emerald) -->
+    <g>
+      <rect x="526" y="120" width="312" height="53" rx="6.5" fill="rgba(5,18,16,0.88)" stroke="#34D399" stroke-opacity="0.84" stroke-width="1.2"/>
+      <rect x="526" y="120" width="312" height="3.2" rx="1.6" fill="#34D399"/>
+      <text x="682" y="137.5" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="14.2" font-weight="700" letter-spacing="1.15" fill="#6EE7B7">RESEARCH ENGINE <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="600" fill="#A7F3D0">(22 IN REPO)</tspan></text>
+      <text x="682" y="151.5" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.75" font-weight="600" fill="#F1F5F9">Fraunhofer IOSB · IESE · ISST · IPA · RWTH Aachen</text>
+      <text x="682" y="163.5" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.6" font-weight="600" fill="#CBD5E1">ARENA2036 · TU Munich · TU Dresden · <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.9" font-weight="700" fill="#34D399">+14 in repo</tspan></text>
+    </g>
+
+    <!-- 4b. OT Adopters · Hardware (Amber) -->
+    <g>
+      <rect x="846" y="120" width="312" height="53" rx="6.5" fill="rgba(22,14,5,0.88)" stroke="#F59E0B" stroke-opacity="0.86" stroke-width="1.2"/>
+      <rect x="846" y="120" width="312" height="3.2" rx="1.6" fill="#F59E0B"/>
+      <text x="1002" y="137.5" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="14.2" font-weight="700" letter-spacing="1.05" fill="#FDE68A">OT ADOPTERS · HARDWARE <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="600" fill="#FEF3C7">(30 IN REPO)</tspan></text>
+      <text x="1002" y="151.5" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.75" font-weight="600" fill="#F8FAFC">Festo · Bosch* · Siemens* · Phoenix Contact · SICK</text>
+      <text x="1002" y="163.5" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.6" font-weight="600" fill="#CBD5E1">HARTING · TRUMPF · Lenze · <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.9" font-weight="700" fill="#FBBF24">+22 in repo</tspan></text>
+    </g>
+
+    <!-- 4c. IT Enablers · Software (Violet) -->
+    <g>
+      <rect x="1166" y="120" width="312" height="53" rx="6.5" fill="rgba(16,10,30,0.88)" stroke="#A78BFA" stroke-opacity="0.86" stroke-width="1.2"/>
+      <rect x="1166" y="120" width="312" height="3.2" rx="1.6" fill="#A78BFA"/>
+      <text x="1322" y="137.5" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="14.2" font-weight="700" letter-spacing="1.05" fill="#DDD6FE">IT ENABLERS · SOFTWARE <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="600" fill="#EDE9FE">(23 IN REPO)</tspan></text>
+      <text x="1322" y="151.5" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.6" font-weight="600" fill="#F8FAFC">SAP · Microsoft · Siemens Xcelerator* · Bosch Digital</text>
+      <text x="1322" y="163.5" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.35" font-weight="600" fill="#CBD5E1">XITASO · Cumulocity <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.0" fill="#C4B5FD">(ex-SAG)[52]</tspan> · Tomorrow Things · sovity · <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.7" font-weight="700" fill="#A78BFA">+16</tspan></text>
+    </g>
+
+    <!-- Sleek Horizontal Integrators (C-05) & Global Reach (C-04) Ribbon framing L4 -->
+    <g>
+      <rect x="526" y="179" width="952" height="22" rx="4.5" fill="url(#siRibbon)" stroke="#FB7185" stroke-opacity="0.72" stroke-width="0.95"/>
+      <rect x="531" y="183" width="3.5" height="14" rx="1.2" fill="#FB7185"/>
+      <text x="541" y="193.2" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.95" font-weight="700" fill="#FDA4AF">SYSTEM INTEGRATORS <tspan font-weight="500" fill="#CBD5E1">(6 · C-05):</tspan></text>
+      <text x="698" y="193.2" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.8" font-weight="600" fill="#FFE4E6">Accenture <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#38BDF8">[48]</tspan> · Capgemini · MHP · msg · BearingPoint · Deloitte</text>
+      <line x1="1062" y1="183.5" x2="1062" y2="196.5" stroke="#475569" stroke-width="0.9"/>
+      <text x="1072" y="193.2" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="700" fill="#5EEAD4">GLOBAL <tspan font-weight="500" fill="#94A3B8">(C-04):</tspan></text>
+      <text x="1152" y="193.2" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.7" font-weight="600" fill="#F1F5F9">IndustryApps (SG) <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#38BDF8">[54]</tspan> · DTC · RRI (JP) · CESMII</text>
+      <text x="1471" y="192.6" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.6" fill="#94A3B8">*dual OT+IT</text>
+    </g>
+
+    <!-- Floating Crisp IEC 61406 Digital Nameplate QR Badge beside Amber Factory Island -->
+    <g>
+      <path d="M 1114,270 Q 1134,248 1147,238" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+      <circle cx="1114" cy="270" r="2.2" fill="#FDE68A"/>
+      <rect x="1146.5" y="215.5" width="28.0" height="28.0" rx="3.5" fill="#1B1206" stroke="#FBBF24" stroke-width="1.2"/><rect x="1148.0" y="217.0" width="25.0" height="25.0" rx="2" fill="#FEF3C7"/><rect x="1150.40" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1151.95" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1153.51" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1155.06" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1159.72" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1162.83" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1164.38" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1165.94" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1167.49" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1169.05" y="219.40" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="220.95" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="220.95" width="1.63" height="1.63" fill="#0B1220"/><rect x="1161.28" y="220.95" width="1.63" height="1.63" fill="#0B1220"/><rect x="1162.83" y="220.95" width="1.63" height="1.63" fill="#0B1220"/><rect x="1169.05" y="220.95" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="222.51" width="1.63" height="1.63" fill="#0B1220"/><rect x="1153.51" y="222.51" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="222.51" width="1.63" height="1.63" fill="#0B1220"/><rect x="1159.72" y="222.51" width="1.63" height="1.63" fill="#0B1220"/><rect x="1162.83" y="222.51" width="1.63" height="1.63" fill="#0B1220"/><rect x="1165.94" y="222.51" width="1.63" height="1.63" fill="#0B1220"/><rect x="1169.05" y="222.51" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="224.06" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="224.06" width="1.63" height="1.63" fill="#0B1220"/><rect x="1159.72" y="224.06" width="1.63" height="1.63" fill="#0B1220"/><rect x="1161.28" y="224.06" width="1.63" height="1.63" fill="#0B1220"/><rect x="1162.83" y="224.06" width="1.63" height="1.63" fill="#0B1220"/><rect x="1169.05" y="224.06" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1151.95" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1153.51" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1155.06" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1159.72" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1162.83" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1164.38" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1165.94" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1167.49" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1169.05" y="225.62" width="1.63" height="1.63" fill="#0B1220"/><rect x="1159.72" y="227.17" width="1.63" height="1.63" fill="#0B1220"/><rect x="1161.28" y="227.17" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="228.72" width="1.63" height="1.63" fill="#0B1220"/><rect x="1153.51" y="228.72" width="1.63" height="1.63" fill="#0B1220"/><rect x="1155.06" y="228.72" width="1.63" height="1.63" fill="#0B1220"/><rect x="1158.17" y="228.72" width="1.63" height="1.63" fill="#0B1220"/><rect x="1159.72" y="228.72" width="1.63" height="1.63" fill="#0B1220"/><rect x="1162.83" y="228.72" width="1.63" height="1.63" fill="#0B1220"/><rect x="1165.94" y="228.72" width="1.63" height="1.63" fill="#0B1220"/><rect x="1167.49" y="228.72" width="1.63" height="1.63" fill="#0B1220"/><rect x="1161.28" y="230.28" width="1.63" height="1.63" fill="#0B1220"/><rect x="1164.38" y="230.28" width="1.63" height="1.63" fill="#0B1220"/><rect x="1169.05" y="230.28" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="231.83" width="1.63" height="1.63" fill="#0B1220"/><rect x="1151.95" y="231.83" width="1.63" height="1.63" fill="#0B1220"/><rect x="1153.51" y="231.83" width="1.63" height="1.63" fill="#0B1220"/><rect x="1155.06" y="231.83" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="231.83" width="1.63" height="1.63" fill="#0B1220"/><rect x="1159.72" y="231.83" width="1.63" height="1.63" fill="#0B1220"/><rect x="1162.83" y="231.83" width="1.63" height="1.63" fill="#0B1220"/><rect x="1164.38" y="231.83" width="1.63" height="1.63" fill="#0B1220"/><rect x="1167.49" y="231.83" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="233.38" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="233.38" width="1.63" height="1.63" fill="#0B1220"/><rect x="1159.72" y="233.38" width="1.63" height="1.63" fill="#0B1220"/><rect x="1161.28" y="233.38" width="1.63" height="1.63" fill="#0B1220"/><rect x="1165.94" y="233.38" width="1.63" height="1.63" fill="#0B1220"/><rect x="1169.05" y="233.38" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="234.94" width="1.63" height="1.63" fill="#0B1220"/><rect x="1153.51" y="234.94" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="234.94" width="1.63" height="1.63" fill="#0B1220"/><rect x="1161.28" y="234.94" width="1.63" height="1.63" fill="#0B1220"/><rect x="1162.83" y="234.94" width="1.63" height="1.63" fill="#0B1220"/><rect x="1164.38" y="234.94" width="1.63" height="1.63" fill="#0B1220"/><rect x="1167.49" y="234.94" width="1.63" height="1.63" fill="#0B1220"/><rect x="1169.05" y="234.94" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="236.49" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="236.49" width="1.63" height="1.63" fill="#0B1220"/><rect x="1159.72" y="236.49" width="1.63" height="1.63" fill="#0B1220"/><rect x="1162.83" y="236.49" width="1.63" height="1.63" fill="#0B1220"/><rect x="1165.94" y="236.49" width="1.63" height="1.63" fill="#0B1220"/><rect x="1150.40" y="238.05" width="1.63" height="1.63" fill="#0B1220"/><rect x="1151.95" y="238.05" width="1.63" height="1.63" fill="#0B1220"/><rect x="1153.51" y="238.05" width="1.63" height="1.63" fill="#0B1220"/><rect x="1155.06" y="238.05" width="1.63" height="1.63" fill="#0B1220"/><rect x="1156.62" y="238.05" width="1.63" height="1.63" fill="#0B1220"/><rect x="1161.28" y="238.05" width="1.63" height="1.63" fill="#0B1220"/><rect x="1164.38" y="238.05" width="1.63" height="1.63" fill="#0B1220"/><rect x="1165.94" y="238.05" width="1.63" height="1.63" fill="#0B1220"/><rect x="1167.49" y="238.05" width="1.63" height="1.63" fill="#0B1220"/><rect x="1169.05" y="238.05" width="1.63" height="1.63" fill="#0B1220"/>
+      <rect x="1132" y="245" width="58" height="11.5" rx="2.2" fill="#171005" fill-opacity="0.92" stroke="#FBBF24" stroke-opacity="0.72" stroke-width="0.6"/>
+      <text x="1161" y="252.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.2" font-weight="700" fill="#FDE68A">IEC 61406 [145]</text>
+    </g>
+
+    <!-- LAYER 3: 4 Floating Hub Badges (100% clear of the 3D holographic car/robot/turbine/pylon!) -->
+    <!-- Catena-X / Cofinity-X (LIVE!) -->
+    <g>
+      <line x1="654" y1="562" x2="622" y2="576" stroke="#22C55E" stroke-width="1.2" stroke-opacity="0.85"/>
+      <rect x="454" y="564" width="174" height="36" rx="5.5" fill="rgba(4,24,18,0.92)" stroke="#22C55E" stroke-width="1.45"/>
+      <circle cx="467.0" cy="577.0" r="5.6" fill="#22C55E" fill-opacity="0.30"/><circle cx="467.0" cy="577.0" r="3.6" fill="#22C55E" stroke="#DCFCE7" stroke-width="0.7"/>
+      <text x="476" y="580" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="9.2" font-weight="800" fill="#F8FAFC">Catena-X / Cofinity-X <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.4" font-weight="600" fill="#38BDF8">[25]</tspan></text>
+      <text x="476" y="592.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.6" font-weight="700" fill="#4ADE80">LIVE · 1,069 orgs <tspan font-weight="500" fill="#A7F3D0">(+487%)</tspan></text>
+    </g>
+
+    <!-- Factory-X -->
+    <g>
+      <rect x="752" y="579" width="150" height="30" rx="5" fill="rgba(5,19,29,0.92)" stroke="#67E8F9" stroke-opacity="0.74" stroke-width="1.05"/>
+      <polygon points="764.0,586.5 767.5,590.0 764.0,593.5 760.5,590.0" fill="#CBD5E1" stroke="#F8FAFC" stroke-width="0.55"/>
+      <text x="772" y="593" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.9" font-weight="700" fill="#F8FAFC">Factory-X <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" fill="#38BDF8">[33]</tspan></text>
+      <text x="772" y="603.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" fill="#BAE6FD">Production · ~€153M · Jun '26</text>
+    </g>
+
+    <!-- Aerospace-X -->
+    <g>
+      <rect x="1102" y="579" width="152" height="30" rx="5" fill="rgba(5,19,29,0.92)" stroke="#67E8F9" stroke-opacity="0.74" stroke-width="1.05"/>
+      <polygon points="1114.0,586.5 1117.5,590.0 1114.0,593.5 1110.5,590.0" fill="#CBD5E1" stroke="#F8FAFC" stroke-width="0.55"/>
+      <text x="1122" y="593" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.9" font-weight="700" fill="#F8FAFC">Aerospace-X <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" fill="#38BDF8">[22]</tspan></text>
+      <text x="1122" y="603.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" fill="#BAE6FD">Aviation · ~€56M · Jun '26</text>
+    </g>
+
+    <!-- energy data-X (cleanly docked right of slab, clear of suspension bridge!) -->
+    <g>
+      <line x1="1364" y1="527" x2="1420" y2="502" stroke="#67E8F9" stroke-width="1.15" stroke-opacity="0.82"/>
+      <rect x="1420" y="479" width="166" height="33" rx="5" fill="rgba(5,19,29,0.92)" stroke="#67E8F9" stroke-opacity="0.74" stroke-width="1.05"/>
+      <polygon points="1432.0,488.0 1435.5,491.5 1432.0,495.0 1428.5,491.5" fill="#CBD5E1" stroke="#F8FAFC" stroke-width="0.55"/>
+      <text x="1440" y="494.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#F8FAFC">energy data-X <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" fill="#38BDF8">[30]</tspan></text>
+      <text x="1440" y="505.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#BAE6FD">Power Grid · ~€9.5M · Sep '26</text>
+    </g>
+
+    <!-- Layer 3 Sovereign Highway Eyebrow + Compact Secondary Dataspaces Card (open studio sky left of L3!) -->
+    <g>
+      <rect x="444" y="426" width="206" height="58" rx="5.5" fill="rgba(4,18,28,0.90)" stroke="#22F2E6" stroke-opacity="0.60" stroke-width="0.95"/>
+      <text x="453" y="439" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.15" font-weight="700" letter-spacing="0.45" fill="#22F2E6">MANUFACTURING-X HIGHWAY [105]</text>
+      <text x="453" y="451" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="6.85" font-weight="600" fill="#E2E8F0"><tspan fill="#4ADE80">●</tspan> HCDP [36] · MDS [39]  <tspan fill="#38BDF8">◯</tspan> RoX [42]</text>
+      <text x="453" y="462.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="6.45" fill="#CBD5E1"><tspan fill="#CBD5E1">◆</tspan> Semiconductor-X · Chem-X · Transfer-X [46]</text>
+      <text x="453" y="474" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="6.75" fill="#CBD5E1"><tspan fill="#FBBF24">◐</tspan> Furniture-X [35] · <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.15" font-weight="700" fill="#5EEAD4">+16 in repo</tspan></text>
+    </g>
+
+    <!-- Layer 3 Protocol Backbone Compact Card (open studio sky right of L3!) -->
+    <g>
+      <rect x="1398" y="416" width="188" height="54" rx="5.5" fill="rgba(4,18,28,0.90)" stroke="#22F2E6" stroke-opacity="0.60" stroke-width="0.95"/>
+      <text x="1407" y="429" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.0" font-weight="700" letter-spacing="0.4" fill="#22F2E6">DATASPACE PROTOCOL BACKBONE</text>
+      <text x="1407" y="440.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.05" fill="#F1F5F9">Eclipse EDC [174] · Tractus-X [180]</text>
+      <text x="1407" y="451.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.95" fill="#BAE6FD">DSP (ISO DIS 26450) [16]</text>
+      <text x="1407" y="462.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.85" fill="#BAE6FD">DCP (DIS 26451) [15] · IDSA [19] · Gaia-X [18]</text>
+    </g>
+
+    <!-- LAYER 2: Founding Associations + Floating AAS v3.2 Tag + IDTA Hub Plaque + OPC Foundation Station -->
+    <!-- Left Governance Wing Card: ZVEI, VDMA, Bitkom -->
+    <g>
+      <rect x="462" y="630" width="212" height="111" rx="6.5" fill="rgba(7,15,26,0.92)" stroke="#64748B" stroke-opacity="0.82" stroke-width="1.1"/>
+      <text x="473" y="644" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" font-weight="700" letter-spacing="0.6" fill="#94A3B8">L2 · IDTA FOUNDERS [96]</text>
+      <!-- ZVEI row -->
+      <rect x="471" y="650" width="194" height="22" rx="3.5" fill="#0B1A2D" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="0.8"/>
+      <text x="481" y="664.5" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="11.8" font-weight="700" letter-spacing="0.9" fill="#FFFFFF">ZVEI</text>
+      <text x="657" y="663.5" text-anchor="end" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.3" font-weight="600" fill="#93C5FD">Electro &amp; Digital</text>
+      <!-- VDMA row -->
+      <rect x="471" y="676" width="194" height="22" rx="3.5" fill="#0B1A2D" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="0.8"/>
+      <text x="481" y="690.5" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="11.8" font-weight="700" letter-spacing="0.7" fill="#FFFFFF">VDMA</text>
+      <text x="657" y="689.5" text-anchor="end" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.3" font-weight="600" fill="#FCD34D">Machinery &amp; umati</text>
+      <!-- Bitkom row -->
+      <rect x="471" y="702" width="194" height="22" rx="3.5" fill="#0B1A2D" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="0.8"/>
+      <text x="481" y="716.2" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="10.2" font-weight="800"><tspan fill="#38BDF8">bit</tspan><tspan fill="#FFFFFF">kom</tspan></text>
+      <text x="657" y="715.5" text-anchor="end" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.3" font-weight="600" fill="#67E8F9">Digital &amp; Cloud</text>
+      <text x="568" y="734.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.65" fill="#CBD5E1">+ 20 founding companies · SCI 4.0</text>
+    </g>
+
+    <!-- Tiny Floating AAS v3.2 Crystal Tag (leaves crystal 100% unobstructed!) -->
+    <g>
+      <rect x="850" y="610" width="84" height="21" rx="4" fill="rgba(4,28,42,0.92)" stroke="#22F2E6" stroke-width="1.15"/>
+      <text x="892" y="619.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="7.4" font-weight="700" fill="#ECFEFF">AAS v3.2</text>
+      <text x="892" y="627.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.3" fill="#67E8F9">CORE CRYSTAL [129]</text>
+      <line x1="934" y1="621" x2="948" y2="626" stroke="#22F2E6" stroke-width="1.1"/>
+    </g>
+
+    <!-- IDTA Central Plaque (just below glowing turbine aperture, above RAMI cube!) -->
+    <g>
+      <rect x="914" y="724" width="176" height="32" rx="5.5" fill="rgba(7,26,56,0.93)" stroke="#38BDF8" stroke-width="1.35"/>
+      <text x="1002" y="738.5" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.4" fill="#FFFFFF">IDTA <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="600" fill="#7DD3FC">· 142 members [86]</tspan></text>
+      <text x="1002" y="750" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.7" fill="#BAE6FD">est. 2020 · +17 partners · Open Governance</text>
+    </g>
+
+    <!-- Right OPC Foundation Anchor Pylon Badge (docked cleanly beside 3D silver bridge!) -->
+    <g>
+      <line x1="1434" y1="650" x2="1456" y2="650" stroke="#FBBF24" stroke-width="1.4"/>
+      <rect x="1454" y="604" width="134" height="92" rx="6.5" fill="rgba(9,19,33,0.92)" stroke="#FBBF24" stroke-opacity="0.82" stroke-width="1.2"/>
+      <text x="1521" y="620" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.2" font-weight="700" letter-spacing="0.4" fill="#FFFFFF">OPC Foundation</text>
+      <text x="1521" y="631.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#7DD3FC">OPC UA · IEC 62541 [147]</text>
+      <line x1="1464" y1="639" x2="1578" y2="639" stroke="#1E3A5F" stroke-width="0.8"/>
+      <text x="1464" y="652" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.35" font-weight="600" fill="#FDE68A">▸ OPC 30270 I4AAS [158]</text>
+      <text x="1464" y="664" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.35" font-weight="600" fill="#E2E8F0">▸ OPC UA FX [87]</text>
+      <rect x="1462" y="672" width="118" height="17" rx="3" fill="#1F1607" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="0.65"/>
+      <text x="1521" y="683" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="6.15" font-weight="700" font-style="italic" fill="#FDE68A">Modeling, Security &amp; Transport</text>
+    </g>
+    <!-- Small floating bridge tag -->
+    <g>
+      <rect x="1282" y="686" width="102" height="14" rx="2.5" fill="#181105" fill-opacity="0.90" stroke="#F59E0B" stroke-opacity="0.68" stroke-width="0.65"/>
+      <text x="1333" y="695.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.55" font-weight="700" fill="#FDE68A">I4AAS BRIDGE [158]</text>
+    </g>
+
+    <!-- LAYER 1: Bedrock Callout Cards cleanly flanking the granite plinth & RAMI 4.0 cube -->
+    <!-- RAMI 4.0 Front Cube Tag -->
+    <g>
+      <line x1="1001" y1="874" x2="1001" y2="930" stroke="#67E8F9" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+      <rect x="890" y="930" width="222" height="30" rx="4.5" fill="rgba(7,16,28,0.94)" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="1.0"/>
+      <text x="1001" y="942.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.95" font-weight="700" fill="#F8FAFC">RAMI 4.0 · DIN SPEC 91345 <tspan fill="#38BDF8">[143]</tspan></text>
+      <text x="1001" y="953.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.65" fill="#94A3B8">IEC PAS 63088 withdrawn 2024 [151]</text>
+    </g>
+
+    <!-- Left Plinth Card: German Policy (May 2025 Cabinet) -->
+    <g>
+      <rect x="448" y="796" width="268" height="72" rx="6" fill="rgba(7,15,26,0.92)" stroke="#475569" stroke-width="1.05"/>
+      <rect x="454" y="805" width="3.5" height="11" fill="#0F172A" stroke="#64748B" stroke-width="0.35"/>
+      <rect x="454" y="816" width="3.5" height="11" fill="#DC2626"/>
+      <rect x="454" y="827" width="3.5" height="11" fill="#FACC15"/>
+      <text x="465" y="812" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.7" font-weight="700" letter-spacing="0.7" fill="#93C5FD">GERMAN POLICY · MAY 2025 CABINET</text>
+      <text x="465" y="828" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="9.2" font-weight="700" fill="#F8FAFC">BMWE <tspan font-size="7.1" font-weight="500" fill="#94A3B8">(fka BMWK)</tspan> · BMFTR <tspan font-size="7.1" font-weight="500" fill="#94A3B8">(fka BMBF)</tspan></text>
+      <text x="465" y="841.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.7" font-weight="700" fill="#F8FAFC">BMDS <tspan font-size="7.1" font-weight="500" fill="#7DD3FC">(new Digital Ministry)</tspan> <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.4" fill="#38BDF8">[88]</tspan></text>
+      <text x="465" y="857" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.4" font-weight="700" fill="#E2E8F0">Plattform Industrie 4.0 <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" fill="#38BDF8">[90]</tspan></text>
+    </g>
+
+    <!-- Lower-Left Plinth Card: EU Regulation -->
+    <g>
+      <rect x="448" y="877" width="398" height="74" rx="6" fill="rgba(7,15,26,0.92)" stroke="#3B82F6" stroke-opacity="0.72" stroke-width="1.05"/>
+      <circle cx="463.0" cy="891.0" r="7.8" fill="#1D3A7A" stroke="#60A5FA" stroke-width="0.65"/><circle cx="463.00" cy="885.80" r="0.92" fill="#FACC15"/><circle cx="465.60" cy="886.50" r="0.92" fill="#FACC15"/><circle cx="467.50" cy="888.40" r="0.92" fill="#FACC15"/><circle cx="468.20" cy="891.00" r="0.92" fill="#FACC15"/><circle cx="467.50" cy="893.60" r="0.92" fill="#FACC15"/><circle cx="465.60" cy="895.50" r="0.92" fill="#FACC15"/><circle cx="463.00" cy="896.20" r="0.92" fill="#FACC15"/><circle cx="460.40" cy="895.50" r="0.92" fill="#FACC15"/><circle cx="458.50" cy="893.60" r="0.92" fill="#FACC15"/><circle cx="457.80" cy="891.00" r="0.92" fill="#FACC15"/><circle cx="458.50" cy="888.40" r="0.92" fill="#FACC15"/><circle cx="460.40" cy="886.50" r="0.92" fill="#FACC15"/>
+      <text x="476" y="893.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.7" font-weight="700" letter-spacing="0.7" fill="#FDE047">EU REGULATORY DRIVERS · NEW IN v2</text>
+      <text x="458" y="911" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#F8FAFC">ESPR / DPP <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" font-weight="500" fill="#CBD5E1">(EU) 2024/1781 [73]</tspan> · <tspan fill="#E0F2FE">6 JTC 24 ENs</tspan> <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#7DD3FC">(EN 18216, 18219–23) [72][157]</tspan></text>
+      <text x="458" y="926.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.4" font-weight="700" fill="#F8FAFC">Battery Reg <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" font-weight="500" fill="#CBD5E1">2023/1542 [69]</tspan> <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#FBBF24">(Feb 2027)</tspan> · Data Act <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" fill="#38BDF8">[71]</tspan> · CRA <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" fill="#38BDF8">[70]</tspan></text>
+      <text x="458" y="941" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.85" fill="#94A3B8">DIN · DKE · SCI 4.0 national standardization alignment</text>
+    </g>
+
+    <!-- Right Plinth Card: International Standards & Semantic Dictionaries -->
+    <g>
+      <rect x="1200" y="810" width="386" height="140" rx="6" fill="rgba(7,15,26,0.92)" stroke="#14E0D4" stroke-opacity="0.62" stroke-width="1.05"/>
+      <rect x="1210" y="819" width="21" height="14.5" rx="2" fill="#0369A1" stroke="#38BDF8" stroke-width="0.6"/>
+      <text x="1220.5" y="829" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="7.8" font-weight="700" fill="#FFFFFF">IEC</text>
+      <rect x="1234" y="819" width="21" height="14.5" rx="2" fill="#1D4ED8" stroke="#60A5FA" stroke-width="0.6"/>
+      <text x="1244.5" y="829" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="7.8" font-weight="700" fill="#FFFFFF">ISO</text>
+      <text x="1262" y="829.2" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="700" letter-spacing="0.65" fill="#7DD3FC">INTL. STANDARDS &amp; SEMANTICS</text>
+      <line x1="1210" y1="840" x2="1576" y2="840" stroke="#1E293B" stroke-width="0.8"/>
+      <text x="1212" y="857" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.0" font-weight="700" fill="#F8FAFC">IEC 63278-1/-4:2026 <tspan font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.2" font-weight="500" fill="#94A3B8">AAS Series</tspan> <tspan font-size="6.4" fill="#38BDF8">[149][150]</tspan></text>
+      <text x="1212" y="874.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="7.9" font-weight="700" fill="#F8FAFC">ISO 23247-1..6:2026 <tspan font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.0" font-weight="500" fill="#94A3B8">DT Mfg</tspan> <tspan font-size="6.2" fill="#38BDF8">[153][155][156]</tspan></text>
+      <text x="1212" y="891.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="7.6" font-weight="700" fill="#E2E8F0">IEC 61406 <tspan font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="6.9" font-weight="500" fill="#94A3B8">ID Link [145]</tspan> · IEC 62890 <tspan font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="6.8" font-weight="500" fill="#94A3B8">Lifecycle [148]</tspan></text>
+      <!-- Semantic dictionary twin sub-boxes -->
+      <rect x="1212" y="903" width="176" height="36" rx="4" fill="#07222A" stroke="#22F2E6" stroke-opacity="0.55" stroke-width="0.8"/>
+      <text x="1221" y="918" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="9.4" font-weight="700" fill="#F8FAFC">ECLASS 17.0 <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.4" fill="#34D399">[127]</tspan></text>
+      <text x="1221" y="930.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#99F6E4">Nov 2026 · IRDI · C-02</text>
+      <rect x="1398" y="903" width="176" height="36" rx="4" fill="#0A1D31" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="0.8"/>
+      <text x="1407" y="918" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="9.4" font-weight="700" fill="#F8FAFC">IEC CDD <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.4" fill="#38BDF8">[128]</tspan></text>
+      <text x="1407" y="930.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#BAE6FD">IEC 61360 global props</text>
+    </g>
+
+    <!-- Bottom Plinth Inscription -->
+    <text x="1001" y="982" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" font-style="italic" letter-spacing="0.4" fill="#94A3B8">“Built on open consensus, sovereign data spaces, international standards, and verifiable semantics.”</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 5. HERO HEADER STRIP (y: 12 .. 101) -->
+  <!-- =================================================================== -->
+  <g id="hero-header">
+    <rect x="18" y="12" width="1884" height="90" rx="8" fill="url(#headerBg)" stroke="#1E3A5F" stroke-width="1.0"/>
+    <line x1="210" y1="102" x2="1710" y2="102" stroke="url(#headerRule)" stroke-width="1.5"/>
+
+    <!-- Left stamp -->
+    <rect x="32" y="21" width="176" height="29" rx="4.5" fill="#06121F" stroke="#334155" stroke-width="0.85"/>
+    <polygon points="47,26.5 55,31 55,40 47,44.5 39,40 39,31" fill="#083344" stroke="#22F2E6" stroke-width="1.1"/>
+    <polygon points="47,30.5 51,33 51,38 47,40.5 43,38 43,33" fill="#A5F3FC"/>
+    <text x="63" y="34" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.6" font-weight="700" letter-spacing="0.7" fill="#67E8F9">HYBRID 3D MONOGRAPH</text>
+    <text x="63" y="43.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.7" fill="#94A3B8">DE / EU · 4.0s SEAMLESS LOOP</text>
+
+    <!-- Title -->
+    <text x="954" y="46.5" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="37.5" font-weight="700" letter-spacing="3.0" fill="url(#titleGrad)">THE GERMAN DIGITAL TWIN ECOSYSTEM</text>
+
+    <!-- Right pulsing live pill -->
+    <rect x="1604" y="21" width="284" height="29" rx="14.5" fill="#072233" stroke="#22F2E6" stroke-opacity="0.88" stroke-width="1.2"/>
+    <circle id="hdr-live-halo" cx="1622" cy="35.5" r="7.5" fill="#22C55E" fill-opacity="0.35"/>
+    <circle cx="1622" cy="35.5" r="3.8" fill="#22C55E"/>
+    <text x="1752" y="39" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="9.0" font-weight="700" letter-spacing="0.75" fill="#ECFEFF">v2.0 · DEC 2026 · LIVE ARCHITECTURE</text>
+
+    <!-- 4 Crisp Thesis Subtitle Pills -->
+    <g>
+      <rect x="200" y="56" width="374" height="21" rx="4" fill="#091625" stroke="#22F2E6" stroke-opacity="0.52" stroke-width="0.85"/>
+      <rect x="200" y="56" width="3.5" height="21" rx="1.4" fill="#22F2E6"/>
+      <text x="212" y="69.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.85" font-weight="700" fill="#22F2E6">FEDERATED STANDARD</text>
+      <text x="565" y="69.5" text-anchor="end" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.15" font-weight="600" fill="#F1F5F9">AAS v3.2 / IEC 63278 [129][149]</text>
+
+      <rect x="588" y="56" width="332" height="21" rx="4" fill="#091625" stroke="#34D399" stroke-opacity="0.52" stroke-width="0.85"/>
+      <rect x="588" y="56" width="3.5" height="21" rx="1.4" fill="#34D399"/>
+      <text x="600" y="69.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.85" font-weight="700" fill="#34D399">OPEN GOVERNANCE</text>
+      <text x="911" y="69.5" text-anchor="end" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.15" font-weight="600" fill="#F1F5F9">IDTA · 142 Members [86]</text>
+
+      <rect x="934" y="56" width="376" height="21" rx="4" fill="#091625" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="0.85"/>
+      <rect x="934" y="56" width="3.5" height="21" rx="1.4" fill="#38BDF8"/>
+      <text x="946" y="69.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.85" font-weight="700" fill="#38BDF8">SOVEREIGN HIGHWAY</text>
+      <text x="1301" y="69.5" text-anchor="end" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.15" font-weight="600" fill="#F1F5F9">Manufacturing-X · EDC/DSP [105][16]</text>
+
+      <rect x="1324" y="56" width="396" height="21" rx="4" fill="#091625" stroke="#F59E0B" stroke-opacity="0.52" stroke-width="0.85"/>
+      <rect x="1324" y="56" width="3.5" height="21" rx="1.4" fill="#F59E0B"/>
+      <text x="1336" y="69.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.85" font-weight="700" fill="#FBBF24">FULL LIFECYCLE</text>
+      <text x="1711" y="69.5" text-anchor="end" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.15" font-weight="600" fill="#F1F5F9">EU DPP Ready · Type→Batch→Inst [73][148]</text>
+    </g>
+
+    <!-- Stats Bar -->
+    <text x="960" y="93.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="7.6" font-weight="600" letter-spacing="0.95" fill="#94A3B8">
+      <tspan font-weight="800" fill="#FFFFFF">147</tspan> ENTITIES   ·   <tspan font-weight="800" fill="#67E8F9">50</tspan> STANDARDS &amp; LAWS   ·   <tspan font-weight="800" fill="#6EE7B7">58</tspan> IDTA TEMPLATES   ·   <tspan font-weight="800" fill="#FDE68A">15</tspan> OSS REPOS   ·   <tspan font-weight="800" fill="#DDD6FE">181</tspan> CITATIONS   ·   <tspan fill="#64748B">VERIFIED 2026-12-05 · CC-BY-4.0</tspan>
+    </text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 6. LEFT GLASSMORPHIC SIDEBAR (Panel A + 2025->2026 Shifts + Key) -->
+  <!-- =================================================================== -->
+  <g id="left-sidebar">
+    <!-- Panel A: Open-Source Toolkit -->
+    <rect x="18" y="112" width="302" height="538" rx="8" fill="url(#glassPanel)" stroke="#34D399" stroke-opacity="0.62" stroke-width="1.2"/>
+    <circle cx="40" cy="135" r="11.5" fill="#064E3B" stroke="#34D399" stroke-width="1.3"/>
+    <text x="40" y="139.4" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.2" font-weight="700" fill="#ECFEFF">A</text>
+    <text x="59" y="133.5" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.6" font-weight="700" letter-spacing="0.8" fill="#F8FAFC">OPEN-SOURCE TOOLKIT</text>
+    <text x="59" y="144.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.45" fill="#6EE7B7">6-stage flow · 15 OSS repos · C-03 [172]</text>
+    <line x1="32" y1="154.5" x2="306" y2="154.5" stroke="#1E3A3A" stroke-width="0.9"/>
+    
+        <g class="tk-stage" data-stage="0" data-color="#38BDF8">
+          <rect class="tk-glow" x="31" y="164.5" width="268" height="62" rx="7" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0" filter="url(#glowSm)"/>
+          <rect class="tk-card" x="32" y="166.0" width="266" height="59" rx="6"
+                fill="rgba(9,19,33,0.88)"
+                stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.05"/>
+          <rect x="32" y="166.0" width="4.2" height="59" rx="2" fill="#38BDF8"/>
+          <rect x="44" y="173.0" width="72" height="14" rx="3" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="0.65"/>
+          <text x="80" y="182.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="700" letter-spacing="0.5" fill="#38BDF8">1 · CREATE</text>
+          
+          <text x="44" y="201.0" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#F8FAFC">Eclipse AASPE <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.9" font-weight="600" fill="#38BDF8">[163]</tspan></text>
+          <text x="44" y="215.0" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" fill="#94A3B8">Desktop GUI editor &amp; .aasx authoring</text>
+        </g><path class="march" data-period="8" data-cycles="2" data-dir="1" d="M 165,225.5 L 165,241.5" fill="none" stroke="#38BDF8" stroke-width="2.1" stroke-dasharray="4.5 3.5" stroke-linecap="round"/><polygon points="165,244.0 160.5,238.0 169.5,238.0" fill="#38BDF8"/>
+        <g class="tk-stage" data-stage="1" data-color="#818CF8">
+          <rect class="tk-glow" x="31" y="243.0" width="268" height="62" rx="7" fill="none" stroke="#818CF8" stroke-width="2.5" stroke-opacity="0" filter="url(#glowSm)"/>
+          <rect class="tk-card" x="32" y="244.5" width="266" height="59" rx="6"
+                fill="rgba(9,19,33,0.88)"
+                stroke="#818CF8" stroke-opacity="0.45" stroke-width="1.05"/>
+          <rect x="32" y="244.5" width="4.2" height="59" rx="2" fill="#818CF8"/>
+          <rect x="44" y="251.5" width="72" height="14" rx="3" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.65" stroke-width="0.65"/>
+          <text x="80" y="261.0" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="700" letter-spacing="0.5" fill="#818CF8">2 · SDK</text>
+          
+          <text x="44" y="279.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#F8FAFC">AAS Core Works <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.9" font-weight="600" fill="#38BDF8">[162]</tspan></text>
+          <text x="44" y="293.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" fill="#94A3B8">Eclipse AAS4J · BaSyx Python · ESMF</text>
+        </g><path class="march" data-period="8" data-cycles="2" data-dir="1" d="M 165,304.0 L 165,320.0" fill="none" stroke="#818CF8" stroke-width="2.1" stroke-dasharray="4.5 3.5" stroke-linecap="round"/><polygon points="165,322.5 160.5,316.5 169.5,316.5" fill="#818CF8"/>
+        <g class="tk-stage" data-stage="2" data-color="#34D399">
+          <rect class="tk-glow" x="31" y="321.5" width="268" height="62" rx="7" fill="none" stroke="#34D399" stroke-width="2.5" stroke-opacity="0" filter="url(#glowSm)"/>
+          <rect class="tk-card" x="32" y="323.0" width="266" height="59" rx="6"
+                fill="rgba(6,44,34,0.88)"
+                stroke="#34D399" stroke-opacity="0.82" stroke-width="1.05"/>
+          <rect x="32" y="323.0" width="4.2" height="59" rx="2" fill="#34D399"/>
+          <rect x="44" y="330.0" width="72" height="14" rx="3" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.65" stroke-width="0.65"/>
+          <text x="80" y="339.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="700" letter-spacing="0.5" fill="#34D399">3 · VALIDATE</text>
+          <rect x="196" y="330.0" width="92" height="14" rx="3" fill="#064E3B" stroke="#34D399" stroke-width="0.65"/><text x="242" y="339.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.65" font-weight="700" fill="#A7F3D0">PRE-DEPLOY · CI</text>
+          <text x="44" y="358.0" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#F8FAFC">aas-test-engines <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.9" font-weight="600" fill="#38BDF8">[160]</tspan></text>
+          <text x="44" y="372.0" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" fill="#94A3B8">Conformance CLI/CI · 58 SMTs [141]</text>
+        </g><path class="march" data-period="8" data-cycles="2" data-dir="1" d="M 165,382.5 L 165,398.5" fill="none" stroke="#34D399" stroke-width="2.1" stroke-dasharray="4.5 3.5" stroke-linecap="round"/><polygon points="165,401.0 160.5,395.0 169.5,395.0" fill="#34D399"/>
+        <g class="tk-stage" data-stage="3" data-color="#22F2E6">
+          <rect class="tk-glow" x="31" y="400.0" width="268" height="62" rx="7" fill="none" stroke="#22F2E6" stroke-width="2.5" stroke-opacity="0" filter="url(#glowSm)"/>
+          <rect class="tk-card" x="32" y="401.5" width="266" height="59" rx="6"
+                fill="rgba(9,19,33,0.88)"
+                stroke="#22F2E6" stroke-opacity="0.45" stroke-width="1.05"/>
+          <rect x="32" y="401.5" width="4.2" height="59" rx="2" fill="#22F2E6"/>
+          <rect x="44" y="408.5" width="72" height="14" rx="3" fill="#22F2E6" fill-opacity="0.16" stroke="#22F2E6" stroke-opacity="0.65" stroke-width="0.65"/>
+          <text x="80" y="418.0" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="700" letter-spacing="0.5" fill="#22F2E6">4 · HOST</text>
+          
+          <text x="44" y="436.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#F8FAFC">BaSyx v2 · FA³ST <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.9" font-weight="600" fill="#38BDF8">[169][177]</tspan></text>
+          <text x="44" y="450.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" fill="#94A3B8">Production AAS v3 server runtimes</text>
+        </g><path class="march" data-period="8" data-cycles="2" data-dir="1" d="M 165,461.0 L 165,477.0" fill="none" stroke="#22F2E6" stroke-width="2.1" stroke-dasharray="4.5 3.5" stroke-linecap="round"/><polygon points="165,479.5 160.5,473.5 169.5,473.5" fill="#22F2E6"/>
+        <g class="tk-stage" data-stage="4" data-color="#FBBF24">
+          <rect class="tk-glow" x="31" y="478.5" width="268" height="62" rx="7" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0" filter="url(#glowSm)"/>
+          <rect class="tk-card" x="32" y="480.0" width="266" height="59" rx="6"
+                fill="rgba(9,19,33,0.88)"
+                stroke="#FBBF24" stroke-opacity="0.45" stroke-width="1.05"/>
+          <rect x="32" y="480.0" width="4.2" height="59" rx="2" fill="#FBBF24"/>
+          <rect x="44" y="487.0" width="72" height="14" rx="3" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="0.65"/>
+          <text x="80" y="496.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="700" letter-spacing="0.5" fill="#FBBF24">5 · VIEW</text>
+          
+          <text x="44" y="515.0" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#F8FAFC">Eclipse Mnestix <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.9" font-weight="600" fill="#38BDF8">[179]</tspan></text>
+          <text x="44" y="529.0" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" fill="#94A3B8">BaSyx Web UI · AAS &amp; DPP browsers</text>
+        </g><path class="march" data-period="8" data-cycles="2" data-dir="1" d="M 165,539.5 L 165,555.5" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="4.5 3.5" stroke-linecap="round"/><polygon points="165,558.0 160.5,552.0 169.5,552.0" fill="#FBBF24"/>
+        <g class="tk-stage" data-stage="5" data-color="#FB7185">
+          <rect class="tk-glow" x="31" y="557.0" width="268" height="62" rx="7" fill="none" stroke="#FB7185" stroke-width="2.5" stroke-opacity="0" filter="url(#glowSm)"/>
+          <rect class="tk-card" x="32" y="558.5" width="266" height="59" rx="6"
+                fill="rgba(9,19,33,0.88)"
+                stroke="#FB7185" stroke-opacity="0.45" stroke-width="1.05"/>
+          <rect x="32" y="558.5" width="4.2" height="59" rx="2" fill="#FB7185"/>
+          <rect x="44" y="565.5" width="72" height="14" rx="3" fill="#FB7185" fill-opacity="0.16" stroke="#FB7185" stroke-opacity="0.65" stroke-width="0.65"/>
+          <text x="80" y="575.0" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="700" letter-spacing="0.5" fill="#FB7185">6 · EXCHANGE</text>
+          
+          <text x="44" y="593.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#F8FAFC">EDC · Tractus-X <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.9" font-weight="600" fill="#38BDF8">[174][180]</tspan></text>
+          <text x="44" y="607.5" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" fill="#94A3B8">Sovereign DSP/DCP connector &amp; DTR</text>
+        </g>
+    
+      <path class="march" data-period="9" data-cycles="3" data-dir="1"
+            d="M 299,431 L 311,431 L 311,353 L 302,353" fill="none"
+            stroke="#34D399" stroke-width="1.65" stroke-dasharray="5 4" stroke-linecap="round"/>
+      <polygon points="298,353 304.5,349.5 304.5,356.5" fill="#34D399"/>
+      <text x="313" y="394" text-anchor="middle" transform="rotate(-90 313 394)"
+            font-family="'JetBrains Mono', monospace" font-size="5.3" font-weight="700" fill="#6EE7B7">CI/CD</text>
+    
+    <text x="169" y="640.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.0" fill="#6EE7B7">v2 fix: Validate moved BEFORE Host (CI/CD)</text>
+
+    <!-- 2025 -> 2026 Shifts Mini-Card -->
+    <rect x="18" y="662" width="302" height="250" rx="8" fill="url(#glassPanel)" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="1.1"/>
+    <circle cx="40" cy="684" r="11" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="40" y="688.2" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#7DD3FC">Δ</text>
+    <text x="58" y="682.5" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.0" font-weight="700" letter-spacing="0.75" fill="#F8FAFC">2025 → 2026 SHIFTS</text>
+    <text x="58" y="693.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.25" fill="#7DD3FC">Key verified deltas since v1 (Dec 2025)</text>
+    <line x1="32" y1="702" x2="306" y2="702" stroke="#1E293B" stroke-width="0.85"/>
+    
+        <rect x="32" y="711.0" width="276" height="32.5" rx="4.5" fill="rgba(9,19,33,0.88)" stroke="#1E293B" stroke-width="0.85"/>
+        <rect x="39" y="718.0" width="45" height="18.5" rx="3" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="0.65"/>
+        <text x="61.5" y="729.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" font-weight="700" fill="#38BDF8">POLICY</text>
+        <text x="91" y="725.2" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.65" font-weight="700" fill="#F8FAFC">BMWK→BMWE · BMFTR + BMDS</text>
+        <text x="91" y="736.4" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.15" fill="#94A3B8">May 2025 federal cabinet [88]</text>
+        <rect x="32" y="749.5" width="276" height="32.5" rx="4.5" fill="rgba(9,19,33,0.88)" stroke="#1E293B" stroke-width="0.85"/>
+        <rect x="39" y="756.5" width="45" height="18.5" rx="3" fill="#22C55E" fill-opacity="0.16" stroke="#22C55E" stroke-opacity="0.65" stroke-width="0.65"/>
+        <text x="61.5" y="768.3" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" font-weight="700" fill="#22C55E">SCALE</text>
+        <text x="91" y="763.7" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.65" font-weight="700" fill="#F8FAFC">Catena-X: 182 → 1,069 orgs</text>
+        <text x="91" y="774.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.15" fill="#94A3B8">+487% live companies (Sep &#x27;26) [25]</text>
+        <rect x="32" y="788.0" width="276" height="32.5" rx="4.5" fill="rgba(9,19,33,0.88)" stroke="#1E293B" stroke-width="0.85"/>
+        <rect x="39" y="795.0" width="45" height="18.5" rx="3" fill="#A78BFA" fill-opacity="0.16" stroke="#A78BFA" stroke-opacity="0.65" stroke-width="0.65"/>
+        <text x="61.5" y="806.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" font-weight="700" fill="#A78BFA">MARKET</text>
+        <text x="91" y="802.2" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.65" font-weight="700" fill="#F8FAFC">Software AG → Cumulocity</text>
+        <text x="91" y="813.4" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.15" fill="#94A3B8">Jan 2025 independent MBO [52][62]</text>
+        <rect x="32" y="826.5" width="276" height="32.5" rx="4.5" fill="rgba(9,19,33,0.88)" stroke="#1E293B" stroke-width="0.85"/>
+        <rect x="39" y="833.5" width="45" height="18.5" rx="3" fill="#22F2E6" fill-opacity="0.16" stroke="#22F2E6" stroke-opacity="0.65" stroke-width="0.65"/>
+        <text x="61.5" y="845.3" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" font-weight="700" fill="#22F2E6">STD</text>
+        <text x="91" y="840.7" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.65" font-weight="700" fill="#F8FAFC">AAS v3.2 + Batch · API 3.2.1</text>
+        <text x="91" y="851.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.15" fill="#94A3B8">+ IEC 63278-4 &amp; ISO 23247-5/-6 [129][150]</text>
+        <rect x="32" y="865.0" width="276" height="32.5" rx="4.5" fill="rgba(9,19,33,0.88)" stroke="#1E293B" stroke-width="0.85"/>
+        <rect x="39" y="872.0" width="45" height="18.5" rx="3" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="0.65"/>
+        <text x="61.5" y="883.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" font-weight="700" fill="#FBBF24">EU LAW</text>
+        <text x="91" y="879.2" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="8.65" font-weight="700" fill="#F8FAFC">EU DPP · 6 JTC 24 ENs</text>
+        <text x="91" y="890.4" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.15" fill="#94A3B8">EN 18216, 18219–23 (Jul &#x27;26) [72]</text>
+
+    <!-- Compact Flow & Maturity Legend -->
+    <rect x="18" y="923" width="302" height="62" rx="7" fill="rgba(6,13,22,0.92)" stroke="#334155" stroke-width="0.9"/>
+    <text x="31" y="937.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" font-weight="700" letter-spacing="0.85" fill="#94A3B8">LIVE FLOW &amp; MATURITY KEY (C-02)</text>
+    <circle cx="37.0" cy="952.0" r="5.0" fill="#22C55E" fill-opacity="0.30"/><circle cx="37.0" cy="952.0" r="3.0" fill="#22C55E" stroke="#DCFCE7" stroke-width="0.7"/>
+    <text x="45" y="954.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#86EFAC">Live</text>
+    <circle cx="82.0" cy="952.0" r="3.0" fill="#071320" stroke="#FBBF24" stroke-width="1.15"/><path d="M82.0,949.0 A3.0,3.0 0 0,0 82.0,955.0 Z" fill="#FBBF24"/>
+    <text x="90" y="954.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#FDE68A">Pilot</text>
+    <circle cx="132.0" cy="952.0" r="3.0" fill="#071B2C" stroke="#38BDF8" stroke-width="1.35"/>
+    <text x="140" y="954.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#7DD3FC">Funded</text>
+    <polygon points="190.0,948.6 193.4,952.0 190.0,955.4 186.6,952.0" fill="#CBD5E1" stroke="#F8FAFC" stroke-width="0.55"/>
+    <text x="198" y="954.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#E2E8F0">Concluded ('26)</text>
+    <line x1="31" y1="970" x2="54" y2="970" stroke="#22F2E6" stroke-width="2.0" stroke-dasharray="5 3"/>
+    <text x="60" y="972.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#CBD5E1">Data Flow</text>
+    <line x1="117" y1="970" x2="140" y2="970" stroke="#FBBF24" stroke-width="2.0" stroke-dasharray="5 3"/>
+    <text x="146" y="972.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#CBD5E1">OPC / Telemetry</text>
+    <line x1="226" y1="970" x2="249" y2="970" stroke="#FF4D6D" stroke-width="2.0" stroke-dasharray="5 3"/>
+    <text x="255" y="972.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#FDA4AF">Story 1→4</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 7. RIGHT GLASSMORPHIC SIDEBAR (Panel B + Panel C) -->
+  <!-- =================================================================== -->
+  <g id="right-sidebar">
+    <!-- Panel B: AAS v3.2 Metamodel -->
+    <rect x="1598" y="112" width="304" height="534" rx="8" fill="url(#glassPanel)" stroke="#22F2E6" stroke-opacity="0.64" stroke-width="1.2"/>
+    <circle cx="1620" cy="135" r="11.5" fill="#083344" stroke="#22F2E6" stroke-width="1.3"/>
+    <text x="1620" y="139.4" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.2" font-weight="700" fill="#ECFEFF">B</text>
+    <text x="1639" y="133.5" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.6" font-weight="700" letter-spacing="0.8" fill="#F8FAFC">AAS v3.2 METAMODEL</text>
+    <text x="1639" y="144.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.25" fill="#67E8F9">IDTA-01001 · API v3.2.1 [129][130]</text>
+    <line x1="1612" y1="154.5" x2="1888" y2="154.5" stroke="#164E63" stroke-width="0.9"/>
+
+    <rect x="1612" y="163" width="276" height="19" rx="3.5" fill="#072234" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="0.7"/>
+    <text x="1750" y="175.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.15" font-weight="600" fill="#BAE6FD">Normative Tree (replaces legacy Header/Body)</text>
+
+    <!-- Root Environment Container -->
+    <rect x="1612" y="191" width="276" height="232" rx="6" fill="rgba(5,15,26,0.94)" stroke="#38BDF8" stroke-opacity="0.58" stroke-width="1.0"/>
+    <rect x="1612" y="191" width="276" height="23" rx="5.5" fill="#0C2A42"/>
+    <text x="1623" y="206" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.4" font-weight="700" fill="#ECFEFF">Environment <tspan font-size="6.2" font-weight="400" fill="#7DD3FC">«root container»</tspan></text>
+    <line x1="1626" y1="214" x2="1626" y2="396" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.25"/>
+
+    <!-- Branch 1: AssetAdministrationShell -->
+    <line x1="1626" y1="240" x2="1637" y2="240" stroke="#22F2E6" stroke-width="1.25"/>
+    <rect x="1637" y="222" width="240" height="69" rx="4.5" fill="#0A1D30" stroke="#22F2E6" stroke-opacity="0.72" stroke-width="0.95"/>
+    <text x="1646" y="237" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.0" font-weight="700" fill="#67E8F9">AssetAdministrationShell</text>
+    <text x="1648" y="250.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.4" fill="#E2E8F0">├─ <tspan fill="#A5F3FC">id</tspan> : globally unique IRI</text>
+    <text x="1648" y="262.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.4" fill="#E2E8F0">├─ <tspan fill="#A5F3FC">assetInformation</tspan> → <tspan fill="#FDE68A">globalAssetId</tspan></text>
+    <text x="1648" y="274.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.0" fill="#CBD5E1">│   <tspan fill="#A5F3FC">assetKind</tspan>: Type | <tspan fill="#34D399" font-weight="700">Batch</tspan> | Instance | Role</text>
+    <text x="1648" y="284.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.5" fill="#64748B">└─ submodels[] · Batch added in v3.2 (Jul '26)</text>
+
+    <!-- Branch 2: Submodel -->
+    <line x1="1626" y1="322" x2="1637" y2="322" stroke="#34D399" stroke-width="1.25"/>
+    <rect x="1637" y="300" width="240" height="68" rx="4.5" fill="#071F1C" stroke="#34D399" stroke-opacity="0.72" stroke-width="0.95"/>
+    <text x="1646" y="314.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.0" font-weight="700" fill="#6EE7B7">Submodel <tspan font-size="6.0" fill="#94A3B8">· domain facet</tspan></text>
+    <text x="1648" y="328" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.35" fill="#E2E8F0">├─ <tspan fill="#6EE7B7">semanticId</tspan> → ECLASS / IEC CDD</text>
+    <text x="1648" y="340" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.35" fill="#E2E8F0">└─ <tspan fill="#6EE7B7">SubmodelElement</tspan> hierarchy:</text>
+    <rect x="1651" y="346" width="214" height="16.5" rx="3" fill="#051615" stroke="#34D399" stroke-opacity="0.45" stroke-width="0.65"/>
+    <text x="1758" y="357" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.8" fill="#A7F3D0">Property · File · SMC · MLP · Entity · Event</text>
+
+    <!-- Branch 3: ConceptDescription -->
+    <line x1="1626" y1="396" x2="1637" y2="396" stroke="#A78BFA" stroke-width="1.25"/>
+    <rect x="1637" y="377" width="240" height="36" rx="4.5" fill="#131129" stroke="#A78BFA" stroke-opacity="0.72" stroke-width="0.9"/>
+    <text x="1646" y="392" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="7.9" font-weight="700" fill="#DDD6FE">ConceptDescription</text>
+    <text x="1646" y="404.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.1" fill="#C4B5FD">Embedded IEC 61360 data specs &amp; units</text>
+
+    <!-- Top 6 Flagship Submodel Templates -->
+    <text x="1612" y="443" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.7" fill="#F8FAFC">TOP 6 SUBMODEL TEMPLATES</text>
+    <text x="1888" y="443" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" fill="#67E8F9">58 unique IDs [141]</text>
+    <line x1="1612" y1="449" x2="1888" y2="449" stroke="#1E293B" stroke-width="0.8"/>
+    
+        <rect x="1612" y="458" width="133" height="40" rx="5" fill="rgba(9,20,35,0.90)" stroke="#38BDF8" stroke-opacity="0.56" stroke-width="0.9"/>
+        <rect x="1612" y="458" width="3.5" height="40" rx="1.6" fill="#38BDF8"/>
+        <text x="1621" y="473.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.2" font-weight="700" fill="#38BDF8">IDTA 02006</text>
+        <text x="1739" y="473.5" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#94A3B8">v3.0 [135]</text>
+        <text x="1621" y="489" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" font-weight="600" fill="#F1F5F9">Digital Nameplate</text>
+        <rect x="1751" y="458" width="133" height="40" rx="5" fill="rgba(9,20,35,0.90)" stroke="#22C55E" stroke-opacity="0.56" stroke-width="0.9"/>
+        <rect x="1751" y="458" width="3.5" height="40" rx="1.6" fill="#22C55E"/>
+        <text x="1760" y="473.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.2" font-weight="700" fill="#22C55E">IDTA 02023</text>
+        <text x="1878" y="473.5" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#94A3B8">v1.0</text>
+        <text x="1760" y="489" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" font-weight="600" fill="#F1F5F9">Carbon Footprint (PCF)</text>
+        <rect x="1612" y="504" width="133" height="40" rx="5" fill="rgba(9,20,35,0.90)" stroke="#FBBF24" stroke-opacity="0.56" stroke-width="0.9"/>
+        <rect x="1612" y="504" width="3.5" height="40" rx="1.6" fill="#FBBF24"/>
+        <text x="1621" y="519.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.2" font-weight="700" fill="#FBBF24">IDTA 02003</text>
+        <text x="1739" y="519.5" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#94A3B8">v2.0</text>
+        <text x="1621" y="535" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" font-weight="600" fill="#F1F5F9">Technical Data</text>
+        <rect x="1751" y="504" width="133" height="40" rx="5" fill="rgba(9,20,35,0.90)" stroke="#34D399" stroke-opacity="0.56" stroke-width="0.9"/>
+        <rect x="1751" y="504" width="3.5" height="40" rx="1.6" fill="#34D399"/>
+        <text x="1760" y="519.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.2" font-weight="700" fill="#34D399">IDTA 02035</text>
+        <text x="1878" y="519.5" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#94A3B8">7-part</text>
+        <text x="1760" y="535" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" font-weight="600" fill="#F1F5F9">Battery Passport</text>
+        <rect x="1612" y="550" width="133" height="40" rx="5" fill="rgba(9,20,35,0.90)" stroke="#60A5FA" stroke-opacity="0.56" stroke-width="0.9"/>
+        <rect x="1612" y="550" width="3.5" height="40" rx="1.6" fill="#60A5FA"/>
+        <text x="1621" y="565.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.2" font-weight="700" fill="#60A5FA">IDTA 02099-1</text>
+        <text x="1739" y="565.5" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#94A3B8">v1.0</text>
+        <text x="1621" y="581" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" font-weight="600" fill="#F1F5F9">Digital Product Pass</text>
+        <rect x="1751" y="550" width="133" height="40" rx="5" fill="rgba(9,20,35,0.90)" stroke="#FB7185" stroke-opacity="0.56" stroke-width="0.9"/>
+        <rect x="1751" y="550" width="3.5" height="40" rx="1.6" fill="#FB7185"/>
+        <text x="1760" y="565.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.2" font-weight="700" fill="#FB7185">IDTA 02027</text>
+        <text x="1878" y="565.5" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#94A3B8">v2.0</text>
+        <text x="1760" y="581" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.9" font-weight="600" fill="#F1F5F9">AIMC (not 02024!)</text>
+
+    <rect x="1612" y="604" width="276" height="22" rx="4" fill="#071C2B" stroke="#22F2E6" stroke-opacity="0.45" stroke-width="0.75" stroke-dasharray="3 2"/>
+    <text x="1750" y="617.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.4" fill="#99F6E4">+ 52 more published IDTA 02xxx templates [141]</text>
+    <text x="1750" y="637.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#64748B">56 published top-level dirs · 116 spec PDFs</text>
+
+    <!-- Animated connector Panel B -> Panel C -->
+    <path class="march" data-period="8" data-cycles="2" data-dir="1" d="M 1750,646 L 1750,664" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="4.5 3.5"/>
+    <polygon points="1750,666 1746,660 1754,660" fill="#38BDF8"/>
+
+    <!-- Panel C: Lifecycle Sync (IEC 62890) with Rotating Dashed Ring & Orbiting Telemetry Bead! -->
+    <rect x="1598" y="667" width="304" height="318" rx="8" fill="url(#glassPanel)" stroke="#38BDF8" stroke-opacity="0.58" stroke-width="1.2"/>
+    <circle cx="1620" cy="690" r="11.5" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.3"/>
+    <text x="1620" y="694.4" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.2" font-weight="700" fill="#ECFEFF">C</text>
+    <text x="1639" y="688.5" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.2" font-weight="700" letter-spacing="0.7" fill="#F8FAFC">LIFECYCLE SYNC</text>
+    <text x="1639" y="699.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.25" fill="#7DD3FC">IEC 62890 · Closed-Loop Thread [148]</text>
+    <line x1="1612" y1="710" x2="1888" y2="710" stroke="#1E3A5F" stroke-width="0.9"/>
+
+    <!-- Smoothly marching clockwise dashed circular arcs -->
+    <circle cx="1749" cy="832" r="69" fill="none" stroke="#1E3A5F" stroke-width="10" stroke-opacity="0.35"/>
+    <path id="pc-arc-1" class="march" data-period="14" data-cycles="2" data-dir="1" d="M 1763.35,764.51 A 69.00,69.00 0 0,1 1816.49,817.65" fill="none" stroke="#22F2E6" stroke-width="5.5" stroke-dasharray="9 5" stroke-linecap="round" marker-end="url(#arrCyan)"/>
+    <path id="pc-arc-2" class="march" data-period="14" data-cycles="2" data-dir="1" d="M 1816.49,846.35 A 69.00,69.00 0 0,1 1763.35,899.49" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-dasharray="9 5" stroke-linecap="round" marker-end="url(#arrCyan)"/>
+    <path id="pc-arc-3" class="march" data-period="14" data-cycles="2" data-dir="1" d="M 1734.65,899.49 A 69.00,69.00 0 0,1 1681.51,846.35" fill="none" stroke="#F59E0B" stroke-width="5.5" stroke-dasharray="9 5" stroke-linecap="round" marker-end="url(#arrAmber)"/>
+    <path id="pc-arc-4" class="march" data-period="14" data-cycles="2" data-dir="1" d="M 1681.51,817.65 A 69.00,69.00 0 0,1 1734.65,764.51" fill="none" stroke="#34D399" stroke-width="5.5" stroke-dasharray="9 5" stroke-linecap="round" marker-end="url(#arrEmerald)"/>
+
+    <!-- Full smooth orbit track for glowing orbiting telemetry bead -->
+    <path id="pc-orbit" d="M 1749.0,763.0 A 69.0,69.0 0 1,1 1748.99,763.0 Z" fill="none" stroke="none"/>
+    <circle class="packet" data-path="pc-orbit" data-cycles="1" data-offset="0.00" data-nofade="1" r="8.5" fill="url(#orbCyan)"/>
+    <circle class="packet" data-path="pc-orbit" data-cycles="1" data-offset="0.50" data-nofade="1" r="7.0" fill="url(#orbEmerald)"/>
+
+    <!-- Inner live telemetry dashed feedback arrow (INSTANCE -> TYPE) -->
+    <path id="pc-feedback" class="march" data-period="10" data-cycles="3" data-dir="1"
+          d="M 1739.0,872.0 C 1707.0,852.0 1707.0,812.0 1739.0,792.0"
+          fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arrAmber)"/>
+    <circle class="packet" data-path="pc-feedback" data-cycles="2" data-offset="0.15" r="5.8" fill="url(#orbAmber)"/>
+
+    <!-- Mini central AAS hexagon emblem -->
+    <g transform="translate(1761,832)">
+      <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#082F49" stroke="#67E8F9" stroke-width="1.3"/>
+      <polygon points="0,-8 7,-4 7,4 0,8 -7,4 -7,-4" fill="#A5F3FC"/>
+      <line x1="0" y1="-16" x2="0" y2="16" stroke="#22F2E6" stroke-width="0.8" stroke-opacity="0.6"/>
+    </g>
+    <rect x="1701" y="824" width="40" height="17" rx="2.5" fill="#1C1306" stroke="#FBBF24" stroke-opacity="0.72" stroke-width="0.65"/>
+    <text x="1721" y="831" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="4.6" font-weight="700" fill="#FDE68A">LIVE</text>
+    <text x="1721" y="838" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="4.4" fill="#FCD34D">TELEMETRY</text>
+
+    <!-- 4 Lifecycle Stage Pill Nodes -->
+    <rect x="1691" y="729" width="116" height="30" rx="5" fill="#072235" stroke="#22F2E6" stroke-width="1.2"/>
+    <text x="1749" y="742" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="10.8" font-weight="700" letter-spacing="0.8" fill="#ECFEFF">1 · TYPE</text>
+    <text x="1749" y="754" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#67E8F9">Design Blueprint</text>
+
+    <rect x="1803" y="814" width="87" height="36" rx="5" fill="#0B223C" stroke="#38BDF8" stroke-width="1.15"/>
+    <text x="1846" y="828" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="10.2" font-weight="700" fill="#F0F9FF">2 · BATCH</text>
+    <text x="1846" y="838" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.5" fill="#7DD3FC">Lot / Order</text>
+    <text x="1846" y="846" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.1" font-weight="700" fill="#34D399">NEW AAS v3.2</text>
+
+    <rect x="1685" y="905" width="128" height="30" rx="5" fill="#261706" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="1749" y="918" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="10.8" font-weight="700" letter-spacing="0.8" fill="#FFFBEB">3 · INSTANCE</text>
+    <text x="1749" y="930" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.9" fill="#FDE68A">As-Built &amp; Live Ops</text>
+
+    <rect x="1608" y="814" width="87" height="36" rx="5" fill="#06241C" stroke="#34D399" stroke-width="1.15"/>
+    <text x="1652" y="828" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="9.4" font-weight="700" fill="#ECFDF5">4 · CIRCULAR</text>
+    <text x="1652" y="838" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.5" fill="#6EE7B7">EU DPP · Reuse</text>
+    <text x="1652" y="846" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.1" fill="#A7F3D0">Recycle Loop</text>
+
+    <rect x="1612" y="948" width="276" height="25" rx="4" fill="#071422" stroke="#1E3A5F" stroke-width="0.75"/>
+    <text x="1750" y="959" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="6.85" fill="#CBD5E1">Live ops telemetry streams back to engineering</text>
+    <text x="1750" y="968.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.7" fill="#64748B">REST API v3.2.1 (IDTA-01002) · Federated .aasx</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 8. BOTTOM COMPACT ANCHOR CITATION STRIP (100% 1:1 synced!) -->
+  <!-- =================================================================== -->
+  <g id="citation-footer">
+    <rect x="18" y="996" width="1884" height="69" rx="6" fill="rgba(5,11,20,0.96)" stroke="#1E3A5F" stroke-width="0.95"/>
+    <text x="33" y="1008.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.5" font-weight="700" letter-spacing="0.85" fill="#67E8F9">
+      ANCHOR CITATIONS (55 INLINE OF 181 VERIFIED SOURCES)
+      <tspan font-weight="400" fill="#94A3B8"> — Exact [N] indices synced 1:1 with citations/REFERENCES.md</tspan>
+    </text>
+    <text x="1885" y="1008.5" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.25" fill="#94A3B8">
+      Full 181-source BibTeX &amp; CFF pack in repo  ·  <tspan font-weight="700" fill="#E2E8F0">CC-BY-4.0</tspan>  ·  Verified <tspan font-weight="700" fill="#E2E8F0">2026-12-05</tspan>
+    </text>
+    <line x1="33" y1="1012.5" x2="1885" y2="1012.5" stroke="#1E293B" stroke-width="0.7"/>
+    <text x="33.0" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[15]</tspan> Eclipse DCP v1.0 / DIS 26451</text><text x="201.5" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[16]</tspan> Eclipse DSP / DIS 26450 (2026)</text><text x="370.1" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[18]</tspan> Gaia-X Trust Framework 3.0</text><text x="538.6" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[19]</tspan> IDSA Rulebook &amp; RAM (2026)</text><text x="707.2" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[22]</tspan> Aerospace-X (~€56M, Jun &#x27;26)</text><text x="875.7" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[25]</tspan> Catena-X (1,069 orgs, 2026)</text><text x="1044.3" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[30]</tspan> energy data-X (~€9.5M, Sep &#x27;26)</text><text x="1212.8" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[33]</tspan> Factory-X (~€153M, Jun &#x27;26)</text><text x="1381.4" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[35]</tspan> Furniture-X Open DPP Space</text><text x="1549.9" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[36]</tspan> HCDP MedTech Data Pool</text><text x="1718.5" y="1020.0" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[39]</tspan> Mobility Data Space (LIVE)</text><text x="33.0" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[42]</tspan> RoX AI Robotics (€52M)</text><text x="201.5" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[46]</tspan> Transfer-X SME Hub (2025)</text><text x="370.1" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[48]</tspan> Accenture Industrial DT &amp; SI</text><text x="538.6" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[52]</tspan> Cumulocity MBO (Jan 2025)</text><text x="707.2" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[54]</tspan> IndustryApps APAC AAS Store</text><text x="875.7" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[62]</tspan> Software AG Restructuring</text><text x="1044.3" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[69]</tspan> EU Battery Reg. 2023/1542</text><text x="1212.8" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[70]</tspan> EU CRA 2024/2847</text><text x="1381.4" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[71]</tspan> EU Data Act 2023/2854</text><text x="1549.9" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[72]</tspan> EU Dec. 2026/1736 (DPP ENs)</text><text x="1718.5" y="1028.9" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[73]</tspan> EU ESPR / DPP 2024/1781</text><text x="33.0" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[86]</tspan> IDTA Members (142) &amp; Partners</text><text x="201.5" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[87]</tspan> OPC UA FX (FLC Initiative)</text><text x="370.1" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[88]</tspan> German Cabinet Order (May &#x27;25)</text><text x="538.6" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[90]</tspan> Plattform Industrie 4.0</text><text x="707.2" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[96]</tspan> ZVEI/VDMA/Bitkom Founding</text><text x="875.7" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[105]</tspan> BMWE Manufacturing-X Program</text><text x="1044.3" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[127]</tspan> ECLASS 17.0 (Nov 2026)</text><text x="1212.8" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[128]</tspan> IEC Common Data Dictionary</text><text x="1381.4" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[129]</tspan> IDTA-01001 AAS Metamodel v3.2</text><text x="1549.9" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[130]</tspan> IDTA-01002 AAS REST API v3.2.1</text><text x="1718.5" y="1037.8" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[135]</tspan> IDTA 02006 Digital Nameplate</text><text x="33.0" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[141]</tspan> IDTA SMT Repo (58 02xxx IDs)</text><text x="201.5" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[143]</tspan> DIN SPEC 91345 (RAMI 4.0)</text><text x="370.1" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[145]</tspan> IEC 61406-1 ID Link</text><text x="538.6" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[147]</tspan> IEC 62541 OPC UA Stack</text><text x="707.2" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[148]</tspan> IEC 62890 Lifecycle Stream</text><text x="875.7" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[149]</tspan> IEC 63278-1:2023 AAS Part 1</text><text x="1044.3" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[150]</tspan> IEC 63278-4:2026 AAS Applications</text><text x="1212.8" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[151]</tspan> IEC PAS 63088 (withdrawn &#x27;24)</text><text x="1381.4" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[153]</tspan> ISO 23247-1 DT Mfg Framework</text><text x="1549.9" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[155]</tspan> ISO 23247-5:2026 Digital Thread</text><text x="1718.5" y="1046.7" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[156]</tspan> ISO 23247-6:2026 DT Composition</text><text x="33.0" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[157]</tspan> CEN/CLC JTC 24 DPP Standards</text><text x="201.5" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[158]</tspan> OPC 30270 I4AAS Spec</text><text x="370.1" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[160]</tspan> IDTA AAS Test Engines v1.0.3</text><text x="538.6" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[162]</tspan> Eclipse AAS Core Works</text><text x="707.2" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[163]</tspan> Eclipse AASPE Explorer</text><text x="875.7" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[169]</tspan> Eclipse BaSyx v2 Middleware</text><text x="1044.3" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[172]</tspan> Eclipse Digital Twin TLP</text><text x="1212.8" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[174]</tspan> Eclipse EDC Connector v0.18</text><text x="1381.4" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[177]</tspan> Fraunhofer FA³ST v1.3</text><text x="1549.9" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[179]</tspan> Eclipse Mnestix Browser</text><text x="1718.5" y="1055.6" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="5.75" fill="#CBD5E1"><tspan font-weight="700" fill="#38BDF8">[180]</tspan> Eclipse Tractus-X DTR</text>
+    
+  </g>
+</svg>
+</div>
+
+<script>
+(() => {
+  const TAU = Math.PI * 2;
+  const LOOP_MS = 4000;
+
+  const marchEls = Array.from(document.querySelectorAll('.march')).map(el => ({
+    el,
+    period: parseFloat(el.dataset.period || '12'),
+    cycles: parseFloat(el.dataset.cycles || '2'),
+    dir: parseFloat(el.dataset.dir || '1'),
+  }));
+
+  const packetEls = Array.from(document.querySelectorAll('.packet')).map(el => {
+    const pEl = document.getElementById(el.dataset.path);
+    return {
+      el,
+      pEl,
+      len: pEl ? pEl.getTotalLength() : 0,
+      cycles: parseFloat(el.dataset.cycles || '1'),
+      offset: parseFloat(el.dataset.offset || '0'),
+      nofade: el.dataset.nofade === '1',
+    };
+  });
+
+  const ripples = Array.from(document.querySelectorAll('.live-ripple')).map(el => ({
+    el,
+    offset: parseFloat(el.dataset.offset || '0'),
+  }));
+
+  const sparks = Array.from(document.querySelectorAll('.c-spark')).map(el => ({
+    el,
+    phase: parseFloat(el.dataset.phase || '0'),
+  }));
+
+  const tkStages = Array.from(document.querySelectorAll('.tk-stage')).map(g => ({
+    idx: parseInt(g.dataset.stage, 10),
+    glow: g.querySelector('.tk-glow'),
+    card: g.querySelector('.tk-card'),
+    isVal: parseInt(g.dataset.stage, 10) === 2,
+  }));
+
+  const crystalHalo = document.getElementById('crystal-halo');
+  const crystalRing = document.getElementById('crystal-ring');
+  const hdrLiveHalo = document.getElementById('hdr-live-halo');
+
+  let rafId = null;
+
+  /**
+   * Mathematically periodic phase clock: p in [0, 1).
+   * Guaranteed exact 0-seam continuity: setPhase(0) === setPhase(1).
+   */
+  function setPhase(rawP) {
+    const p = ((rawP % 1) + 1) % 1;
+
+    // 1. Marching-ants dashed arrows (integer multiple of period!)
+    for (const m of marchEls) {
+      m.el.style.strokeDashoffset = (-m.dir * m.cycles * m.period * p).toFixed(3);
+    }
+
+    // 2. Gliding glowing data packets along SVG curves
+    for (const pk of packetEls) {
+      if (!pk.pEl || pk.len <= 0) continue;
+      const u = (p * pk.cycles + pk.offset) % 1;
+      const pt = pk.pEl.getPointAtLength(u * pk.len);
+      pk.el.setAttribute('cx', pt.x.toFixed(2));
+      pk.el.setAttribute('cy', pt.y.toFixed(2));
+      let op = 0.98;
+      if (!pk.nofade) {
+        if (u < 0.09) op = u / 0.09;
+        else if (u > 0.91) op = (1 - u) / 0.09;
+      }
+      pk.el.setAttribute('opacity', op.toFixed(3));
+    }
+
+    // 3. Catena-X expanding LIVE radar ripple rings
+    for (const rp of ripples) {
+      const u = (p * 2 + rp.offset) % 1;
+      const scale = 1.0 + u * 0.78;
+      rp.el.setAttribute('rx', (50 * scale).toFixed(2));
+      rp.el.setAttribute('ry', (18 * scale).toFixed(2));
+      const op = Math.pow(1 - u, 1.55) * 0.88;
+      rp.el.setAttribute('stroke-opacity', op.toFixed(3));
+    }
+
+    // 4. AAS Octahedral Crystal subtle rhythmic breathing aura + 3 orbiting micro-sparks
+    const pulse2 = 0.5 + 0.5 * Math.sin(TAU * 2 * p);
+    if (crystalHalo) {
+      crystalHalo.setAttribute('r', (66 + pulse2 * 15).toFixed(2));
+      crystalHalo.setAttribute('opacity', (0.38 + pulse2 * 0.34).toFixed(3));
+    }
+    if (crystalRing) {
+      crystalRing.setAttribute('rx', (68 + pulse2 * 5).toFixed(2));
+      crystalRing.setAttribute('ry', (26 + pulse2 * 2).toFixed(2));
+      crystalRing.setAttribute('stroke-opacity', (0.35 + pulse2 * 0.48).toFixed(3));
+    }
+    const cx0 = 1002, cy0 = 628;
+    for (const sp of sparks) {
+      const a = TAU * (p + sp.phase);
+      const sx = cx0 + Math.cos(a) * 62;
+      const sy = cy0 + Math.sin(a) * 20 - Math.sin(a * 2) * 5;
+      sp.el.setAttribute('cx', sx.toFixed(2));
+      sp.el.setAttribute('cy', sy.toFixed(2));
+      sp.el.setAttribute('opacity', (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(a))).toFixed(3));
+    }
+
+    // 5. Header LIVE pill breathing halo
+    if (hdrLiveHalo) {
+      hdrLiveHalo.setAttribute('r', (5.8 + pulse2 * 3.8).toFixed(2));
+      hdrLiveHalo.setAttribute('fill-opacity', (0.18 + pulse2 * 0.36).toFixed(3));
+    }
+
+    // 6. Panel A smooth cyclic highlight wave across stages 0..5
+    for (const st of tkStages) {
+      const center = st.idx / 6;
+      const rawD = Math.abs(p - center);
+      const d = Math.min(rawD, 1 - rawD);
+      const w = Math.exp(-(d * d) / (2 * 0.085 * 0.085));
+      if (st.glow) st.glow.setAttribute('stroke-opacity', (w * 0.72).toFixed(3));
+      if (st.card) {
+        const baseOp = st.isVal ? 0.78 : 0.44;
+        st.card.setAttribute('stroke-opacity', (baseOp + w * (1 - baseOp)).toFixed(3));
+        st.card.setAttribute('stroke-width', (1.05 + w * 0.95).toFixed(2));
+      }
+    }
+  }
+
+  // Public deterministic hook for headless frame capture
+  window.setPhase = function(p) {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    setPhase(p);
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('t')) {
+    setPhase(parseFloat(params.get('t')) || 0);
+  } else {
+    setPhase(0);
+    const t0 = performance.now();
+    const tick = (now) => {
+      setPhase(((now - t0) % LOOP_MS) / LOOP_MS);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

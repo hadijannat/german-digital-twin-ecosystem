@@ -7,6 +7,17 @@ Ready-to-publish copy, carousel outline, first-comment links, and accessibility 
 
 ---
 
+## Media Upload Guide (Recommended Formats)
+
+| Post Format | Recommended File | Specs / Size | Why Use It |
+| :--- | :--- | :--- | :--- |
+| **Native Auto-Loop Video *(Best for LinkedIn feed)*** | [`assets/german-digital-twin-ecosystem-2026-animated.mp4`](../assets/german-digital-twin-ecosystem-2026-animated.mp4) | `1920 × 1080` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) · `2.99 MB` | Silky auto-looping Full HD playback on LinkedIn with **zero 256-color GIF banding**. |
+| **Direct Animated GIF** | [`assets/german-digital-twin-ecosystem-2026-animated.gif`](../assets/german-digital-twin-ecosystem-2026-animated.gif) | `1440 × 810` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) · `2.50 MB` | Direct GIF attachment for posts, newsletters, Slack/Discord, or X *(use [`-web.gif`](../assets/german-digital-twin-ecosystem-2026-animated-web.gif) `1.84 MB` for lighter embeds)*. |
+| **Multi-Image Static Post (2-pack)** | [`assets/german-digital-twin-ecosystem-2026-hero-3d.png`](../assets/german-digital-twin-ecosystem-2026-hero-3d.png) + [`assets/v1-to-v2-delta-card.png`](../assets/v1-to-v2-delta-card.png) | `3840 × 2160` (`4.57 MB`) + `1920 × 2400` (`1.28 MB`) | Pairs the cinematic 4K 3D hybrid poster with the scannable portrait `v1 → v2` delta card for side-by-side swipe zoom. |
+| **Pure-Vector Print / Schematic** | [`assets/german-digital-twin-ecosystem-2026.png`](../assets/german-digital-twin-ecosystem-2026.png) · [`.svg`](../assets/german-digital-twin-ecosystem-2026.svg) · [`.pdf`](../assets/german-digital-twin-ecosystem-2026.pdf) | `3840 × 2160` (`3.07 MB`) / vector (`225 KB` SVG, `1.23 MB` PDF) | Best for technical readers who prefer a crisp flat vector schematic or printable poster. |
+
+---
+
 ## Option A — Flagship Long-Form Authority Post (~1,890 chars)
 
 ```text
@@ -77,7 +88,7 @@ Upload as a PDF carousel (`1920 × 2400` or `1080 × 1350`) or multi-image post 
 
 | Slide | Title | Visual Asset / Layout | Core Message & Key Proof Points |
 | :---: | :--- | :--- | :--- |
-| **1** | **The German Digital Twin Ecosystem — v2.0 (Dec 2026)** | [`assets/german-digital-twin-ecosystem-2026.png`](../assets/german-digital-twin-ecosystem-2026.png) (hero visual crop or full foldout) | Hook: *147 entities · 50 standards & EU laws · 181 verified citations · 0% guesswork.* Federated architecture built for durability by design. |
+| **1** | **The German Digital Twin Ecosystem — v2.0 (Dec 2026)** | [`assets/german-digital-twin-ecosystem-2026-hero-3d.png`](../assets/german-digital-twin-ecosystem-2026-hero-3d.png) *(or pure-vector [`.png`](../assets/german-digital-twin-ecosystem-2026.png))* | Hook: *147 entities · 50 standards & EU laws · 181 verified citations · 0% guesswork.* Federated architecture built for durability by design. |
 | **2** | **What Changed: v1 (2025) → v2 (2026)** | [`assets/v1-to-v2-delta-card.png`](../assets/v1-to-v2-delta-card.png) | Side-by-side highlights: `BMWK→BMWE`, `BMBF→BMFTR`, `+BMDS`, EU laws added, `Software AG → Cumulocity`, `OPC UA` correction, `HARTING`/`TRUMPF`, `End-to-End. IoT` typo removed, `IEC PAS 63088` withdrawn (`2024-09-27`). |
 | **3** | **Inside AAS v3.2 (`IDTA-01001..01005`)** | Screenshot of Interactive Explorer → *AAS v3.2 Anatomy* tab | Goodbye legacy `Header / Body`. Show normative `Environment` (`AssetAdministrationShell`, `Submodel` refs, `semanticId` IRDI via ECLASS 17.0 / IEC CDD, `ConceptDescription`), `AssetKind` (`Role` v3.1, **`Batch` v3.2**), plus `IDTA 02006` / `02023` / `02035` / `02099-1` & `02027` AIMC fix. |
 | **4** | **Dataspace Maturity Reality Check** | Screenshot of Interactive Explorer → *Dataspace Maturity Matrix* tab | Stop mixing PoCs with production (`C-02`!): **Live Production** (`Catena-X`: `182 → 1,069` companies, `MDS`, `Eona-X`, `HCDP`, `FAIRagro`) vs. **Active R&D** (`Construct-X`, `Wind-X`, `RoX`) vs. **Initial Phase Completed 2026** (`Factory-X`, `Aerospace-X`, `Semiconductor-X`, `Chem-X`). |
@@ -112,7 +123,7 @@ Quick BibTeX citation:
 
 ## Accessibility Alt Text (for Hero Poster Upload)
 
-Use this alt text when uploading `assets/german-digital-twin-ecosystem-2026.png` on LinkedIn:
+Use this alt text when uploading `assets/german-digital-twin-ecosystem-2026-hero-3d.png`, `assets/german-digital-twin-ecosystem-2026-animated.gif`, or `assets/german-digital-twin-ecosystem-2026.png` on LinkedIn:
 
 > Technical architectural poster titled "The German Digital Twin Ecosystem — v2.0 (December 2026)" depicting 46 flagship entities (representing 147 verified entities in the companion repository) organized across four horizontal federated layers plus two vertical spines: a central Digital Thread (IEC 62890 lifecycle synchronization across Role, Type, Batch, and Instance) and an elevated cross-cutting Open-Source Spine (Eclipse Digital Twin). Layer 1 (Bedrock) shows German federal ministries (BMWE, BMFTR, BMDS), Plattform Industrie 4.0, RAMI 4.0 (DIN SPEC 91345:2016-04), EU regulations (ESPR/DPP, Batteries Regulation, Data Act), international standards (IEC 63278, ISO 23247), and semantic dictionaries (ECLASS 17.0, IEC CDD). Layer 2 (Core Governance & Bridge) centers on IDTA e.V. (142 members, AAS v3.2) flanked by founding associations ZVEI, VDMA, and Bitkom, bridged to OT via the OPC Foundation (OPC UA / I4AAS). Layer 3 (Sovereign Dataspace Infrastructure) illustrates core building blocks (Manufacturing-X, IDSA, Eclipse DSP, Gaia-X, Eclipse EDC, Eclipse Tractus-X) and sectoral dataspaces with explicit operational maturity indicators separating live production networks (Catena-X with 1,069 active companies, Mobility Data Space) from completed initial-phase projects (Factory-X, Aerospace-X, energy data-X). Layer 4 (Ecosystem Applications) groups Research Engine (Fraunhofer IESE, IOSB, ISST, RWTH Aachen), Testbeds & SME Transfer (ARENA2036, SmartFactory-KL, Transfer-X), dual-role OT Adopters (Siemens, Bosch, Festo, Phoenix Contact, TRUMPF), IT Enablers (SAP, Microsoft, Cumulocity ex-Software AG IIoT, XITASO), and System Integrators (Accenture). Companion panels illustrate the 6-stage open-source developer toolkit (Create, SDK, Validate, Host, View, Exchange), normative AAS v3.2 metamodel with IDTA 02xxx submodels, and circular lifecycle synchronization, with inline citation numbers synced to 181 verified references.
 

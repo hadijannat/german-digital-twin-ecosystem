@@ -1,6 +1,6 @@
 # The German Digital Twin Ecosystem — v2.0 (December 2026)
 
-**Verified Open Dataset · Citation Registry · Static Poster Suite · Interactive Architecture Explorer**
+**Verified Open Dataset · Citation Registry · Animated 3D Hybrid & Pure-Vector Posters · Interactive Architecture Explorer**
 
 `147 Entities` · `50 Standards & EU Laws` · `25 Curated Submodels (58 IDTA Base IDs)` · `15 OSS Repos` · `181 Verified Citations` · `214 Cross-Layer Relations` · `100% Citation Coverage` · `Dual License: MIT + CC BY 4.0`
 
@@ -8,18 +8,33 @@
 
 > Germany is not building a single centralized industrial cloud. It is building a **federated, open-standard digital twin stack** anchored in German industrial policy and EU regulation, governed neutrally around the **Asset Administration Shell (AAS)**, executed on **open-source infrastructure**, and exchanged peer-to-peer through **sovereign Manufacturing-X data spaces**.
 
-![The German Digital Twin Ecosystem — v2.0 (Dec 2026)](assets/german-digital-twin-ecosystem-2026.png)
+![The German Digital Twin Ecosystem — v2.0 Animated 3D Hybrid Architecture (Dec 2026)](assets/german-digital-twin-ecosystem-2026-animated-web.gif)
+
+*Inline preview: [`german-digital-twin-ecosystem-2026-animated-web.gif`](assets/german-digital-twin-ecosystem-2026-animated-web.gif) (`1200 × 675`, `1.84 MB`, seamless 4.0 s loop · 55 inline `[N]` citations synced 1:1 with [`citations/REFERENCES.md`](citations/REFERENCES.md)). Also available as a [Full HD 1080p MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4), [4K 3D Still](assets/german-digital-twin-ecosystem-2026-hero-3d.png), and [Pure-Vector 4K Schematic](assets/german-digital-twin-ecosystem-2026.png).*
 
 ### Visual & Interactive Deliverables
 
-| Artifact | Format / Resolution | Best For |
-| :--- | :--- | :--- |
-| **[Hero Poster (PNG)](assets/german-digital-twin-ecosystem-2026.png)** | 4K Raster (`3840 × 2160`) | LinkedIn, slide decks, quick sharing |
-| **[Hero Poster (SVG)](assets/german-digital-twin-ecosystem-2026.svg)** | Pure Scalable Vector | Infinite zoom, web embedding, remixing |
-| **[Hero Poster (PDF)](assets/german-digital-twin-ecosystem-2026.pdf)** | Print Vector PDF | A1/A0 wall posters, academic print |
-| **[v1 → v2 Delta Card](assets/v1-to-v2-delta-card.png)** | Portrait (`1920 × 2400`) | LinkedIn carousel slide / executive summary of changes |
-| **[Interactive Explorer](viz/index.html)** | Offline-ready HTML/JS (`file://` & HTTP) | Searching all 147 entities, graph relations, AAS v3.2 anatomy, 181 citations |
-| **[Original v1 Graphic (2025)](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg)** | Archived JPEG (`1024 × 558`) | Historical provenance of the Dec 2025 graphic |
+#### (a) Animated 3D Hybrid Architecture Suite
+*Combines a text-free 3D isometric architectural diorama (`base-diorama-3d.jpg`) with pixel-locked vector typography, 55 synced `[N]` citations, and 9 seamlessly looping animated flow systems (marching-ants dashed arrows, glowing data packets, radar pulses).*
+
+| Artifact | Format / Specs | Size | Best For |
+| :--- | :--- | :---: | :--- |
+| **[Flagship Animated GIF](assets/german-digital-twin-ecosystem-2026-animated.gif)** | `1440 × 810` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `2.50 MB` | High-res GIF sharing, talks, embeds |
+| **[Web Animated GIF](assets/german-digital-twin-ecosystem-2026-animated-web.gif)** | `1200 × 675` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `1.84 MB` | Lightweight inline README / web previews |
+| **[Full HD Animated MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4)** | `1920 × 1080` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `2.99 MB` | LinkedIn native auto-loop HD video (zero GIF banding) |
+| **[4K 3D Hybrid Still (PNG)](assets/german-digital-twin-ecosystem-2026-hero-3d.png)** | `3840 × 2160` RGB static frame | `4.57 MB` | Slide decks, LinkedIn multi-image carousels, posters |
+| **[Live Animated HTML](assets/poster/animated-ecosystem.html)** | Standalone `60 fps` browser canvas (`?t=0..1` clock) | `130 KB` | Offline live demos & deterministic frame capture |
+
+#### (b) Pure-Vector Schematic Suite & Interactive Explorer
+
+| Artifact | Format / Specs | Size | Best For |
+| :--- | :--- | :---: | :--- |
+| **[Pure-Vector Poster (PNG)](assets/german-digital-twin-ecosystem-2026.png)** | `3840 × 2160` 4K raster (`58` synced `[N]` refs) | `3.07 MB` | Crisp architectural schematics & slide decks |
+| **[Pure-Vector Poster (SVG)](assets/german-digital-twin-ecosystem-2026.svg)** | Standalone scalable vector (`0` external URLs) | `225 KB` | Infinite zoom, web embedding, remixing |
+| **[Pure-Vector Poster (PDF)](assets/german-digital-twin-ecosystem-2026.pdf)** | Print vector PDF (`9,171` selectable chars) | `1.23 MB` | A1/A0 wall posters, academic publications |
+| **[v1 → v2 Delta Card (PNG)](assets/v1-to-v2-delta-card.png)** | Portrait `1920 × 2400` (`4:5`, `23` synced `[N]` refs) | `1.28 MB` | LinkedIn carousel slide / executive delta summary |
+| **[Interactive 7-Tab Explorer](viz/index.html)** | Offline-ready HTML/JS (`file://` & HTTP, dark/light) | — | Searching all 147 entities, graph arcs, AAS v3.2, 181 citations |
+| **[Original v1 Graphic (2025)](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg)** | Archived JPEG (`1024 × 558`) | `323 KB` | Historical provenance of the Dec 2025 graphic |
 
 ---
 
@@ -80,12 +95,21 @@ german-digital-twin-ecosystem/
 ├── CODE_OF_CONDUCT.md                 # Contributor Covenant v2.1 summary
 ├── Makefile                           # Targets: all, validate, build, check-urls, self-test, compile
 ├── assets/
-│   ├── german-digital-twin-ecosystem-2026.png   # 4K static hero poster (3840×2160)
-│   ├── german-digital-twin-ecosystem-2026.svg   # Pure scalable vector poster
-│   ├── german-digital-twin-ecosystem-2026.pdf   # Print-ready PDF poster
-│   ├── v1-to-v2-delta-card.png                  # Portrait delta summary card (1920×2400)
+│   ├── german-digital-twin-ecosystem-2026-animated.gif      # Flagship 1440×810 seamless GIF (20 fps, 4.0s, 2.50 MB)
+│   ├── german-digital-twin-ecosystem-2026-animated-web.gif  # Lightweight 1200×675 inline GIF (1.84 MB)
+│   ├── german-digital-twin-ecosystem-2026-animated.mp4      # Full HD 1920×1080 MP4 (30 fps, 12.0s, 2.99 MB)
+│   ├── german-digital-twin-ecosystem-2026-hero-3d.png       # 4K 3D hybrid static still (3840×2160, 4.57 MB)
+│   ├── german-digital-twin-ecosystem-2026.png               # 4K pure-vector schematic poster (3840×2160)
+│   ├── german-digital-twin-ecosystem-2026.svg               # Standalone scalable vector poster
+│   ├── german-digital-twin-ecosystem-2026.pdf               # Print-ready PDF poster
+│   ├── v1-to-v2-delta-card.png                              # Portrait delta summary card (1920×2400)
+│   ├── poster/
+│   │   ├── animated-ecosystem.html                          # Live 60 fps 3D hybrid canvas (?t=0..1 clock)
+│   │   ├── base-diorama-3d.jpg                              # Text-free 3D isometric base diorama (1376×768)
+│   │   ├── poster-16x9.html                                 # Pure-vector 16:9 poster template
+│   │   └── delta-card.html                                  # Portrait 4:5 delta card template
 │   └── original-v1/
-│       └── german-digital-twin-ecosystem-v1-2025.jpg  # Archived Dec 2025 v1 graphic
+│       └── german-digital-twin-ecosystem-v1-2025.jpg        # Archived Dec 2025 v1 graphic
 ├── data/                              # Canonical JSON sources (single source of truth)
 │   ├── ecosystem.json                 # 147 entities, 46 poster flagships, 214 relations
 │   ├── standards.json                 # 50 standards, IDTA/dataspace specs & EU regulations
@@ -94,11 +118,13 @@ german-digital-twin-ecosystem/
 │   ├── citations.json                 # 181 unique verified citations (209 unique dataset URLs)
 │   └── feedback.json                  # LinkedIn community feedback ledger (FB-01..FB-09)
 ├── schemas/                           # JSON Schema Draft 2020-12 contracts for all 6 datasets
-├── scripts/                           # Zero-dependency pure Python 3 stdlib automation
+├── scripts/                           # Pure Python 3 stdlib data pipeline + poster renderers
 │   ├── validate.py                    # Schema + integrity + citation + --check-urls + --self-test
 │   ├── generate_citations.py          # Deterministic BibTeX, CSL-JSON & REFERENCES.md builder
 │   ├── export_csv.py                  # Flat RFC 4180 CSV exporter for Excel/pandas/R
-│   └── build_viz_data.py              # Offline-safe window.ECOSYSTEM_DATA JS bundler
+│   ├── build_viz_data.py              # Offline-safe window.ECOSYSTEM_DATA JS bundler
+│   ├── render_poster.py               # Pure-vector PNG/SVG/PDF & delta card renderer
+│   └── render_animated.py             # Deterministic Playwright + two-pass ffmpeg GIF/MP4 builder
 ├── citations/                         # Auto-generated bibliography (do not hand-edit)
 │   ├── REFERENCES.md                  # Numbered [1]–[181] table + IEEE + APA 7th lists
 │   ├── references.bib                 # Standard BibTeX (181 entries)
