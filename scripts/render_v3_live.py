@@ -41,6 +41,7 @@ def capture(frames: Path) -> None:
         errors: list[str] = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("requestfailed", lambda r: errors.append(f"failed to load {r.url}"))
+        page.on("console", lambda m: m.type in ("error", "assert") and errors.append(m.text))  # e.g. icon pieces
         page.goto(f"{HTML.as_uri()}?capture=1", wait_until="load")
         try:
             page.wait_for_function("window.__ready === true", timeout=10_000)

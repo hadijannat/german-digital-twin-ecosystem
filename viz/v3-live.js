@@ -1,5 +1,6 @@
 // Animated light layer for the v3 poster (viz/v3-live.html).
-// The plate and every label stay as Antigravity built them; this file only adds light.
+// The plate and every label stay as Antigravity built them. This file adds light, and inside three
+// dome icons it erases the moving part and redraws it (pieces in viz/v3-icons.js).
 // One deterministic clock: window.setTime(t) draws the frame at t seconds.
 //   t 0-4  : intro, a quick guided pass through stages 1-4 plus the title sweep
 //   t 4-12 : seamless 8 s loop (stages 1-4, then panel A, then panel C, then rest)
@@ -48,8 +49,8 @@
     plate([[690, 322], [743, 328], [818, 355], [843, 332]]),
     plate([[690, 322], [743, 328], [840, 363], [913, 390], [940, 395], [963, 390], [1040, 365], [1055, 360]]),
   ];
-  const DOMES = [[320, 334, 30], [510, 297, 30], [854, 297, 29], [1067, 338, 29]]
-    .map(([x, y, r]) => ({ c: P([x, y]), rx: r * K, ry: r * K }));
+  const DOME_P = [[320, 334, 30], [510, 297, 30], [854, 297, 29], [1067, 338, 29]]; // plate x, y, r
+  const DOMES = DOME_P.map(([x, y, r]) => ({ c: P([x, y]), rx: r * K, ry: r * K }));
   const CITY_TUBES = [
     { p: plate([[686, 318], [672, 300], [655, 285], [640, 273], [613, 253], [590, 246], [560, 250], [520, 252], [480, 247], [450, 238], [425, 232]]), c: GREEN },
     { p: plate([[688, 322], [688, 250]]), c: AMBER },
@@ -86,14 +87,14 @@
   // 3-layer light: wide faint halo, mid glow, thin bright core.
   const LAYERS = [[24, 0.16], [9, 0.42], [3, 1.0]];
 
-  function comet(ctx, p, head, tail, c, alpha = 1) {
+  function comet(ctx, p, head, tail, c, alpha = 1, layers = LAYERS, headR = 26) {
     const a = Math.max(0, head - tail), b = Math.min(head, p.len);
     if (b <= a || alpha <= 0) return;
     const n = Math.max(2, Math.ceil((b - a) / 4));
     const pts = [];
     for (let k = 0; k <= n; k++) pts.push(at(p, a + (b - a) * k / n));
     ctx.lineCap = 'butt';
-    LAYERS.forEach(([w, al], li) => {
+    layers.forEach(([w, al], li) => {
       ctx.lineWidth = w;
       for (let k = 0; k < n; k++) {
         const f = (k + 1) / n; // brighter toward the head
@@ -104,7 +105,7 @@
         ctx.stroke();
       }
     });
-    if (head <= p.len) sprite(ctx, pts[n], 26, c, alpha);
+    if (head <= p.len) sprite(ctx, pts[n], headR, c, alpha);
   }
 
   function sprite(ctx, [x, y], r, c, alpha) {
@@ -176,9 +177,16 @@
     ctx.globalCompositeOperation = 'lighter';
     return [cv, ctx];
   };
+  // Mid layer (normal blend, the plate's own CSS filter): erases the moving parts of the dome icons
+  // and redraws them. Additive light cannot hide a baked icon, so this one layer is not 'lighter'.
+  const [cvMid, mid] = mkCanvas();
+  cvMid.style.mixBlendMode = 'normal';
+  mid.globalCompositeOperation = 'source-over';
+  cvMid.style.filter = getComputedStyle(document.querySelector('.monument-img')).filter;
   const [cvUnder, under] = mkCanvas(); // below labels: plaques mask the light for free
   const [cvOver, over] = mkCanvas();   // above everything: panel A arrows and the panel C ring only
   cvOver.style.zIndex = 60;
+  root.insertBefore(cvMid, document.querySelector('.header'));
   root.insertBefore(cvUnder, document.querySelector('.header'));
   root.appendChild(cvOver);
 
@@ -219,12 +227,206 @@
     leaderLabels.every(Boolean), 'v3-live: poster markup changed; some glows will be missing');
   const TITLE_LINE = path([[tr.x + 40, tr.y + tr.h + 4], [tr.x + tr.w - 40, tr.y + tr.h + 4]]);
 
+  // ---------- living icons and city lamps (pieces from viz/v3-icons.js, plate px) ----------
+  // Idle motion runs on raw t with periods that divide 8 s, so t = 4 and t = 12 match; it fades in
+  // over the first 1.5 s (bob, arm, lamps). The car wheels and turbine fan are redrawn glow from t = 0.
+  const DPR = window.devicePixelRatio || 1, KY = 804 / 768, DEG = Math.PI / 180;
+  const TEAL = [46, 230, 214]; // Catena-X and Factory-X domes; Aerospace-X and Energy Data-X are CYAN
+  const DATA = window.V3_ICONS || { icons: {}, banks: [], beacons: {} };
+  if (!window.V3_ICONS) console.error('v3-live: viz/v3-icons.js missing; dome icons stay still');
+  const loadImg = src => new Promise(res => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => { console.error('v3-live: icon image failed to load'); res(null); };
+    im.src = src;
+  });
+  const PIECE = {};
+  const BANKS = DATA.banks.map(b => ({ ...b, img: null }));
+  const loaded = Promise.all([
+    ...Object.entries(DATA.icons).map(([k, v]) => loadImg(v.src).then(im => { PIECE[k] = im && { im, x: v.x, y: v.y }; })),
+    ...BANKS.map(b => loadImg(b.src).then(im => { b.img = im; })),
+  ]);
+  const plateSpace = ctx => ctx.setTransform(DPR * K, 0, 0, DPR * KY, DPR * 225, DPR * 232);
+  const pageSpace = ctx => ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const blit = (ctx, p, dy = 0) => { if (p) ctx.drawImage(p.im, p.x, p.y + dy); };
+  const lite = c => c.map((v, i) => Math.round((v + ICE[i]) / 2));
+  const MINI = [[6, 0.22], [2.6, 0.5], [1.1, 1.0]]; // LAYERS at icon scale
+
+  function glowLine(ctx, pts, c, w, a, close = false) { // plate px; ctx in 'lighter' mode
+    if (a <= 0.003) return;
+    [[w * 2.6, 0.22], [w, 0.95]].forEach(([lw, al], i) => {
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = rgba(i ? lite(c) : c, al * a);
+      ctx.beginPath();
+      pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      if (close) ctx.closePath();
+      ctx.stroke();
+    });
+  }
+  function domeLayer(i, pieces, fn) { // erase-and-redraw inside one dome, clipped inside its glass rim
+    if (!pieces.every(k => PIECE[k])) return; // never draw moving parts over an icon that was not erased
+    const [cx, cy, r] = DOME_P[i];
+    mid.save();
+    plateSpace(mid);
+    mid.beginPath();
+    mid.arc(cx, cy, r - 1, 0, Math.PI * 2);
+    mid.clip();
+    fn(mid);
+    mid.restore();
+  }
+
+  // Catena-X: the car body floats; its three wheels spin (270 deg/s: 18 deg per 15 fps frame, a quarter of the
+  // 72 deg spoke pitch, so they never seem to turn backwards).
+  const WHEELS = [[298.8, 332.8, 3.9, 5.6, 12, 1], [322.5, 344.0, 4.4, 5.6, 12, 1], [329.6, 341.0, 3.2, 4.2, 12, 0.5]];
+  function wheel(ctx, [cx, cy, rx, ry, tilt, vis], dy, spin) {
+    const ca = Math.cos(tilt * DEG), sa = Math.sin(tilt * DEG);
+    const pt = (r, f) => {
+      const x = rx * r * Math.cos(f), y = ry * r * Math.sin(f);
+      return [cx + x * ca - y * sa, cy + dy + x * sa + y * ca];
+    };
+    const ring = r => Array.from({ length: 25 }, (_, k) => pt(r, 2 * Math.PI * k / 24));
+    glowLine(ctx, ring(0.92), TEAL, 0.9, vis);
+    glowLine(ctx, ring(0.22), TEAL, 0.7, vis);
+    for (let k = 0; k < 5; k++) {
+      const f = spin + 2 * Math.PI * k / 5;
+      glowLine(ctx, [pt(0.22, f), pt(0.86, f)], TEAL, k ? 0.55 : 0.85, (k ? 0.6 : 1) * vis);
+    }
+  }
+
+  // Factory-X: the baked arm itself, cut into four parts (viz/v3-icons.js), swung about its shoulder, elbow
+  // and wrist. Every 4 s it reaches in (never out: the elbow block sits on the glass), closes its jaws during
+  // a short dwell and returns. Positive angles turn clockwise on screen.
+  const SHOULDER = [507.5, 302.5], ELBOW = [496.5, 282.5], WRIST = [522.5, 285.5];
+  const JAW_TIPS = [[525, 299], [528.5, 294.5]];
+  const turn = (p, c, a) => [c[0] + (p[0] - c[0]) * Math.cos(a) - (p[1] - c[1]) * Math.sin(a),
+    c[1] + (p[0] - c[0]) * Math.sin(a) + (p[1] - c[1]) * Math.cos(a)];
+  const ARM_PARTS = ['armUpper', 'armFingA', 'armFingB', 'armFore']; // draw order: the forearm caps both joints
+  function arm(ctx, t, R) {
+    const cyc = x => ((x % 4) + 4) % 4;
+    const reach = x => env(cyc(x), 0, 1.5, 0.5, 1.5); // 1.5 s down, 0.5 s dwell, 1.5 s up, 0.5 s rest
+    const ds = R * 10 * DEG * reach(t), de = R * 17 * DEG * reach(t - 0.2);
+    const pinch = env(cyc(t), 1.45, 0.15, 1.9, 0.3); // jaws open on the way down, snap shut in the dwell
+    const jaw = R * 5 * DEG * reach(t - 0.35) * (1 - pinch), wrist = -0.6 * de; // gripper keeps pointing down
+    const chain = { armUpper: [], armFore: [[ELBOW, de]], armFingA: [[ELBOW, de], [WRIST, wrist + jaw]],
+      armFingB: [[ELBOW, de], [WRIST, wrist - jaw]] };
+    ARM_PARTS.forEach(k => {
+      ctx.save();
+      [[SHOULDER, ds], ...chain[k]].forEach(([p, a]) => {
+        ctx.translate(p[0], p[1]);
+        ctx.rotate(a);
+        ctx.translate(-p[0], -p[1]);
+      });
+      blit(ctx, PIECE[k]);
+      ctx.restore();
+    });
+    const tips = JAW_TIPS.map(p => turn(turn(turn(p, WRIST, wrist), ELBOW, de), SHOULDER, ds));
+    return { tip: [(tips[0][0] + tips[1][0]) / 2, (tips[0][1] + tips[1][1]) / 2], pinch: R * env(cyc(t), 1.5, 0.08, 0.05, 0.3) };
+  }
+
+  // Aerospace-X: the casing floats; 8 swept blades turn at 225 deg/s (15 deg per GIF frame, never backwards).
+  const FAN = [841.5, 301.5, 6.6, 10.2];
+  function fan(ctx, dy, spin) {
+    const [fx, fy, rx, ry] = FAN;
+    const pt = (r, f) => [fx + rx * r * Math.cos(f), fy + dy + ry * r * Math.sin(f)];
+    ctx.beginPath();
+    ctx.ellipse(fx, fy + dy, rx * 0.95, ry * 0.95, 0, 0, Math.PI * 2);
+    ctx.fillStyle = rgba(CYAN, 0.08);
+    ctx.fill();
+    for (let k = 0; k < 8; k++) {
+      const f = spin + k * Math.PI / 4;
+      glowLine(ctx, [pt(0.24, f), pt(0.6, f + 0.28), pt(0.93, f + 0.5)], CYAN, k ? 0.6 : 0.9, k ? 0.6 : 1);
+    }
+    glowLine(ctx, Array.from({ length: 17 }, (_, k) => pt(0.2, 2 * Math.PI * k / 16)), CYAN, 0.8, 1);
+  }
+
+  // Energy Data-X: the baked pylon stays; every 2 s a surge climbs the left leg, the right one 0.12 s later,
+  // lights the insulators it passes and flashes at the tip.
+  const PYLON_LEGS = [plate([[1056, 353], [1063, 300], [1068, 281]]), plate([[1080, 351], [1072, 300], [1068, 281]])];
+  const INSULATORS = [[1052, 303], [1084, 303], [1050, 320], [1086, 320]].map(p => [P(p), p[0] < 1068 ? 0 : 1]);
+  const PYLON_TIP = P([1068, 281]);
+  const SURGE = 0.65, LEG_LAG = 0.12; // s from base to tip; right leg behind the left
+  const crossAt = y => (P([0, 353])[1] - y) / (P([0, 353])[1] - PYLON_TIP[1]) * SURGE; // when the surge reaches page y
+
+  const LAMP_COLOR = { research: GREEN, adopters: AMBER, enablers: VIOLET };
+  // When a district's tube light lands (stage 4), its windows light up bottom to top once.
+  const CITY_ARRIVE = Object.fromEntries(['research', 'adopters', 'enablers'].map((d, i) => [d, S[3] + CITY_TUBES[i].p.len / 520]));
+  const BEACONS = Object.entries(DATA.beacons).flatMap(([d, pts]) => pts.map(p => ({ p: P(p), c: LAMP_COLOR[d] })));
+
+  function livingIcons(t, u) { // t: idle clock; u: story clock (stage 4 arrival wave)
+    const R = t < INTRO ? smooth(t / 1.5) : 1;
+    const bob = phase => 2.2 * R * Math.sin(2 * Math.PI * t / 4 + phase); // plate px, 4 s
+    const carDy = bob(0), turbDy = bob(Math.PI);
+    pageSpace(mid);
+    mid.clearRect(0, 0, W, H);
+
+    domeLayer(0, ['carPatch', 'carBody'], ctx => {
+      blit(ctx, PIECE.carPatch);
+      blit(ctx, PIECE.carBody, carDy);
+      ctx.globalCompositeOperation = 'lighter';
+      WHEELS.forEach(w => wheel(ctx, w, carDy, 1.5 * Math.PI * t));
+    });
+    let jaw = null;
+    domeLayer(1, ['robotPatch', ...ARM_PARTS], ctx => {
+      blit(ctx, PIECE.robotPatch);
+      jaw = arm(ctx, t, R);
+    });
+    domeLayer(2, ['turbinePatch', 'turbineCasing'], ctx => {
+      blit(ctx, PIECE.turbinePatch);
+      blit(ctx, PIECE.turbineCasing, turbDy);
+      ctx.globalCompositeOperation = 'lighter';
+      fan(ctx, turbDy, 2 * Math.PI * t / 1.6);
+    });
+
+    // Additive light, page px: pylon surge, sparkles, lamps and beacons.
+    const tm = t % 2;
+    PYLON_LEGS.forEach((p, i) => comet(under, p, (tm - LEG_LAG * i) / SURGE * p.len, 16, CYAN, 0.85 * R, MINI, 6));
+    INSULATORS.forEach(([q, i]) => sprite(under, q, 6, CYAN, R * env(tm, LEG_LAG * i + crossAt(q[1]) - 0.04, 0.05, 0.05, 0.3)));
+    sprite(under, PYLON_TIP, 8, CYAN, R * env(tm, SURGE + LEG_LAG - 0.04, 0.04, 0.03, 0.25));
+    // Four motes rise in each dome; the first one glints as a small four-point star at its brightest.
+    DOMES.forEach((d, i) => {
+      for (let k = 0; k < 4; k++) {
+        const tau = (t / 4 + k / 4 + i * 0.13) % 1, a = 0.6 * R * Math.sin(Math.PI * tau);
+        const x = d.c[0] + [-0.5, -0.12, 0.2, 0.45][k] * d.rx + 1.5 * Math.sin(2 * Math.PI * (tau + k * 0.3));
+        const p = [x, d.c[1] + 0.55 * d.ry - 16 * tau], c = i < 2 ? TEAL : CYAN;
+        sprite(under, p, 3.2, c, a);
+        if (k === 0) [[1, 0], [0, 1]].forEach(([dx, dy]) => glowLine(under, [[p[0] - 4 * dx, p[1] - 4 * dy], [p[0] + 4 * dx, p[1] + 4 * dy]], c, 0.6, a * a));
+      }
+    });
+    plateSpace(under);
+    BANKS.forEach(b => {
+      if (!b.img) return;
+      const own = Math.max(b.lo, env(((t - b.s) % LOOP + LOOP) % LOOP, 0, 0.45, b.hold, 0.65));
+      const a = Math.min(1, R * own + 0.6 * env(u, CITY_ARRIVE[b.d] + 0.45 * (1 - b.v), 0.12, 0.2, 0.55));
+      if (a <= 0.003) return;
+      under.globalAlpha = a;
+      under.drawImage(b.img, b.x, b.y);
+    });
+    under.globalAlpha = 1;
+    pageSpace(under);
+    BEACONS.forEach(({ p, c }, k) => {
+      const tau = ((t / 2 + k * 0.37) % 1) * 2;
+      sprite(under, p, 9, c, R * env(tau, 0, 0.08, 0.06, 0.45));
+    });
+    if (jaw) sprite(under, P(jaw.tip), 5, TEAL, 0.7 * jaw.pinch); // glint as the jaws close
+    return { carDy, turbDy, jaw: jaw && P(jaw.tip) };
+  }
+
+  // The moment the stage-3 pipe light reaches each dome, its icon answers once.
+  function arrival(i, a, st) {
+    if (a <= 0.003) return;
+    if (i === 0) [[344, 335], [340, 340]].forEach(p => sprite(under, P([p[0], p[1] + st.carDy]), 7, TEAL, a));
+    if (i === 1 && st.jaw) sprite(under, st.jaw, 8, TEAL, a);
+    if (i === 2) sprite(under, P([FAN[0], FAN[1] + st.turbDy]), 10, CYAN, a);
+    if (i === 3) sprite(under, PYLON_TIP, 11, CYAN, a);
+  }
+
   // ---------- one frame ----------
   function draw(t) {
     const intro = t < INTRO;
     const u = intro ? warp(t) : (t - INTRO) % LOOP;
     under.clearRect(0, 0, W, H);
     over.clearRect(0, 0, W, H);
+    const icons = livingIcons(t, u);
 
     // Ambient: the AAS core breathes once per 4 s (divides the 8 s loop; zero at t = 0, 4, 8, 12).
     const br = 0.5 - 0.5 * Math.cos(2 * Math.PI * t / 4);
@@ -264,6 +466,7 @@
     PIPES.forEach((p, i) => {
       const arr = travel(under, p, u, deckAt - 0.05 + 0.15 * i, 380, 90, CYAN);
       ellipse(under, DOMES[i], CYAN, env(u, arr - 0.04, 0.06, 0.06, 0.14));
+      arrival(i, env(u, arr, 0.05, 0.12, 0.45), icons);
       glowEl(domeLabels[i], CYAN, env(u, arr - 0.04, 0.06, 0.06, 0.3), 16);
     });
 
@@ -298,10 +501,11 @@
   }
 
   window.setTime = draw;
-  window.__ready = true;
-
-  if (CAPTURE) { draw(+(qs.get('t') || 0)); return; }
-  // Live page: fit the 1920x1080 poster to the window and run the clock. Space pauses.
+  if (CAPTURE) {
+    loaded.then(() => { window.__ready = true; draw(+(qs.get('t') || 0)); });
+    return;
+  }
+  // Live page: fit the 1920x1080 poster to the window now; the clock starts once the icons decode.
   document.documentElement.style.cssText = 'width:100%;height:100%;';
   document.body.style.cssText = 'width:100%;height:100%;overflow:hidden;';
   root.style.cssText += 'position:fixed;left:0;top:0;transform-origin:0 0;';
@@ -312,23 +516,29 @@
   fit();
   addEventListener('resize', fit);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { // settled poster, exactly as built
-    cvUnder.remove(); cvOver.remove(); caption.remove();
+    cvMid.remove(); cvUnder.remove(); cvOver.remove(); caption.remove();
+    window.__ready = true;
     return;
   }
-  let t0 = null, paused = false, tNow = 0;
-  addEventListener('keydown', e => {
-    if (e.code === 'Space') { paused = !paused; e.preventDefault(); }
-  });
-  const tick = now => {
-    if (t0 === null) t0 = now;
-    if (paused) {
-      t0 = now - tNow * 1000;
-    } else {
-      tNow = (now - t0) / 1000;
-      if (tNow >= INTRO + LOOP) { tNow = INTRO + ((tNow - INTRO) % LOOP); t0 = now - tNow * 1000; }
-      draw(tNow);
-    }
+  loaded.then(start);
+
+  function start() { // Space pauses.
+    window.__ready = true;
+    let t0 = null, paused = false, tNow = 0;
+    addEventListener('keydown', e => {
+      if (e.code === 'Space') { paused = !paused; e.preventDefault(); }
+    });
+    const tick = now => {
+      if (t0 === null) t0 = now;
+      if (paused) {
+        t0 = now - tNow * 1000;
+      } else {
+        tNow = (now - t0) / 1000;
+        if (tNow >= INTRO + LOOP) { tNow = INTRO + ((tNow - INTRO) % LOOP); t0 = now - tNow * 1000; }
+        draw(tNow);
+      }
+      requestAnimationFrame(tick);
+    };
     requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  }
 })();
