@@ -232,4 +232,36 @@ Inspected via `read_file`: full `1080×1350` still, **`400×500` mobile LinkedIn
 2. **Tier 3 badge numbering (`01`, `PRE-DEPLOY`, `03`, `04`):** Card #2 intentionally swaps `02` for the highlighted emerald `PRE-DEPLOY` pill to emphasize *Validate before Host* (clear and readable).
 3. **Tier 4 `+22 spaces in repo` placement:** Sits as the third line inside the `energy data-X` card (`4 + 22 = 26` Layer 3 dataspaces; `27 surveyed` incl. `Transfer-X` noted cleanly in the bottom pill).
 
+---
+
+## 10. Solarpunk Living Tree 4:5 Animated Poster Audit (`#50 → #51`, Post-`2a1b99d`)
+
+- **Audit date:** `2026-12-06`
+- **Owner:** `editorial-designer`
+- **Scope isolation (`git status --short` vs `2a1b99d`):** **0 modified tracked files** — all existing pure-vector, dark 3D hybrid, and bright editorial suites, `viz/`, `data/`, and `docs/` remain 100% untouched. Only the **6 new owned files** are added; **`0` stray files** (`__pycache__`, `.pyc`, `.DS_Store`, `.tmp`); `ast.parse(scripts/render_living_tree.py)` clean; `assets/poster/base-living-tree.jpg` (`896×1200` RGB) byte-identical to source generated artwork.
+- **Verdict:** **PASS — 0 critical, 0 high, 0 medium defects**
+
+### 10.1 Verified Artifacts, Dimensions, Sizes & Loop Parameters
+
+| Artifact | Format / Codec | Dimensions | File Size | Frame / Loop Spec | Seamlessness / Quality |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `assets/german-digital-twin-ecosystem-2026-living-tree.png` | RGB PNG (`2×` retina still @ `t=0.25`) | `2160 × 2700` | `3,812,700 B` (`3.81 MB` / `3.64 MiB`) | Static frame | Full + `400×500` mobile feed simulation + 3 zoomed horizontal bands (`top`/`mid`/`bot`) inspected |
+| `assets/german-digital-twin-ecosystem-2026-living-tree.gif` | GIF89a (`255` colors, Bayer 3, `+transdiff`) | `1080 × 1350` | `2,240,995 B` (`2.24 MB` / `2.14 MiB`, target `≤ 5.0 MB`) | `80` frames, `50 ms` uniform (`20 fps`), **`4.000 s`**, `loop=0` | Adjacent `mad`: `0.2331` (`f00→f01`), `0.2428` (`f39→f40`), `0.2518` (`f78→f79`); **wrap `f79→f00` `mad=0.2426`** (`Δ=0.00015` vs neighbor avg!); **all 4 corners `mad=0.000000` (`max=0`)** |
+| `assets/german-digital-twin-ecosystem-2026-living-tree.mp4` | `H.264` High, `yuv420p` | `1080 × 1350` | `3,653,673 B` (`3.65 MB` / `3.48 MiB`) | `360` frames, `30/1 fps`, **`12.000 s`** (`3×` `120`-frame `4.0 s` loop) | **`moov` atom at byte `32` before `mdat` (`3667`) (`+faststart`)**; `f000 vs f120/f240 mad=1.0939` (`corner_mad=0.7596` — `<1` LSB CRF-17 I-frame QP rounding, visually seamless) |
+| `assets/poster/living-tree-4x5.html` | Self-contained HTML/SVG/JS | `1080 × 1350` | `106,056 B` | Live 60 fps + `window.setPhase(p)` / `?t=p` | Playwright `file://`: **`0` console errors, `0` page errors, `0` failed requests**, backdrop loaded (`806×1080`), exact `1080×1350` viewport |
+| `assets/poster/base-living-tree.jpg` | JPEG (text-free 3D painterly art) | `896 × 1200` | `723,949 B` | Source backdrop | Byte-identical to approved generated illustration |
+| `scripts/render_living_tree.py` | Python 3 generator | — | `97,084 B` | Deterministic renderer | `ast.parse` clean; no `__pycache__` left behind |
+
+### 10.2 Programmatic Citation Sync & Factual Checks (`living-tree-4x5.html`)
+- **Inline citations:** **`35` unique `[N]`** (`36` body hits [`[141]` cited on both `Key Submodels` header & `IDTA 02099-1`] + `35` sorted footer hits = `71` total, **`0` out-of-range**, **`0` `only_in_body`**, **`0` `only_in_footer`**) verified **1:1 against `citations/REFERENCES.md`**, with all 35 short footer captions confirmed semantically accurate against `citations/references.json`.
+- **Typo & errata checks (`13 / 13` clean):** Zero forbidden v1 errata tokens (`HARTING`, `TRUMPF`, `BMWE`/`BMFTR`/`BMDS`, `OPC UA` Modeling/Security/Comm, `1 Create → 2 Validate [PRE-DEPLOY] → 3 Host → 4 View`, no `End-to-End. IoT`/`0200b`/`54134`/`02010`/`02024`, no `23247-5` composition swap, no unassigned `EN 18217/18218` ranges).
+- **Verified numeric rollups:** Canopy `22 + 30 + 23 + 6 = 81`; Branches `Catena-X` `LIVE · 1,069 active orgs` + `Factory-X` (`~€153M`) + `Aerospace-X` (`~€56M`) + `energy data-X` (`~€9.5M`, `+22 spaces` → `26` L3 + `Transfer-X` = `27 surveyed`); Heartwood `IDTA` `142 Members · 58 Templates · ZVEI · VDMA · Bitkom (+20) · VR 16747`; Sap & Vines `Eclipse Digital Twin · C-03 · 15 Repos`; Submodels `02006 [135]`, `02023 [136]`, `02035 [137]`, `02099-1 [141]`; Footer `147 Entities · 50 Standards & Laws · 58 IDTA Templates · 15 OSS Repos · 181 Verified Citations`.
+
+### 10.3 Visual, Mobile Readability & Motion-Heatmap Verification
+Inspected via `read_file`: full `1080×1350` still, **`400×500` mobile LinkedIn feed simulation**, 3 high-res zoomed band crops (`top`, `mid`, `bot`), real encoded GIF frames (`f00`, `f20`, `f40`), MP4 (`f060`), and `5×`-amplified pixel-diff heatmaps (`f00→f20` and wrap `f79→f00`):
+- **Seamless integration & framing:** Feathered alpha mask merges the painterly `3:4` Living Tree seamlessly into the deep-teal `4:5` vignette with zero rectangle edge; all floating frosted cards sit cleanly around the perimeter without obstructing canopy clusters, branches, crystal pavilion, footbridge, vine, or roots; zero crossing branch leaders; every card title and bespoke icon remains crisp and readable at `400px` mobile width.
+- **All 8 organic animation systems confirmed active & calibrated:** `6` bioluminescent sapphire/gold root nutrient veins + rising pearls; `3` expanding concentric aqua water ripples; spiraling emerald OSS vine sap pearls + 4-step highlight pulse; breathing octagonal-pavilion AAS crystal + orbiting sparkles; golden-amber bidirectional footbridge orb + twinkling lantern perch; `4` aqua primary bough flows (+ `Catena-X` LIVE pulse & `Aerospace-X` spinning turbofan blades); `16` Lissajous drifting sunlit canopy fireflies; right-edge descending `IEC 62890 [148]` circular telemetry return arc with falling glowing dewdrops.
+- **Post-quantization quality:** All four `40×40` corners `mad=0.000000` (`max=0`); rich painterly foliage and crisp frosted card typography preserved cleanly in `2.24 MB` 255-color GIF.
+
+
 

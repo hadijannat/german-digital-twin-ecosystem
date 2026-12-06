@@ -1,6 +1,6 @@
 # The German Digital Twin Ecosystem — v2.0 (December 2026)
 
-**Verified Open Dataset · Citation Registry · Animated 16:9 3D & 4:5 Editorial Posters · Pure-Vector Suite · Interactive Explorer**
+**Verified Open Dataset · Citation Registry · 3 Animated Poster Suites (Living Tree, Editorial, 3D Hybrid) · Pure-Vector Suite · Interactive Explorer**
 
 `147 Entities` · `50 Standards & EU Laws` · `25 Curated Submodels (58 IDTA Base IDs)` · `15 OSS Repos` · `181 Verified Citations` · `214 Cross-Layer Relations` · `100% Citation Coverage` · `Dual License: MIT + CC BY 4.0`
 
@@ -8,16 +8,26 @@
 
 > Germany is not building a single centralized industrial cloud. It is building a **federated, open-standard digital twin stack** anchored in German industrial policy and EU regulation, governed neutrally around the **Asset Administration Shell (AAS)**, executed on **open-source infrastructure**, and exchanged peer-to-peer through **sovereign Manufacturing-X data spaces**.
 
-| Dark Widescreen `16:9` — 3D Hybrid Animated | Bright Portrait `4:5` — Mobile-First Editorial Animated |
-| :---: | :---: |
-| ![The German Digital Twin Ecosystem — v2.0 Animated 3D Hybrid Architecture (Dec 2026)](assets/german-digital-twin-ecosystem-2026-animated-web.gif) | ![The German Digital Twin Ecosystem — v2.0 Bright 4:5 Mobile-First Editorial Poster (Dec 2026)](assets/german-digital-twin-ecosystem-2026-editorial.gif) |
-| **`1200 × 675` (`1.84 MB`, `4.0 s` loop)** · `55` synced `[N]` refs · [Full HD MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4) · [4K Still](assets/german-digital-twin-ecosystem-2026-hero-3d.png) | **`1080 × 1350` (`2.32 MB`, `4.0 s` loop)** · `32` synced `[N]` refs · [HD MP4](assets/german-digital-twin-ecosystem-2026-editorial.mp4) · [2× Still](assets/german-digital-twin-ecosystem-2026-editorial.png) |
+| Living Tree `4:5` — Storytelling Animated | Bright Editorial `4:5` — System Flow Animated | Dark 3D Hybrid `16:9` — Diorama Animated |
+| :---: | :---: | :---: |
+| ![The German Digital Twin Ecosystem — v2.0 Solarpunk Living Tree 4:5 Animated Poster (Dec 2026)](assets/german-digital-twin-ecosystem-2026-living-tree.gif) | ![The German Digital Twin Ecosystem — v2.0 Bright 4:5 Mobile-First Editorial Poster (Dec 2026)](assets/german-digital-twin-ecosystem-2026-editorial.gif) | ![The German Digital Twin Ecosystem — v2.0 Animated 3D Hybrid Architecture (Dec 2026)](assets/german-digital-twin-ecosystem-2026-animated-web.gif) |
+| **`1080 × 1350` (`2.24 MB`, `4.0 s`)** · `35` `[N]` refs · [HD MP4](assets/german-digital-twin-ecosystem-2026-living-tree.mp4) · [2× Still](assets/german-digital-twin-ecosystem-2026-living-tree.png) | **`1080 × 1350` (`2.32 MB`, `4.0 s`)** · `32` `[N]` refs · [HD MP4](assets/german-digital-twin-ecosystem-2026-editorial.mp4) · [2× Still](assets/german-digital-twin-ecosystem-2026-editorial.png) | **`1200 × 675` (`1.84 MB`, `4.0 s`)** · `55` `[N]` refs · [Full HD MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4) · [4K Still](assets/german-digital-twin-ecosystem-2026-hero-3d.png) |
 
 *All inline `[N]` citations across every poster edition sync 1:1 with [`citations/REFERENCES.md`](citations/REFERENCES.md). Prefer a flat printable schematic? See the [Pure-Vector 4K Poster](assets/german-digital-twin-ecosystem-2026.png) (`.png` / `.svg` / `.pdf`).*
 
 ### Visual & Interactive Deliverables
 
-#### (a) Bright `4:5` Portrait Editorial Animated Suite *(Mobile-First Daylight Edition)*
+#### (a) Solarpunk Living Tree `4:5` Animated Suite *(Storytelling Metaphor Edition)*
+*Organic ecosystem metaphor (`base-living-tree.jpg`, roots → trunk/pavilion → glowing boughs → sunlit canopy) layered with pixel-calibrated vector labels, `35` synced `[N]` citations, and 8 seamless periodic animations (root veins, water ripples, spiraling emerald OSS vine, pavilion crystal, golden footbridge orb, aqua bough flows, fireflies, and `IEC 62890` dewdrop return arc).*
+
+| Artifact | Format / Specs | Size | Best For |
+| :--- | :--- | :---: | :--- |
+| **[Living Tree HD MP4](assets/german-digital-twin-ecosystem-2026-living-tree.mp4)** | `1080 × 1350` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `3.65 MB` | Scroll-stopping LinkedIn portrait storytelling video |
+| **[Living Tree Animated GIF](assets/german-digital-twin-ecosystem-2026-living-tree.gif)** | `1080 × 1350` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `2.24 MB` | Direct portrait GIF sharing, newsletters, README hero |
+| **[Living Tree 2× Retina Still (PNG)](assets/german-digital-twin-ecosystem-2026-living-tree.png)** | `2160 × 2700` RGB static frame (`4:5` portrait) | `3.81 MB` | High-res keynote covers & Slide 1 of `4:5` LinkedIn arcs |
+| **[Live Living Tree HTML](assets/poster/living-tree-4x5.html)** | Standalone `1080 × 1350` `60 fps` browser canvas (`?t=p` clock) | `106 KB` | Offline live demos & deterministic frame capture |
+
+#### (b) Bright `4:5` Portrait Editorial Animated Suite *(Mobile-First System Flow)*
 *ByteByteGo-inspired, zero-sidebar daylight architecture designed for effortless smartphone readability (zero pinch-zooming, 18 bespoke layered SVG icons, `32` synced `[N]` citations, seamless `4.0 s` loop).*
 
 | Artifact | Format / Specs | Size | Best For |
@@ -27,7 +37,7 @@
 | **[Editorial 2× Retina Still (PNG)](assets/german-digital-twin-ecosystem-2026-editorial.png)** | `2160 × 2700` RGB static frame (`4:5` portrait) | `1.75 MB` | Crisp daylight mobile posts, carousels, light-mode decks |
 | **[Live Editorial HTML](assets/poster/editorial-4x5.html)** | Standalone `1080 × 1350` `60 fps` browser canvas (`?t=p` clock) | `156 KB` | Offline live demos & deterministic frame capture |
 
-#### (b) Dark `16:9` Animated 3D Hybrid Architecture Suite
+#### (c) Dark `16:9` Animated 3D Hybrid Architecture Suite *(Isometric Diorama)*
 *Combines a text-free 3D isometric architectural diorama (`base-diorama-3d.jpg`) with pixel-locked vector typography, 55 synced `[N]` citations, and 9 seamlessly looping animated flow systems (marching-ants dashed arrows, glowing data packets, radar pulses).*
 
 | Artifact | Format / Specs | Size | Best For |
@@ -38,7 +48,7 @@
 | **[4K 3D Hybrid Still (PNG)](assets/german-digital-twin-ecosystem-2026-hero-3d.png)** | `3840 × 2160` RGB static frame | `4.57 MB` | Slide decks, LinkedIn multi-image carousels, posters |
 | **[Live Animated HTML](assets/poster/animated-ecosystem.html)** | Standalone `60 fps` browser canvas (`?t=0..1` clock) | `130 KB` | Offline live demos & deterministic frame capture |
 
-#### (c) Pure-Vector Schematic Suite & Interactive Explorer
+#### (d) Pure-Vector Schematic Suite & Interactive Explorer
 
 | Artifact | Format / Specs | Size | Best For |
 | :--- | :--- | :---: | :--- |
@@ -108,6 +118,9 @@ german-digital-twin-ecosystem/
 ├── CODE_OF_CONDUCT.md                 # Contributor Covenant v2.1 summary
 ├── Makefile                           # Targets: all, validate, build, check-urls, self-test, compile
 ├── assets/
+│   ├── german-digital-twin-ecosystem-2026-living-tree.gif   # Living Tree 4:5 storytelling GIF (1080×1350, 2.24 MB)
+│   ├── german-digital-twin-ecosystem-2026-living-tree.mp4   # Living Tree 4:5 HD MP4 (1080×1350, 12.0s, 3.65 MB)
+│   ├── german-digital-twin-ecosystem-2026-living-tree.png   # Living Tree 4:5 2× retina still (2160×2700, 3.81 MB)
 │   ├── german-digital-twin-ecosystem-2026-editorial.gif     # Bright 4:5 mobile-first GIF (1080×1350, 20 fps, 4.0s, 2.32 MB)
 │   ├── german-digital-twin-ecosystem-2026-editorial.mp4     # Bright 4:5 portrait HD MP4 (1080×1350, 30 fps, 12.0s, 3.09 MB)
 │   ├── german-digital-twin-ecosystem-2026-editorial.png     # Bright 4:5 2× retina still (2160×2700, 1.75 MB)
@@ -120,6 +133,8 @@ german-digital-twin-ecosystem/
 │   ├── german-digital-twin-ecosystem-2026.pdf               # Print-ready PDF poster
 │   ├── v1-to-v2-delta-card.png                              # Portrait delta summary card (1920×2400)
 │   ├── poster/
+│   │   ├── living-tree-4x5.html                             # Live 60 fps Living Tree 4:5 canvas (?t=p clock)
+│   │   ├── base-living-tree.jpg                             # Text-free Solarpunk Living Tree art (896×1200, 0.72 MB)
 │   │   ├── editorial-4x5.html                               # Live 60 fps bright 4:5 editorial canvas (?t=p clock)
 │   │   ├── animated-ecosystem.html                          # Live 60 fps 3D hybrid canvas (?t=0..1 clock)
 │   │   ├── base-diorama-3d.jpg                              # Text-free 3D isometric base diorama (1376×768)
@@ -142,7 +157,8 @@ german-digital-twin-ecosystem/
 │   ├── build_viz_data.py              # Offline-safe window.ECOSYSTEM_DATA JS bundler
 │   ├── render_poster.py               # Pure-vector PNG/SVG/PDF & delta card renderer
 │   ├── render_animated.py             # Dark 16:9 3D hybrid Playwright + ffmpeg GIF/MP4 builder
-│   └── render_editorial.py            # Bright 4:5 mobile-first editorial GIF/MP4/PNG builder
+│   ├── render_editorial.py            # Bright 4:5 mobile-first editorial GIF/MP4/PNG builder
+│   └── render_living_tree.py          # Solarpunk Living Tree 4:5 animated GIF/MP4/PNG builder
 ├── citations/                         # Auto-generated bibliography (do not hand-edit)
 │   ├── REFERENCES.md                  # Numbered [1]–[181] table + IEEE + APA 7th lists
 │   ├── references.bib                 # Standard BibTeX (181 entries)
