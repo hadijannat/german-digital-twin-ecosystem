@@ -33,7 +33,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - **Licence files split** so GitHub recognises both licences: `LICENSE` is now the verbatim CC BY 4.0 text and `LICENSE-CODE` the MIT text (previously one combined file that GitHub reported as "Other"). `CITATION.cff` lists both.
-- **Merged the GitHub v2.0.0 release data** (151 entities, 52 standards, 194 citations, 22 feedback items) with the local poster suites. Every suite was re-rendered from it, and hard-coded counts in the render scripts and the 3D cutaway now match the data or are derived from it. The four bionic films keep the v2.0.0 counts on their closing cards.
+- **Merged the GitHub v2.0.0 release data** (151 entities, 52 standards, 194 citations, 22 feedback items) with the local poster suites. The poster suites were re-rendered from it, and hard-coded counts in the render scripts and the 3D cutaway now match the data or are derived from it. The four bionic films, the bionic preview GIF and the hero still keep the counts of an earlier data draft (147 entities, 181 citations).
 - **v3 poster labels** brought in line with the data: `energy data-X`, ZVEI *Electro & Digital*, OPC UA · I4AAS (OPC 30270), panel B `Shell & Asset ID` / `Submodels`, and panel A as the open AAS toolchain Create → Validate → Host → View.
 - **README** rewritten around the animated v3 poster, with a gallery, a credit block and folded specification tables.
 
