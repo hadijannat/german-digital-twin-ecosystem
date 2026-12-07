@@ -259,7 +259,7 @@ Corrections, missing primary sources, newly published IDTA submodels and dataspa
 
 ## How to cite
 
-Archived on Zenodo: DOI [10.5281/zenodo.24922243](https://doi.org/10.5281/zenodo.24922243) always resolves to the latest version; v2.1.0 itself is [10.5281/zenodo.24922244](https://doi.org/10.5281/zenodo.24922244). GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff). To cite the 218 sources themselves, import [`citations/references.bib`](citations/references.bib) or [`citations/references.json`](citations/references.json) (CSL-JSON) into LaTeX, Zotero, Pandoc or JabRef.
+Archived on Zenodo: DOI [10.5281/zenodo.24922243](https://doi.org/10.5281/zenodo.24922243) always resolves to the latest version; v2.2.0 itself is [10.5281/zenodo.24925665](https://doi.org/10.5281/zenodo.24925665). GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff). To cite the 218 sources themselves, import [`citations/references.bib`](citations/references.bib) or [`citations/references.json`](citations/references.json) (CSL-JSON) into LaTeX, Zotero, Pandoc or JabRef.
 
 ```bibtex
 @misc{jannatabadi2026german_dt_ecosystem,
@@ -267,17 +267,17 @@ Archived on Zenodo: DOI [10.5281/zenodo.24922243](https://doi.org/10.5281/zenodo
   title        = {{The German Digital Twin Ecosystem (2026): Verified Dataset, Taxonomy, and Technical Visualization}},
   year         = {2026},
   month        = {12},
-  version      = {2.1.0},
-  doi          = {10.5281/zenodo.24922244},
+  version      = {2.2.0},
+  doi          = {10.5281/zenodo.24925665},
   howpublished = {Open dataset and technical visualizations},
   url          = {https://github.com/hadijannat/german-digital-twin-ecosystem},
-  note         = {Data and visuals CC BY 4.0; code MIT. 151 entities, 52 standards and regulations, 25 curated IDTA submodels, 16 OSS repositories, 194 verified citations.}
+  note         = {Data and visuals CC BY 4.0; code MIT. 168 entities, 59 standards and regulations, 25 curated IDTA submodels, 17 OSS repositories, 218 verified citations.}
 }
 ```
 
-**APA 7th:** Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (2026): Verified dataset, taxonomy, and technical visualization* (Version 2.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24922244
+**APA 7th:** Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (2026): Verified dataset, taxonomy, and technical visualization* (Version 2.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24925665
 
-**IEEE:** H. Jannatabadi, *The German Digital Twin Ecosystem (2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.1.0, Dec. 2026. [Online]. Available: https://doi.org/10.5281/zenodo.24922244
+**IEEE:** H. Jannatabadi, *The German Digital Twin Ecosystem (2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.2.0, Dec. 2026. [Online]. Available: https://doi.org/10.5281/zenodo.24925665
 
 ---
 
