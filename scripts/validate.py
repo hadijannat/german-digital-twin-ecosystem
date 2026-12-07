@@ -42,6 +42,7 @@ except ImportError:
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_DIR = REPO_ROOT / "data"
 DEFAULT_SCHEMAS_DIR = REPO_ROOT / "schemas"
+FROZEN_CITATIONS = 194  # v2.1.0 sources, numbered [1]..[194] on every published visual
 
 DATASETS: dict[str, tuple[str, str]] = {
     "citations": ("citations.json", "citations.schema.json"),
@@ -372,6 +373,8 @@ def validate_datasets(
     citations = loaded["citations"].get("citations", [])
     citation_keys: set[str] = set()
     unverified_keys: list[str] = []
+    citation_urls: dict[str, Any] = {}
+    frozen = 0
     for idx, cit in enumerate(citations):
         if not isinstance(cit, dict):
             continue
@@ -385,8 +388,22 @@ def validate_datasets(
         validate_calendar_date(cit.get("publication_date"), f"{loc}.publication_date", errors)
         record_url(cit.get("url"), f"{loc}.url")
         record_url(cit.get("archive_url"), f"{loc}.archive_url")
+        url = cit.get("url")
+        if isinstance(url, str):
+            if url in citation_urls:
+                errors.append(f"{loc}: url already used by {citation_urls[url]!r}")
+            citation_urls.setdefault(url, key)
+        if cit.get("since") is None:
+            frozen += 1
         if cit.get("verified") is False:
             unverified_keys.append(str(key))
+    # Sources without `since` are the v2.1.0 set; a new one without it would renumber every printed [N].
+    # ponytail: only enforced once `since` is in use, so small fixtures without it still pass.
+    if frozen != len(citations) and frozen != FROZEN_CITATIONS:
+        errors.append(
+            f"citations.json: {frozen} citations lack 'since', expected {FROZEN_CITATIONS}; "
+            "give every newly added source a 'since' version"
+        )
 
     if unverified_keys:
         msg = (

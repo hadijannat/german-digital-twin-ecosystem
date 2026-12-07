@@ -98,7 +98,7 @@ def export_all(data_dir: Path, out_dir: Path, use_bom: bool = False) -> dict[str
 
     # Load citations first to compute deterministic [N] indices
     cit_doc = load_json(data_dir / "citations.json")
-    sorted_citations = sorted(cit_doc.get("citations", []), key=lambda c: str(c["key"]).lower())
+    sorted_citations = sorted(cit_doc.get("citations", []), key=lambda c: (c.get("since") or "", str(c["key"]).lower()))
     index_map = {c["key"]: idx for idx, c in enumerate(sorted_citations, start=1)}
 
     # 1. entities.csv

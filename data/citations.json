@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "dataset_version": "2.0.0",
-  "last_updated": "2026-12-05",
+  "dataset_version": "2.2.0",
+  "last_updated": "2026-12-07",
   "description": "Canonical deduplicated bibliography merging 69 verified citations from standards_and_governance.md, 131 verified citations from ecosystem_and_tooling.md (20 redundant root-URL entries consolidated with full notes preserved), plus the canonical LinkedIn v1 infographic post provenance record. The update-* references document additions from the full comment review. The original 181 reference numbers are preserved.",
   "citations": [
     {
@@ -1491,7 +1491,7 @@
       "source_tier": "industry-consortium",
       "verified": true,
       "verification_note": "Verified HTTP 200; verbatim check confirmed Bitkom + VDMA + ZVEI + 20 companies.",
-      "publication_date": "2020-09",
+      "publication_date": "2020-10-29",
       "notes": "Merged overlapping-URL dossier refs: [idta-founders] IDTA Founding Announcement & 23 Founding Members (Sep 23, 2020): HTTP 200; verified complete list of 23 original founding organizations"
     },
     {
@@ -3054,6 +3054,411 @@
       "source_tier": "primary-official",
       "verified": true,
       "verification_note": "Manufacturer describes a virtual controller deployed as software."
+    },
+    {
+      "key": "eu-machinery-reg-2023",
+      "type": "regulation",
+      "title": "Regulation (EU) 2023/1230 on machinery and repealing Directive 2006/42/EC and Council Directive 73/361/EEC",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2023,
+      "date_accessed": "2026-12-07",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "EUR-Lex document page read on 2026-12-07 (title, OJ reference and dates confirmed).",
+      "publication_date": "2023-06-29",
+      "standard_id": "Regulation (EU) 2023/1230",
+      "since": "2.2.0"
+    },
+    {
+      "key": "ec-machinery-page",
+      "type": "webpage",
+      "title": "Machinery — Internal Market, Industry, Entrepreneurship and SMEs",
+      "authors_or_org": [
+        "European Commission"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: application from 20 January 2027; conditions for digital instructions for use and EU declaration of conformity.",
+      "since": "2.2.0"
+    },
+    {
+      "key": "eu-ai-act-2024",
+      "type": "regulation",
+      "title": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2024,
+      "date_accessed": "2026-12-07",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "EUR-Lex document page read on 2026-12-07 (title, OJ reference and dates confirmed).",
+      "publication_date": "2024-07-12",
+      "standard_id": "Regulation (EU) 2024/1689",
+      "since": "2.2.0"
+    },
+    {
+      "key": "ec-ai-framework",
+      "type": "webpage",
+      "title": "AI Act — Shaping Europe's digital future",
+      "authors_or_org": [
+        "European Commission"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: Digital Omnibus amendment in force 2026-07-27; Annex III high-risk rules apply from 2027-12-02, Annex I from 2028-08-02.",
+      "since": "2.2.0"
+    },
+    {
+      "key": "eu-nis2-2022",
+      "type": "regulation",
+      "title": "Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive)",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2022,
+      "date_accessed": "2026-12-07",
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "EUR-Lex document page read on 2026-12-07 (title, OJ reference and dates confirmed).",
+      "publication_date": "2022-12-27",
+      "standard_id": "Directive (EU) 2022/2555",
+      "since": "2.2.0"
+    },
+    {
+      "key": "eu-dga-2022",
+      "type": "regulation",
+      "title": "Regulation (EU) 2022/868 on European data governance (Data Governance Act)",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2022,
+      "date_accessed": "2026-12-07",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/868/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "EUR-Lex document page read on 2026-12-07 (title, OJ reference and dates confirmed). EUR-Lex lists repeal proposed by COM(2025) 837.",
+      "publication_date": "2022-06-03",
+      "standard_id": "Regulation (EU) 2022/868",
+      "since": "2.2.0"
+    },
+    {
+      "key": "eu-csrd-2022",
+      "type": "regulation",
+      "title": "Directive (EU) 2022/2464 as regards corporate sustainability reporting (CSRD)",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2022,
+      "date_accessed": "2026-12-07",
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "EUR-Lex document page read on 2026-12-07 (title, OJ reference and dates confirmed). Consolidated versions 2025-04-17 and 2026-03-18.",
+      "publication_date": "2022-12-16",
+      "standard_id": "Directive (EU) 2022/2464",
+      "since": "2.2.0"
+    },
+    {
+      "key": "eu-omnibus-i-2026",
+      "type": "regulation",
+      "title": "Directive (EU) 2026/470 amending Directives 2006/43/EC, 2013/34/EU, (EU) 2022/2464 and (EU) 2024/1760 (sustainability reporting and due diligence)",
+      "authors_or_org": [
+        "European Parliament and Council"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://eur-lex.europa.eu/eli/dir/2026/470/oj/eng",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "EUR-Lex document page read on 2026-12-07 (title, OJ reference and dates confirmed).",
+      "publication_date": "2026-02-26",
+      "standard_id": "Directive (EU) 2026/470",
+      "since": "2.2.0"
+    },
+    {
+      "key": "assoc-namur-history",
+      "type": "webpage",
+      "title": "NAMUR history",
+      "authors_or_org": [
+        "NAMUR e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.namur.net/en/about-us/history.html",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: founded 3 November 1949 in Leverkusen.",
+      "since": "2.2.0"
+    },
+    {
+      "key": "namur-noa",
+      "type": "webpage",
+      "title": "NAMUR Open Architecture (NOA)",
+      "authors_or_org": [
+        "NAMUR e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.namur.net/en/focus-topics/namur-open-architecture.html",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: second channel for field-device data beside the existing automation system; compatible with MTP.",
+      "since": "2.2.0"
+    },
+    {
+      "key": "pi-imprint",
+      "type": "webpage",
+      "title": "PROFIBUS Nutzerorganisation e.V. — Imprint",
+      "authors_or_org": [
+        "PROFIBUS Nutzerorganisation e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.profibus.com/head/imprint",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: Ohiostr. 8, 76149 Karlsruhe.",
+      "since": "2.2.0"
+    },
+    {
+      "key": "pi-pa-dim",
+      "type": "webpage",
+      "title": "PA-DIM — Process Automation Device Information Model",
+      "authors_or_org": [
+        "PROFIBUS & PROFINET International"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.profibus.com/pa-dim",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: OPC UA information model for process instruments; joint OPC Foundation / FieldComm Group work since 2017.",
+      "since": "2.2.0"
+    },
+    {
+      "key": "fieldcomm-home",
+      "type": "webpage",
+      "title": "FieldComm Group",
+      "authors_or_org": [
+        "FieldComm Group"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.fieldcommgroup.org/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Read in a browser on 2026-12-07. Site lists PA-DIM and PA-DIM Technical Specifications; it refuses automated fetches (HTTP 403).",
+      "since": "2.2.0"
+    },
+    {
+      "key": "vdi-gma",
+      "type": "webpage",
+      "title": "VDI/VDE Society Measurement and Automatic Control (GMA)",
+      "authors_or_org": [
+        "VDI e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.vdi.de/netzwerke-community/vdi-fachgesellschaften/vdi-gesellschaft-mess-und-automatisierungstechnik",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: joint VDI/VDE society; issues VDI/VDE guidelines.",
+      "since": "2.2.0"
+    },
+    {
+      "key": "vdi-2193-1",
+      "type": "standard",
+      "title": "VDI/VDE 2193 Blatt 1: Language for I4.0 components — Structure of messages",
+      "authors_or_org": [
+        "VDI/VDE"
+      ],
+      "is_organizational_author": true,
+      "year": 2020,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.vdi.de/richtlinien/details/vdivde-2193-blatt-1-language-for-i40-components-structure-of-messages",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: issued 2020-04.",
+      "publication_date": "2020-04",
+      "standard_id": "VDI/VDE 2193 Blatt 1",
+      "since": "2.2.0"
+    },
+    {
+      "key": "vdi-2193-2",
+      "type": "standard",
+      "title": "VDI/VDE 2193 Blatt 2: Language for I4.0 components — Interaction protocol for bidding procedures",
+      "authors_or_org": [
+        "VDI/VDE"
+      ],
+      "is_organizational_author": true,
+      "year": 2020,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.vdi.de/en/home/vdi-standards/details/vdivde-2193-blatt-2-language-for-i40-components-interaction-protocol-for-bidding-procedures",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: issued 2020-01.",
+      "publication_date": "2020-01",
+      "standard_id": "VDI/VDE 2193 Blatt 2",
+      "since": "2.2.0"
+    },
+    {
+      "key": "oi4-imprint",
+      "type": "webpage",
+      "title": "Open Industry 4.0 Alliance — Imprint",
+      "authors_or_org": [
+        "Open Industry 4.0 Alliance"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://openindustry4.com/imprint/",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: Swiss association, Reinach (Basel-Landschaft).",
+      "since": "2.2.0"
+    },
+    {
+      "key": "oi4-aas-submodel",
+      "type": "webpage",
+      "title": "OI4 proposes a submodel for rule-based AAS behavior",
+      "authors_or_org": [
+        "Open Industry 4.0 Alliance"
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-07",
+      "url": "https://openindustry4.com/rule-based-aas-behavior-submodel/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Read 2026-12-07; dated 2025-12-29.",
+      "publication_date": "2025-12-29",
+      "since": "2.2.0"
+    },
+    {
+      "key": "wbcsd-pact",
+      "type": "webpage",
+      "title": "Partnership for Carbon Transparency (PACT)",
+      "authors_or_org": [
+        "WBCSD"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.wbcsd.org/programs/climate-and-energy/pact/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: PACT programme page at WBCSD.",
+      "since": "2.2.0"
+    },
+    {
+      "key": "pact-tech-spec",
+      "type": "specification",
+      "title": "PACT Technical Specifications for PCF Data Exchange",
+      "authors_or_org": [
+        "WBCSD / PACT"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://wbcsd.github.io/data-exchange-protocol/",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: latest stable 3.0.3 (PACT Methodology 3.0); defines PCF data model and exchange API.",
+      "version": "3.0.3",
+      "since": "2.2.0"
+    },
+    {
+      "key": "cx-0136-pcf",
+      "type": "specification",
+      "title": "CX-0136 Use Case PCF 2.0.1",
+      "authors_or_org": [
+        "Catena-X Automotive Network e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2025,
+      "date_accessed": "2026-12-07",
+      "url": "https://catenax-ev.github.io/docs/standards/CX-0136-UseCasePCF",
+      "source_tier": "industry-consortium",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: references the WBCSD Pathfinder Framework (PACT methodology) and the Catena-X PCF Rulebook v3.0.0.",
+      "version": "2.0.1",
+      "since": "2.2.0"
+    },
+    {
+      "key": "sap-aas-mcp-server",
+      "type": "software",
+      "title": "SAP/aas-mcp-server: AAS MCP adapter",
+      "authors_or_org": [
+        "SAP SE"
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://github.com/SAP/aas-mcp-server",
+      "source_tier": "open-source-repo",
+      "verified": true,
+      "verification_note": "Checked with gh on 2026-12-07: Apache-2.0; release v0.5.0 on 2026-12-03; created 2026-05-13.",
+      "version": "0.5.0",
+      "since": "2.2.0"
+    },
+    {
+      "key": "idta-hm2026-ai",
+      "type": "press_release",
+      "title": "IDTA at Hannover Messe 2026: Digital Twins as Enablers for Data Spaces, Industrial AI and the Digital Product Passport",
+      "authors_or_org": [
+        "IDTA e.V."
+      ],
+      "is_organizational_author": true,
+      "year": 2026,
+      "date_accessed": "2026-12-07",
+      "url": "https://industrialdigitaltwin.org/en/news-dates/idta-at-hannover-messe-2026-digital-twins-as-enablers-for-data-spaces-industrial-ai-and-the-digital-product-passport-7546",
+      "source_tier": "standards-body",
+      "verified": true,
+      "verification_note": "Read 2026-12-07; dated 2026-04-08. States the AAS creates the conditions for industrial AI.",
+      "publication_date": "2026-04-08",
+      "since": "2.2.0"
+    },
+    {
+      "key": "wittenstein-sps2022",
+      "type": "press_release",
+      "title": "WITTENSTEIN at SPS 2022",
+      "authors_or_org": [
+        "WITTENSTEIN SE"
+      ],
+      "is_organizational_author": true,
+      "year": 2022,
+      "date_accessed": "2026-12-07",
+      "url": "https://www.wittenstein-group.com/int-en/press/article/wittenstein-at-sps-2022",
+      "source_tier": "primary-official",
+      "verified": true,
+      "verification_note": "Read 2026-12-07: calls WITTENSTEIN a founding member of IDTA implementing an Asset Administration Shell.",
+      "since": "2.2.0"
     }
   ]
 }

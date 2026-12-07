@@ -1,6 +1,6 @@
 # Technical Architecture Guide — The German Digital Twin Ecosystem (v2.0, Dec 2026)
 
-> Authoritative reference accompanying [`data/ecosystem.json`](../data/ecosystem.json) (`151` entities, `215` directed relations, of which 135 cross layers and 80 stay within a layer), [`data/standards.json`](../data/standards.json) (`52` standards & EU regulations), [`data/submodels.json`](../data/submodels.json) (`25` curated published templates), and [`data/toolkit.json`](../data/toolkit.json) (`16` open-source repos). All factual claims were verified on **`2026-12-05`**. Inline indices **`[N]`** link directly to [`citations/REFERENCES.md`](../citations/REFERENCES.md).
+> Authoritative reference accompanying [`data/ecosystem.json`](../data/ecosystem.json) (`168` entities, `234` directed relations, of which 147 cross layers and 87 stay within a layer), [`data/standards.json`](../data/standards.json) (`59` standards & EU regulations), [`data/submodels.json`](../data/submodels.json) (`25` curated published templates), and [`data/toolkit.json`](../data/toolkit.json) (`17` open-source repos). All factual claims were verified on **`2026-12-05`**. Inline indices **`[N]`** link directly to [`citations/REFERENCES.md`](../citations/REFERENCES.md).
 
 ---
 
@@ -13,21 +13,21 @@ Unlike centralized platform architectures that consolidate industrial data into 
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  LAYER 4 · ECOSYSTEM APPLICATIONS & ADOPTION (84 entities)                   │
-│  Research Engine (19) · Testbeds & Transfer (4) · OT Adopters (30)           │
+│  LAYER 4 · ECOSYSTEM APPLICATIONS & ADOPTION (90 entities)                   │
+│  Research Engine (19) · Testbeds & Transfer (4) · OT Adopters (36)           │
 │  IT Enablers (25) · Consultants & System Integrators (6)                     │
 ├──────────────────────────────▲──────────────────────────▲────────────────────┤
 │  LAYER 3 · SOVEREIGN DATASPACE INFRASTRUCTURE (40)      │  CROSS-CUTTING     │
 │  Building Blocks (13): IDSA, DSP, DCP, Gaia-X, EDC,     │  OPEN-SOURCE SPINE │
 │    Tractus-X, DSSC, Simpl, 8ra, MX-Port, MXGB, IMX      │  Eclipse Digital   │
 │  Manufacturing-X / MXGB (14) · Sibling / Pools (13)     │  Twin + IDTA OSS   │
-├──────────────────────────────▲──────────────────────────┤  (16 verified      │
-│  LAYER 2 · CORE AAS GOVERNANCE & BRIDGE (9 entities)    │   repos across     │
-│  IDTA Core Hub (1) · Associations & Liaisons (6)        │   6 stages)        │
-│  OPC Foundation / I4AAS / OPC UA FX & umati (2)         │                    │
+├──────────────────────────────▲──────────────────────────┤  (17 verified      │
+│  LAYER 2 · CORE AAS GOVERNANCE & BRIDGE (15 entities)   │   repos across     │
+│  IDTA Core Hub (1) · Associations & Liaisons (10)       │   6 stages)        │
+│  OPC Foundation, umati, PI & FieldComm Group (4)        │                    │
 ├──────────────────────────────▲──────────────────────────▼────────────────────┤
-│  LAYER 1 · POLICY, EU REGULATION & STANDARDS BEDROCK (17 entities)           │
-│  Policy & Strategy (5) · EU Regulation & DPP (4)                             │
+│  LAYER 1 · POLICY, EU REGULATION & STANDARDS BEDROCK (22 entities)           │
+│  Policy & Strategy (5) · EU Regulation & DPP (9)                             │
 │  International & National Standards (6) · Semantic Dictionaries (2)          │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -193,12 +193,18 @@ Correcting v1's Panel A ordering (`Create → Host → View → Validate`), v2 p
 3. **Validate (`2`):** `IDTA AAS Test Engines` (`PyPI 1.0.3`, `Apache-2.0`) [[160]](../citations/REFERENCES.md#ref-160), `IDTA Submodel Templates Repo` (`CC-BY-4.0`) [[141]](../citations/REFERENCES.md#ref-141)
 4. **Host (`3`):** `Eclipse BaSyx v2` (`MIT`, multi-language) [[165]](../citations/REFERENCES.md#ref-165)–[[167]](../citations/REFERENCES.md#ref-167)[[169]](../citations/REFERENCES.md#ref-169)[[170]](../citations/REFERENCES.md#ref-170), `FA³ST Service` (`FraunhoferIOSB/FAAAST-Service`, `v1.3.0`, active vs. `eclipse-fa3st` transition repo) [[173]](../citations/REFERENCES.md#ref-173)[[177]](../citations/REFERENCES.md#ref-177), `Eclipse AASX Server` (`Apache-2.0`) [[164]](../citations/REFERENCES.md#ref-164)
 5. **View (`3`):** `Eclipse Mnestix Browser` (`v2.4.1`, `MIT`) [[179]](../citations/REFERENCES.md#ref-179), `Eclipse BaSyx AAS Web UI` (`v2-261113`, `MIT`) [[171]](../citations/REFERENCES.md#ref-171), and Eclipse AASPortal [[182]](../citations/REFERENCES.md#ref-182).
-6. **Exchange (`3`):** `Eclipse EDC` (`v0.18.2`, `Apache-2.0`) [[174]](../citations/REFERENCES.md#ref-174), `Eclipse Tractus-X DTR` (`0.13.0`, `Apache-2.0`) [[180]](../citations/REFERENCES.md#ref-180), `Factory-X EDC` (*archived reference `2026-06-29`*) [[178]](../citations/REFERENCES.md#ref-178)
+6. **Exchange (`4`):** `Eclipse EDC` (`v0.18.2`, `Apache-2.0`) [[174]](../citations/REFERENCES.md#ref-174), `Eclipse Tractus-X DTR` (`0.13.0`, `Apache-2.0`) [[180]](../citations/REFERENCES.md#ref-180), `Factory-X EDC` (*archived reference `2026-06-29`*) [[178]](../citations/REFERENCES.md#ref-178), `SAP AAS MCP Server` (`v0.5.0`, `Apache-2.0`, lets LLM agents read and write AAS) [[213]](../citations/REFERENCES.md#ref-213)
 
-### 7.2 Layer 4 Districts & Dual-Role Players (`84` Distinct Entities)
+### 7.1a Additions in v2.2.0
+
+- **EU bedrock:** Machinery Regulation `(EU) 2023/1230` [[202]](../citations/REFERENCES.md#ref-202), AI Act `(EU) 2024/1689` [[199]](../citations/REFERENCES.md#ref-199), NIS 2 `(EU) 2022/2555` [[203]](../citations/REFERENCES.md#ref-203), Data Governance Act `(EU) 2022/868` [[201]](../citations/REFERENCES.md#ref-201) and CSRD `(EU) 2022/2464` [[200]](../citations/REFERENCES.md#ref-200). They shape what a machine's digital twin must document: safety and software updates, AI components, cyber incidents, data intermediaries and product carbon data.
+- **Process and fieldbus bodies:** NAMUR with the Module Type Package [[195]](../citations/REFERENCES.md#ref-195)[[190]](../citations/REFERENCES.md#ref-190), PROFIBUS & PROFINET International [[211]](../citations/REFERENCES.md#ref-211), FieldComm Group [[205]](../citations/REFERENCES.md#ref-205), VDI/VDE-GMA with VDI/VDE 2193 [[214]](../citations/REFERENCES.md#ref-214), Open Industry 4.0 Alliance [[208]](../citations/REFERENCES.md#ref-208) and PACT [[210]](../citations/REFERENCES.md#ref-210).
+- **OT adopters restored from v1:** ASENTICS, Danfoss, HOMAG, SCHUNK, Turck and WITTENSTEIN.
+
+### 7.2 Layer 4 Districts & Dual-Role Players (`90` Distinct Entities)
 
 - **Research Engine (`19`):** 8 Fraunhofer institutes (`IESE` [[112]](../citations/REFERENCES.md#ref-112), `IOSB` [[114]](../citations/REFERENCES.md#ref-114), `ISST` [[118]](../citations/REFERENCES.md#ref-118), `IPA` [[115]](../citations/REFERENCES.md#ref-115), `IPT` [[117]](../citations/REFERENCES.md#ref-117), `IPK` [[116]](../citations/REFERENCES.md#ref-116), `IFF` [[113]](../citations/REFERENCES.md#ref-113), `IEE` [[111]](../citations/REFERENCES.md#ref-111)), 6 universities (`RWTH Aachen IoP` [[123]](../citations/REFERENCES.md#ref-123), `TUM` [[125]](../citations/REFERENCES.md#ref-125), `TU Dresden` [[124]](../citations/REFERENCES.md#ref-124), `HSU` [[119]](../citations/REFERENCES.md#ref-119), `KIT` [[121]](../citations/REFERENCES.md#ref-121), `OVGU` [[122]](../citations/REFERENCES.md#ref-122)), `DFKI` [[109]](../citations/REFERENCES.md#ref-109), `acatech` [[107]](../citations/REFERENCES.md#ref-107), `ifak` [[120]](../citations/REFERENCES.md#ref-120), and `DLR` [[110]](../citations/REFERENCES.md#ref-110).
 - **Testbeds & SME Transfer (`4`):** `ARENA2036` [[108]](../citations/REFERENCES.md#ref-108), `SmartFactory-KL` [[103]](../citations/REFERENCES.md#ref-103), `LNI 4.0` [[100]](../citations/REFERENCES.md#ref-100), and `Transfer-X` [[46]](../citations/REFERENCES.md#ref-46).
-- **OT Adopters (`30`):** Industrial leaders deploying AAS on hardware — including **dual-role `Siemens`** [[61]](../citations/REFERENCES.md#ref-61) and **`Bosch`** [[82]](../citations/REFERENCES.md#ref-82)[[96]](../citations/REFERENCES.md#ref-96) (tagged with `secondary_districts: ["it-enablers"]`), `Festo` [[4]](../citations/REFERENCES.md#ref-4), `Phoenix Contact` [[96]](../citations/REFERENCES.md#ref-96), `TRUMPF` [[12]](../citations/REFERENCES.md#ref-12), `Lenze` [[7]](../citations/REFERENCES.md#ref-7), `SICK` [[11]](../citations/REFERENCES.md#ref-11), `HARTING` [[5]](../citations/REFERENCES.md#ref-5), automotive OEMs, aerospace, semiconductors, process & robotics leaders.
+- **OT Adopters (`36`):** Industrial leaders deploying AAS on hardware — including **dual-role `Siemens`** [[61]](../citations/REFERENCES.md#ref-61) and **`Bosch`** [[82]](../citations/REFERENCES.md#ref-82)[[96]](../citations/REFERENCES.md#ref-96) (tagged with `secondary_districts: ["it-enablers"]`), `Festo` [[4]](../citations/REFERENCES.md#ref-4), `Phoenix Contact` [[96]](../citations/REFERENCES.md#ref-96), `TRUMPF` [[12]](../citations/REFERENCES.md#ref-12), `Lenze` [[7]](../citations/REFERENCES.md#ref-7), `SICK` [[11]](../citations/REFERENCES.md#ref-11), `HARTING` [[5]](../citations/REFERENCES.md#ref-5), automotive OEMs, aerospace, semiconductors, process & robotics leaders.
 - **IT Enablers (`25`):** Enterprise software, cloud, dataspace operators, and AAS specialists (`SAP` [[60]](../citations/REFERENCES.md#ref-60), `Microsoft` [[56]](../citations/REFERENCES.md#ref-56), **`Cumulocity`** ex-Software AG IIoT [[52]](../citations/REFERENCES.md#ref-52), `XITASO` [[68]](../citations/REFERENCES.md#ref-68), `Neoception` [[59]](../citations/REFERENCES.md#ref-59), `sovity` [[64]](../citations/REFERENCES.md#ref-64), `T-Systems` [[66]](../citations/REFERENCES.md#ref-66), `Cofinity-X` [[27]](../citations/REFERENCES.md#ref-27), `CONTACT Software` [[50]](../citations/REFERENCES.md#ref-50), `CONWEAVER` [[51]](../citations/REFERENCES.md#ref-51), `Tomorrow Things` [[65]](../citations/REFERENCES.md#ref-65), adjacent 3D reality-capture `Twinsity` [[67]](../citations/REFERENCES.md#ref-67), APAC `IndustryApps` [[54]](../citations/REFERENCES.md#ref-54), and historical provenance entry `Software AG` [[62]](../citations/REFERENCES.md#ref-62)).
 - **Consultants & System Integrators (`6`):** Roster-verified implementers bridging OT hardware, IT platforms, and customer use cases (`Accenture` [[48]](../citations/REFERENCES.md#ref-48), `Capgemini` [[22]](../citations/REFERENCES.md#ref-22), `MHP` [[55]](../citations/REFERENCES.md#ref-55), `msg` [[58]](../citations/REFERENCES.md#ref-58), `BearingPoint` [[49]](../citations/REFERENCES.md#ref-49), `Deloitte` [[53]](../citations/REFERENCES.md#ref-53)).

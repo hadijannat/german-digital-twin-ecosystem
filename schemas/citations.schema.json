@@ -156,6 +156,11 @@
         },
         "notes": {
           "type": ["string", "null"]
+        },
+        "since": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "Dataset version that added this source. Sources without it keep their v2.1.0 numbers; later ones are numbered after them, so printed [N] labels never shift."
         }
       }
     }

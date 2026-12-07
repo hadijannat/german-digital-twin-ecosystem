@@ -3,7 +3,7 @@
 
 Reads canonical JSON datasets in `data/*.json` (and cross-checks `citations/REFERENCES.md`)
 so every single entity count, submodel count, and `[N]` inline citation stays automatically
-synchronized with the verified bibliography (`key.lower()` sort order).
+synchronized with the verified bibliography (`(since, key.lower())` sort order).
 
 Outputs (owned paths only):
   - assets/german-digital-twin-ecosystem-2026.svg  (standalone pure vector SVG, 1920x1080)
@@ -74,7 +74,7 @@ class Registry:
         self.feedback = json.loads((DATA_DIR / "feedback.json").read_text(encoding="utf-8"))
         cits_raw = json.loads((DATA_DIR / "citations.json").read_text(encoding="utf-8"))
         cits = cits_raw["citations"] if isinstance(cits_raw, dict) else cits_raw
-        self.citations: list[dict[str, Any]] = sorted(cits, key=lambda c: c["key"].lower())
+        self.citations: list[dict[str, Any]] = sorted(cits, key=lambda c: (c.get("since") or "", c["key"].lower()))
         self.key_to_num: dict[str, int] = {
             c["key"]: idx for idx, c in enumerate(self.citations, start=1)
         }

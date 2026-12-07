@@ -8,7 +8,7 @@ Reads ``data/citations.json`` (and cross-references usage across the other
   - ``citations/REFERENCES.md``   (numbered [N] table + IEEE + APA 7th lists)
 
 Citation indices ``[1]``, ``[2]``, ... are sorted deterministically by
-``key.lower()`` so they match ``viz/data-bundle.js`` and ``exports/*.csv`` 1-to-1.
+``(since, key.lower())`` so they match ``viz/data-bundle.js`` and ``exports/*.csv`` 1-to-1.
 Pure Python 3 standard library only.
 """
 
@@ -121,7 +121,8 @@ def load_json_optional(path: Path) -> dict[str, Any] | None:
 
 def sort_citations(citations: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Canonical ordering shared with export_csv.py and build_viz_data.py."""
-    return sorted(citations, key=lambda c: str(c["key"]).lower())
+    # ponytail: `since` compares as a string, fine until a 2.10.0; parse to an int tuple in every renderer then.
+    return sorted(citations, key=lambda c: (c.get("since") or "", str(c["key"]).lower()))
 
 
 def is_org_author(citation: dict[str, Any], name: str) -> bool:

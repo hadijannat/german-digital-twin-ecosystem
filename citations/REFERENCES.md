@@ -4,9 +4,9 @@
 
 Every inline citation badge **`[N]`** in the interactive visualization (`viz/index.html`), CSV exports (`exports/*.csv`), and documentation corresponds deterministically to the numbered entries below.
 
-- **Dataset version**: `2.0.0`
-- **Last updated**: `2026-12-05`
-- **Total references**: **194** (194 verified)
+- **Dataset version**: `2.2.0`
+- **Last updated**: `2026-12-07`
+- **Total references**: **218** (218 verified)
 - **Machine-readable exports**: [BibTeX (`references.bib`)](references.bib) · [CSL-JSON (`references.json`)](references.json)
 
 ### Source Tier Breakdown
@@ -14,10 +14,10 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 | Source Tier | Count |
 | --- | ---: |
 | `community-post` | 1 |
-| `industry-consortium` | 46 |
-| `open-source-repo` | 25 |
-| `primary-official` | 75 |
-| `standards-body` | 47 |
+| `industry-consortium` | 54 |
+| `open-source-repo` | 26 |
+| `primary-official` | 86 |
+| `standards-body` | 51 |
 
 ---
 
@@ -110,7 +110,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 | <a id="ref-83"></a><a id="key-gov-idta-home"></a>[83] | `gov-idta-home` | IDTA e.V. | 2026 | [Industrial Digital Twin Association (IDTA) — Homepage](https://industrialdigitaltwin.org/en/) | — | `standards-body` | ✓ | 2026-12-05 | 1 |
 | <a id="ref-84"></a><a id="key-gov-idta-hubs"></a>[84] | `gov-idta-hubs` | IDTA e.V. | 2026 | [IDTA International Hubs](https://industrialdigitaltwin.org/en/about-idta/internationalhubs) | — | `standards-body` | ✓ | 2026-12-05 | 1 |
 | <a id="ref-85"></a><a id="key-gov-idta-imprint"></a>[85] | `gov-idta-imprint` | IDTA e.V. | 2026 | [IDTA Legal Notice / Imprint (VR 16747, Frankfurt am Main)](https://industrialdigitaltwin.org/en/imprint) | `VR 16747` | `standards-body` | ✓ | 2026-12-05 | 1 |
-| <a id="ref-86"></a><a id="key-gov-idta-members"></a>[86] | `gov-idta-members` | IDTA e.V. | 2026 | [IDTA Members & Partners Directory](https://industrialdigitaltwin.org/en/about-idta/members-idta) | — | `standards-body` | ✓ | 2026-12-05 | 16 |
+| <a id="ref-86"></a><a id="key-gov-idta-members"></a>[86] | `gov-idta-members` | IDTA e.V. | 2026 | [IDTA Members & Partners Directory](https://industrialdigitaltwin.org/en/about-idta/members-idta) | — | `standards-body` | ✓ | 2026-12-05 | 22 |
 | <a id="ref-87"></a><a id="key-gov-opc-fx"></a>[87] | `gov-opc-fx` | OPC Foundation | 2026 | [OPC UA FX (Field eXchange) — Field Level Communications (FLC) Initiative](https://opcfoundation.org/flc/) | — | `standards-body` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-88"></a><a id="key-gov-org-erlass-2025"></a>[88] | `gov-org-erlass-2025` | Bundeskanzler / Bundesministerium der Justiz (BGBl.) | 2025 | [Organisationserlass des Bundeskanzlers vom 6. Mai 2025](https://www.recht.bund.de/bgbl/1/2025/131/VO.html) | `BGBl. 2025 I Nr. 131 / BAnz AT 12.05.2025 B2` | `primary-official` | ✓ | 2026-12-05 | 3 |
 | <a id="ref-89"></a><a id="key-gov-org-erlass-pdf"></a>[89] | `gov-org-erlass-pdf` | Die Bundesregierung | 2025 | [Organisationserlass des Bundeskanzlers (Official PDF)](https://www.bundesregierung.de/resource/blob/992814/2345476/cdff731d8650c3ea9281853dedf46d2c/2025-05-06-organisationserlass-data.pdf) | `2025-05-06-organisationserlass` | `primary-official` | ✓ | 2026-12-05 | 2 |
@@ -120,7 +120,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 | <a id="ref-93"></a><a id="key-gov-umati"></a>[93] | `gov-umati` | VDMA / umati | 2026 | [umati — universal machine tool interface](https://umati.org/) | — | `industry-consortium` | ✓ | 2026-12-05 | 1 |
 | <a id="ref-94"></a><a id="key-gov-vdma"></a>[94] | `gov-vdma` | VDMA e.V. | 2026 | [VDMA — Mechanical Engineering Industry Association](https://www.vdma.eu/de/) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-95"></a><a id="key-gov-zvei"></a>[95] | `gov-zvei` | ZVEI e. V. | 2026 | [ZVEI — Electro and Digital Industry Association](https://www.zvei.org/en/) | — | `industry-consortium` | ✓ | 2026-12-05 | 1 |
-| <a id="ref-96"></a><a id="key-gov-zvei-idta-founding"></a>[96] | `gov-zvei-idta-founding` | ZVEI e. V. | 2020 | [User organization "Industrial Digital Twin Association" founded](https://www.zvei.org/en/subjects/user-organization-industrial-digital-twin-association-founded) | — | `industry-consortium` | ✓ | 2026-12-05 | 19 |
+| <a id="ref-96"></a><a id="key-gov-zvei-idta-founding"></a>[96] | `gov-zvei-idta-founding` | ZVEI e. V. | 2020 | [User organization "Industrial Digital Twin Association" founded](https://www.zvei.org/en/subjects/user-organization-industrial-digital-twin-association-founded) | — | `industry-consortium` | ✓ | 2026-12-05 | 25 |
 | <a id="ref-97"></a><a id="key-gov-zvei-pcf"></a>[97] | `gov-zvei-pcf` | ZVEI e. V. | 2026 | [ZVEI-Show-Case PCF@Control Cabinet](https://www.zvei.org/en/subjects/zvei-show-case-pcfcontrolcabinet) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-98"></a><a id="key-liaison-cesmii"></a>[98] | `liaison-cesmii` | CESMII | 2026 | [CESMII — The Smart Manufacturing Institute](https://www.cesmii.org/) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-99"></a><a id="key-liaison-dtc-idta"></a>[99] | `liaison-dtc-idta` | Digital Twin Consortium | 2021 | [Digital Twin Consortium & IDTA Liaison Announcement](https://www.digitaltwinconsortium.org/press-room/12-02-21/) | — | `industry-consortium` | ✓ | 2026-12-05 | 1 |
@@ -214,11 +214,35 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 | <a id="ref-187"></a><a id="key-update-coalition-x"></a>[187] | `update-coalition-x` | Fraunhofer IBP | 2026 | [Coalition-X: pilot partners for building data exchange](https://www.ibp.fraunhofer.de/de/presse-medien/kurzmeldungen/km_2026_06_coalition-x.html) | — | `primary-official` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-188"></a><a id="key-update-dexpi"></a>[188] | `update-dexpi` | DEXPI e.V. | n.d. | [DEXPI Specifications](https://dexpi.org/specifications/) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-189"></a><a id="key-update-fiware"></a>[189] | `update-fiware` | FIWARE community | n.d. | [NGSI-LD FAQ](https://fiware.github.io/data-models/specs/ngsi-ld_faq.html) | — | `open-source-repo` | ✓ | 2026-12-05 | 1 |
-| <a id="ref-190"></a><a id="key-update-mtp"></a>[190] | `update-mtp` | PROFIBUS & PROFINET International | n.d. | [Module Type Package (MTP)](https://www.profibus.com/technologies/mtp) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-190"></a><a id="key-update-mtp"></a>[190] | `update-mtp` | PROFIBUS & PROFINET International | n.d. | [Module Type Package (MTP)](https://www.profibus.com/technologies/mtp) | — | `industry-consortium` | ✓ | 2026-12-05 | 4 |
 | <a id="ref-191"></a><a id="key-update-ptc-divestiture"></a>[191] | `update-ptc-divestiture` | PTC Inc. | 2026 | [Form 10-Q for the quarter ended June 30, 2026](https://www.sec.gov/Archives/edgar/data/857005/000119312526328444/ptc-20260630.htm) | — | `primary-official` | ✓ | 2026-12-05 | 1 |
 | <a id="ref-192"></a><a id="key-update-unity"></a>[192] | `update-unity` | Unity | n.d. | [Unity Asset Transformer](https://unity.com/products/unity-asset-transformer) | — | `primary-official` | ✓ | 2026-12-05 | 1 |
 | <a id="ref-193"></a><a id="key-update-vela"></a>[193] | `update-vela` | VelaContext | n.d. | [VelaContext platform](https://velacontext.com/) | — | `primary-official` | ✓ | 2026-12-05 | 1 |
 | <a id="ref-194"></a><a id="key-update-virtual-plc"></a>[194] | `update-virtual-plc` | Siemens | n.d. | [SIMATIC S7-1500V virtual PLC](https://www.siemens.com/en-us/products/simatic/s7-1500v/) | — | `primary-official` | ✓ | 2026-12-05 | 1 |
+| <a id="ref-195"></a><a id="key-assoc-namur-history"></a>[195] | `assoc-namur-history` | NAMUR e.V. | 2026 | [NAMUR history](https://www.namur.net/en/about-us/history.html) | — | `industry-consortium` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-196"></a><a id="key-cx-0136-pcf"></a>[196] | `cx-0136-pcf` | Catena-X Automotive Network e.V. | 2025 | [CX-0136 Use Case PCF 2.0.1](https://catenax-ev.github.io/docs/standards/CX-0136-UseCasePCF) | — | `industry-consortium` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-197"></a><a id="key-ec-ai-framework"></a>[197] | `ec-ai-framework` | European Commission | 2026 | [AI Act — Shaping Europe's digital future](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) | — | `primary-official` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-198"></a><a id="key-ec-machinery-page"></a>[198] | `ec-machinery-page` | European Commission | 2026 | [Machinery — Internal Market, Industry, Entrepreneurship and SMEs](https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en) | — | `primary-official` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-199"></a><a id="key-eu-ai-act-2024"></a>[199] | `eu-ai-act-2024` | European Parliament and Council | 2024 | [Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng) | `Regulation (EU) 2024/1689` | `primary-official` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-200"></a><a id="key-eu-csrd-2022"></a>[200] | `eu-csrd-2022` | European Parliament and Council | 2022 | [Directive (EU) 2022/2464 as regards corporate sustainability reporting (CSRD)](https://eur-lex.europa.eu/eli/dir/2022/2464/oj/eng) | `Directive (EU) 2022/2464` | `primary-official` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-201"></a><a id="key-eu-dga-2022"></a>[201] | `eu-dga-2022` | European Parliament and Council | 2022 | [Regulation (EU) 2022/868 on European data governance (Data Governance Act)](https://eur-lex.europa.eu/eli/reg/2022/868/oj/eng) | `Regulation (EU) 2022/868` | `primary-official` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-202"></a><a id="key-eu-machinery-reg-2023"></a>[202] | `eu-machinery-reg-2023` | European Parliament and Council | 2023 | [Regulation (EU) 2023/1230 on machinery and repealing Directive 2006/42/EC and Council Directive 73/361/EEC](https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng) | `Regulation (EU) 2023/1230` | `primary-official` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-203"></a><a id="key-eu-nis2-2022"></a>[203] | `eu-nis2-2022` | European Parliament and Council | 2022 | [Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng) | `Directive (EU) 2022/2555` | `primary-official` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-204"></a><a id="key-eu-omnibus-i-2026"></a>[204] | `eu-omnibus-i-2026` | European Parliament and Council | 2026 | [Directive (EU) 2026/470 amending Directives 2006/43/EC, 2013/34/EU, (EU) 2022/2464 and (EU) 2024/1760 (sustainability reporting and due diligence)](https://eur-lex.europa.eu/eli/dir/2026/470/oj/eng) | `Directive (EU) 2026/470` | `primary-official` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-205"></a><a id="key-fieldcomm-home"></a>[205] | `fieldcomm-home` | FieldComm Group | 2026 | [FieldComm Group](https://www.fieldcommgroup.org/) | — | `industry-consortium` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-206"></a><a id="key-idta-hm2026-ai"></a>[206] | `idta-hm2026-ai` | IDTA e.V. | 2026 | [IDTA at Hannover Messe 2026: Digital Twins as Enablers for Data Spaces, Industrial AI and the Digital Product Passport](https://industrialdigitaltwin.org/en/news-dates/idta-at-hannover-messe-2026-digital-twins-as-enablers-for-data-spaces-industrial-ai-and-the-digital-product-passport-7546) | — | `standards-body` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-207"></a><a id="key-namur-noa"></a>[207] | `namur-noa` | NAMUR e.V. | 2026 | [NAMUR Open Architecture (NOA)](https://www.namur.net/en/focus-topics/namur-open-architecture.html) | — | `industry-consortium` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-208"></a><a id="key-oi4-aas-submodel"></a>[208] | `oi4-aas-submodel` | Open Industry 4.0 Alliance | 2025 | [OI4 proposes a submodel for rule-based AAS behavior](https://openindustry4.com/rule-based-aas-behavior-submodel/) | — | `industry-consortium` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-209"></a><a id="key-oi4-imprint"></a>[209] | `oi4-imprint` | Open Industry 4.0 Alliance | 2026 | [Open Industry 4.0 Alliance — Imprint](https://openindustry4.com/imprint/) | — | `primary-official` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-210"></a><a id="key-pact-tech-spec"></a>[210] | `pact-tech-spec` | WBCSD / PACT | 2026 | [PACT Technical Specifications for PCF Data Exchange](https://wbcsd.github.io/data-exchange-protocol/) | — | `industry-consortium` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-211"></a><a id="key-pi-imprint"></a>[211] | `pi-imprint` | PROFIBUS Nutzerorganisation e.V. | 2026 | [PROFIBUS Nutzerorganisation e.V. — Imprint](https://www.profibus.com/head/imprint) | — | `primary-official` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-212"></a><a id="key-pi-pa-dim"></a>[212] | `pi-pa-dim` | PROFIBUS & PROFINET International | 2026 | [PA-DIM — Process Automation Device Information Model](https://www.profibus.com/pa-dim) | — | `industry-consortium` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-213"></a><a id="key-sap-aas-mcp-server"></a>[213] | `sap-aas-mcp-server` | SAP SE | 2026 | [SAP/aas-mcp-server: AAS MCP adapter](https://github.com/SAP/aas-mcp-server) | — | `open-source-repo` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-214"></a><a id="key-vdi-2193-1"></a>[214] | `vdi-2193-1` | VDI/VDE | 2020 | [VDI/VDE 2193 Blatt 1: Language for I4.0 components — Structure of messages](https://www.vdi.de/richtlinien/details/vdivde-2193-blatt-1-language-for-i40-components-structure-of-messages) | `VDI/VDE 2193 Blatt 1` | `standards-body` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-215"></a><a id="key-vdi-2193-2"></a>[215] | `vdi-2193-2` | VDI/VDE | 2020 | [VDI/VDE 2193 Blatt 2: Language for I4.0 components — Interaction protocol for bidding procedures](https://www.vdi.de/en/home/vdi-standards/details/vdivde-2193-blatt-2-language-for-i40-components-interaction-protocol-for-bidding-procedures) | `VDI/VDE 2193 Blatt 2` | `standards-body` | ✓ | 2026-12-07 | 2 |
+| <a id="ref-216"></a><a id="key-vdi-gma"></a>[216] | `vdi-gma` | VDI e.V. | 2026 | [VDI/VDE Society Measurement and Automatic Control (GMA)](https://www.vdi.de/netzwerke-community/vdi-fachgesellschaften/vdi-gesellschaft-mess-und-automatisierungstechnik) | — | `standards-body` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-217"></a><a id="key-wbcsd-pact"></a>[217] | `wbcsd-pact` | WBCSD | 2026 | [Partnership for Carbon Transparency (PACT)](https://www.wbcsd.org/programs/climate-and-energy/pact/) | — | `industry-consortium` | ✓ | 2026-12-07 | 1 |
+| <a id="ref-218"></a><a id="key-wittenstein-sps2022"></a>[218] | `wittenstein-sps2022` | WITTENSTEIN SE | 2022 | [WITTENSTEIN at SPS 2022](https://www.wittenstein-group.com/int-en/press/article/wittenstein-at-sps-2022) | — | `primary-official` | ✓ | 2026-12-07 | 1 |
 
 ---
 
@@ -414,7 +438,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 
 <a id="ieee-95"></a>**[95]** ZVEI e. V., "ZVEI — Electro and Digital Industry Association," 2026. [Online]. Available: https://www.zvei.org/en/ (accessed Dec. 5, 2026).
 
-<a id="ieee-96"></a>**[96]** ZVEI e. V., "User organization "Industrial Digital Twin Association" founded," Sep. 2020. [Online]. Available: https://www.zvei.org/en/subjects/user-organization-industrial-digital-twin-association-founded (accessed Dec. 5, 2026).
+<a id="ieee-96"></a>**[96]** ZVEI e. V., "User organization "Industrial Digital Twin Association" founded," Oct. 29, 2020. [Online]. Available: https://www.zvei.org/en/subjects/user-organization-industrial-digital-twin-association-founded (accessed Dec. 5, 2026).
 
 <a id="ieee-97"></a>**[97]** ZVEI e. V., "ZVEI-Show-Case PCF@Control Cabinet," 2026. [Online]. Available: https://www.zvei.org/en/subjects/zvei-show-case-pcfcontrolcabinet (accessed Dec. 5, 2026).
 
@@ -612,6 +636,54 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 
 <a id="ieee-194"></a>**[194]** Siemens, "SIMATIC S7-1500V virtual PLC," n.d.. [Online]. Available: https://www.siemens.com/en-us/products/simatic/s7-1500v/ (accessed Dec. 5, 2026).
 
+<a id="ieee-195"></a>**[195]** NAMUR e.V., "NAMUR history," 2026. [Online]. Available: https://www.namur.net/en/about-us/history.html (accessed Dec. 7, 2026).
+
+<a id="ieee-196"></a>**[196]** Catena-X Automotive Network e.V., *CX-0136 Use Case PCF 2.0.1*, v2.0.1, 2025. [Online]. Available: https://catenax-ev.github.io/docs/standards/CX-0136-UseCasePCF (accessed Dec. 7, 2026).
+
+<a id="ieee-197"></a>**[197]** European Commission, "AI Act — Shaping Europe's digital future," 2026. [Online]. Available: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai (accessed Dec. 7, 2026).
+
+<a id="ieee-198"></a>**[198]** European Commission, "Machinery — Internal Market, Industry, Entrepreneurship and SMEs," 2026. [Online]. Available: https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en (accessed Dec. 7, 2026).
+
+<a id="ieee-199"></a>**[199]** European Parliament and Council, *Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)*, Regulation (EU) 2024/1689, Jul. 12, 2024. [Online]. Available: https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng (accessed Dec. 7, 2026).
+
+<a id="ieee-200"></a>**[200]** European Parliament and Council, *Directive (EU) 2022/2464 as regards corporate sustainability reporting (CSRD)*, Directive (EU) 2022/2464, Dec. 16, 2022. [Online]. Available: https://eur-lex.europa.eu/eli/dir/2022/2464/oj/eng (accessed Dec. 7, 2026).
+
+<a id="ieee-201"></a>**[201]** European Parliament and Council, *Regulation (EU) 2022/868 on European data governance (Data Governance Act)*, Regulation (EU) 2022/868, Jun. 3, 2022. [Online]. Available: https://eur-lex.europa.eu/eli/reg/2022/868/oj/eng (accessed Dec. 7, 2026).
+
+<a id="ieee-202"></a>**[202]** European Parliament and Council, *Regulation (EU) 2023/1230 on machinery and repealing Directive 2006/42/EC and Council Directive 73/361/EEC*, Regulation (EU) 2023/1230, Jun. 29, 2023. [Online]. Available: https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng (accessed Dec. 7, 2026).
+
+<a id="ieee-203"></a>**[203]** European Parliament and Council, *Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive)*, Directive (EU) 2022/2555, Dec. 27, 2022. [Online]. Available: https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng (accessed Dec. 7, 2026).
+
+<a id="ieee-204"></a>**[204]** European Parliament and Council, *Directive (EU) 2026/470 amending Directives 2006/43/EC, 2013/34/EU, (EU) 2022/2464 and (EU) 2024/1760 (sustainability reporting and due diligence)*, Directive (EU) 2026/470, Feb. 26, 2026. [Online]. Available: https://eur-lex.europa.eu/eli/dir/2026/470/oj/eng (accessed Dec. 7, 2026).
+
+<a id="ieee-205"></a>**[205]** FieldComm Group, "FieldComm Group," 2026. [Online]. Available: https://www.fieldcommgroup.org/ (accessed Dec. 7, 2026).
+
+<a id="ieee-206"></a>**[206]** IDTA e.V., "IDTA at Hannover Messe 2026: Digital Twins as Enablers for Data Spaces, Industrial AI and the Digital Product Passport," Apr. 8, 2026. [Online]. Available: https://industrialdigitaltwin.org/en/news-dates/idta-at-hannover-messe-2026-digital-twins-as-enablers-for-data-spaces-industrial-ai-and-the-digital-product-passport-7546 (accessed Dec. 7, 2026).
+
+<a id="ieee-207"></a>**[207]** NAMUR e.V., "NAMUR Open Architecture (NOA)," 2026. [Online]. Available: https://www.namur.net/en/focus-topics/namur-open-architecture.html (accessed Dec. 7, 2026).
+
+<a id="ieee-208"></a>**[208]** Open Industry 4.0 Alliance, "OI4 proposes a submodel for rule-based AAS behavior," Dec. 29, 2025. [Online]. Available: https://openindustry4.com/rule-based-aas-behavior-submodel/ (accessed Dec. 7, 2026).
+
+<a id="ieee-209"></a>**[209]** Open Industry 4.0 Alliance, "Open Industry 4.0 Alliance — Imprint," 2026. [Online]. Available: https://openindustry4.com/imprint/ (accessed Dec. 7, 2026).
+
+<a id="ieee-210"></a>**[210]** WBCSD / PACT, *PACT Technical Specifications for PCF Data Exchange*, v3.0.3, 2026. [Online]. Available: https://wbcsd.github.io/data-exchange-protocol/ (accessed Dec. 7, 2026).
+
+<a id="ieee-211"></a>**[211]** PROFIBUS Nutzerorganisation e.V., "PROFIBUS Nutzerorganisation e.V. — Imprint," 2026. [Online]. Available: https://www.profibus.com/head/imprint (accessed Dec. 7, 2026).
+
+<a id="ieee-212"></a>**[212]** PROFIBUS & PROFINET International, "PA-DIM — Process Automation Device Information Model," 2026. [Online]. Available: https://www.profibus.com/pa-dim (accessed Dec. 7, 2026).
+
+<a id="ieee-213"></a>**[213]** SAP SE, *SAP/aas-mcp-server: AAS MCP adapter*, v0.5.0, 2026. [Online]. Available: https://github.com/SAP/aas-mcp-server (accessed Dec. 7, 2026).
+
+<a id="ieee-214"></a>**[214]** VDI/VDE, *VDI/VDE 2193 Blatt 1: Language for I4.0 components — Structure of messages*, VDI/VDE 2193 Blatt 1, Apr. 2020. [Online]. Available: https://www.vdi.de/richtlinien/details/vdivde-2193-blatt-1-language-for-i40-components-structure-of-messages (accessed Dec. 7, 2026).
+
+<a id="ieee-215"></a>**[215]** VDI/VDE, *VDI/VDE 2193 Blatt 2: Language for I4.0 components — Interaction protocol for bidding procedures*, VDI/VDE 2193 Blatt 2, Jan. 2020. [Online]. Available: https://www.vdi.de/en/home/vdi-standards/details/vdivde-2193-blatt-2-language-for-i40-components-interaction-protocol-for-bidding-procedures (accessed Dec. 7, 2026).
+
+<a id="ieee-216"></a>**[216]** VDI e.V., "VDI/VDE Society Measurement and Automatic Control (GMA)," 2026. [Online]. Available: https://www.vdi.de/netzwerke-community/vdi-fachgesellschaften/vdi-gesellschaft-mess-und-automatisierungstechnik (accessed Dec. 7, 2026).
+
+<a id="ieee-217"></a>**[217]** WBCSD, "Partnership for Carbon Transparency (PACT)," 2026. [Online]. Available: https://www.wbcsd.org/programs/climate-and-energy/pact/ (accessed Dec. 7, 2026).
+
+<a id="ieee-218"></a>**[218]** WITTENSTEIN SE, "WITTENSTEIN at SPS 2022," 2022. [Online]. Available: https://www.wittenstein-group.com/int-en/press/article/wittenstein-at-sps-2022 (accessed Dec. 7, 2026).
+
 ---
 
 ## Alphabetical Bibliography (APA 7th Style)
@@ -630,6 +702,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[76]` Bundesministerium für Digitales und Staatsmodernisierung (BMDS) (2026). *Federal Ministry for Digital Transformation and Government Modernisation (BMDS)*. Retrieved 2026-12-05, from https://bmds.bund.de/en/
 - `[77]` Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR) (2026). *Federal Ministry of Research, Technology and Space (BMFTR) — Official Portal*. Retrieved 2026-12-05, from https://www.bmftr.bund.de/
 - `[78]` Bundesministerium für Wirtschaft und Energie (BMWE) (2026). *Federal Ministry for Economic Affairs and Energy (BMWE) — Official Portal*. Retrieved 2026-12-05, from https://www.bmwe.de/
+- `[196]` Catena-X Automotive Network e.V. (2025). *CX-0136 Use Case PCF 2.0.1* [Version 2.0.1]. Retrieved 2026-12-07, from https://catenax-ev.github.io/docs/standards/CX-0136-UseCasePCF
 - `[25]` Catena-X Automotive Network e.V. (2026). *Catena-X Automotive Network Official Portal*. Retrieved 2026-12-05, from https://catena-x.net
 - `[157]` CEN / CENELEC (2026). *CEN & CENELEC — Labelling, Traceability & Digital Product Passport (CEN/CLC/JTC 24)* (Mandate M/604). Retrieved 2026-12-05, from https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/ecodesign-labelling-and-traceability-of-products/labelling-and-traceability-of-products/
 - `[98]` CESMII (2026). *CESMII — The Smart Manufacturing Institute*. Retrieved 2026-12-05, from https://www.cesmii.org/
@@ -686,17 +759,26 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[31]` Eona-X (2026). *Eona-X — European Mobility, Transport & Tourism Data Space*. Retrieved 2026-12-05, from https://eona-x.eu
 - `[32]` EuProGigant Consortium (2025). *EuProGigant — European Production Giganet*. Retrieved 2026-12-05, from https://euprogigant.com
 - `[74]` European Commission (2025). *Ecodesign for Sustainable Products and Energy Labelling Working Plan 2025–2030*. Retrieved 2026-12-05, from https://green-forum.ec.europa.eu/news/2025-2030-working-plan-2025-07-11_en
+- `[197]` European Commission (2026). *AI Act — Shaping Europe's digital future*. Retrieved 2026-12-07, from https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
 - `[72]` European Commission (2026). *Commission Implementing Decision (EU) 2026/1736 on harmonised standards for the digital product passport drafted in support of Regulation (EU) 2024/1781* (CELEX:32026D1736 / OJ:L_202601736). Retrieved 2026-12-05, from https://eur-lex.europa.eu/eli/dec_impl/2026/1736/oj/eng
+- `[198]` European Commission (2026). *Machinery — Internal Market, Industry, Entrepreneurship and SMEs*. Retrieved 2026-12-07, from https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en
 - `[21]` European Commission (2026). *Simpl: Smart Open-Source Middleware for European Data Spaces*. Retrieved 2026-12-05, from https://simpl-programme.ec.europa.eu/dashboard/home
+- `[200]` European Parliament and Council (2022). *Directive (EU) 2022/2464 as regards corporate sustainability reporting (CSRD)* (Directive (EU) 2022/2464). Retrieved 2026-12-07, from https://eur-lex.europa.eu/eli/dir/2022/2464/oj/eng
+- `[203]` European Parliament and Council (2022). *Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive)* (Directive (EU) 2022/2555). Retrieved 2026-12-07, from https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng
+- `[201]` European Parliament and Council (2022). *Regulation (EU) 2022/868 on European data governance (Data Governance Act)* (Regulation (EU) 2022/868). Retrieved 2026-12-07, from https://eur-lex.europa.eu/eli/reg/2022/868/oj/eng
+- `[202]` European Parliament and Council (2023). *Regulation (EU) 2023/1230 on machinery and repealing Directive 2006/42/EC and Council Directive 73/361/EEC* (Regulation (EU) 2023/1230). Retrieved 2026-12-07, from https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng
 - `[69]` European Parliament and Council (2023). *Regulation (EU) 2023/1542 concerning batteries and waste batteries* (CELEX:32023R1542 (OJ L 191)). Retrieved 2026-12-05, from https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng
 - `[71]` European Parliament and Council (2023). *Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act)* (CELEX:32023R2854). Retrieved 2026-12-05, from https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng
+- `[199]` European Parliament and Council (2024). *Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)* (Regulation (EU) 2024/1689). Retrieved 2026-12-07, from https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng
 - `[73]` European Parliament and Council (2024). *Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products (ESPR)* (CELEX:32024R1781). Retrieved 2026-12-05, from https://eur-lex.europa.eu/eli/reg/2024/1781/oj/eng
 - `[70]` European Parliament and Council (2024). *Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)* (CELEX:32024R2847). Retrieved 2026-12-05, from https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng
+- `[204]` European Parliament and Council (2026). *Directive (EU) 2026/470 amending Directives 2006/43/EC, 2013/34/EU, (EU) 2022/2464 and (EU) 2024/1760 (sustainability reporting and due diligence)* (Directive (EU) 2026/470). Retrieved 2026-12-07, from https://eur-lex.europa.eu/eli/dir/2026/470/oj/eng
 - `[178]` Factory-X Consortium (2026). *Factory-X Open-Source Contributions (factory-x-contributions)*. Retrieved 2026-12-05, from https://github.com/factory-x-contributions
 - `[33]` Factory-X Consortium (Siemens & SAP) (2026). *Factory-X Lighthouse Project Portal*. Retrieved 2026-12-05, from https://factory-x.org
 - `[34]` FAIRagro Consortium (NFDI) (2026). *FAIRagro — NFDI Consortium for Agrosystems Research Data*. Retrieved 2026-12-05, from https://fairagro.net
 - `[105]` Federal Ministry for Economic Affairs and Energy (BMWE / formerly BMWK) (2026). *Manufacturing-X Funding Programme & Governance*. Retrieved 2026-12-05, from https://www.bundeswirtschaftsministerium.de
 - `[4]` Festo SE & Co. KG (2026). *Festo Corporate Portal*. Retrieved 2026-12-05, from https://www.festo.com
+- `[205]` FieldComm Group (2026). *FieldComm Group*. Retrieved 2026-12-07, from https://www.fieldcommgroup.org/
 - `[189]` FIWARE community (n.d.). *NGSI-LD FAQ*. Retrieved 2026-12-05, from https://fiware.github.io/data-models/specs/ngsi-ld_faq.html
 - `[187]` Fraunhofer IBP (2026). *Coalition-X: pilot partners for building data exchange*. Retrieved 2026-12-05, from https://www.ibp.fraunhofer.de/de/presse-medien/kurzmeldungen/km_2026_06_coalition-x.html
 - `[111]` Fraunhofer IEE (2026). *Fraunhofer IEE — Energy Economics & Energy Systems*. Retrieved 2026-12-05, from https://www.iee.fraunhofer.de
@@ -729,6 +811,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[135]` IDTA e.V. (2025). *IDTA 02006-3-0-1 — Submodel Template: Digital Nameplate for Industrial Equipment* (IDTA 02006-3-0-1). Retrieved 2026-12-05, from https://industrialdigitaltwin.org/wp-content/uploads/2025/10/IDTA-02006-3-0-1_Submodel_Digital-Nameplate.pdf
 - `[136]` IDTA e.V. (2025). *IDTA 02023-1-0 — Submodel Template: Carbon Footprint* (IDTA 02023-1-0). Retrieved 2026-12-05, from https://industrialdigitaltwin.org/wp-content/uploads/2025/03/IDTA-02023_Submodel_CarbonFootprint.pdf
 - `[137]` IDTA e.V. (2026). *IDTA 02035-2 — Digital Battery Passport Part 2: Handover Documentation (sample part of 7-part suite)* (IDTA 02035-2). Retrieved 2026-12-05, from https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2026/02/IDTA-02035-2_DBP-Part-2_HandoverDocumentation.pdf
+- `[206]` IDTA e.V. (2026). *IDTA at Hannover Messe 2026: Digital Twins as Enablers for Data Spaces, Industrial AI and the Digital Product Passport*. Retrieved 2026-12-07, from https://industrialdigitaltwin.org/en/news-dates/idta-at-hannover-messe-2026-digital-twins-as-enablers-for-data-spaces-industrial-ai-and-the-digital-product-passport-7546
 - `[138]` IDTA e.V. (2026). *IDTA Content Hub — AAS Specifications*. Retrieved 2026-12-05, from https://industrialdigitaltwin.org/en/content-hub/aasspecifications
 - `[140]` IDTA e.V. (2026). *IDTA Content Hub — AAS Submodels*. Retrieved 2026-12-05, from https://industrialdigitaltwin.org/en/content-hub/submodels
 - `[82]` IDTA e.V. (2026). *IDTA General Meeting Re-elects Executive Board*. Retrieved 2026-12-05, from https://industrialdigitaltwin.org/en/news-dates/idta-general-meeting-re-elects-executive-board-7695
@@ -768,16 +851,22 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[58]` msg systems ag (2026). *msg systems Corporate Portal*. Retrieved 2026-12-05, from https://www.msg.group/de/
 - `[9]` Murrelektronik GmbH (2026). *Murrelektronik Portal*. Retrieved 2026-12-05, from https://www.murrelektronik.com
 - `[40]` NAMUR / VCI / ZVEI (2025). *Process-X — Data Space for the Process Industry*. Retrieved 2026-12-05, from https://www.namur.net
+- `[195]` NAMUR e.V. (2026). *NAMUR history*. Retrieved 2026-12-07, from https://www.namur.net/en/about-us/history.html
+- `[207]` NAMUR e.V. (2026). *NAMUR Open Architecture (NOA)*. Retrieved 2026-12-07, from https://www.namur.net/en/focus-topics/namur-open-architecture.html
 - `[59]` Neoception GmbH (2026). *Neoception — AXON AAS & Digital Product Passports*. Retrieved 2026-12-05, from https://www.neoception.com
 - `[38]` north.io / IONOS / Marispace-X Consortium (2025). *Marispace-X — Smart Maritime Sensor Data Space*. Retrieved 2026-12-05, from https://cloud.ionos.de/gaia-x/marispace-x
 - `[185]` objective partner AG (n.d.). *BaSyx Enterprise – Asset Administration Shell Management*. Retrieved 2026-12-05, from https://objective-partner.de/en/basyx-enterprise/
 - `[87]` OPC Foundation (2026). *OPC UA FX (Field eXchange) — Field Level Communications (FLC) Initiative*. Retrieved 2026-12-05, from https://opcfoundation.org/flc/
 - `[158]` OPC Foundation, VDMA, ZVEI, IDTA (2021). *OPC 30270 — OPC UA for Asset Administration Shell (I4AAS), Version 1.00* (OPC 30270 v1.00). Retrieved 2026-12-05, from https://reference.opcfoundation.org/specs/OPC-30270
+- `[208]` Open Industry 4.0 Alliance (2025). *OI4 proposes a submodel for rule-based AAS behavior*. Retrieved 2026-12-07, from https://openindustry4.com/rule-based-aas-behavior-submodel/
+- `[209]` Open Industry 4.0 Alliance (2026). *Open Industry 4.0 Alliance — Imprint*. Retrieved 2026-12-07, from https://openindustry4.com/imprint/
 - `[122]` OVGU Magdeburg (2026). *Otto von Guericke University Magdeburg*. Retrieved 2026-12-05, from https://www.ovgu.de
 - `[91]` Plattform Industrie 4.0 (2020). *Weiche Schale, harter Kern – Gründung der Nutzerorganisation Industrial Digital Twin Association (IDTA)*. Retrieved 2026-12-05, from https://www.plattform-i40.de/IP/Redaktion/DE/Pressemitteilungen/2020/2020-09-24-Weiche-Schale-harter-Kern_Gruendung-Nutzerorganisation.html
 - `[101]` Plattform Industrie 4.0 (2025). *10 Years of Cooperation: Plattform Industrie 4.0 & RRI*. Retrieved 2026-12-05, from https://www.plattform-i40.de/IP/Redaktion/EN/PressReleases/2025/10yPI40RRI_e.html
 - `[90]` Plattform Industrie 4.0 (BMWE / BMFTR) (2026). *Plattform Industrie 4.0 — Official English Homepage*. Retrieved 2026-12-05, from https://www.plattform-i40.de/IP/Navigation/EN/Home/home.html
+- `[212]` PROFIBUS & PROFINET International (2026). *PA-DIM — Process Automation Device Information Model*. Retrieved 2026-12-07, from https://www.profibus.com/pa-dim
 - `[190]` PROFIBUS & PROFINET International (n.d.). *Module Type Package (MTP)*. Retrieved 2026-12-05, from https://www.profibus.com/technologies/mtp
+- `[211]` PROFIBUS Nutzerorganisation e.V. (2026). *PROFIBUS Nutzerorganisation e.V. — Imprint*. Retrieved 2026-12-07, from https://www.profibus.com/head/imprint
 - `[191]` PTC Inc. (2026). *Form 10-Q for the quarter ended June 30, 2026*. Retrieved 2026-12-05, from https://www.sec.gov/Archives/edgar/data/857005/000119312526328444/ptc-20260630.htm
 - `[41]` Railway-X Consortium (2026). *Railway-X — Federated Data Ecosystem for Rail*. Retrieved 2026-12-05, from https://www.railway-x.net
 - `[10]` Rittal / EPLAN / ZVEI (2025). *ZVEI PCF@Control Cabinet Showcase & Rittal / EPLAN*. Retrieved 2026-12-05, from https://www.rittal.com
@@ -785,6 +874,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[102]` RRI (Japan) (2026). *Robot Revolution & Industrial IoT Initiative (RRI) — English*. Retrieved 2026-12-05, from https://www.jmfrri.gr.jp/english/
 - `[123]` RWTH Aachen University (2026). *Cluster of Excellence "Internet of Production" (IoP)*. Retrieved 2026-12-05, from https://www.iop.rwth-aachen.de
 - `[60]` SAP SE (2026). *SAP Business Network, Green Token & Digital Twin*. Retrieved 2026-12-05, from https://www.sap.com
+- `[213]` SAP SE (2026). *SAP/aas-mcp-server: AAS MCP adapter* [Version 0.5.0]. Retrieved 2026-12-07, from https://github.com/SAP/aas-mcp-server
 - `[11]` SICK AG (2026). *SICK Corporate Portal*. Retrieved 2026-12-05, from https://www.sick.com
 - `[194]` Siemens (n.d.). *SIMATIC S7-1500V virtual PLC*. Retrieved 2026-12-05, from https://www.siemens.com/en-us/products/simatic/s7-1500v/
 - `[61]` Siemens AG (2026). *Siemens Xcelerator & Industrial Operations X*. Retrieved 2026-12-05, from https://www.siemens.com
@@ -800,12 +890,18 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[12]` TRUMPF SE + Co. KG (2026). *TRUMPF Corporate Portal*. Retrieved 2026-12-05, from https://www.trumpf.com
 - `[67]` Twinsity Technologies GmbH (2026). *Twinsity — AI Drone 3D Digital Twin Inspection Platform*. Retrieved 2026-12-05, from https://www.twinsity.com
 - `[192]` Unity (n.d.). *Unity Asset Transformer*. Retrieved 2026-12-05, from https://unity.com/products/unity-asset-transformer
+- `[216]` VDI e.V. (2026). *VDI/VDE Society Measurement and Automatic Control (GMA)*. Retrieved 2026-12-07, from https://www.vdi.de/netzwerke-community/vdi-fachgesellschaften/vdi-gesellschaft-mess-und-automatisierungstechnik
+- `[214]` VDI/VDE (2020). *VDI/VDE 2193 Blatt 1: Language for I4.0 components — Structure of messages* (VDI/VDE 2193 Blatt 1). Retrieved 2026-12-07, from https://www.vdi.de/richtlinien/details/vdivde-2193-blatt-1-language-for-i40-components-structure-of-messages
+- `[215]` VDI/VDE (2020). *VDI/VDE 2193 Blatt 2: Language for I4.0 components — Interaction protocol for bidding procedures* (VDI/VDE 2193 Blatt 2). Retrieved 2026-12-07, from https://www.vdi.de/en/home/vdi-standards/details/vdivde-2193-blatt-2-language-for-i40-components-interaction-protocol-for-bidding-procedures
 - `[93]` VDMA / umati (2026). *umati — universal machine tool interface*. Retrieved 2026-12-05, from https://umati.org/
 - `[94]` VDMA e.V. (2026). *VDMA — Mechanical Engineering Industry Association*. Retrieved 2026-12-05, from https://www.vdma.eu/de/
 - `[43]` VDMA e.V. & ZVEI e.V. (2026). *SCALE-MX — Manufacturing-X Transfer & Scaling Initiative*. Retrieved 2026-12-05, from https://www.scale-mx.org/
 - `[193]` VelaContext (n.d.). *VelaContext platform*. Retrieved 2026-12-05, from https://velacontext.com/
 - `[13]` WAGO GmbH & Co. KG (2026). *WAGO Corporate Portal*. Retrieved 2026-12-05, from https://www.wago.com
+- `[217]` WBCSD (2026). *Partnership for Carbon Transparency (PACT)*. Retrieved 2026-12-07, from https://www.wbcsd.org/programs/climate-and-energy/pact/
+- `[210]` WBCSD / PACT (2026). *PACT Technical Specifications for PCF Data Exchange* [Version 3.0.3]. Retrieved 2026-12-07, from https://wbcsd.github.io/data-exchange-protocol/
 - `[47]` Wind-X Consortium (2026). *Wind-X — Cloud-Edge Data Space for Wind Energy*. Retrieved 2026-12-05, from https://wind-x.eu
+- `[218]` WITTENSTEIN SE (2022). *WITTENSTEIN at SPS 2022*. Retrieved 2026-12-07, from https://www.wittenstein-group.com/int-en/press/article/wittenstein-at-sps-2022
 - `[68]` XITASO GmbH (2026). *XITASO — Mnestix Digital Twin Solutions*. Retrieved 2026-12-05, from https://xitaso.com
 - `[96]` ZVEI e. V. (2020). *User organization "Industrial Digital Twin Association" founded*. Retrieved 2026-12-05, from https://www.zvei.org/en/subjects/user-organization-industrial-digital-twin-association-founded
 - `[95]` ZVEI e. V. (2026). *ZVEI — Electro and Digital Industry Association*. Retrieved 2026-12-05, from https://www.zvei.org/en/

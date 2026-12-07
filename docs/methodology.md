@@ -9,8 +9,8 @@
 ## 1. Core Evidence Principles
 
 1. **Zero-fabrication policy:** No standard number, DOI, CELEX identifier, publication date, release tag, member count, funding volume, headquarters city, or URL is ever guessed or synthesized from memory. Attributes that cannot be confirmed from a live primary source are explicitly marked `[UNVERIFIED]` in internal notes and omitted from normative claims.
-2. **100% citation coverage:** Every single record across `data/ecosystem.json` (`151`), `data/standards.json` (`52`), `data/submodels.json` (`25`), and `data/toolkit.json` (`16`) **must** carry a non-empty `citation_keys` array referencing entries in `data/citations.json`. This is enforced mechanically by `scripts/validate.py` (`minItems: 1`).
-3. **Canonical live-verified URLs:** Redirect proxy links, tracking parameters (`utm_*`), and link shorteners are stripped or resolved to canonical official URLs. In the `v2.0.0` release, all **`222` unique dataset URLs** were audited live via `validate.py --check-urls` (upgrading three dossier links discovered during independent verification: `opcfoundation.org/flc/` replacing a 404 legacy path, apex `arena2036.de/` replacing a self-signed `www.` certificate, and `committee.iso.org/home/tc184sc4` replacing an erroneous `iso.org/committee/54134.html` 404), and `data/citations.json` holds **`194` strictly unique normalized URLs** (`0` duplicates).
+2. **100% citation coverage:** Every single record across `data/ecosystem.json` (`168`), `data/standards.json` (`59`), `data/submodels.json` (`25`), and `data/toolkit.json` (`17`) **must** carry a non-empty `citation_keys` array referencing entries in `data/citations.json`. This is enforced mechanically by `scripts/validate.py` (`minItems: 1`).
+3. **Canonical live-verified URLs:** Redirect proxy links, tracking parameters (`utm_*`), and link shorteners are stripped or resolved to canonical official URLs. In the `v2.0.0` release, all **`222` unique dataset URLs** were audited live via `validate.py --check-urls` (upgrading three dossier links discovered during independent verification: `opcfoundation.org/flc/` replacing a 404 legacy path, apex `arena2036.de/` replacing a self-signed `www.` certificate, and `committee.iso.org/home/tc184sc4` replacing an erroneous `iso.org/committee/54134.html` 404), and `data/citations.json` held **`194` strictly unique normalized URLs** (`0` duplicates) in `v2.1.0`; `v2.2.0` holds `218`, and `validate.py` now rejects a repeated citation URL.
 4. **Neutrality & non-promotional tone:** Descriptions explain architectural function, standardization scope, license, and governance roles objectively without marketing superlatives.
 5. **Respect for platform & access boundaries:** No CAPTCHA, anti-bot gate, paywall, or login wall is bypassed. Where automated probes receive HTTP `403` / `429` or LinkedIn gates comments behind authentication, that restriction is recorded transparently rather than circumvented.
 
@@ -29,7 +29,7 @@ Every entry in [`data/citations.json`](../data/citations.json) carries a `source
 | `community-post` | Original LinkedIn v1 infographic post [[104]](../citations/REFERENCES.md#ref-104) | **1** | Used strictly for v1 provenance & community feedback attribution — **never** as sole proof of a technical standard |
 | `peer-reviewed` / `secondary-reputable` | Supported by schema (`schemas/citations.schema.json`) for future PRs | **0** | Peer-reviewed papers (with DOI) encouraged; secondary press supporting only |
 
-*(Total: `75 + 47 + 46 + 25 + 1 = 194` unique verified citations; `194 / 194` marked `verified: true`, `194 / 194` actively cited, `0` unused.)*
+*(Historic `v2.0.0` counts. In `v2.2.0` the tiers are `86 + 51 + 54 + 26 + 1 = 218`. Total then: `75 + 47 + 46 + 25 + 1 = 194` unique verified citations; `194 / 194` marked `verified: true`, `194 / 194` actively cited, `0` unused.)*
 
 ---
 
@@ -42,7 +42,7 @@ During the v2.0.0 merge, two independent domain research tracks were consolidate
 - **1** community provenance citation (`linkedin-v1-post-2025` [[104]](../citations/REFERENCES.md#ref-104)) was added for the v1 thread (`69 + 131 - 20 + 1 = 181`). The full comment review added 13 evidence sources. Their keys sort after the original 181, preserving the earlier numbering and bringing the registry to 194.
 
 ### Deterministic `[N]` Assignment
-All three downstream generators (`generate_citations.py`, `export_csv.py`, and `build_viz_data.py`) sort `data/citations.json` strictly by **`key.lower()`** and assign 1-based integers **`[1] .. [194]`**. Because `key` is a unique lowercase BibTeX-safe slug (`^[a-z0-9][a-z0-9_-]*[a-z0-9]$`), this total order is deterministic and ensures **`[N]` matches 1-to-1 across**:
+All three downstream generators (`generate_citations.py`, `export_csv.py`, and `build_viz_data.py`) sort `data/citations.json` by **`(since, key.lower())`** and assign 1-based integers **`[1] .. [218]`**. Sources without a `since` field are the v2.1.0 set and keep their numbers `[1] .. [194]`; sources added later carry `since` (for example `"2.2.0"`) and are numbered after them (`[195] .. [218]`), so a number printed on an earlier poster or film never changes. Because `key` is a unique lowercase BibTeX-safe slug (`^[a-z0-9][a-z0-9_-]*[a-z0-9]$`), this total order is deterministic and ensures **`[N]` matches 1-to-1 across**:
 - [`citations/REFERENCES.md`](../citations/REFERENCES.md) (anchors `#ref-N` and `#key-<key>`)
 - [`citations/references.bib`](../citations/references.bib) (`Ref [N]` inside `note`)
 - [`citations/references.json`](../citations/references.json) (`citation-label: "[N]"`)

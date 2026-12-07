@@ -21,7 +21,7 @@ CC BY 4.0 asks for the creator, the source, the licence, and a note if you chang
 
 ```text
 Visual: "The German Digital Twin Ecosystem (2026)" by Hadi Jannatabadi, CC BY 4.0.
-Source, data and 194 references: https://github.com/hadijannat/german-digital-twin-ecosystem
+Source, data and 218 references: https://github.com/hadijannat/german-digital-twin-ecosystem
 ```
 
 **Slides, newsletters, captions**

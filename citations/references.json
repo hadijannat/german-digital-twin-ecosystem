@@ -2903,7 +2903,8 @@
       "date-parts": [
         [
           2020,
-          9
+          10,
+          29
         ]
       ]
     },
@@ -5886,6 +5887,755 @@
           2026,
           12,
           5
+        ]
+      ]
+    },
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "assoc-namur-history",
+    "citation-key": "assoc-namur-history",
+    "citation-label": "[195]",
+    "type": "webpage",
+    "title": "NAMUR history",
+    "author": [
+      {
+        "literal": "NAMUR e.V."
+      }
+    ],
+    "URL": "https://www.namur.net/en/about-us/history.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: industry-consortium; verified: true"
+  },
+  {
+    "id": "cx-0136-pcf",
+    "citation-key": "cx-0136-pcf",
+    "citation-label": "[196]",
+    "type": "report",
+    "title": "CX-0136 Use Case PCF 2.0.1",
+    "author": [
+      {
+        "literal": "Catena-X Automotive Network e.V."
+      }
+    ],
+    "URL": "https://catenax-ev.github.io/docs/standards/CX-0136-UseCasePCF",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "version": "2.0.1",
+    "note": "source-tier: industry-consortium; verified: true"
+  },
+  {
+    "id": "ec-ai-framework",
+    "citation-key": "ec-ai-framework",
+    "citation-label": "[197]",
+    "type": "webpage",
+    "title": "AI Act — Shaping Europe's digital future",
+    "author": [
+      {
+        "literal": "European Commission"
+      }
+    ],
+    "URL": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "ec-machinery-page",
+    "citation-key": "ec-machinery-page",
+    "citation-label": "[198]",
+    "type": "webpage",
+    "title": "Machinery — Internal Market, Industry, Entrepreneurship and SMEs",
+    "author": [
+      {
+        "literal": "European Commission"
+      }
+    ],
+    "URL": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "eu-ai-act-2024",
+    "citation-key": "eu-ai-act-2024",
+    "citation-label": "[199]",
+    "type": "legislation",
+    "title": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)",
+    "author": [
+      {
+        "literal": "European Parliament and Council"
+      }
+    ],
+    "URL": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          7,
+          12
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "number": "Regulation (EU) 2024/1689",
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "eu-csrd-2022",
+    "citation-key": "eu-csrd-2022",
+    "citation-label": "[200]",
+    "type": "legislation",
+    "title": "Directive (EU) 2022/2464 as regards corporate sustainability reporting (CSRD)",
+    "author": [
+      {
+        "literal": "European Parliament and Council"
+      }
+    ],
+    "URL": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj/eng",
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          16
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "number": "Directive (EU) 2022/2464",
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "eu-dga-2022",
+    "citation-key": "eu-dga-2022",
+    "citation-label": "[201]",
+    "type": "legislation",
+    "title": "Regulation (EU) 2022/868 on European data governance (Data Governance Act)",
+    "author": [
+      {
+        "literal": "European Parliament and Council"
+      }
+    ],
+    "URL": "https://eur-lex.europa.eu/eli/reg/2022/868/oj/eng",
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          6,
+          3
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "number": "Regulation (EU) 2022/868",
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "eu-machinery-reg-2023",
+    "citation-key": "eu-machinery-reg-2023",
+    "citation-label": "[202]",
+    "type": "legislation",
+    "title": "Regulation (EU) 2023/1230 on machinery and repealing Directive 2006/42/EC and Council Directive 73/361/EEC",
+    "author": [
+      {
+        "literal": "European Parliament and Council"
+      }
+    ],
+    "URL": "https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng",
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          6,
+          29
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "number": "Regulation (EU) 2023/1230",
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "eu-nis2-2022",
+    "citation-key": "eu-nis2-2022",
+    "citation-label": "[203]",
+    "type": "legislation",
+    "title": "Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive)",
+    "author": [
+      {
+        "literal": "European Parliament and Council"
+      }
+    ],
+    "URL": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng",
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          27
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "number": "Directive (EU) 2022/2555",
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "eu-omnibus-i-2026",
+    "citation-key": "eu-omnibus-i-2026",
+    "citation-label": "[204]",
+    "type": "legislation",
+    "title": "Directive (EU) 2026/470 amending Directives 2006/43/EC, 2013/34/EU, (EU) 2022/2464 and (EU) 2024/1760 (sustainability reporting and due diligence)",
+    "author": [
+      {
+        "literal": "European Parliament and Council"
+      }
+    ],
+    "URL": "https://eur-lex.europa.eu/eli/dir/2026/470/oj/eng",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          2,
+          26
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "number": "Directive (EU) 2026/470",
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "fieldcomm-home",
+    "citation-key": "fieldcomm-home",
+    "citation-label": "[205]",
+    "type": "webpage",
+    "title": "FieldComm Group",
+    "author": [
+      {
+        "literal": "FieldComm Group"
+      }
+    ],
+    "URL": "https://www.fieldcommgroup.org/",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: industry-consortium; verified: true"
+  },
+  {
+    "id": "idta-hm2026-ai",
+    "citation-key": "idta-hm2026-ai",
+    "citation-label": "[206]",
+    "type": "article",
+    "title": "IDTA at Hannover Messe 2026: Digital Twins as Enablers for Data Spaces, Industrial AI and the Digital Product Passport",
+    "author": [
+      {
+        "literal": "IDTA e.V."
+      }
+    ],
+    "URL": "https://industrialdigitaltwin.org/en/news-dates/idta-at-hannover-messe-2026-digital-twins-as-enablers-for-data-spaces-industrial-ai-and-the-digital-product-passport-7546",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          8
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: standards-body; verified: true"
+  },
+  {
+    "id": "namur-noa",
+    "citation-key": "namur-noa",
+    "citation-label": "[207]",
+    "type": "webpage",
+    "title": "NAMUR Open Architecture (NOA)",
+    "author": [
+      {
+        "literal": "NAMUR e.V."
+      }
+    ],
+    "URL": "https://www.namur.net/en/focus-topics/namur-open-architecture.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: industry-consortium; verified: true"
+  },
+  {
+    "id": "oi4-aas-submodel",
+    "citation-key": "oi4-aas-submodel",
+    "citation-label": "[208]",
+    "type": "webpage",
+    "title": "OI4 proposes a submodel for rule-based AAS behavior",
+    "author": [
+      {
+        "literal": "Open Industry 4.0 Alliance"
+      }
+    ],
+    "URL": "https://openindustry4.com/rule-based-aas-behavior-submodel/",
+    "issued": {
+      "date-parts": [
+        [
+          2025,
+          12,
+          29
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: industry-consortium; verified: true"
+  },
+  {
+    "id": "oi4-imprint",
+    "citation-key": "oi4-imprint",
+    "citation-label": "[209]",
+    "type": "webpage",
+    "title": "Open Industry 4.0 Alliance — Imprint",
+    "author": [
+      {
+        "literal": "Open Industry 4.0 Alliance"
+      }
+    ],
+    "URL": "https://openindustry4.com/imprint/",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "pact-tech-spec",
+    "citation-key": "pact-tech-spec",
+    "citation-label": "[210]",
+    "type": "report",
+    "title": "PACT Technical Specifications for PCF Data Exchange",
+    "author": [
+      {
+        "literal": "WBCSD / PACT"
+      }
+    ],
+    "URL": "https://wbcsd.github.io/data-exchange-protocol/",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "version": "3.0.3",
+    "note": "source-tier: industry-consortium; verified: true"
+  },
+  {
+    "id": "pi-imprint",
+    "citation-key": "pi-imprint",
+    "citation-label": "[211]",
+    "type": "webpage",
+    "title": "PROFIBUS Nutzerorganisation e.V. — Imprint",
+    "author": [
+      {
+        "literal": "PROFIBUS Nutzerorganisation e.V."
+      }
+    ],
+    "URL": "https://www.profibus.com/head/imprint",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: primary-official; verified: true"
+  },
+  {
+    "id": "pi-pa-dim",
+    "citation-key": "pi-pa-dim",
+    "citation-label": "[212]",
+    "type": "webpage",
+    "title": "PA-DIM — Process Automation Device Information Model",
+    "author": [
+      {
+        "literal": "PROFIBUS & PROFINET International"
+      }
+    ],
+    "URL": "https://www.profibus.com/pa-dim",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: industry-consortium; verified: true"
+  },
+  {
+    "id": "sap-aas-mcp-server",
+    "citation-key": "sap-aas-mcp-server",
+    "citation-label": "[213]",
+    "type": "software",
+    "title": "SAP/aas-mcp-server: AAS MCP adapter",
+    "author": [
+      {
+        "literal": "SAP SE"
+      }
+    ],
+    "URL": "https://github.com/SAP/aas-mcp-server",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "version": "0.5.0",
+    "note": "source-tier: open-source-repo; verified: true"
+  },
+  {
+    "id": "vdi-2193-1",
+    "citation-key": "vdi-2193-1",
+    "citation-label": "[214]",
+    "type": "standard",
+    "title": "VDI/VDE 2193 Blatt 1: Language for I4.0 components — Structure of messages",
+    "author": [
+      {
+        "literal": "VDI/VDE"
+      }
+    ],
+    "URL": "https://www.vdi.de/richtlinien/details/vdivde-2193-blatt-1-language-for-i40-components-structure-of-messages",
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          4
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "number": "VDI/VDE 2193 Blatt 1",
+    "note": "source-tier: standards-body; verified: true"
+  },
+  {
+    "id": "vdi-2193-2",
+    "citation-key": "vdi-2193-2",
+    "citation-label": "[215]",
+    "type": "standard",
+    "title": "VDI/VDE 2193 Blatt 2: Language for I4.0 components — Interaction protocol for bidding procedures",
+    "author": [
+      {
+        "literal": "VDI/VDE"
+      }
+    ],
+    "URL": "https://www.vdi.de/en/home/vdi-standards/details/vdivde-2193-blatt-2-language-for-i40-components-interaction-protocol-for-bidding-procedures",
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          1
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "number": "VDI/VDE 2193 Blatt 2",
+    "note": "source-tier: standards-body; verified: true"
+  },
+  {
+    "id": "vdi-gma",
+    "citation-key": "vdi-gma",
+    "citation-label": "[216]",
+    "type": "webpage",
+    "title": "VDI/VDE Society Measurement and Automatic Control (GMA)",
+    "author": [
+      {
+        "literal": "VDI e.V."
+      }
+    ],
+    "URL": "https://www.vdi.de/netzwerke-community/vdi-fachgesellschaften/vdi-gesellschaft-mess-und-automatisierungstechnik",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: standards-body; verified: true"
+  },
+  {
+    "id": "wbcsd-pact",
+    "citation-key": "wbcsd-pact",
+    "citation-label": "[217]",
+    "type": "webpage",
+    "title": "Partnership for Carbon Transparency (PACT)",
+    "author": [
+      {
+        "literal": "WBCSD"
+      }
+    ],
+    "URL": "https://www.wbcsd.org/programs/climate-and-energy/pact/",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "note": "source-tier: industry-consortium; verified: true"
+  },
+  {
+    "id": "wittenstein-sps2022",
+    "citation-key": "wittenstein-sps2022",
+    "citation-label": "[218]",
+    "type": "article",
+    "title": "WITTENSTEIN at SPS 2022",
+    "author": [
+      {
+        "literal": "WITTENSTEIN SE"
+      }
+    ],
+    "URL": "https://www.wittenstein-group.com/int-en/press/article/wittenstein-at-sps-2022",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
         ]
       ]
     },

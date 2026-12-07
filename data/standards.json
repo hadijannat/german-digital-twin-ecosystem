@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "dataset_version": "2.0.0",
-  "last_updated": "2026-12-05",
+  "dataset_version": "2.2.0",
+  "last_updated": "2026-12-07",
   "description": "Verified catalog of international standards (IEC 63278, ISO 23247, IEC 61406, IEC 62890, IEC 62541), European harmonised DPP standards (CEN/CLC/JTC 24 EN 18216–18246), national German specifications (DIN SPEC 91345, DIN DKE SPEC 99100), semantic standards (ECLASS 17.0, IEC CDD, SAMM), IDTA core AAS v3.2 specs, dataspace protocols (DSP/DCP), and EU regulations.",
   "standards": [
     {
@@ -1934,6 +1934,294 @@
       ],
       "feedback_refs": [
         "FB-18"
+      ]
+    },
+    {
+      "id": "eu-machinery-2023-1230",
+      "code": "Regulation (EU) 2023/1230",
+      "short_name": "EU Machinery Reg.",
+      "title": "Regulation (EU) 2023/1230 on machinery",
+      "category": "eu-regulation",
+      "issuing_body": "European Parliament and Council",
+      "issuing_entity_id": "eu-machinery-regulation",
+      "layer": "1-bedrock",
+      "status": "in-force",
+      "publication_date": "2023-06-29",
+      "effective_date": "2023-07-19",
+      "key_milestones": [
+        {
+          "date": "2023-07-19",
+          "label": "Entry into force"
+        },
+        {
+          "date": "2026-10-20",
+          "label": "Partial application (date of effect listed on EUR-Lex)"
+        },
+        {
+          "date": "2027-01-20",
+          "label": "Full application; Directive 2006/42/EC repealed"
+        }
+      ],
+      "summary": "Safety and conformity rules for machinery and related products, replacing the Machinery Directive.",
+      "aas_relevance": "Allows digital instructions for use and digital EU declarations of conformity, deliverable through the AAS Handover Documentation submodel (IDTA 02004).",
+      "related_standard_ids": [],
+      "related_entity_ids": [
+        "eu-machinery-regulation"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng",
+      "citation_keys": [
+        "eu-machinery-reg-2023",
+        "ec-machinery-page"
+      ],
+      "version_or_edition": "CELEX:32023R1230",
+      "tags": [
+        "eu-regulation",
+        "machinery"
+      ]
+    },
+    {
+      "id": "eu-ai-act-2024-1689",
+      "code": "Regulation (EU) 2024/1689",
+      "short_name": "EU AI Act",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "category": "eu-regulation",
+      "issuing_body": "European Parliament and Council",
+      "issuing_entity_id": "eu-ai-act",
+      "layer": "1-bedrock",
+      "status": "partially-applicable",
+      "publication_date": "2024-07-12",
+      "effective_date": "2024-08-01",
+      "key_milestones": [
+        {
+          "date": "2025-02-02",
+          "label": "Prohibitions and AI literacy apply"
+        },
+        {
+          "date": "2025-08-02",
+          "label": "General-purpose AI obligations apply"
+        },
+        {
+          "date": "2026-08-02",
+          "label": "General application"
+        },
+        {
+          "date": "2027-12-02",
+          "label": "Annex III high-risk rules (Digital Omnibus)"
+        },
+        {
+          "date": "2028-08-02",
+          "label": "Annex I high-risk rules for AI in regulated products (Digital Omnibus)"
+        }
+      ],
+      "summary": "Risk-based rules for placing AI systems on the EU market.",
+      "aas_relevance": "AI components in machines and twins can be documented with IDTA 02058 AI Dataset, 02059 AI Deployment and 02060 AI Model Nameplate.",
+      "related_standard_ids": [],
+      "related_entity_ids": [
+        "eu-ai-act"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "citation_keys": [
+        "eu-ai-act-2024",
+        "ec-ai-framework"
+      ],
+      "version_or_edition": "CELEX:32024R1689",
+      "tags": [
+        "eu-regulation",
+        "ai"
+      ]
+    },
+    {
+      "id": "eu-nis2-2022-2555",
+      "code": "Directive (EU) 2022/2555",
+      "short_name": "EU NIS2",
+      "title": "Directive (EU) 2022/2555 (NIS 2 Directive)",
+      "category": "eu-regulation",
+      "issuing_body": "European Parliament and Council",
+      "issuing_entity_id": "eu-nis2",
+      "layer": "1-bedrock",
+      "status": "in-force",
+      "publication_date": "2022-12-27",
+      "effective_date": "2023-01-16",
+      "key_milestones": [
+        {
+          "date": "2023-01-16",
+          "label": "Entry into force"
+        },
+        {
+          "date": "2024-10-17",
+          "label": "Transposition deadline"
+        },
+        {
+          "date": "2024-10-18",
+          "label": "Applies; NIS1 repealed"
+        }
+      ],
+      "summary": "Cybersecurity risk-management, reporting and supply-chain duties for essential and important entities.",
+      "aas_relevance": "Operators exchanging AAS data across companies must meet its supply-chain security duties; pairs with AAS Part 4 security (IDTA-01004).",
+      "related_standard_ids": [],
+      "related_entity_ids": [
+        "eu-nis2"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng",
+      "citation_keys": [
+        "eu-nis2-2022"
+      ],
+      "version_or_edition": "CELEX:32022L2555",
+      "tags": [
+        "eu-regulation",
+        "cybersecurity"
+      ]
+    },
+    {
+      "id": "eu-dga-2022-868",
+      "code": "Regulation (EU) 2022/868",
+      "short_name": "EU DGA",
+      "title": "Regulation (EU) 2022/868 (Data Governance Act)",
+      "category": "eu-regulation",
+      "issuing_body": "European Parliament and Council",
+      "issuing_entity_id": "eu-data-governance-act",
+      "layer": "1-bedrock",
+      "status": "in-force",
+      "publication_date": "2022-06-03",
+      "effective_date": "2022-06-23",
+      "key_milestones": [
+        {
+          "date": "2023-09-24",
+          "label": "Applies"
+        }
+      ],
+      "summary": "Rules for data intermediation services, data altruism and re-use of protected public-sector data; repeal proposed in COM(2025) 837 (Digital Omnibus).",
+      "aas_relevance": "Frames neutral intermediaries that broker AAS and twin data in data spaces such as Manufacturing-X.",
+      "related_standard_ids": [],
+      "related_entity_ids": [
+        "eu-data-governance-act"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/868/oj/eng",
+      "citation_keys": [
+        "eu-dga-2022"
+      ],
+      "version_or_edition": "CELEX:32022R0868",
+      "tags": [
+        "eu-regulation",
+        "data-spaces"
+      ]
+    },
+    {
+      "id": "eu-csrd-2022-2464",
+      "code": "Directive (EU) 2022/2464",
+      "short_name": "EU CSRD",
+      "title": "Directive (EU) 2022/2464 (Corporate Sustainability Reporting Directive)",
+      "category": "eu-regulation",
+      "issuing_body": "European Parliament and Council",
+      "issuing_entity_id": "eu-csrd",
+      "layer": "1-bedrock",
+      "status": "in-force",
+      "publication_date": "2022-12-16",
+      "effective_date": "2023-01-05",
+      "key_milestones": [
+        {
+          "date": "2024-01-01",
+          "label": "First reporting wave"
+        },
+        {
+          "date": "2026-03-18",
+          "label": "Omnibus I, Directive (EU) 2026/470, in force"
+        }
+      ],
+      "summary": "Sustainability reporting under the European Sustainability Reporting Standards (ESRS); later waves postponed by Directive (EU) 2025/794.",
+      "aas_relevance": "Value-chain emissions in ESRS reports can be built from product carbon footprints exchanged via PACT and carried in IDTA 02023.",
+      "related_standard_ids": [],
+      "related_entity_ids": [
+        "eu-csrd"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj/eng",
+      "citation_keys": [
+        "eu-csrd-2022",
+        "eu-omnibus-i-2026"
+      ],
+      "version_or_edition": "CELEX:32022L2464",
+      "tags": [
+        "eu-regulation",
+        "sustainability"
+      ]
+    },
+    {
+      "id": "vdi-vde-2193",
+      "code": "VDI/VDE 2193 Blatt 1–2",
+      "short_name": "VDI/VDE 2193",
+      "title": "VDI/VDE 2193: Language for I4.0 components (Blatt 1: structure of messages; Blatt 2: interaction protocol for bidding procedures)",
+      "category": "national-standard",
+      "issuing_body": "VDI/VDE",
+      "issuing_entity_id": "vdi-vde-gma",
+      "layer": "2-core-governance",
+      "status": "published",
+      "publication_date": "2020-04",
+      "key_milestones": [
+        {
+          "date": "2020-01",
+          "label": "Blatt 2 issued"
+        },
+        {
+          "date": "2020-04",
+          "label": "Blatt 1 issued"
+        }
+      ],
+      "summary": "Defines the message structure and an interaction protocol for communication between Industrie 4.0 components.",
+      "aas_relevance": "Basis for proactive AAS that negotiate with each other, for example in bidding procedures.",
+      "related_standard_ids": [],
+      "related_entity_ids": [
+        "vdi-vde-gma"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://www.vdi.de/richtlinien/details/vdivde-2193-blatt-1-language-for-i40-components-structure-of-messages",
+      "citation_keys": [
+        "vdi-2193-1",
+        "vdi-2193-2"
+      ],
+      "version_or_edition": "2020",
+      "tags": [
+        "i40-language",
+        "guideline"
+      ]
+    },
+    {
+      "id": "pact-tech-spec-3",
+      "code": "PACT Technical Specifications 3.0.3",
+      "short_name": "PACT Tech Spec",
+      "title": "PACT Technical Specifications for PCF Data Exchange",
+      "category": "industry-specification",
+      "issuing_body": "WBCSD / PACT",
+      "issuing_entity_id": "pact-wbcsd",
+      "layer": "2-core-governance",
+      "status": "published",
+      "key_milestones": [],
+      "summary": "Product carbon footprint data model and exchange API, aligned with PACT Methodology 3.0.",
+      "aas_relevance": "PCF values exchanged under PACT map to the AAS Carbon Footprint submodel (IDTA 02023); Catena-X CX-0136 builds on the same methodology.",
+      "related_standard_ids": [],
+      "related_entity_ids": [
+        "pact-wbcsd"
+      ],
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "url": "https://wbcsd.github.io/data-exchange-protocol/",
+      "citation_keys": [
+        "pact-tech-spec"
+      ],
+      "version_or_edition": "3.0.3",
+      "tags": [
+        "pcf",
+        "data-exchange"
       ]
     }
   ]

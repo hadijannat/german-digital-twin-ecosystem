@@ -7,12 +7,12 @@ export const FPS = 60;
 
 // Verified German Digital Twin Ecosystem v2.0.0 facts (data/*.json, 2026-12-05)
 export const FACTS = {
-  entities: 151,
-  standards: 52,
+  entities: 168,
+  standards: 59,
   submodelIds: 58,
   submodelDirs: 56,
-  ossRepos: 16,
-  citations: 194,
+  ossRepos: 17,
+  citations: 218,
   idtaMembers: 142,
   catenaOrgsFrom: 182,
   catenaOrgsTo: 1069,
@@ -138,12 +138,12 @@ export const BEATS = [
     focus: 0,
     tag: 'LIVING ECOSYSTEM · 2026',
     headline: 'German Digital Twin',
-    sub: '5 articulated bionic layers · 151 verified entities',
+    sub: '5 articulated bionic layers · 168 verified entities',
     kpis: [
-      { v: '151', k: 'Entities' },
-      { v: '52', k: 'Standards' },
+      { v: '168', k: 'Entities' },
+      { v: '59', k: 'Standards' },
       { v: '58', k: 'IDTA Templates' },
-      { v: '194', k: 'Citations' },
+      { v: '218', k: 'Citations' },
     ],
   },
   {
@@ -182,7 +182,7 @@ export const BEATS = [
     headline: 'Helical Open-Source Spine',
     sub: 'Create → Validate → Host → View · Eclipse Digital Twin',
     kpis: [
-      { v: '16', k: 'OSS Repos' },
+      { v: '17', k: 'OSS Repos' },
       { v: 'IEC 62890', k: 'Type→Inst.' },
       { v: 'Pre-Host', k: 'Validate Gate' },
       { v: '6', k: 'Lifecycle Stages' },
@@ -222,12 +222,12 @@ export const BEATS = [
     focus: 0,
     tag: 'OPEN ARCHITECTURE · CC-BY-4.0',
     headline: 'One Sovereign Industrial Organism',
-    sub: '151 Entities · 52 Standards · 58 Templates · 194 Verified Citations',
+    sub: '168 Entities · 59 Standards · 58 Templates · 218 Verified Citations',
     kpis: [
-      { v: '151', k: 'Entities' },
-      { v: '52', k: 'Standards' },
+      { v: '168', k: 'Entities' },
+      { v: '59', k: 'Standards' },
       { v: '58', k: 'Templates' },
-      { v: '194', k: 'Citations' },
+      { v: '218', k: 'Citations' },
     ],
   },
 ];

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "dataset_version": "2.0.0",
-  "last_updated": "2026-12-05",
+  "dataset_version": "2.2.0",
+  "last_updated": "2026-12-07",
   "description": "16 canonical verified open-source tools across 6 developer workflow stages, anchored by the Eclipse Digital Twin Top-Level Project and IDTA (admin-shell-io). Corrects v1 Panel A ordering by positioning Validate BEFORE/ALONGSIDE Host (and in CI/CD).",
   "stages": [
     {
@@ -605,6 +605,30 @@
       ],
       "feedback_refs": [
         "FB-20"
+      ]
+    },
+    {
+      "id": "sap-aas-mcp-server",
+      "name": "SAP AAS MCP Server",
+      "short_name": "AAS MCP Server",
+      "stage": "exchange",
+      "maintainer": "SAP SE",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "summary": "Adapter that exposes configured Asset Administration Shell APIs as Model Context Protocol tools, so LLM agents can read and act on any AAS-compliant backend.",
+      "aas_spec_support": "Wraps AAS Part 2 HTTP APIs configured per backend; check the repository for supported operations.",
+      "url": "https://github.com/SAP/aas-mcp-server",
+      "repo_url": "https://github.com/SAP/aas-mcp-server",
+      "v1_status": "added",
+      "featured_in_poster": true,
+      "tags": [
+        "mcp",
+        "llm-agents",
+        "industrial-ai"
+      ],
+      "citation_keys": [
+        "sap-aas-mcp-server",
+        "idta-hm2026-ai"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
   <title>The German Digital Twin Ecosystem — v2.0 (December 2026, Verified &amp; Cited)</title>
-  <desc>Federated 4-layer isometric architecture poster of the German Digital Twin Ecosystem (151 entities, 52 standards &amp; laws, 58 IDTA submodel templates, 16 OSS repos, 194 verified citations). License: CC-BY-4.0.</desc>
+  <desc>Federated 4-layer isometric architecture poster of the German Digital Twin Ecosystem (168 entities, 59 standards &amp; laws, 58 IDTA submodel templates, 17 OSS repos, 218 verified citations). License: CC-BY-4.0.</desc>
   <defs>
     <!-- Canvas Atmospheric Background -->
     <radialGradient id="bgRadial" cx="53.5%" cy="56%" r="64%" fx="53.5%" fy="58%">
@@ -264,7 +264,7 @@
       <!-- Verified Stats Bar -->
       <rect x="444" y="94" width="1032" height="18" rx="9" fill="#050D17" stroke="#1E3A5F" stroke-width="0.75"/>
       <text x="960" y="106.2" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="7.7" font-weight="600" letter-spacing="0.9" fill="#94A3B8">
-        <tspan font-weight="800" fill="#F8FAFC">151</tspan> ENTITIES   ·   <tspan font-weight="800" fill="#67E8F9">52</tspan> STANDARDS &amp; LAWS   ·   <tspan font-weight="800" fill="#6EE7B7">58</tspan> UPSTREAM IDTA IDS   ·   <tspan font-weight="800" fill="#FDE68A">16</tspan> OSS REPOS   ·   <tspan font-weight="800" fill="#DDD6FE">194</tspan> CITATIONS   ·   <tspan fill="#64748B">OPEN DATA · CC-BY-4.0</tspan>
+        <tspan font-weight="800" fill="#F8FAFC">168</tspan> ENTITIES   ·   <tspan font-weight="800" fill="#67E8F9">59</tspan> STANDARDS &amp; LAWS   ·   <tspan font-weight="800" fill="#6EE7B7">58</tspan> UPSTREAM IDTA IDS   ·   <tspan font-weight="800" fill="#FDE68A">17</tspan> OSS REPOS   ·   <tspan font-weight="800" fill="#DDD6FE">218</tspan> CITATIONS   ·   <tspan fill="#64748B">OPEN DATA · CC-BY-4.0</tspan>
       </text>
     </g>
   
@@ -281,7 +281,7 @@
       <rect x="632" y="803.5" width="188" height="13.5" rx="2.5" fill="#0B1522" fill-opacity="0.88" stroke="#334155" stroke-width="0.6"/>
       <text x="726" y="812.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.9" font-weight="700" letter-spacing="0.9" fill="#94A3B8">LAYER 1 · BEDROCK FOUNDATION</text>
       <rect x="1232" y="803.5" width="184" height="13.5" rx="2.5" fill="#0B1522" fill-opacity="0.88" stroke="#334155" stroke-width="0.6"/>
-      <text x="1324" y="812.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.7" font-weight="700" letter-spacing="0.7" fill="#94A3B8">17 ENTITIES · 52 STANDARDS &amp; LAWS</text>
+      <text x="1324" y="812.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.7" font-weight="700" letter-spacing="0.7" fill="#94A3B8">22 ENTITIES · 59 STANDARDS &amp; LAWS</text>
 
       <!-- 4 Structured Bedrock Zones (x: 562 .. 1490 = 928px total) -->
       <!-- Zone 1: German Federal Policy (May 2025 Cabinet) -->
@@ -826,7 +826,7 @@
     </g>
   
     <g id="layer-4-ecosystem">
-      <text x="1026" y="135" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.0" font-weight="700" letter-spacing="1.15" fill="#CBD5E1">LAYER 4 · ECOSYSTEM &amp; APPLICATIONS — <tspan fill="#F8FAFC">84 VERIFIED ENTITIES</tspan> <tspan fill="#94A3B8">(FLAGSHIP SELECTION SHOWN)</tspan></text>
+      <text x="1026" y="135" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="8.0" font-weight="700" letter-spacing="1.15" fill="#CBD5E1">LAYER 4 · ECOSYSTEM &amp; APPLICATIONS — <tspan fill="#F8FAFC">90 VERIFIED ENTITIES</tspan> <tspan fill="#94A3B8">(FLAGSHIP SELECTION SHOWN)</tspan></text>
 
       <!-- Subtle bi-directional horizontal inter-district flow connectors (NO cryptic v1 '3'/'4' numbers!) -->
       <line x1="836" y1="288" x2="872" y2="288" stroke="#2DD4A0" stroke-width="1.8" stroke-opacity="0.78"/>
@@ -976,7 +976,7 @@
         <g>
           <!-- Floating District Header (all 3 districts balanced, crisp clearance above towers!) -->
           <text x="1026" y="164" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.1" fill="#F59E0B">OT ADOPTERS · HARDWARE</text>
-          <text x="1026" y="174.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.6" fill="#94A3B8">Industrial OEMs &amp; Assets · 30 in repo</text>
+          <text x="1026" y="174.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.6" fill="#94A3B8">Industrial OEMs &amp; Assets · 36 in repo</text>
           <polygon points="868.0,275.0 876.0,355.0 1176.0,355.0 1184.0,275.0" fill="#000000" fill-opacity="0.45" filter="url(#softShadow)"/>
 <polygon points="864.0,252.0 874.0,328.0 874.0,341.0 864.0,265.0" fill="#0B131E" stroke="#F59E0B" stroke-opacity="0.57" stroke-width="0.9"/>
 <polygon points="1188.0,252.0 1178.0,328.0 1178.0,341.0 1188.0,265.0" fill="#070D16" stroke="#F59E0B" stroke-opacity="0.48" stroke-width="0.9"/>
@@ -1109,7 +1109,7 @@
 <rect x="1053.1" y="287.3" width="37.7" height="15.3" rx="3.8" fill="#241607" stroke="#F59E0B" stroke-opacity="0.62" stroke-width="0.8"/>
 <text x="1072.0" y="297.6" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.7" font-weight="600" fill="#F8FAFC">Airbus</text>
 <rect x="1094.8" y="287.3" width="59.1" height="15.3" rx="3.8" fill="rgba(15,23,42,0.45)" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="0.8" stroke-dasharray="2.5,2"/>
-<text x="1124.4" y="297.6" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" font-weight="500" fill="#FDE68A">+16 in repo</text>
+<text x="1124.4" y="297.6" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.3" font-weight="500" fill="#FDE68A">+22 in repo</text>
           <text x="1026" y="337.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.4" font-weight="700" letter-spacing="1.0" fill="#F59E0B">OT ADOPTERS · HARDWARE</text>
         </g>
       
@@ -1291,7 +1291,7 @@
       <text x="501" y="332" text-anchor="middle" transform="rotate(-90 501 332)"
             font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.8" font-weight="700" letter-spacing="1.0" fill="#6EE7B7">OPEN-SOURCE SPINE · ECLIPSE DIGITAL TWIN</text>
       <text x="501" y="768" text-anchor="middle" transform="rotate(-90 501 768)"
-            font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.6" font-weight="700" letter-spacing="0.9" fill="#A7F3D0">16 OSS REPOS · C-03 [172]</text>
+            font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.6" font-weight="700" letter-spacing="0.9" fill="#A7F3D0">17 OSS REPOS · C-03 [172]</text>
       <!-- Docking tap nodes into all 4 architectural layers -->
       <line x1="506" y1="274" x2="524" y2="274" stroke="#2DD4A0" stroke-width="1.6" stroke-dasharray="3,2"/><circle cx="506" cy="274" r="2.8" fill="#6EE7B7"/><circle cx="524" cy="274" r="2.6" fill="#2DD4A0"/><line x1="506" y1="492" x2="520" y2="492" stroke="#2DD4A0" stroke-width="1.6" stroke-dasharray="3,2"/><circle cx="506" cy="492" r="2.8" fill="#6EE7B7"/><circle cx="520" cy="492" r="2.6" fill="#2DD4A0"/><line x1="506" y1="686" x2="536" y2="686" stroke="#2DD4A0" stroke-width="1.6" stroke-dasharray="3,2"/><circle cx="506" cy="686" r="2.8" fill="#6EE7B7"/><circle cx="536" cy="686" r="2.6" fill="#2DD4A0"/><line x1="506" y1="854" x2="530" y2="854" stroke="#2DD4A0" stroke-width="1.6" stroke-dasharray="3,2"/><circle cx="506" cy="854" r="2.8" fill="#6EE7B7"/><circle cx="530" cy="854" r="2.6" fill="#2DD4A0"/>
       <!-- Top & bottom emerald bridge conduits from Left Panel A (routed ONLY through empty horizontal corridors — zero text crossing!) -->
@@ -1381,7 +1381,7 @@
       <circle cx="44" cy="151" r="12" fill="#064E3B" stroke="#2DD4A0" stroke-width="1.3"/>
       <text x="44" y="155.5" text-anchor="middle" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="700" fill="#ECFEFF">A</text>
       <text x="64" y="149.5" font-family="'DIN Alternate', 'Avenir Next Condensed', 'Bahnschrift', 'Helvetica Neue', sans-serif" font-size="13.8" font-weight="700" letter-spacing="0.8" fill="#F8FAFC">OPEN-SOURCE TOOLKIT</text>
-      <text x="64" y="161" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.6" fill="#6EE7B7">Eclipse Digital Twin &amp; IDTA · 16 OSS repos [172]</text>
+      <text x="64" y="161" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.6" fill="#6EE7B7">Eclipse Digital Twin &amp; IDTA · 17 OSS repos [172]</text>
       <line x1="36" y1="171" x2="328" y2="171" stroke="#1E3A3A" stroke-width="0.9"/>
       
         <g>
@@ -1505,7 +1505,7 @@
       <text x="153" y="957" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.1" fill="#E2E8F0">Digital Thread</text>
       <rect x="224" y="950.5" width="12" height="6" rx="1.5" fill="#2DD4A0"/>
       <text x="241" y="957" font-family="'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="7.1" fill="#E2E8F0">OSS Spine (C-03)</text>
-      <text x="36" y="972.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" fill="#94A3B8">Inline <tspan fill="#38BDF8">[N]</tspan> tags map 1:1 to 194-source registry</text>
+      <text x="36" y="972.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.2" fill="#94A3B8">Inline <tspan fill="#38BDF8">[N]</tspan> tags map 1:1 to 218-source registry</text>
     </g>
   
     <g id="right-sidebar">
@@ -1711,7 +1711,7 @@
     <g id="citation-footer">
       <rect x="22" y="988" width="1876" height="78" rx="6" fill="#060D16" stroke="#1E3A5F" stroke-width="0.95"/>
       <text x="34" y="1001" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.85" font-weight="700" letter-spacing="0.9" fill="#67E8F9">
-        ANCHOR CITATIONS (60 INLINE OF 194 VERIFIED SOURCES)
+        ANCHOR CITATIONS (60 INLINE OF 218 VERIFIED SOURCES)
         <tspan font-weight="400" fill="#94A3B8"> — Exact [N] numbers match citations/REFERENCES.md (BibTeX · CSL-JSON · CITATION.cff)</tspan>
       </text>
       <text x="1884" y="1001" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="6.55" fill="#94A3B8">

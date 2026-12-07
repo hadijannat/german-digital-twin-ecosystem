@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "dataset_version": "2.0.0",
-  "last_updated": "2026-12-05",
+  "dataset_version": "2.2.0",
+  "last_updated": "2026-12-07",
   "title": "The German Digital Twin Ecosystem (v2 — December 2026)",
   "description": "Canonical verified dataset of 151 distinct organizations, federal ministries, EU regulations, standards bodies, semantic dictionaries, open-source foundations, dataspace building blocks, Manufacturing-X & sibling dataspaces, academic institutes, testbeds, OT adopters, IT enablers, and system integrators. 46 flagship entities are marked featured_in_poster=true for the crisp static poster layout.",
   "layers": [
@@ -578,7 +578,7 @@
       "citation_keys": [
         "eu-cra-2024"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "aliases": [
         "CRA",
         "32024R2847"
@@ -3271,7 +3271,7 @@
       "citation_keys": [
         "res-tum"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "research-org",
       "maturity": "production",
       "v1_label": "TU Munich",
@@ -3299,7 +3299,7 @@
       "citation_keys": [
         "res-tu-dresden"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "research-org",
       "maturity": "production",
       "v1_label": "TU Dresden",
@@ -3519,7 +3519,7 @@
         "res-dfki",
         "liaison-smartfactory"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "research-org",
       "maturity": "production",
       "hq_location": "Kaiserslautern",
@@ -3635,7 +3635,7 @@
       "citation_keys": [
         "res-kit"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "research-org",
       "maturity": "production",
       "hq_location": "Karlsruhe",
@@ -4224,7 +4224,7 @@
         "gov-idta-agm-2026",
         "adopter-lenze"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "company",
       "maturity": "production",
       "v1_label": "Lenze — (Drives)",
@@ -4263,7 +4263,7 @@
         "ds-factory-x",
         "adopter-sick"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "company",
       "maturity": "production",
       "v1_label": "SICK",
@@ -4305,7 +4305,7 @@
         "gov-idta-members",
         "adopter-harting"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "company",
       "maturity": "production",
       "v1_label": "Harting",
@@ -5414,7 +5414,7 @@
       "citation_keys": [
         "enabler-twinsity"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "company",
       "maturity": "production",
       "v1_label": "Twinsity — (Drone Twins)",
@@ -5444,7 +5444,7 @@
       "citation_keys": [
         "enabler-tomorrow-things"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "company",
       "maturity": "production",
       "v1_label": "Tomorrow Things — (AI Onboarding)",
@@ -5477,7 +5477,7 @@
         "enabler-conweaver",
         "gov-idta-members"
       ],
-      "featured_in_poster": false,
+      "featured_in_poster": true,
       "entity_type": "company",
       "maturity": "production",
       "v1_label": "Conweaver",
@@ -6378,6 +6378,667 @@
       "maturity": "pilot-lighthouse",
       "feedback_refs": [
         "FB-11"
+      ]
+    },
+    {
+      "id": "eu-machinery-regulation",
+      "name": "EU Machinery Regulation (EU) 2023/1230",
+      "short_name": "EU Machinery Reg.",
+      "tagline": "Reg. (EU) 2023/1230 — replaces the Machinery Directive from 20 Jan 2027; allows digital instructions.",
+      "layer": "1-bedrock",
+      "district": "eu-regulation",
+      "v1_status": "added",
+      "role_summary": "Replaces Directive 2006/42/EC from 2027-01-20. Sets the conditions under which instructions for use and the EU declaration of conformity may be supplied in digital form, which the AAS Handover Documentation submodel (IDTA 02004) can carry.",
+      "key_contributions": [
+        "Full application on 2027-01-20, repealing Directive 2006/42/EC",
+        "Permits digital instructions for use and digital EU declarations of conformity"
+      ],
+      "aas_alignment": "policy-regulator",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng",
+      "citation_keys": [
+        "eu-machinery-reg-2023",
+        "ec-machinery-page"
+      ],
+      "featured_in_poster": true,
+      "entity_type": "regulation",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "aliases": [
+        "Machinery Regulation",
+        "32023R1230"
+      ],
+      "maturity": "production",
+      "hq_location": "Brussels",
+      "country": "EU",
+      "founded_or_launched": "2023-06-29",
+      "tags": [
+        "eu-regulation",
+        "machinery",
+        "digital-instructions"
+      ],
+      "relations": [
+        {
+          "target_id": "idta",
+          "type": "regulates",
+          "label": "Digital instructions via Handover Documentation (IDTA 02004)"
+        }
+      ]
+    },
+    {
+      "id": "eu-ai-act",
+      "name": "EU Artificial Intelligence Act (EU) 2024/1689",
+      "short_name": "EU AI Act",
+      "tagline": "Reg. (EU) 2024/1689 — risk-based rules for AI systems; staged application 2025–2028.",
+      "layer": "1-bedrock",
+      "district": "eu-regulation",
+      "v1_status": "added",
+      "role_summary": "Risk-based rules for AI systems. Prohibitions apply since 2025-02-02 and general-purpose AI duties since 2025-08-02; the 2026 Digital Omnibus moved Annex III high-risk rules to 2027-12-02 and Annex I (AI in regulated products such as machinery) to 2028-08-02. The IDTA AI Dataset, AI Deployment and AI Model Nameplate submodels (IDTA 02058–02060) can document AI components.",
+      "key_contributions": [
+        "Prohibitions since 2025-02-02; GPAI obligations since 2025-08-02",
+        "Annex I high-risk rules for AI in regulated products from 2028-08-02 (Digital Omnibus)"
+      ],
+      "aas_alignment": "policy-regulator",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "citation_keys": [
+        "eu-ai-act-2024",
+        "ec-ai-framework"
+      ],
+      "featured_in_poster": true,
+      "entity_type": "regulation",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "aliases": [
+        "AI Act",
+        "32024R1689"
+      ],
+      "maturity": "production",
+      "hq_location": "Brussels",
+      "country": "EU",
+      "founded_or_launched": "2024-07-12",
+      "tags": [
+        "eu-regulation",
+        "ai",
+        "industrial-ai"
+      ],
+      "relations": [
+        {
+          "target_id": "idta",
+          "type": "regulates",
+          "label": "AI components documented via IDTA 02058–02060"
+        }
+      ]
+    },
+    {
+      "id": "eu-nis2",
+      "name": "EU NIS 2 Directive (EU) 2022/2555",
+      "short_name": "EU NIS2",
+      "tagline": "Dir. (EU) 2022/2555 — cybersecurity duties for essential and important entities.",
+      "layer": "1-bedrock",
+      "district": "eu-regulation",
+      "v1_status": "added",
+      "role_summary": "Sets cybersecurity risk-management, incident-reporting and supply-chain duties for essential and important entities, including manufacturers in listed sectors. Applies through national law since 2024-10-18; complements the product-side Cyber Resilience Act.",
+      "key_contributions": [
+        "Member-State transposition deadline 2024-10-17; applies from 2024-10-18",
+        "Operator-side counterpart to the product-side CRA"
+      ],
+      "aas_alignment": "policy-regulator",
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng",
+      "citation_keys": [
+        "eu-nis2-2022"
+      ],
+      "featured_in_poster": true,
+      "entity_type": "regulation",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "aliases": [
+        "NIS2",
+        "32022L2555"
+      ],
+      "maturity": "production",
+      "hq_location": "Brussels",
+      "country": "EU",
+      "founded_or_launched": "2022-12-27",
+      "tags": [
+        "eu-regulation",
+        "cybersecurity",
+        "nis2"
+      ],
+      "relations": [
+        {
+          "target_id": "eu-cyber-resilience-act",
+          "type": "partners_with",
+          "label": "Operator duties beside CRA product duties"
+        }
+      ]
+    },
+    {
+      "id": "eu-data-governance-act",
+      "name": "EU Data Governance Act (EU) 2022/868",
+      "short_name": "EU DGA",
+      "tagline": "Reg. (EU) 2022/868 — rules for data intermediation services and data altruism.",
+      "layer": "1-bedrock",
+      "district": "eu-regulation",
+      "v1_status": "added",
+      "role_summary": "Regulates data intermediation services and data altruism organisations, the legal frame for neutral intermediaries in data spaces. Applies since 2023-09-24; the Commission's Digital Omnibus proposal COM(2025) 837 would repeal it and fold its rules into the Data Act.",
+      "key_contributions": [
+        "Applies since 2023-09-24",
+        "Repeal proposed in COM(2025) 837 (Digital Omnibus)"
+      ],
+      "aas_alignment": "policy-regulator",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/868/oj/eng",
+      "citation_keys": [
+        "eu-dga-2022"
+      ],
+      "featured_in_poster": true,
+      "entity_type": "regulation",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "aliases": [
+        "DGA",
+        "Data Governance Act",
+        "32022R0868"
+      ],
+      "maturity": "production",
+      "hq_location": "Brussels",
+      "country": "EU",
+      "founded_or_launched": "2022-06-03",
+      "tags": [
+        "eu-regulation",
+        "data-spaces",
+        "data-intermediation"
+      ],
+      "relations": [
+        {
+          "target_id": "manufacturing-x",
+          "type": "regulates",
+          "label": "Frames data intermediaries in data spaces"
+        }
+      ]
+    },
+    {
+      "id": "eu-csrd",
+      "name": "EU Corporate Sustainability Reporting Directive (EU) 2022/2464",
+      "short_name": "EU CSRD",
+      "tagline": "Dir. (EU) 2022/2464 — sustainability reporting under ESRS, narrowed by Omnibus I (2026).",
+      "layer": "1-bedrock",
+      "district": "eu-regulation",
+      "v1_status": "added",
+      "role_summary": "Requires sustainability reporting under the ESRS, including value-chain (Scope 3) emissions that product carbon footprints feed. Directive (EU) 2025/794 postponed later reporting waves and Omnibus I, Directive (EU) 2026/470 (in force 2026-03-18), narrowed its scope.",
+      "key_contributions": [
+        "ESRS reporting incl. value-chain emissions",
+        "Scope narrowed by Omnibus I, Directive (EU) 2026/470"
+      ],
+      "aas_alignment": "policy-regulator",
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj/eng",
+      "citation_keys": [
+        "eu-csrd-2022",
+        "eu-omnibus-i-2026"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "regulation",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "aliases": [
+        "CSRD",
+        "32022L2464"
+      ],
+      "maturity": "production",
+      "hq_location": "Brussels",
+      "country": "EU",
+      "founded_or_launched": "2022-12-16",
+      "tags": [
+        "eu-regulation",
+        "sustainability",
+        "pcf"
+      ],
+      "relations": [
+        {
+          "target_id": "pact-wbcsd",
+          "type": "builds_on",
+          "label": "Scope 3 figures fed by PCF exchange"
+        }
+      ]
+    },
+    {
+      "id": "namur",
+      "name": "NAMUR — User Association of Automation Technology in Process Industries",
+      "short_name": "NAMUR",
+      "tagline": "Process-industry user association behind MTP and the NAMUR Open Architecture (NOA).",
+      "layer": "2-core-governance",
+      "district": "industry-associations",
+      "v1_status": "added",
+      "role_summary": "International user association of the process industry, founded 1949. Co-author of the Module Type Package (VDI/VDE/NAMUR 2658) with ZVEI and of the NAMUR Open Architecture, a second channel that makes field-device data usable without touching the control system.",
+      "key_contributions": [
+        "Co-defines MTP (VDI/VDE/NAMUR 2658), now hosted by PI",
+        "NAMUR Open Architecture (NOA) for process data"
+      ],
+      "aas_alignment": "adjacent-ecosystem",
+      "url": "https://www.namur.net/en/",
+      "citation_keys": [
+        "assoc-namur-history",
+        "namur-noa",
+        "update-mtp"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "association",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "german_name": "Interessengemeinschaft Automatisierungstechnik der Prozessindustrie e.V.",
+      "maturity": "production",
+      "country": "DE",
+      "founded_or_launched": "1949-11-03",
+      "tags": [
+        "process-industry",
+        "mtp",
+        "noa"
+      ],
+      "relations": [
+        {
+          "target_id": "zvei",
+          "type": "partners_with",
+          "label": "Joint MTP work"
+        },
+        {
+          "target_id": "profibus-profinet-international",
+          "type": "partners_with",
+          "label": "MTP hosted by PI"
+        }
+      ]
+    },
+    {
+      "id": "profibus-profinet-international",
+      "name": "PROFIBUS & PROFINET International (PI)",
+      "short_name": "PI",
+      "tagline": "Fieldbus organisation for PROFIBUS, PROFINET and IO-Link; host of MTP.",
+      "layer": "2-core-governance",
+      "district": "transport-bridge",
+      "v1_status": "added",
+      "role_summary": "Umbrella of the PROFIBUS Nutzerorganisation e.V. (Karlsruhe). Maintains PROFIBUS and PROFINET and, as chosen by NAMUR and ZVEI, hosts the Module Type Package (MTP) specifications.",
+      "key_contributions": [
+        "Hosts MTP and owns the VDI/VDE/NAMUR 2658 documents",
+        "Joint PA-DIM work with OPC Foundation and FieldComm Group"
+      ],
+      "aas_alignment": "adjacent-ecosystem",
+      "url": "https://www.profibus.com/",
+      "citation_keys": [
+        "pi-imprint",
+        "update-mtp",
+        "pi-pa-dim"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "association",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "hq_location": "Karlsruhe",
+      "country": "DE",
+      "tags": [
+        "fieldbus",
+        "profinet",
+        "mtp"
+      ],
+      "relations": [
+        {
+          "target_id": "opc-foundation",
+          "type": "partners_with",
+          "label": "PA-DIM on OPC UA"
+        },
+        {
+          "target_id": "namur",
+          "type": "partners_with",
+          "label": "MTP host"
+        }
+      ]
+    },
+    {
+      "id": "fieldcomm-group",
+      "name": "FieldComm Group",
+      "short_name": "FieldComm Group",
+      "tagline": "Owner of HART and FOUNDATION Fieldbus; co-developer of PA-DIM on OPC UA.",
+      "layer": "2-core-governance",
+      "district": "transport-bridge",
+      "v1_status": "added",
+      "role_summary": "Standards organisation for HART and FOUNDATION Fieldbus. Develops PA-DIM, a protocol-independent OPC UA information model for process instruments, with the OPC Foundation and PI.",
+      "key_contributions": [
+        "PA-DIM device information model on OPC UA",
+        "HART and FOUNDATION Fieldbus"
+      ],
+      "aas_alignment": "adjacent-ecosystem",
+      "url": "https://www.fieldcommgroup.org/",
+      "citation_keys": [
+        "fieldcomm-home",
+        "pi-pa-dim"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "standards-body",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "tags": [
+        "process-industry",
+        "pa-dim",
+        "hart"
+      ],
+      "relations": [
+        {
+          "target_id": "opc-foundation",
+          "type": "partners_with",
+          "label": "PA-DIM on OPC UA"
+        }
+      ]
+    },
+    {
+      "id": "vdi-vde-gma",
+      "name": "VDI/VDE Society Measurement and Automatic Control (GMA)",
+      "short_name": "VDI/VDE-GMA",
+      "tagline": "Joint VDI/VDE society; issues VDI/VDE 2193, the language for I4.0 components.",
+      "layer": "2-core-governance",
+      "district": "industry-associations",
+      "v1_status": "added",
+      "role_summary": "Joint professional society of VDI and VDE for measurement and automation. Publishes VDI/VDE guidelines, including VDI/VDE 2193 (2020), which defines messages and an interaction protocol between Industrie 4.0 components such as AAS.",
+      "key_contributions": [
+        "VDI/VDE 2193 Blatt 1 and 2 (language for I4.0 components, 2020)"
+      ],
+      "aas_alignment": "semantic-layer",
+      "url": "https://www.vdi.de/netzwerke-community/vdi-fachgesellschaften/vdi-gesellschaft-mess-und-automatisierungstechnik",
+      "citation_keys": [
+        "vdi-gma",
+        "vdi-2193-1",
+        "vdi-2193-2"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "association",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "country": "DE",
+      "tags": [
+        "guidelines",
+        "i40-language"
+      ],
+      "relations": [
+        {
+          "target_id": "plattform-industrie-40",
+          "type": "partners_with",
+          "label": "I4.0 language for AAS interaction"
+        }
+      ]
+    },
+    {
+      "id": "open-industry-4-0-alliance",
+      "name": "Open Industry 4.0 Alliance (OI4)",
+      "short_name": "OI4",
+      "tagline": "Industry alliance turning open standards such as the AAS into shop-floor building blocks.",
+      "layer": "2-core-governance",
+      "district": "industry-associations",
+      "v1_status": "added",
+      "role_summary": "Association under Swiss law (Reinach). Works on interoperable edge and cloud building blocks and in 2025 proposed an AAS submodel for rule-based behaviour.",
+      "key_contributions": [
+        "Proposed a submodel for rule-based AAS behaviour (2025-12-29)"
+      ],
+      "aas_alignment": "native-implementer",
+      "url": "https://openindustry4.com/",
+      "citation_keys": [
+        "oi4-imprint",
+        "oi4-aas-submodel"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "association",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "hq_location": "Reinach",
+      "country": "CH",
+      "tags": [
+        "alliance",
+        "edge"
+      ],
+      "relations": [
+        {
+          "target_id": "idta",
+          "type": "partners_with",
+          "label": "AAS submodel proposal"
+        }
+      ]
+    },
+    {
+      "id": "pact-wbcsd",
+      "name": "Partnership for Carbon Transparency (PACT)",
+      "short_name": "PACT",
+      "tagline": "WBCSD programme defining the PCF data model and exchange API used across supply chains.",
+      "layer": "2-core-governance",
+      "district": "industry-associations",
+      "v1_status": "added",
+      "role_summary": "WBCSD programme whose Technical Specifications (3.0.3) define a product carbon footprint data model and exchange API. Catena-X's PCF use case builds on its Pathfinder methodology, and the IDTA Carbon Footprint submodel (IDTA 02023) carries PCF values in the AAS.",
+      "key_contributions": [
+        "PACT Technical Specifications 3.0.3 (data model + exchange API)",
+        "Methodology basis for Catena-X CX-0136 PCF use case"
+      ],
+      "aas_alignment": "adjacent-ecosystem",
+      "url": "https://www.wbcsd.org/programs/climate-and-energy/pact/",
+      "citation_keys": [
+        "wbcsd-pact",
+        "pact-tech-spec",
+        "cx-0136-pcf"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "initiative",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "country": "INT",
+      "tags": [
+        "pcf",
+        "sustainability",
+        "data-exchange"
+      ],
+      "relations": [
+        {
+          "target_id": "catena-x",
+          "type": "partners_with",
+          "label": "PCF methodology basis for CX-0136"
+        }
+      ]
+    },
+    {
+      "id": "asentics",
+      "name": "ASENTICS GmbH & Co. KG",
+      "short_name": "Asentics",
+      "tagline": "Sensor and automation company; IDTA founding member.",
+      "layer": "4-ecosystem-apps",
+      "district": "ot-adopters",
+      "v1_status": "added",
+      "role_summary": "One of the 20 founding companies of IDTA (2020).",
+      "key_contributions": [
+        "IDTA founding member (2020)"
+      ],
+      "aas_alignment": "native-implementer",
+      "url": "https://www.asentics.de/",
+      "citation_keys": [
+        "gov-zvei-idta-founding",
+        "gov-idta-members"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "company",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "country": "DE",
+      "tags": [
+        "idta-founder"
+      ],
+      "relations": [
+        {
+          "target_id": "idta",
+          "type": "member_of",
+          "label": "Founding member"
+        }
+      ]
+    },
+    {
+      "id": "danfoss",
+      "name": "Danfoss A/S",
+      "short_name": "Danfoss",
+      "tagline": "Drives, power and climate technology; IDTA founding member.",
+      "layer": "4-ecosystem-apps",
+      "district": "ot-adopters",
+      "v1_status": "added",
+      "role_summary": "One of the 20 founding companies of IDTA (2020).",
+      "key_contributions": [
+        "IDTA founding member (2020)"
+      ],
+      "aas_alignment": "native-implementer",
+      "url": "https://www.danfoss.com/en/",
+      "citation_keys": [
+        "gov-zvei-idta-founding",
+        "gov-idta-members"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "company",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "country": "DK",
+      "tags": [
+        "idta-founder",
+        "drives"
+      ],
+      "relations": [
+        {
+          "target_id": "idta",
+          "type": "member_of",
+          "label": "Founding member"
+        }
+      ]
+    },
+    {
+      "id": "homag",
+      "name": "HOMAG Group",
+      "short_name": "HOMAG",
+      "tagline": "Woodworking machinery maker; IDTA founding member.",
+      "layer": "4-ecosystem-apps",
+      "district": "ot-adopters",
+      "v1_status": "added",
+      "role_summary": "One of the 20 founding companies of IDTA (2020); headquartered in Schopfloch.",
+      "key_contributions": [
+        "IDTA founding member (2020)"
+      ],
+      "aas_alignment": "native-implementer",
+      "url": "https://www.homag.com/en/company",
+      "citation_keys": [
+        "gov-zvei-idta-founding",
+        "gov-idta-members"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "company",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "hq_location": "Schopfloch",
+      "country": "DE",
+      "tags": [
+        "idta-founder",
+        "machinery"
+      ],
+      "relations": [
+        {
+          "target_id": "idta",
+          "type": "member_of",
+          "label": "Founding member"
+        }
+      ]
+    },
+    {
+      "id": "schunk",
+      "name": "SCHUNK SE & Co. KG",
+      "short_name": "SCHUNK",
+      "tagline": "Gripping systems and clamping technology; IDTA founding member.",
+      "layer": "4-ecosystem-apps",
+      "district": "ot-adopters",
+      "v1_status": "added",
+      "role_summary": "One of the 20 founding companies of IDTA (2020).",
+      "key_contributions": [
+        "IDTA founding member (2020)"
+      ],
+      "aas_alignment": "native-implementer",
+      "url": "https://schunk.com/",
+      "citation_keys": [
+        "gov-zvei-idta-founding",
+        "gov-idta-members"
+      ],
+      "featured_in_poster": true,
+      "entity_type": "company",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "country": "DE",
+      "tags": [
+        "idta-founder",
+        "gripping"
+      ],
+      "relations": [
+        {
+          "target_id": "idta",
+          "type": "member_of",
+          "label": "Founding member"
+        }
+      ]
+    },
+    {
+      "id": "turck",
+      "name": "Hans Turck GmbH & Co. KG",
+      "short_name": "Turck",
+      "tagline": "Sensor, fieldbus and RFID automation; IDTA founding member.",
+      "layer": "4-ecosystem-apps",
+      "district": "ot-adopters",
+      "v1_status": "added",
+      "role_summary": "One of the 20 founding companies of IDTA (2020).",
+      "key_contributions": [
+        "IDTA founding member (2020)"
+      ],
+      "aas_alignment": "native-implementer",
+      "url": "https://www.turck.com/",
+      "citation_keys": [
+        "gov-zvei-idta-founding",
+        "gov-idta-members"
+      ],
+      "featured_in_poster": true,
+      "entity_type": "company",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "country": "DE",
+      "tags": [
+        "idta-founder",
+        "sensors"
+      ],
+      "relations": [
+        {
+          "target_id": "idta",
+          "type": "member_of",
+          "label": "Founding member"
+        }
+      ]
+    },
+    {
+      "id": "wittenstein",
+      "name": "WITTENSTEIN SE",
+      "short_name": "WITTENSTEIN",
+      "tagline": "Mechatronic drive systems; IDTA founding member implementing the AAS.",
+      "layer": "4-ecosystem-apps",
+      "district": "ot-adopters",
+      "v1_status": "added",
+      "role_summary": "One of the 20 founding companies of IDTA (2020); describes its own Asset Administration Shell implementation.",
+      "key_contributions": [
+        "IDTA founding member (2020)",
+        "Implements an Asset Administration Shell for its products"
+      ],
+      "aas_alignment": "native-implementer",
+      "url": "https://www.wittenstein-group.com/",
+      "citation_keys": [
+        "gov-zvei-idta-founding",
+        "gov-idta-members",
+        "wittenstein-sps2022"
+      ],
+      "featured_in_poster": false,
+      "entity_type": "company",
+      "v1_note": "Omitted from v1; added in v2.2.0 after the 2026 gap review.",
+      "maturity": "production",
+      "country": "DE",
+      "tags": [
+        "idta-founder",
+        "drives"
+      ],
+      "relations": [
+        {
+          "target_id": "idta",
+          "type": "member_of",
+          "label": "Founding member"
+        }
       ]
     }
   ]

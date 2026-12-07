@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "dataset_version": "2.0.0",
+  "dataset_version": "2.2.0",
   "last_updated": "2026-12-05",
   "description": "Curated catalog of 25 high-impact published IDTA 02xxx Submodel Templates selected from the official admin-shell-io/submodel-templates repository. Additional verified published templates include IDTA 02001 (MTP), 02009 (OPC UA Server Datasheet), 02011-1 (BoM IEC 81346), 02012 (DEXPI P&ID), 02015/02016 (Control Component Type/Instance), 02018 (Maintenance Instructions), 02022 (Wireless), 02029-1 (Sensor 4.0), 02031-1/-2 (Process Parameters), and 02064/02079/02096/02097 (Safety Instrumented Functions).",
   "catalog_total_note": "As of 2026-12-05, admin-shell-io/submodel-templates/published/ contains 56 published top-level template directories spanning 58 unique IDTA 02xxx base identifiers and 116 specification PDFs (plus 80–100+ total work items including in-development drafts).",

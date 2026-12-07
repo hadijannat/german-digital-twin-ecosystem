@@ -6,7 +6,7 @@ Produces a deterministic JavaScript bundle exposing ``window.ECOSYSTEM_DATA``
 ``viz/index.html`` works identically when opened locally via ``file://`` or
 served via GitHub Pages / HTTP with zero CORS issues.
 
-Citation ``index`` values (1..N) follow the exact same ``key.lower()`` order as
+Citation ``index`` values (1..N) follow the exact same ``(since, key.lower())`` order as
 ``scripts/generate_citations.py`` so inline ``[N]`` badges stay synchronized.
 Pure Python 3 standard library only.
 """
@@ -131,7 +131,7 @@ def build_bundle(data_dir: Path) -> dict[str, Any]:
     max_updated = max(dates) if dates else ""
 
     # Deterministic 1-based citation numbering matching generate_citations.py
-    sorted_citations = sorted(cit_doc.get("citations", []), key=lambda c: str(c["key"]).lower())
+    sorted_citations = sorted(cit_doc.get("citations", []), key=lambda c: (c.get("since") or "", str(c["key"]).lower()))
     index_map: dict[str, int] = {}
     citations_indexed: list[dict[str, Any]] = []
     for idx, cit in enumerate(sorted_citations, start=1):

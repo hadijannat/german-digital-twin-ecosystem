@@ -94,7 +94,7 @@ class Registry:
         self.toolkit = json.loads((DATA_DIR / "toolkit.json").read_text(encoding="utf-8"))
         cits_raw = json.loads((DATA_DIR / "citations.json").read_text(encoding="utf-8"))
         cits = cits_raw["citations"] if isinstance(cits_raw, dict) else cits_raw
-        self.citations: list[dict[str, Any]] = sorted(cits, key=lambda c: c["key"].lower())
+        self.citations: list[dict[str, Any]] = sorted(cits, key=lambda c: (c.get("since") or "", c["key"].lower()))
         self.key_to_num = {c["key"]: idx for idx, c in enumerate(self.citations, start=1)}
         self.num_to_key = {v: k for k, v in self.key_to_num.items()}
         self.key_to_cit = {c["key"]: c for c in self.citations}

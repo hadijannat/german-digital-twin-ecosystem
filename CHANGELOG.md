@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [2.2.0] — 2026-12-07
+
+Gap review against last year's v1 post, with advice from Antigravity and an independent reviewer.
+
+### Added
+
+- **Five more EU laws** in the `eu-regulation` district and in `data/standards.json`: Machinery Regulation `(EU) 2023/1230` (applies `2027-01-20`) [[202]](citations/REFERENCES.md#ref-202), AI Act `(EU) 2024/1689` with its staged dates [[199]](citations/REFERENCES.md#ref-199), NIS 2 `(EU) 2022/2555` [[203]](citations/REFERENCES.md#ref-203), Data Governance Act `(EU) 2022/868` [[201]](citations/REFERENCES.md#ref-201) and CSRD `(EU) 2022/2464` [[200]](citations/REFERENCES.md#ref-200) with the 2026 Omnibus I amendment [[204]](citations/REFERENCES.md#ref-204). Dates read from EUR-Lex.
+- **Process and fieldbus bodies**: NAMUR [[195]](citations/REFERENCES.md#ref-195) and the Module Type Package [[190]](citations/REFERENCES.md#ref-190), PROFIBUS & PROFINET International [[211]](citations/REFERENCES.md#ref-211), FieldComm Group [[205]](citations/REFERENCES.md#ref-205), VDI/VDE-GMA with VDI/VDE 2193 [[214]](citations/REFERENCES.md#ref-214), Open Industry 4.0 Alliance [[208]](citations/REFERENCES.md#ref-208) and PACT (WBCSD) with its Tech Spec 3 [[210]](citations/REFERENCES.md#ref-210).
+- **Industrial AI strand**: IDTA's AI submodel trio (`02058`–`02060`) shown on the v3 poster panel B, and the SAP AAS MCP server added to the toolkit (`exchange` stage, `Apache-2.0`) [[213]](citations/REFERENCES.md#ref-213)[[206]](citations/REFERENCES.md#ref-206).
+- **v1 names back on the poster**: OT adopters ASENTICS, Danfoss, HOMAG, SCHUNK, Turck and WITTENSTEIN; the v3 district headers now list TU Munich, TU Dresden, KIT, DFKI, Lenze, SICK, HARTING, SCHUNK, Turck, Tomorrow Things, CONWEAVER and Twinsity, and an EU strip names the new laws.
+- **`since` field on citations**: new sources carry `"since": "2.2.0"` and are numbered `[195]`–`[218]` after the v2.1.0 set, so every `[N]` printed on earlier posters, films and docs keeps pointing at the same source.
+
+### Changed
+
+- Counts everywhere: `168` entities (`63` on the poster), `234` relations, `59` standards and laws, `17` toolkit repos, `218` citations over `255` URLs. Posters, explorer bundle, landing page, bionic HUD, `CITATION.cff` and `.zenodo.json` updated.
+- ZVEI–IDTA founding citation dated `2020-10-29` (the article date) [[96]](citations/REFERENCES.md#ref-96).
+
+---
+
 ## [2.1.0] — 2026-12-07
 
 ### Added

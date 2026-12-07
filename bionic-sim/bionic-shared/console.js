@@ -730,7 +730,7 @@ export function createBionicConsole(container, { mode = 'film' } = {}) {
       <button class="bhud-btn" data-vmode="glass">Glass</button>
       <button class="bhud-btn" data-vmode="explode">Explode</button>
       <span class="bhud-sep"></span>
-      <button class="bhud-btn accent-btn" data-action="citations">Citations (194)</button>
+      <button class="bhud-btn accent-btn" data-action="citations">Citations (218)</button>
     `;
     root.appendChild(bar);
 
@@ -753,7 +753,7 @@ export function createBionicConsole(container, { mode = 'film' } = {}) {
         <button class="bhud-btn" data-drawer-close>Close ✕</button>
       </div>
       <div class="bhud-drawer-tools">
-        <input class="bhud-search" type="search" placeholder="Search 194 verified citations (IDTA, Catena-X, IEC, BMWE...)" />
+        <input class="bhud-search" type="search" placeholder="Search 218 verified citations (IDTA, Catena-X, IEC, BMWE...)" />
         <div class="bhud-drawer-row">
           <span class="bhud-cit-count">Loading dataset...</span>
           <button class="bhud-btn accent-btn" data-copy-all-bib>Copy Dataset BibTeX</button>
@@ -773,7 +773,7 @@ export function createBionicConsole(container, { mode = 'film' } = {}) {
       const data = window.ECOSYSTEM_DATA;
       if (data && Array.isArray(data.citations)) return data.citations;
       return [
-        { key: 'idta-aas-v32', title: 'Details of the Asset Administration Shell v3.2', authors_or_org: ['IDTA e.V.'], is_organizational_author: true, year: 2026, url: 'https://industrialdigitaltwin.org', source_tier: 'primary-official', verification_note: 'Fallback summary (load alongside ./data-bundle.js for all 194 citations)' },
+        { key: 'idta-aas-v32', title: 'Details of the Asset Administration Shell v3.2', authors_or_org: ['IDTA e.V.'], is_organizational_author: true, year: 2026, url: 'https://industrialdigitaltwin.org', source_tier: 'primary-official', verification_note: 'Fallback summary (load alongside ./data-bundle.js for all 218 citations)' },
       ];
     };
 
@@ -842,7 +842,7 @@ export function createBionicConsole(container, { mode = 'film' } = {}) {
   year = {2026},
   version = {2.0.0},
   license = {CC-BY-4.0},
-  note = {151 entities, 52 standards, 58 unique IDTA 02xxx submodel templates, 16 OSS repos, 194 verified citations}
+  note = {168 entities, 59 standards, 58 unique IDTA 02xxx submodel templates, 17 OSS repos, 218 verified citations}
 }`;
       copyText(datasetBib, copyAllBtn);
     });
