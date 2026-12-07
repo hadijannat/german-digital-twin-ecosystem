@@ -6,6 +6,83 @@ Ready-to-publish copy, carousel outline, first-comment links, and accessibility 
 
 ---
 
+## Loop video post — v2.2.2 (7 December 2026)
+
+Drafted with advice from Antigravity and an independent reviewer. Every figure comes from `data/*.json`.
+
+**Video:** [`assets/german-digital-twin-ecosystem-2026-v3-loop-8s.mp4`](../assets/german-digital-twin-ecosystem-2026-v3-loop-8s.mp4) (`1920 × 1080`, `30 fps`, `8.0 s`, silent, `1.5 MB`). It is the seamless 8 s loop of [`v3-live.mp4`](../assets/german-digital-twin-ecosystem-2026-v3-live.mp4) without the 4 s intro (frames 120–359), so LinkedIn's auto-loop never replays the intro. Made with:
+
+```bash
+ffmpeg -i assets/german-digital-twin-ecosystem-2026-v3-live.mp4 -vf "trim=start_frame=120:end_frame=360,setpts=PTS-STARTPTS" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart -an assets/german-digital-twin-ecosystem-2026-v3-loop-8s.mp4
+```
+
+### Post
+
+```text
+Last December, my map of the German Digital Twin ecosystem drew 393 reactions and 54 comments, many of them corrections from practitioners.
+This 2026 edition answers them, with 168 verified entities, 234 relations and 218 cited sources.
+
+In the loop, light climbs the stack from bottom to top:
+– Policy, EU law and standards
+– Core governance around the Asset Administration Shell and its OPC UA bridge
+– Federated data spaces (Manufacturing-X, Catena-X)
+– Research, OT adopters and IT enablers
+
+What changed for 2026:
+– Federal ministries renamed: BMWE, BMFTR, BMDS
+– EU law added: Data Act, Battery Regulation passport, ESPR / Digital Product Passport, AI Act, Machinery Regulation
+– Industrial-AI submodels: IDTA 02058 AI Dataset, 02059 AI Deployment, 02060 AI Model Nameplate
+– Bodies the first map missed: NAMUR, PI (PROFIBUS & PROFINET International), SCI 4.0
+
+Behind the poster is an open, auditable dataset: 59 standards and EU laws, 17 open-source toolkit repositories, 218 primary sources. Data and visuals are CC BY 4.0 (DOI 10.5281/zenodo.24922243). Third-party names and logos belong to their owners; IDTA's logo identifies the organisation and implies no endorsement.
+
+Links are in the first comment.
+
+If you work with AAS, Manufacturing-X, OPC UA, NAMUR/MTP or the DPP and see something outdated or missing, comment with a primary source and I'll fix it in the next revision.
+
+#Industrie40 #AssetAdministrationShell #ManufacturingX #DigitalProductPassport #DigitalTwin
+```
+
+### First comment
+
+```text
+Everything is open to inspect, cite and reuse (data and visuals CC BY 4.0, code MIT, third-party logos excluded):
+– Repository (4K PNG, SVG, PDF, JSON, CSV, BibTeX): https://github.com/hadijannat/german-digital-twin-ecosystem
+– Live animated poster: https://hadijannat.github.io/german-digital-twin-ecosystem/viz/v3-live.html
+– Interactive explorer (168 entities, 234 relations): https://hadijannat.github.io/german-digital-twin-ecosystem/viz/
+– Zenodo archive, always the latest release: https://doi.org/10.5281/zenodo.24922243
+– 218 numbered sources: https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/citations/REFERENCES.md
+– How last year's comments were resolved: https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/docs/feedback-resolution.md
+```
+
+### Hashtags
+
+| Tag | Reaches |
+| :--- | :--- |
+| `#Industrie40` | The shared DACH / EU tag across factory, process, policy and standards people |
+| `#AssetAdministrationShell` | IDTA, Eclipse BaSyx and AAS implementers |
+| `#ManufacturingX` | The federated data-space programme (Factory-X, Catena-X and the others) |
+| `#DigitalProductPassport` | ESPR and battery-passport compliance teams |
+| `#DigitalTwin` | Broad reach beyond Germany |
+
+Alternates, swap in one or two: `#Verwaltungsschale` (German term), `#OPCUA`, `#CatenaX`, `#NAMUR`, `#IDTA`.
+
+### LinkedIn video rules (LinkedIn Help, checked 7 December 2026)
+
+- Native video autoplays without sound; videos under 30 s loop automatically ([a565326](https://www.linkedin.com/help/linkedin/answer/a565326)).
+- 3 s to 15 min, 75 KB to 5 GB, MP4, aspect ratio 1:2.4 to 2.4:1, one video per post, no GIFs ([a7486279](https://www.linkedin.com/help/linkedin/answer/a7486279), [a548372](https://www.linkedin.com/help/linkedin/answer/a548372/)).
+- A custom thumbnail and an `.srt` caption file can be added only when uploading from desktop ([a7486279](https://www.linkedin.com/help/linkedin/answer/a7486279)).
+- Not stated by LinkedIn: whether 16:9 or 4:5 gets more reach.
+
+### Rules of thumb (not LinkedIn rules)
+
+- Post Tuesday to Thursday, 07:45–09:15 or 11:30–13:00 CET; before the mid-December slowdown.
+- Upload from desktop to set a thumbnail. Don't edit the post soon after publishing.
+- Reply to early technical comments in depth during the first hour.
+- Tag only people from last year's thread who sent corrections. Tagging IDTA is the author's call, since its logo is used without endorsement.
+
+---
+
 ## Media Upload Guide (Recommended Formats)
 
 | Post Format | Recommended File | Specs / Size | Why Use It |
