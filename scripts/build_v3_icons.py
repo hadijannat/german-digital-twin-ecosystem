@@ -48,6 +48,10 @@ TURBINE = {
                (867, 310), (852, 317), (841, 319), (833, 313)],
     'fan': (841.5, 301.5, 6.6, 10.2),  # intake face to replace with a dark disc (inside the lip)
 }
+CUBE = {  # the AAS glass cube at the hub: outer frame, measured on a 4x crop (v3-live.js CUBE_HEX)
+    'box': (640, 372, 738, 486),
+    'hex': [(688, 381), (727, 405), (727, 453), (688, 476), (649, 453), (649, 405)],
+}
 # Window facades, hand-traced as parallelograms: top-left, top-right, bottom-left corner (plate px).
 FACADES = {
     'research': [
@@ -255,6 +259,27 @@ def build_icons(plate, debug):
     out['turbinePatch'] = piece(inpaint(src, eng), feather(eng, 2), b, debug, 'turbine_patch')
     out['turbineCasing'] = piece(casing, feather(eng, 1), b, debug, 'turbine_casing')
     out['turbineFace'] = piece(src, fan.astype(float), b, debug, 'turbine_face')  # baked fan, faded out likewise
+
+    # AAS cube: the glass cube floats a couple of px. Sprite = original pixels inside its outer frame (grown 4 px,
+    # so the frame's glow comes along; 5 px for the sprite, see below); patch = the same region filled column by column from the pixels just
+    # above and below it. Behind the cube everything runs vertically (thread beam, side rays), so a straight
+    # vertical blend is right where a harmonic fill would pinch the beam. Both mattes are binary: exact at rest.
+    b = CUBE['box']
+    src = crop(plate, b)
+    hole = poly_mask(CUBE['hex'], b, grow=4)
+    fill = src.copy()
+    for x in range(hole.shape[1]):
+        ys = np.nonzero(hole[:, x])[0]
+        if ys.size:
+            y0, y1 = ys.min(), ys.max()
+            assert y0 >= 3 and y1 + 4 <= hole.shape[0], 'cube box too tight for the column fill'
+            top, bot = src[max(y0 - 3, 0):y0, x].mean(axis=0), src[y1 + 1:y1 + 4, x].mean(axis=0)
+            f = ((np.arange(y0, y1 + 1) - y0 + 1) / (y1 - y0 + 2))[:, None]
+            fill[y0:y1 + 1, x] = top * (1 - f) + bot * f
+    out['cubePatch'] = piece(fill, hole.astype(float), b, debug, 'cube_patch')
+    # One px wider than the patch: at rest the patch's resampled edge sits under opaque cube pixels, and the
+    # cube's own soft edge falls on the plate, so the still frame is the plate.
+    out['cube'] = piece(src, nd.binary_dilation(hole).astype(float), b, debug, 'cube')
     return out
 
 

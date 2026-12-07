@@ -40,8 +40,8 @@
   // Traced on the plate. Junction where the deck pipes leave the thread: (688, 322).
   const STEP1_ARROW = path([[424, 948], [468, 948], [494, 926]]); // the poster's step-1 connector
   const RAMI_EDGE = plate([[343, 602], [383, 580], [422, 602], [422, 650]]);
-  const THREAD_LOW = plate([[688, 657], [688, 575], [688, 483], [688, 432]]);
-  const CUBE_EDGE = plate([[650, 406], [687, 385], [725, 406], [725, 450]]);
+  const THREAD_LOW = plate([[688, 657], [688, 575], [688, 476]]); // stops at the glow pool, under the cube
+  const CUBE_EDGE = [[650, 406], [687, 385], [725, 406], [725, 450]]; // plate; the cube floats, see heart()
   const THREAD_DECK = plate([[688, 430], [688, 322]]);
   const PIPES = [ // Catena-X, Factory-X, Aerospace-X, Energy Data-X (same order as .dome-label)
     plate([[686, 320], [627, 323], [530, 359], [463, 386], [443, 391], [420, 387], [343, 361], [332, 356]]),
@@ -75,9 +75,9 @@
   const OPC = { c: P([1249, 498]), rx: 36 * K, ry: 14 * K };
   const DASH_EB = path([[1468, 592], [1636, 592]]), DASH_BC = path([[1761, 670], [1761, 764]]);
   const NODE = { c: P([688, 657]), rx: 36 * K, ry: 13 * K };
-  const HUB = { c: P([688, 483]), rx: 72 * K, ry: 22 * K };
-  const AAS = P([688, 430]);
-  const HUB_Y = P([688, 483])[1]; // where the thread pulse meets the hub
+  const HUB = { c: P([688, 483]), rx: 72 * K, ry: 26.5 * K }; // the platform's outer groove
+  const BEAT = THREAD_LOW.len / 300; // the heartbeat pulse reaches the pool (s after u = 0 and 4)
+  const CUBE_AT = 1.25 + THREAD_LOW.len / 300; // stage 2: the thread light reaches the cube
 
   // ---------- timing helpers ----------
   const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
@@ -173,14 +173,49 @@
     sprite(ctx, [cx + r * Math.cos(ang), cy + r * Math.sin(ang)], 12, c, alpha);
   }
 
-  function shockwave(ctx, c, rx, ry, a) { // a thin bright ring with a soft halo
+  function shockwave(ctx, c, rx, ry, a) { // a thin bright ring with a soft halo; its back half passes behind the cube
     if (a <= 0.003) return;
-    [[7, 0.18, CYAN], [2.2, 0.55, CYAN], [1, 0.95, ICE]].forEach(([w, al, col]) => {
-      ctx.lineWidth = w;
-      ctx.strokeStyle = rgba(col, al * a);
-      ctx.beginPath();
-      ctx.ellipse(c[0], c[1], rx, ry, 0, 0, Math.PI * 2);
-      ctx.stroke();
+    hubArcs(ctx, rx, ry, [0], 2 * Math.PI, [[7, 0.18 * a, CYAN], [2.2, 0.55 * a, CYAN], [1, 0.95 * a, ICE]], c);
+  }
+
+  // The AAS cube floats (heart() sets cubeDy, plate px). Rings round the hub pass behind it: their back halves
+  // (sin < 0) are clipped to everything outside the cube's outer frame.
+  const CUBE_HEX = [[688, 381], [727, 405], [727, 453], [688, 476], [649, 453], [649, 405]]; // = build_v3_icons CUBE
+  let cubeDy = 0;
+  function hexPath(ctx, dy = cubeDy) {
+    CUBE_HEX.forEach(([x, y], k) => { const p = P([x, y + dy]); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+    ctx.closePath();
+  }
+  function outsideCube(ctx) { // page space
+    ctx.beginPath();
+    ctx.rect(0, 0, W, H);
+    hexPath(ctx);
+    ctx.clip('evenodd');
+  }
+  // Arcs of an ellipse round c (page px), each `span` long from the given start angles; strokes [[w, a, col]].
+  function hubArcs(ctx, rx, ry, starts, span, strokes, c = HUB.c) {
+    if (strokes.every(st => st[1] <= 0.003)) return;
+    const back = new Path2D(), front = new Path2D();
+    starts.forEach(a0 => {
+      for (let a = a0; a < a0 + span - 1e-6;) {
+        const b = Math.min(a0 + span, (Math.floor(a / Math.PI + 1e-9) + 1) * Math.PI);
+        const pth = Math.sin((a + b) / 2) < 0 ? back : front;
+        pth.moveTo(c[0] + rx * Math.cos(a), c[1] + ry * Math.sin(a));
+        pth.ellipse(c[0], c[1], rx, ry, 0, a, b);
+        a = b;
+      }
+    });
+    [[back, true], [front, false]].forEach(([pth, clip]) => {
+      ctx.save();
+      ctx.lineCap = 'butt'; // halves abut at the split; round caps would double up there
+      if (clip) outsideCube(ctx);
+      strokes.forEach(([w, al, col]) => {
+        if (al <= 0.003) return;
+        ctx.lineWidth = w;
+        ctx.strokeStyle = rgba(col, al);
+        ctx.stroke(pth);
+      });
+      ctx.restore();
     });
   }
 
@@ -515,6 +550,185 @@
     if (i === 3) sprite(under, P([1068, 352]), 11, CYAN, a); // at the base: the surge then climbs to the tip
   }
 
+  // ---------- the heart: the AAS cube on its platform ----------
+  // Idle (raw t, periods 2, 4 and 8 s, x R): the cube floats over its glow pool, two sparks chase round its
+  // frame, arcs turn in the platform's grooves, droplets orbit it, wisps rise in the side rays and a small
+  // wireframe turns inside the glass. Story (u): a lub-dub as each heartbeat pulse reaches the pool, the
+  // stage-2 hit, the four domes' colours as the stage-3 light lands on them, the three cities' on stage 4.
+  const CUBE_MID = [688, 429]; // where the three faces meet; the AAS label sits on it
+  const FACES = [ // the faces in their cities' colours: left research, top adopters, right enablers
+    [[[649, 405], [688, 429], [688, 476], [649, 453]], GREEN], [[[688, 381], [727, 405], [688, 429], [649, 405]], AMBER],
+    [[[688, 429], [727, 405], [727, 453], [688, 476]], VIOLET]];
+  const GROOVES = [[29, 11], [43, 16], [57, 20], [72, 26.5]]; // the platform's rings round (688, 483), plate rx, ry
+  const ORBITS = [[4, 11, 46, 14, 0], [4, 11, 46, 14, Math.PI], [8, -12, 54, 17, Math.PI / 2], [8, -12, 54, 17, 1.5 * Math.PI]];
+  const WISPS = [631, 636, 641, 646, 730, 735, 740, 744];
+  const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * f));
+  const tag = document.querySelector('.aas-cube-tag');
+  console.assert(tag, 'v3-live: .aas-cube-tag missing; the cube label will not float');
+  let cubeCv = null, cubeCtx = null;
+  const pts = (poly, dy = cubeDy) => poly.map(([x, y]) => P([x, y + dy]));
+  const poly = (ctx, ps) => { ps.forEach((p, k) => (k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };
+
+  function heart(t, u, R) {
+    const beat = [0, 4].reduce((m, k) => Math.max(m, env(u, k + BEAT, 0.05, 0.03, 0.3) + 0.55 * env(u, k + BEAT + 0.28, 0.05, 0.03, 0.35)), 0);
+    const hit = env(u, CUBE_AT, 0.08, 0.15, 0.5); // stage 2
+    const lift = Math.sin(2 * Math.PI * t / 4);
+    const has = PIECE.cubePatch && PIECE.cube; // no pieces: the baked cube stays, so nothing may float
+    cubeDy = has ? -2.2 * R * lift + 0.8 * R * beat + 1.0 * env(u, CUBE_AT, 0.08, 0.06, 0.45) : 0; // plate px; down is +
+    const c = P([CUBE_MID[0], CUBE_MID[1] + cubeDy]), k = K;
+
+    // The floating cube: patch, then the cube's own pixels, composed off screen on the device-pixel grid and
+    // laid on the mid layer at opacity R (the canvas resamples hard edges a little unlike the plate image, so
+    // at t = 0 nothing is drawn and the frame is the plate). Its label rides along.
+    if (has && R > 0.003) {
+      const [x0, y0] = P([636, 366]), [x1, y1] = P([742, 492]);
+      const ox = Math.floor(x0 * DPR), oy = Math.floor(y0 * DPR);
+      if (!cubeCv) {
+        cubeCv = document.createElement('canvas');
+        cubeCv.width = Math.ceil(x1 * DPR) - ox; cubeCv.height = Math.ceil(y1 * DPR) - oy;
+        cubeCtx = cubeCv.getContext('2d');
+      }
+      cubeCtx.setTransform(1, 0, 0, 1, 0, 0);
+      cubeCtx.clearRect(0, 0, cubeCv.width, cubeCv.height);
+      cubeCtx.setTransform(DPR * K, 0, 0, DPR * KY, DPR * 225 - ox, DPR * 232 - oy); // plateSpace, shifted
+      blit(cubeCtx, PIECE.cubePatch);
+      blit(cubeCtx, PIECE.cube, cubeDy);
+      mid.save();
+      mid.setTransform(1, 0, 0, 1, 0, 0);
+      mid.globalAlpha = R;
+      mid.drawImage(cubeCv, ox, oy);
+      mid.restore();
+    }
+    if (tag) tag.style.transform = Math.abs(cubeDy) < 1e-3 ? '' : `translate(-50%, calc(-50% + ${(cubeDy * KY).toFixed(2)}px))`;
+
+    // Glow pool under the cube: brighter as the cube sinks, and on each beat.
+    const pool = R * (0.08 + 0.1 * (0.5 - 0.5 * lift) + 0.45 * beat) + 0.4 * hit;
+    if (pool > 0.003) {
+      const pc = P([688, 480]), r = 34 * k * (1 + 0.12 * (0.5 + 0.5 * lift));
+      under.save();
+      under.translate(pc[0], pc[1]);
+      under.scale(1, 0.36);
+      const g = under.createRadialGradient(0, 0, 0, 0, 0, r);
+      g.addColorStop(0, rgba(ICE, Math.min(1, 0.6 * pool)));
+      g.addColorStop(0.4, rgba(CYAN, 0.35 * pool));
+      g.addColorStop(1, rgba(CYAN, 0));
+      under.fillStyle = g;
+      under.fillRect(-r, -r, 2 * r, 2 * r);
+      under.restore();
+    }
+    // Lub-dub halo: a ring of light just outside the AAS letters, peaking on the cube's faces.
+    const halo = 0.9 * R * beat + 0.8 * hit;
+    if (halo > 0.003) {
+      const g = under.createRadialGradient(c[0], c[1], 0, c[0], c[1], 84 * k);
+      g.addColorStop(0, rgba(CYAN, 0.04 * halo));
+      g.addColorStop(38 / 84, rgba(CYAN, 0.26 * halo));
+      g.addColorStop(1, rgba(CYAN, 0));
+      under.fillStyle = g;
+      under.fillRect(c[0] - 84 * k, c[1] - 84 * k, 168 * k, 168 * k);
+    }
+
+    // Stage 4: the cube's faces tint in their cities' colours. A tint, not light: added light only turns the
+    // bright cyan glass whiter, so this goes on the mid layer (normal blend), letters kept clear.
+    const glass = ctx => { ctx.beginPath(); hexPath(ctx); ctx.moveTo(c[0] + 22 * k, c[1]); ctx.ellipse(c[0], c[1], 22 * k, 10 * k, 0, 0, 2 * Math.PI); ctx.clip('evenodd'); };
+    if (u > S[3] && u < S[3] + 1) {
+    mid.save();
+    glass(mid);
+    FACES.forEach(([f, col], i) => {
+      const a = 0.32 * env(u, S[3] + 0.1 * i, 0.08, 0.15, 0.45);
+      if (a <= 0.003) return;
+      mid.fillStyle = rgba(col, a);
+      mid.beginPath();
+      poly(mid, pts(f));
+      mid.fill();
+    });
+    mid.restore();
+    }
+
+    // Inside the glass: a sheen and the small turning wireframe.
+    under.save();
+    glass(under);
+    const sh = Math.min(1, Math.max(0, (u - (u >= 6.6 ? 6.6 : 2.6)) / 0.75)); // u 2.6-3.35 and 6.6-7.35
+    const shA = R * 0.22 * Math.sin(Math.PI * sh);
+    if (shA > 0.003) {
+      const x = 640 + 96 * sh, a0 = P([x - 10, 440 + cubeDy]), a1 = P([x + 10, 420 + cubeDy]);
+      const g = under.createLinearGradient(a0[0], a0[1], a1[0], a1[1]);
+      g.addColorStop(0, rgba(ICE, 0));
+      g.addColorStop(0.5, rgba(ICE, shA));
+      g.addColorStop(1, rgba(ICE, 0));
+      under.fillStyle = g;
+      const b0 = P([645, 377 + cubeDy]), b1 = P([731, 480 + cubeDy]);
+      under.fillRect(b0[0], b0[1], b1[0] - b0[0], b1[1] - b0[1]);
+    }
+    if (R > 0.003) { // 1 turn per 8 s, isometric view; 4-fold symmetric, so it repeats every 2 s
+      const th = 2 * Math.PI * t / 8, ph = 35.26 * DEG, hs = 14;
+      const V = [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x * hs, y * hs, z * hs]))).map(([x, y, z]) => {
+        const x1 = x * Math.cos(th) + z * Math.sin(th), z1 = -x * Math.sin(th) + z * Math.cos(th);
+        return [P([CUBE_MID[0] + x1, CUBE_MID[1] + cubeDy - (y * Math.cos(ph) - z1 * Math.sin(ph))]), y * Math.sin(ph) + z1 * Math.cos(ph)];
+      });
+      for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) {
+        if ([1, 2, 4].indexOf(i ^ j) < 0) continue; // the 12 edges: vertices differing in one coordinate
+        const f = smooth(0.5 + (V[i][1] + V[j][1]) / (4 * hs)); // 0 at the back, 1 in front
+        glowLine(under, [V[i][0], V[j][0]], CYAN, 0.9, R * (0.28 + 0.34 * f));
+      }
+    }
+    under.restore();
+
+    // The frame: two sparks chase round it (4 s); it lights on the stage-2 hit and in each dome's colour as
+    // the stage-3 light lands on that dome.
+    const hex = path([...pts(CUBE_HEX), ...pts(CUBE_HEX), pts(CUBE_HEX)[0]]), lap = hex.len / 2;
+    [0, 0.5].forEach(o => comet(under, hex, lap * (1 + ((t / 4 + o) % 1)), 24 * k, CYAN, 0.75 * R, MINI, 5));
+    DOME_ARRIVE.forEach((at, i) => glowLine(under, pts(CUBE_HEX), mix(i < 2 ? TEAL : CYAN, ICE, 0.6), 1.2,
+      0.22 * env(u, at, 0.05, 0.05, 0.35), true));
+    glowLine(under, [P([CUBE_MID[0], CUBE_MID[1] + cubeDy]), ...pts([[649, 405]])], ICE, 1, 0.7 * hit); // inner Y-ribs
+    glowLine(under, [P([CUBE_MID[0], CUBE_MID[1] + cubeDy]), ...pts([[727, 405]])], ICE, 1, 0.7 * hit);
+    glowLine(under, [P([CUBE_MID[0], CUBE_MID[1] + cubeDy]), ...pts([[688, 476]])], ICE, 1, 0.7 * hit);
+
+    // Platform: two arcs turn clockwise in the second groove (4 s), three anticlockwise in the third (8 s);
+    // on each beat a ripple runs out through all four grooves.
+    const ring = (i, starts, span, a) => hubArcs(under, GROOVES[i][0] * k, GROOVES[i][1] * KY, starts, span,
+      [[4, 0.16 * a, CYAN], [1.2, 0.9 * a, ICE]]);
+    const flare = Math.max(beat, hit);
+    const idle = R * (0.35 + 0.5 * flare);
+    ring(1, [0, Math.PI].map(a => a + 2 * Math.PI * t / 4), 55 * DEG, idle);
+    ring(2, [0, 1, 2].map(j => -2 * Math.PI * t / 8 + j * 2 * Math.PI / 3), 30 * DEG, idle);
+    [0, 4].forEach(kk => GROOVES.forEach((_, i) =>
+      ring(i, [0], 2 * Math.PI, 0.5 * R * env(u, kk + BEAT + 0.055 * i, 0.04, 0.03, 0.3))));
+
+    // Droplets orbit on two tilted tracks (4 s and 8 s); behind the cube they dim and hide.
+    ORBITS.forEach(([per, tilt, rx, ry, o]) => {
+      const ca = Math.cos(tilt * DEG), sa = Math.sin(tilt * DEG), cen = [688, 434 + cubeDy];
+      const at = th => { const x = rx * Math.cos(th), y = ry * Math.sin(th); return P([cen[0] + x * ca - y * sa, cen[1] + x * sa + y * ca]); };
+      const th = 2 * Math.PI * t / per + o, back = Math.sin(th) < 0, a = R * (0.725 + 0.275 * Math.max(-1, Math.min(1, 4 * Math.sin(th))));
+      if (a <= 0.003) return;
+      under.save();
+      if (back) outsideCube(under);
+      const tr = path(Array.from({ length: 7 }, (_, j) => at(th - 18 * DEG * (1 - j / 6))));
+      comet(under, tr, tr.len, tr.len, CYAN, 0.7 * a, MINI, 4);
+      sprite(under, at(th), 4, ICE, a);
+      under.restore();
+    });
+
+    // Wisps rise in the side rays (2 s), and two sparks climb the thread above the cube.
+    WISPS.forEach((x, i) => {
+      const f = (t / 2 + i * 0.37) % 1, y = 478 - 103 * f, a = 0.4 * R * Math.sin(Math.PI * f);
+      if (a <= 0.003) return;
+      const p0 = P([x, y]), p1 = P([x, y - 14]);
+      const g = under.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+      g.addColorStop(0, rgba(CYAN, 0));
+      g.addColorStop(1, rgba(ICE, a));
+      under.strokeStyle = g;
+      under.lineWidth = 1;
+      under.beginPath();
+      under.moveTo(p0[0], p0[1]);
+      under.lineTo(p1[0], p1[1]);
+      under.stroke();
+    });
+    [0, 0.5].forEach(o => {
+      const f = (t / 2 + o) % 1;
+      sprite(under, P([688, 378 - 50 * f]), 5, CYAN, 0.6 * R * Math.sin(Math.PI * f));
+    });
+  }
+
   // ---------- one frame ----------
   function draw(t) {
     const intro = t < INTRO;
@@ -523,16 +737,7 @@
     under.clearRect(0, 0, W, H);
     over.clearRect(0, 0, W, H);
     const icons = livingIcons(t, u);
-
-    // Ambient: the AAS core breathes once per 4 s (divides the 8 s loop; zero at t = 0, 4, 8, 12).
-    const br = 0.5 - 0.5 * Math.cos(2 * Math.PI * t / 4);
-    if (br > 0.002) {
-      const g = under.createRadialGradient(AAS[0], AAS[1], 0, AAS[0], AAS[1], 80);
-      g.addColorStop(0, rgba(CYAN, 0.16 * br));
-      g.addColorStop(1, rgba(CYAN, 0));
-      under.fillStyle = g;
-      under.fillRect(AAS[0] - 80, AAS[1] - 80, 160, 160);
-    }
+    heart(t, u, R);
 
     // Heartbeat (u = 0 and 4): a faint pulse climbs the thread; where it meets the hub a thin ring spreads
     // across the platform. The loop opens on it, so something moves at the centre in the first second.
@@ -540,7 +745,7 @@
       const hb = u - k;
       if (hb <= 0 || hb > 1.6) return;
       travel(under, THREAD_LOW, hb, 0, 300, 70, CYAN, 0.5 * R, THIN, 12);
-      const q = (hb - (THREAD_LOW.pts[0][1] - HUB_Y) / 300) / 0.85;
+      const q = (hb - BEAT) / 0.85;
       if (q > 0 && q < 1) shockwave(under, HUB.c, 38 * K + q * 127 * K, 12 * K + q * 40 * K, R * Math.pow(1 - q, 1.5));
     });
 
@@ -578,8 +783,9 @@
     // 2 · Core & governance: up the thread into the AAS cube.
     const cubeAt = travel(under, THREAD_LOW, u, 1.25, 300, 110, CYAN);
     THREAD_PLAQUES.forEach(q => glowEl(q.el, CYAN, env(u, 1.25 + (THREAD_LOW.pts[0][1] - q.cy) / 300 - 0.1, 0.1, 0.1, 0.35), 16));
-    travel(under, CUBE_EDGE, u, cubeAt - 0.05, 520, 40, CYAN, 1, THIN, 14);
-    ellipse(under, HUB, CYAN, env(u, cubeAt - 0.1, 0.12, 0.1, 0.35));
+    travel(under, path(CUBE_EDGE.map(([x, y]) => P([x, y + cubeDy]))), u, cubeAt - 0.05, 520, 40, CYAN, 1, THIN, 14);
+    const hubA = env(u, cubeAt - 0.1, 0.12, 0.1, 0.35); // the platform's outer groove, behind the cube at the back
+    hubArcs(under, HUB.rx, HUB.ry, [0], 2 * Math.PI, LAYERS.map(([w, al], i) => [w * 0.8, al * hubA, i === 2 ? ICE : CYAN]));
     glowEl(aasBox, CYAN, env(u, cubeAt, 0.15, 0.25, 0.3), 16);
     smIcons.forEach((el, i) => glowEl(el, CYAN, env(u, cubeAt + 0.12 + 0.14 * i, 0.08, 0.05, 0.18), 12));
 
