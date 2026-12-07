@@ -229,7 +229,7 @@
 
   // ---------- living icons and city lamps (pieces from viz/v3-icons.js, plate px) ----------
   // Idle motion runs on raw t with periods that divide 8 s, so t = 4 and t = 12 match; it fades in
-  // over the first 1.5 s (bob, arm, lamps). The car wheels and turbine fan are redrawn glow from t = 0.
+  // over the first 1.5 s so t = 0 is the settled poster (the baked wheels and fan crossfade to drawn ones).
   const DPR = window.devicePixelRatio || 1, KY = 804 / 768, DEG = Math.PI / 180;
   const TEAL = [46, 230, 214]; // Catena-X and Factory-X domes; Aerospace-X and Energy Data-X are CYAN
   const DATA = window.V3_ICONS || { icons: {}, banks: [], beacons: {} };
@@ -262,6 +262,12 @@
       if (close) ctx.closePath();
       ctx.stroke();
     });
+  }
+  function fadeIn(ctx, R, baked, glow) { // baked icon part out, drawn glow in (inside a domeLayer)
+    if (R < 1) { ctx.globalAlpha = 1 - R; baked(); }
+    ctx.globalAlpha = R;
+    ctx.globalCompositeOperation = 'lighter';
+    glow();
   }
   function domeLayer(i, pieces, fn) { // erase-and-redraw inside one dome, clipped inside its glass rim
     if (!pieces.every(k => PIECE[k])) return; // never draw moving parts over an icon that was not erased
@@ -359,22 +365,20 @@
     pageSpace(mid);
     mid.clearRect(0, 0, W, H);
 
-    domeLayer(0, ['carPatch', 'carBody'], ctx => {
+    domeLayer(0, ['carPatch', 'carBody', 'carWheels'], ctx => {
       blit(ctx, PIECE.carPatch);
       blit(ctx, PIECE.carBody, carDy);
-      ctx.globalCompositeOperation = 'lighter';
-      WHEELS.forEach(w => wheel(ctx, w, carDy, 1.5 * Math.PI * t));
+      fadeIn(ctx, R, () => blit(ctx, PIECE.carWheels, carDy), () => WHEELS.forEach(w => wheel(ctx, w, carDy, 1.5 * Math.PI * t)));
     });
     let jaw = null;
     domeLayer(1, ['robotPatch', ...ARM_PARTS], ctx => {
       blit(ctx, PIECE.robotPatch);
       jaw = arm(ctx, t, R);
     });
-    domeLayer(2, ['turbinePatch', 'turbineCasing'], ctx => {
+    domeLayer(2, ['turbinePatch', 'turbineCasing', 'turbineFace'], ctx => {
       blit(ctx, PIECE.turbinePatch);
       blit(ctx, PIECE.turbineCasing, turbDy);
-      ctx.globalCompositeOperation = 'lighter';
-      fan(ctx, turbDy, 2 * Math.PI * t / 1.6);
+      fadeIn(ctx, R, () => blit(ctx, PIECE.turbineFace, turbDy), () => fan(ctx, turbDy, 2 * Math.PI * t / 1.6));
     });
 
     // Additive light, page px: pylon surge, sparkles, lamps and beacons.

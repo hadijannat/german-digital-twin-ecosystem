@@ -209,7 +209,7 @@ def arm_parts(src, bg, arm, b, debug):
 
 def build_icons(plate, debug):
     out = {}
-    # Car: erase the whole car; the body (wheels filled in) translates; v3-live.js draws the wheels.
+    # Car: erase the whole car; the body (wheels filled in) translates; v3-live.js crossfades baked to drawn wheels.
     b = CAR['box']
     src = crop(plate, b)
     car = poly_mask(CAR['body'], b, grow=2)
@@ -219,6 +219,8 @@ def build_icons(plate, debug):
     wheels = nd.binary_dilation(wheels, iterations=1)
     out['carPatch'] = piece(inpaint(src, car), feather(car, 2), b, debug, 'car_patch')
     out['carBody'] = piece(inpaint(src, wheels), feather(car, 1), b, debug, 'car_body')
+    # The baked wheels, faded out as the drawn ones fade in. The matte is the fill's hole, so at rest it is exact.
+    out['carWheels'] = piece(src, wheels.astype(float), b, debug, 'car_wheels')
 
     # Robot: erase the arm; v3-live.js puts the original arm back as four rigid parts and swings them.
     b = ROBOT['box']
@@ -230,7 +232,7 @@ def build_icons(plate, debug):
     out['robotPatch'] = piece(fill, hole.astype(float), b, debug, 'robot_patch')
     out.update(parts)
 
-    # Turbine: erase the engine; the casing (fan face darkened) translates; v3-live.js draws the fan.
+    # Turbine: erase the engine; the casing (fan face darkened) translates; v3-live.js crossfades baked to drawn fan.
     b = TURBINE['box']
     src = crop(plate, b)
     eng = poly_mask(TURBINE['engine'], b, grow=2)
@@ -244,6 +246,7 @@ def build_icons(plate, debug):
     casing[fan] = shade[fan]
     out['turbinePatch'] = piece(inpaint(src, eng), feather(eng, 2), b, debug, 'turbine_patch')
     out['turbineCasing'] = piece(casing, feather(eng, 1), b, debug, 'turbine_casing')
+    out['turbineFace'] = piece(src, fan.astype(float), b, debug, 'turbine_face')  # baked fan, faded out likewise
     return out
 
 
