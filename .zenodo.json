@@ -1,0 +1,50 @@
+{
+  "title": "The German Digital Twin Ecosystem (2026): Verified Dataset, Taxonomy, and Technical Visualization",
+  "upload_type": "dataset",
+  "description": "An open, citation-backed dataset, JSON Schema suite, deterministic bibliography, high-resolution technical poster, and offline-capable interactive explorer documenting the federated German Digital Twin (Industrie 4.0 / Asset Administration Shell / Manufacturing-X) ecosystem as of December 2026. Superseding the December 2025 v1 infographic, this release comprises 151 verified entities across four architectural layers plus an elevated cross-cutting open-source spine (Eclipse Digital Twin), 215 directed entity relations, 52 international/European/national standards and EU regulations (including ESPR/DPP, Batteries Regulation, Data Act, CRA, IEC 63278-4:2026, ISO 23247-5/6:2026, IDTA AAS v3.2, and Eclipse DSP/DCP), 25 curated published IDTA 02xxx submodel templates (drawn from 56 published template directories covering 58 unique base IDs), 16 canonical open-source developer toolkit repositories across six workflow stages, 194 unique verified citations (100% record coverage; exported to BibTeX, CSL-JSON, and numbered IEEE/APA Markdown), and a community feedback resolution ledger tracking responses to the original v1 release.",
+  "creators": [
+    {
+      "name": "Jannatabadi, Hadi"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Digital Twin",
+    "Asset Administration Shell",
+    "AAS",
+    "Industrie 4.0",
+    "Manufacturing-X",
+    "Industrial Digital Twin Association",
+    "IDTA",
+    "IEC 63278",
+    "ISO 23247",
+    "RAMI 4.0",
+    "Digital Product Passport",
+    "ESPR",
+    "ECLASS",
+    "IEC CDD",
+    "Catena-X",
+    "Factory-X",
+    "Eclipse Dataspace Protocol",
+    "Eclipse Digital Twin",
+    "OPC UA",
+    "Data Sovereignty",
+    "Sovereign Data Spaces",
+    "Open Dataset"
+  ],
+  "version": "2.1.0",
+  "publication_date": "2026-12-07",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/hadijannat/german-digital-twin-ecosystem",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://hadijannat.github.io/german-digital-twin-ecosystem/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Data, citations, documents and visuals: CC BY 4.0. Code: MIT (LICENSE-CODE). See LICENSING.md."
+}
