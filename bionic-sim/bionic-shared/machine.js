@@ -1235,7 +1235,7 @@ export function buildBionicMachine() {
           pivot.add(prism);
         }
       } else if (sec.id === 'ot') {
-        // OT Hardware (30): Brushed copper bionic cooling-fin array + IEC 61406 QR plate!
+        // OT Hardware (36): Brushed copper bionic cooling-fin array + IEC 61406 QR plate!
         for (let f = -3; f <= 3; f++) {
           const fin = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.10, 0.22), mat.copper);
           fin.position.set(f * 0.048, 0.12, 0.46);

@@ -9,7 +9,7 @@
 [![Validate](https://github.com/hadijannat/german-digital-twin-ecosystem/actions/workflows/validate.yml/badge.svg)](https://github.com/hadijannat/german-digital-twin-ecosystem/actions/workflows/validate.yml)
 [![Citation coverage 100%](https://img.shields.io/badge/citation%20coverage-100%25-2f855a)](research/verification_report.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24922243.svg)](https://doi.org/10.5281/zenodo.24922243)
-[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-555)](CHANGELOG.md)
+[![Version 2.2.1](https://img.shields.io/badge/version-2.2.1-555)](CHANGELOG.md)
 [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-24292f?logo=github)](https://hadijannat.github.io/german-digital-twin-ecosystem/)
 
 <a href="https://hadijannat.github.io/german-digital-twin-ecosystem/viz/v3-live.html">

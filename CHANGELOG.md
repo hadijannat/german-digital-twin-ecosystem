@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [2.2.1] — 2026-12-07
+
+Media follow-up to 2.2.0. The dataset is unchanged.
+
+- **Bionic media on 2.2.0 numbers**: the four bionic films (`16:9` and `4:5`, v1 and v2), the 4K hero still, the preview GIF and `viz/bionic-3d.html` now show `22` bedrock entities, `90` adopters (`36` OT hardware, `25` IT enablers, `6` integrators), `17` open-source repos on the spine, `168` entities, `59` standards and `218` sources. The soundtrack of each film is kept as it was.
+- **Governance band in the v3 poster** (`viz/v3-live.html`, its MP4 and GIF, and `german-digital-twin-ecosystem-2026-v3.png`): adds NAMUR (process, MTP / NOA), PI (PROFIBUS & PROFINET, MTP) and SCI 4.0 (DIN / DKE to IEC / ISO) as smaller badges. They are not `featured_in_poster`, so the poster count stays `63`.
+- **Logos**: the band keeps typeset names. No official vector logo with public third-party terms was found for ZVEI, VDMA, Bitkom, IDTA, OPC Foundation, NAMUR, PI or SCI 4.0; OPC Foundation, PI and DKE require written permission.
+
 ## [2.2.0] — 2026-12-07
 
 Gap review against last year's v1 post, with advice from Antigravity and an independent reviewer.

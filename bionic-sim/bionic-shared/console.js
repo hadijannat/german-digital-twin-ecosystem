@@ -840,7 +840,7 @@ export function createBionicConsole(container, { mode = 'film' } = {}) {
       const datasetBib = `@dataset{german_digital_twin_ecosystem_2026,
   title = {The German Digital Twin Ecosystem (v2 — December 2026)},
   year = {2026},
-  version = {2.0.0},
+  version = {2.2.0},
   license = {CC-BY-4.0},
   note = {168 entities, 59 standards, 58 unique IDTA 02xxx submodel templates, 17 OSS repos, 218 verified citations}
 }`;

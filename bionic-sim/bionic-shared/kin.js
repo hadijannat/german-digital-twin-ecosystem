@@ -5,7 +5,7 @@
 export const DURATION = 24.0;
 export const FPS = 60;
 
-// Verified German Digital Twin Ecosystem v2.0.0 facts (data/*.json, 2026-12-05)
+// Verified German Digital Twin Ecosystem v2.2.0 facts (data/*.json, 2026-12-07)
 export const FACTS = {
   entities: 168,
   standards: 59,
@@ -18,11 +18,11 @@ export const FACTS = {
   catenaOrgsTo: 1069,
   jtc24Ens: 'EN 18216, 18219–23',
   layers: {
-    1: { id: 'roots', code: '01', verb: 'GOVERN', title: 'Trabecular Root Foundation', subtitle: 'Policy, EU Laws & Standards', count: 17, accent: '#2563EB' },
-    2: { id: 'heart', code: '02', verb: 'STANDARDIZE', title: 'Articulated Thoracic Core', subtitle: 'IDTA · AAS v3.2 · OPC UA Bridge', count: 9, accent: '#0284C7' },
-    3: { id: 'spine', code: '03', verb: 'BUILD', title: 'Helical Vascular Spine', subtitle: 'IEC 62890 · Eclipse Digital Twin', count: 16, accent: '#059669' },
+    1: { id: 'roots', code: '01', verb: 'GOVERN', title: 'Trabecular Root Foundation', subtitle: 'Policy, EU Laws & Standards', count: 22, accent: '#2563EB' },
+    2: { id: 'heart', code: '02', verb: 'STANDARDIZE', title: 'Articulated Thoracic Core', subtitle: 'IDTA · AAS v3.2 · OPC UA Bridge', count: 15, accent: '#0284C7' },
+    3: { id: 'spine', code: '03', verb: 'BUILD', title: 'Helical Vascular Spine', subtitle: 'IEC 62890 · Eclipse Digital Twin', count: 17, accent: '#059669' },
     4: { id: 'highway', code: '04', verb: 'EXCHANGE', title: 'Sovereign Vascular Membrane', subtitle: 'Manufacturing-X · DSP · Gaia-X 3.0', count: 40, accent: '#0891B2' },
-    5: { id: 'canopy', code: '05', verb: 'ADOPT', title: 'Bionic Canopy Petals', subtitle: '84 Verified Ecosystem Actors', count: 84, accent: '#D97706' },
+    5: { id: 'canopy', code: '05', verb: 'ADOPT', title: 'Bionic Canopy Petals', subtitle: '90 Verified Ecosystem Actors', count: 90, accent: '#D97706' },
   },
   submodels: [
     { id: '02006', name: 'Nameplate', color: '#0284C7' },
@@ -33,7 +33,7 @@ export const FACTS = {
   ],
   canopySectors: [
     { id: 'research', label: 'Research & Testbeds', count: 23, detail: '19 Academia · 4 Testbeds', color: '#059669', az: Math.PI * 0.25 },
-    { id: 'ot', label: 'OT Hardware', count: 30, detail: 'HARTING · TRUMPF · IEC 61406', color: '#C26D3A', az: -Math.PI * 0.25 },
+    { id: 'ot', label: 'OT Hardware', count: 36, detail: 'HARTING · TRUMPF · IEC 61406', color: '#C26D3A', az: -Math.PI * 0.25 },
     { id: 'it', label: 'IT Enablers', count: 25, detail: 'Cumulocity MBO · SAP · Cloud', color: '#4F46E5', az: Math.PI * 0.75 },
     { id: 'integrators', label: 'Integrators', count: 6, detail: 'C-05 System Integrators', color: '#D97706', az: -Math.PI * 0.75 },
   ],
@@ -154,7 +154,7 @@ export const BEATS = [
     headline: 'Trabecular Root Foundation',
     sub: 'BMWE · BMFTR · BMDS · EU DPP · IEC 63278-4',
     kpis: [
-      { v: '17', k: 'Bedrock Entities' },
+      { v: '22', k: 'Bedrock Entities' },
       { v: '6 ENs', k: 'JTC 24 DPP' },
       { v: 'Feb 2027', k: 'Battery Reg' },
       { v: '17.0', k: 'ECLASS' },
@@ -208,10 +208,10 @@ export const BEATS = [
     focus: 5,
     tag: '05 · ADOPT · EXPLODED BLOOM',
     headline: 'Bionic Canopy & Return Flow',
-    sub: 'Research 23 · OT 30 · IT 25 · Integrators 6',
+    sub: 'Research 23 · OT 36 · IT 25 · Integrators 6',
     kpis: [
-      { v: '84', k: 'Adopter Actors' },
-      { v: '30', k: 'OT Hardware' },
+      { v: '90', k: 'Adopter Actors' },
+      { v: '36', k: 'OT Hardware' },
       { v: '25', k: 'IT Enablers' },
       { v: '6', k: 'Integrators' },
     ],
@@ -477,7 +477,7 @@ export function computePose(t, opts = {}) {
     3: [
       { id: 'artery', label: 'IEC 62890 Thread', sub: 'Type → Batch → Instance', pos: [0, DIM.spineBaseY + layerY[2] + 0.72, 0], side: 'left' },
       { id: 'gate',   label: 'Validate Gate',    sub: 'Pre-Deploy Conformance',  pos: [0.30, DIM.spineBaseY + layerY[2] + 0.44, 0.12], side: 'right' },
-      { id: 'oss',    label: 'Eclipse Digital Twin', sub: '15 OSS Repos · BaSyx', pos: [-0.28, DIM.spineBaseY + layerY[2] + 0.20, 0.18], side: 'left' },
+      { id: 'oss',    label: 'Eclipse Digital Twin', sub: '17 OSS Repos · BaSyx', pos: [-0.28, DIM.spineBaseY + layerY[2] + 0.20, 0.18], side: 'left' },
     ],
     4: [
       { id: 'catena', label: 'Catena-X',         sub: '● LIVE · 1,069 Orgs',     pos: padPos('catena', 0.20), side: 'right' },
@@ -487,7 +487,7 @@ export function computePose(t, opts = {}) {
     ],
     5: [
       { id: 'res',    label: 'Research (23)',    sub: '19 Academia · 4 Testbeds', pos: [0.85, DIM.canopyHubY + layerY[4] + 0.35, 0.85], side: 'right' },
-      { id: 'ot',     label: 'OT Hardware (30)', sub: 'HARTING · TRUMPF · IEC 61406', pos: [-0.85, DIM.canopyHubY + layerY[4] + 0.35, 0.85], side: 'left' },
+      { id: 'ot',     label: 'OT Hardware (36)', sub: 'HARTING · TRUMPF · IEC 61406', pos: [-0.85, DIM.canopyHubY + layerY[4] + 0.35, 0.85], side: 'left' },
       { id: 'it',     label: 'IT Enablers (25)', sub: 'Cumulocity MBO · SAP',    pos: [0.85, DIM.canopyHubY + layerY[4] + 0.30, -0.85], side: 'right' },
       { id: 'int',    label: 'Integrators (6)',  sub: 'C-05 System Integrators', pos: [-0.85, DIM.canopyHubY + layerY[4] + 0.30, -0.85], side: 'left' },
     ],
