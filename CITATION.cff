@@ -13,8 +13,8 @@ date-released: "2026-12-07"
 doi: 10.5281/zenodo.24922243
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24925665
-    description: Zenodo archive of version 2.2.0
+    value: 10.5281/zenodo.24929910
+    description: Zenodo archive of version 2.2.1
 # CC-BY-4.0 covers data, citations, exports, documents and every image, GIF,
 # film and PDF; MIT covers code, schemas and build scripts. See LICENSING.md.
 license:
