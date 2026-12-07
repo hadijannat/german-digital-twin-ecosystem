@@ -1,5 +1,13 @@
 # Third-party notices
 
+## IDTA logo
+
+`assets/logos/idta-logo.png` is the animated logo of the **Industrial Digital Twin Association (IDTA e. V.)**, as published unchanged on https://industrialdigitaltwin.org (`wp-content/themes/idta/vendor/images/idta-logo.png`, retrieved 2026-12-07). `assets/logos/idta-logo-sprite.png` holds its moving frames, resized, made by `scripts/build_idta_sprite.py`. The sprite is what `viz/v3-live.html` shows, and so do the v3 poster stills, GIF and film made from it.
+
+The logo is a trademark of IDTA e. V. It is **not** covered by this project's CC BY 4.0 or MIT licences. It is shown only to identify IDTA in the ecosystem; this does not imply endorsement by IDTA. Reuse it only as IDTA allows.
+
+## three.js
+
 `viz/bionic-3d.html` bundles **three.js** (r186, https://threejs.org), used under the MIT License:
 
 ```text

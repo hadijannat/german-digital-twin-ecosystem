@@ -36,7 +36,7 @@ If you crop, translate or redraw a visual, add "adapted from" before the credit 
 
 ## Third-party names
 
-Organisation names, logos, trademarks and standard designations (for example IEC, ISO, DIN, IDTA, ECLASS, OPC UA, Eclipse, Catena-X) belong to their owners. They appear only to identify who does what. Their use does not imply endorsement, and these licences grant no rights to them.
+Organisation names, logos, trademarks and standard designations (for example IEC, ISO, DIN, IDTA, ECLASS, OPC UA, Eclipse, Catena-X) belong to their owners. They appear only to identify who does what. Their use does not imply endorsement, and these licences grant no rights to them. The one logo file in the repository, IDTA's (`assets/logos/`), is excluded from CC BY 4.0; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Poster artwork
 

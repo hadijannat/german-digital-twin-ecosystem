@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [2.2.2] — 2026-12-07
+
+- **IDTA's own animated logo in the v3 poster** (`viz/v3-live.html`, `viz/v3-live.js`, its MP4 and GIF, and `german-digital-twin-ecosystem-2026-v3.png`): the IDTA plaque now shows the official logo from industrialdigitaltwin.org on a white chip, in IDTA's own blue. Its animation (the D splits, four dots change colour, the halves rejoin) plays frame-exact at its original 20 fps at the start of each `8 s` loop, then holds still, so the loop stays seamless. The frames come from `assets/logos/idta-logo.png` via `scripts/build_idta_sprite.py`.
+- **Licensing**: the IDTA logo is IDTA's trademark and is excluded from CC BY 4.0 (`THIRD_PARTY_NOTICES.md`, `LICENSING.md`). The other organisations in the band keep typeset names.
+
 ## [2.2.1] — 2026-12-07
 
 Media follow-up to 2.2.0. The dataset is unchanged.

@@ -322,12 +322,16 @@
     border: 1px solid rgba(56, 189, 248, 0.58);
     box-shadow: 0 0 22px rgba(56, 189, 248, 0.3), inset 0 1px 0 rgba(255,255,255,0.18);
   }
-  .idta-plaque .idta-main {
-    font-size: 21px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    color: #FFFFFF;
-    line-height: 1.02;
+  .idta-plaque .idta-chip { /* IDTA has no white logo: keep its own blue on a white chip */
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: #FFFFFF;
+    line-height: 0;
+  }
+  .idta-plaque .idta-logo { /* 110-frame strip, 88 x 26 per frame; scripts/build_idta_sprite.py */
+    width: 88px;
+    height: 26px;
+    background: url('../assets/logos/idta-logo-sprite.png') 0 0 / 88px auto no-repeat;
   }
   .idta-plaque .idta-sub {
     font-size: 7.3px;
@@ -1090,7 +1094,8 @@
   <div class="digital-thread-pill">Digital Thread</div>
   <div class="aas-cube-tag">AAS</div>
   <div class="idta-plaque">
-    <div class="idta-main">IDTA</div>
+    <!-- Official IDTA logo (trademark of IDTA e. V., not CC BY; see THIRD_PARTY_NOTICES.md). v3-live.js picks the frame. -->
+    <div class="idta-chip"><div class="idta-logo" role="img" aria-label="IDTA"></div></div>
     <div class="idta-sub">Industrial Digital Twin</div>
   </div>
   <div class="oss-spine-badge">

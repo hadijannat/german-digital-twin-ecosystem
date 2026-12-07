@@ -324,7 +324,11 @@
     LATTICE && loadImg(LATTICE.src).then(im => { LATTICE.img = im; }),
     ...Object.entries(DATA.icons).map(([k, v]) => loadImg(v.src).then(im => { PIECE[k] = im && { im, x: v.x, y: v.y }; })),
     ...BANKS.map(b => loadImg(b.src).then(im => { b.img = im; })),
+    loadImg('../assets/logos/idta-logo-sprite.png'), // CSS background of .idta-logo; waited for so captures have it
   ]);
+  // IDTA's own logo animation (assets/logos/idta-logo.png): 110 moving frames at 20 fps, then still on frame 0.
+  // It plays from the start of each 8 s loop at its original speed, so t = 4 and t = 12 both show frame 0.
+  const IDTA_LOGO = document.querySelector('.idta-logo'), IDTA_FRAMES = 110, IDTA_FPS = 20, IDTA_H = 26;
   const plateSpace = ctx => ctx.setTransform(DPR * K, 0, 0, DPR * KY, DPR * 225, DPR * 232);
   const pageSpace = ctx => ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
@@ -737,6 +741,10 @@
     under.clearRect(0, 0, W, H);
     over.clearRect(0, 0, W, H);
     const icons = livingIcons(t, u);
+    if (IDTA_LOGO) {
+      const f = intro ? 0 : Math.floor(u * IDTA_FPS + 1e-6);
+      IDTA_LOGO.style.backgroundPositionY = `${-(f < IDTA_FRAMES ? f : 0) * IDTA_H}px`;
+    }
     heart(t, u, R);
 
     // Heartbeat (u = 0 and 4): a faint pulse climbs the thread; where it meets the hub a thin ring spreads
