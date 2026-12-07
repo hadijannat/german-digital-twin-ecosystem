@@ -17,9 +17,6 @@ license:
 authors:
   - family-names: Jannatabadi
     given-names: Hadi
-    # TODO: Uncomment and populate verified ORCID & affiliation before public release:
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
-    # affiliation: "RWTH Aachen University"
 repository-code: "https://github.com/hadijannat/german-digital-twin-ecosystem"
 url: "https://hadijannat.github.io/german-digital-twin-ecosystem/"
 keywords:
