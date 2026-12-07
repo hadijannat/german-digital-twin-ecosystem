@@ -810,7 +810,7 @@
       glowEl(leaderLabels[i], c, env(u, arr - 0.08, 0.1, 0.15, 0.3), 18);
     });
 
-    // Panel A: highlight runs down Create -> Host -> Connect -> View.
+    // Panel A: highlight runs down Create -> Validate -> Host -> View.
     tkCards.forEach((el, i) => glowEl(el, CYAN, env(u, 6.3 + 0.25 * i, 0.1, 0.12, 0.3), 16));
     tkArrows.forEach((p, i) => travel(over, p, u, 6.42 + 0.25 * i, 140, 14, CYAN, 1, THIN, 10));
 

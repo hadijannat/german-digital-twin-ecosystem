@@ -97,6 +97,8 @@ Upload as a PDF carousel (`1920 × 2400` or `1080 × 1350`) or multi-image post 
 ```text
 All files are open-source and free to inspect, cite, and reuse (CC BY 4.0 for data/posters/docs; MIT for code/scripts/explorer):
 
+▶ Live animated poster: https://hadijannat.github.io/german-digital-twin-ecosystem/viz/v3-live.html
+♻️ Sharing a visual? Credit it as: "The German Digital Twin Ecosystem (2026)" by Hadi Jannatabadi, CC BY 4.0, with a link to the repo.
 🎬 Watch the full poster in motion (36 seconds): https://hadijannat.github.io/german-digital-twin-ecosystem/assets/german-digital-twin-full-poster-motion.mp4
 🔗 GitHub Repository (4K PNG, SVG, Print PDF, JSON/CSL/BibTeX, CSVs): https://github.com/hadijannat/german-digital-twin-ecosystem
 🧭 Interactive Architecture Explorer (all 151 entities, works offline too): https://hadijannat.github.io/german-digital-twin-ecosystem/viz/

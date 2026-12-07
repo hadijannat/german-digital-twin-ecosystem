@@ -1679,7 +1679,7 @@ def build_v2_live_html(reg: Registry) -> str:
             <tspan font-weight="400" fill="#94A3B8"> — Exact [N] indices synced 1:1 with citations/REFERENCES.md</tspan>
           </text>
           <text x="1891" y="1019.2" text-anchor="end" font-family="{FONT_MONO}" font-size="5.85" fill="#94A3B8">
-            <tspan font-weight="700" fill="#E2E8F0">{total_ent}</tspan> Entities · <tspan font-weight="700" fill="#E2E8F0">{total_std}</tspan> Standards · <tspan font-weight="700" fill="#E2E8F0">{total_smts}</tspan> Templates · <tspan font-weight="700" fill="#E2E8F0">{total_tools}</tspan> OSS Repos · <tspan font-weight="700" fill="#E2E8F0">{total_cit}</tspan> Citations · *Dual OT+IT · <tspan font-weight="700" fill="#5EEAD4">CC-BY-4.0</tspan> · Verified 2026-12-05
+            <tspan font-weight="700" fill="#E2E8F0">{total_ent}</tspan> Entities · <tspan font-weight="700" fill="#E2E8F0">{total_std}</tspan> Standards · <tspan font-weight="700" fill="#E2E8F0">{total_smts}</tspan> Templates · <tspan font-weight="700" fill="#E2E8F0">{total_tools}</tspan> OSS Repos · <tspan font-weight="700" fill="#E2E8F0">{total_cit}</tspan> Citations · *Dual OT+IT · Verified 2026-12-05 · © 2026 Hadi Jannatabadi · github.com/hadijannat/german-digital-twin-ecosystem · <tspan font-weight="700" fill="#5EEAD4">CC BY 4.0</tspan>
           </text>
           <line x1="29" y1="1022.5" x2="1891" y2="1022.5" stroke="#1E293B" stroke-width="0.65"/>
           {"".join(cit_cells)}
@@ -1706,7 +1706,7 @@ def build_v2_live_html(reg: Registry) -> str:
           <div id="compare-v1-fallback">Original v1 graphic not found at ../assets/original-v1/</div>
           <div class="cmp-tag cmp-tag-v1">ORIGINAL v1 · DEC 2025 (AI JPEG · 38 entries · 0 citations)</div>
         </div>
-        <div class="cmp-tag cmp-tag-v2">LIVE v2.0 · DEC 2026 (147 entries · 181 citations)</div>
+        <div class="cmp-tag cmp-tag-v2">LIVE v2.0 · DEC 2026 ({total_ent} entries · {total_cit} citations)</div>
         <div id="compare-handle" tabindex="0" role="slider" aria-label="Compare v1 vs v2 split slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
           <div id="compare-knob">⇄</div>
         </div>

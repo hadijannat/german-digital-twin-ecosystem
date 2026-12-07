@@ -5,13 +5,15 @@ message: >-
   visualization in academic, policy, or engineering work, please cite it using
   the metadata below.
 title: >-
-  The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy,
-  and Technical Visualization
-version: 2.0.0
-date-released: "2026-12-05"
-# Dual license: CC-BY-4.0 covers datasets, documentation, citations, CSV exports,
-# and visual assets; MIT covers code, schemas, build scripts, and web viewer source.
-license: CC-BY-4.0
+  The German Digital Twin Ecosystem (2026): Verified Dataset, Taxonomy, and
+  Technical Visualization
+version: 2.1.0
+date-released: "2026-12-07"
+# CC-BY-4.0 covers data, citations, exports, documents and every image, GIF,
+# film and PDF; MIT covers code, schemas and build scripts. See LICENSING.md.
+license:
+  - CC-BY-4.0
+  - MIT
 authors:
   - family-names: Jannatabadi
     given-names: Hadi
@@ -19,7 +21,7 @@ authors:
     # orcid: "https://orcid.org/0000-0000-0000-0000"
     # affiliation: "RWTH Aachen University"
 repository-code: "https://github.com/hadijannat/german-digital-twin-ecosystem"
-url: "https://hadijannat.github.io/german-digital-twin-ecosystem/viz/"
+url: "https://hadijannat.github.io/german-digital-twin-ecosystem/"
 keywords:
   - Digital Twin
   - Asset Administration Shell
@@ -48,7 +50,7 @@ abstract: >-
   bibliography, high-resolution technical poster, and offline-capable
   interactive explorer documenting the federated German Digital Twin
   (Industrie 4.0 / Asset Administration Shell / Manufacturing-X) ecosystem as
-  of December 2026 (v2.0). Superseding the December 2025 v1 infographic, this
+  of December 2026. Superseding the December 2025 v1 infographic, this
   release comprises 151 verified entities across four architectural layers plus
   an elevated cross-cutting open-source spine (Eclipse Digital Twin), 215
   directed entity relations, 52 international/European/national standards

@@ -6,7 +6,7 @@ Maps the German Digital Twin Ecosystem onto `assets/poster/base-living-tree.jpg`
   Roots & Bed (Govern) -> Spiraling Emerald OSS Vine (Build)
   -> Glass Pavilion & Arched Bridge (Standardize)
   -> 4 Aqua-Veined Primary Boughs (Exchange / Manufacturing-X)
-  -> Sunlit 4-Cluster Canopy (Adopt / 81 Actors)
+  -> Sunlit 4-Cluster Canopy (Adopt / 84 Actors)
   -> Circular Water / Pollen Feedback Arc (IEC 62890).
 
 Reads live canonical JSON data from `data/*.json`, validates every inline `[N]`
@@ -468,11 +468,11 @@ def build_html(reg: Registry) -> str:
     cnt_si = reg.count_district("consultants-integrators")
     cnt_l4 = cnt_research + cnt_ot + cnt_it + cnt_si
     cnt_ds_total = reg.count_district("manufacturing-x-dataspaces", "sibling-dataspaces")
-    cnt_ds_more = cnt_ds_total - 4  # 26 - 4 = 22 (+ Transfer-X = 27 surveyed)
+    cnt_ds_more = cnt_ds_total - 4  # total - 4 featured; surveyed = total + Transfer-X (testbeds-networks)
 
-    assert cnt_l4 == 81, f"Expected 81 L4 entities, got {cnt_l4}"
-    assert total_entities == 147, f"Expected 147 entities, got {total_entities}"
-    assert cnt_ds_total == 26, f"Expected 26 L3 dataspaces, got {cnt_ds_total}"
+    assert cnt_l4 == 84, f"Expected 84 L4 entities, got {cnt_l4}"
+    assert total_entities == 151, f"Expected 151 entities, got {total_entities}"
+    assert cnt_ds_total == 27, f"Expected 27 L3 dataspaces, got {cnt_ds_total}"
 
     # Dynamically resolved citations (NEVER hardcoded!)
     c_pol = reg.cite("gov-org-erlass-2025", "gov-pi40")
@@ -800,7 +800,7 @@ def build_html(reg: Registry) -> str:
 
         <!-- Divider -->
         <line x1="762" y1="981" x2="1028" y2="981" stroke="#5EEAD4" stroke-opacity="0.26" stroke-width="1.0"/>
-        <text x="762" y="996" font-family="{FONT_MONO}" font-size="7.7" font-weight="700" letter-spacing="0.35" fill="#99F6E4">DATASPACE MATURITY · 27 SURVEYED</text>
+        <text x="762" y="996" font-family="{FONT_MONO}" font-size="7.7" font-weight="700" letter-spacing="0.35" fill="#99F6E4">DATASPACE MATURITY · {cnt_ds_total + 1} SURVEYED</text>
         <text x="762" y="1012" font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="#E2E8F0">
           <tspan fill="#34D399" font-weight="800">●</tspan> Live Production    <tspan fill="#38BDF8" font-weight="800">◆</tspan> Phase 1 Ended ('26)
         </text>
@@ -1211,7 +1211,7 @@ def build_html(reg: Registry) -> str:
     </g>
 
     <text x="540" y="1337.2" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.5" font-weight="600"
-          letter-spacing="0.3" fill="#94A3B8">Full BibTeX &amp; CITATION.cff in repository (citations/REFERENCES.md)  ·  Verified 2026-12-05  ·  CC-BY-4.0</text>
+          letter-spacing="0.3" fill="#94A3B8">© 2026 Hadi Jannatabadi  ·  github.com/hadijannat/german-digital-twin-ecosystem  ·  CC BY 4.0  ·  BibTeX &amp; CITATION.cff in repo  ·  Verified 2026-12-05</text>
   </g>
 </svg>"""
 

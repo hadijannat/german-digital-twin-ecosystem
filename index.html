@@ -1,12 +1,98 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=./viz/">
-    <title>German Digital Twin Ecosystem</title>
-  </head>
-  <body>
-    <p><a href="./viz/">Open the German Digital Twin Ecosystem atlas</a></p>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The German Digital Twin Ecosystem · 2026</title>
+  <meta name="description" content="A cited atlas of Germany's federated digital twin stack: 151 entities, 52 standards and EU laws, 194 verified citations, an interactive explorer and an animated poster. CC BY 4.0.">
+  <meta name="author" content="Hadi Jannatabadi">
+  <link rel="canonical" href="https://hadijannat.github.io/german-digital-twin-ecosystem/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The German Digital Twin Ecosystem">
+  <meta property="og:title" content="The German Digital Twin Ecosystem · 2026">
+  <meta property="og:description" content="AAS, Manufacturing-X and the open-source stack, mapped from policy bedrock to factory floor. 151 entities, 194 verified citations. Open data, CC BY 4.0.">
+  <meta property="og:url" content="https://hadijannat.github.io/german-digital-twin-ecosystem/">
+  <meta property="og:image" content="https://hadijannat.github.io/german-digital-twin-ecosystem/assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The German Digital Twin Ecosystem 2026 poster next to its title and key figures: 151 entities, 52 standards, 194 citations.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The German Digital Twin Ecosystem · 2026">
+  <meta name="twitter:description" content="A cited, open atlas of Germany's federated digital twin stack. CC BY 4.0.">
+  <meta name="twitter:image" content="https://hadijannat.github.io/german-digital-twin-ecosystem/assets/social-preview.png">
+
+  <style>
+    :root { color-scheme: dark; --ink: #e8eef7; --dim: #94a3b8; --line: rgba(148, 197, 255, 0.18); --accent: #5eead4; }
+    * { box-sizing: border-box; margin: 0; }
+    html { background: #050b16; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", sans-serif;
+      background: radial-gradient(120% 80% at 70% 0%, #0f2747 0%, #081426 50%, #050b16 100%) fixed;
+      color: var(--ink); line-height: 1.5;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 56px 24px 40px; }
+    .kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: var(--accent); }
+    h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.01em; margin: 12px 0 14px; }
+    .lede { font-size: 19px; color: #a9b8cc; max-width: 760px; }
+    .stage {
+      margin: 36px 0 28px; aspect-ratio: 16 / 9; width: 100%; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 120px rgba(56, 189, 248, 0.12);
+    }
+    .stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .stats { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-bottom: 40px; }
+    .stats div { color: var(--dim); font-size: 14px; letter-spacing: 0.03em; }
+    .stats b { display: block; color: #fff; font-size: 30px; letter-spacing: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .grid a {
+      display: block; padding: 18px 20px; border-radius: 12px; text-decoration: none; color: var(--ink);
+      background: rgba(15, 39, 71, 0.45); box-shadow: inset 0 0 0 1px var(--line); transition: background 0.15s;
+    }
+    .grid a:hover, .grid a:focus-visible { background: rgba(30, 64, 110, 0.6); outline: none; }
+    .grid strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .grid span { font-size: 14px; color: var(--dim); }
+    h2 { font-size: 15px; letter-spacing: 0.16em; color: var(--dim); margin: 44px 0 14px; font-weight: 700; }
+    pre {
+      white-space: pre-wrap; font: 14px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: #cbd5e1;
+      background: rgba(2, 8, 20, 0.6); box-shadow: inset 0 0 0 1px var(--line); border-radius: 10px; padding: 16px 18px;
+    }
+    footer { max-width: 1180px; margin: 0 auto; padding: 24px; color: #64748b; font-size: 13px; border-top: 1px solid var(--line); }
+    footer a, .note a { color: #93c5fd; }
+    .note { color: var(--dim); font-size: 14px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">OPEN DATA ATLAS · 2026</div>
+    <h1>The German Digital Twin Ecosystem</h1>
+    <p class="lede">Germany's digital twin stack is federated, not centralised: anchored in policy and EU regulation, governed around the Asset Administration Shell, built on open source and exchanged through sovereign Manufacturing-X data spaces. This atlas maps it, with a source for every name.</p>
+
+    <div class="stage">
+      <iframe src="viz/v3-live.html" title="Animated poster of the German Digital Twin Ecosystem 2026" loading="eager"></iframe>
+    </div>
+
+    <div class="stats">
+      <div><b>151</b>verified entities</div>
+      <div><b>52</b>standards &amp; EU laws</div>
+      <div><b>194</b>verified citations</div>
+      <div><b>25</b>curated IDTA submodels</div>
+      <div><b>16</b>open-source repos</div>
+    </div>
+
+    <div class="grid">
+      <a href="viz/v3-live.html"><strong>Live poster ↗</strong><span>The animated 2026 edition, full screen</span></a>
+      <a href="viz/"><strong>Interactive explorer</strong><span>All 151 entities, relations, AAS anatomy and 194 sources</span></a>
+      <a href="viz/bionic-3d.html"><strong>3D bionic cutaway</strong><span>Real-time WebGL: orbit, explode, isolate each layer</span></a>
+      <a href="viz/signature.html"><strong>Signature 2026</strong><span>Low-text CGI edition with 91 hotspots</span></a>
+      <a href="viz/v2-live.html"><strong>Faithful v1 remake</strong><span>The 2025 layout with 2026 data and a compare curtain</span></a>
+      <a href="https://github.com/hadijannat/german-digital-twin-ecosystem"><strong>Data, code &amp; all files</strong><span>JSON, CSV, BibTeX, posters and films on GitHub</span></a>
+    </div>
+
+    <h2>SHARE OR REUSE A VISUAL</h2>
+    <pre>Visual: "The German Digital Twin Ecosystem (2026)" by Hadi Jannatabadi, CC BY 4.0.
+Source, data and 194 references: https://github.com/hadijannat/german-digital-twin-ecosystem</pre>
+    <p class="note">Images, films and data are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: post, print and adapt them, with credit. Code is MIT. <a href="https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/LICENSING.md">How to credit</a> · <a href="https://github.com/hadijannat/german-digital-twin-ecosystem/blob/main/CITATION.cff">Cite in a paper</a></p>
+  </main>
+  <footer>© 2025–2026 Hadi Jannatabadi · <a href="https://github.com/hadijannat/german-digital-twin-ecosystem">github.com/hadijannat/german-digital-twin-ecosystem</a> · CC BY 4.0 (data &amp; visuals), MIT (code)</footer>
+</body>
 </html>

@@ -989,7 +989,7 @@ def build_tier1_plinth(st: dict) -> str:
 
 def build_floating_docks(st: dict) -> str:
     """3 whisper-light icon-first floating glass docks + Swiss architectural elevation rail."""
-    # ===== 1. LEFT DOCK: OSS STACK (15) — Validate BEFORE Host! =====
+    # ===== 1. LEFT DOCK: OSS STACK — Validate BEFORE Host! =====
     dx, dy, dw, dh = 24, 384, 168, 496
     stages = [
         ("oss-create", "Create", "AASPE", "#94A3B8", False,
@@ -1278,9 +1278,11 @@ def build_html(st: dict) -> str:
     footer_line = (
         f"{st['entities_total']} Entities  ·  {st['standards_total']} Standards  ·  "
         f"{st['smt_unique_total']} Templates  ·  {st['oss_total']} OSS  ·  "
-        f"{st['citations_total']} Verified Citations (citations/REFERENCES.md)  ·  "
-        f"*Dual OT+IT  ·  CC-BY-4.0  ·  Dec 2026"
+        f"{st['citations_total']} Verified Citations  ·  "
+        f"*Dual OT+IT  ·  Dec 2026"
     )
+
+    credit_line = "© 2026 Hadi Jannatabadi  ·  github.com/hadijannat/german-digital-twin-ecosystem  ·  CC BY 4.0"
 
     stats_json = json.dumps(st)
 
@@ -1747,7 +1749,7 @@ def build_html(st: dict) -> str:
   }}
   .copy-btn:hover {{ border-color: #38BDF8; color: #FFFFFF; background: rgba(56, 189, 248, 0.18); }}
 
-  /* Sources Slide-Over Drawer (181 Citations) */
+  /* Sources Slide-Over Drawer */
   #sources-drawer {{
     position: fixed; top: 0; right: 0; bottom: 0;
     width: min(490px, 100vw);
@@ -2144,12 +2146,17 @@ def build_html(st: dict) -> str:
 
       <!-- 10. SLEEK GLASS FOOTER LINE (dynamically built from data/*.json) -->
       <g id="poster-footer">
-        <rect x="270" y="1026" width="1380" height="32" rx="16"
+        <rect x="270" y="1017" width="1380" height="46" rx="18"
               fill="rgba(7,15,24,0.70)" stroke="rgba(148,163,184,0.18)" stroke-width="0.85"/>
-        <text x="960" y="1046.2" text-anchor="middle"
+        <text x="960" y="1036.2" text-anchor="middle"
               font-family="'Avenir Next','Helvetica Neue',sans-serif"
               font-size="11.6" font-weight="600" letter-spacing="0.045em" fill="#9BB2C5">
           {esc(footer_line)}
+        </text>
+        <text x="960" y="1053" text-anchor="middle"
+              font-family="'Avenir Next','Helvetica Neue',sans-serif"
+              font-size="10.2" font-weight="500" letter-spacing="0.045em" fill="#7F97AB">
+          {esc(credit_line)}
         </text>
       </g>
     </svg>
@@ -2183,7 +2190,7 @@ def build_html(st: dict) -> str:
   <div id="pop-body"></div>
 </aside>
 
-<!-- Slide-Over 181 Verified Citations Drawer -->
+<!-- Slide-Over Verified Citations Drawer -->
 <aside id="sources-drawer" role="dialog" aria-modal="false" aria-label="Verified Citations">
   <div id="src-head">
     <div id="src-head-row">
@@ -2806,7 +2813,7 @@ def build_html(st: dict) -> str:
       parts.push(`<div class="pop-meta-row"><a class="pop-link" href="${{escHtml(info.url)}}" target="_blank" rel="noopener noreferrer">Official Source &nearr;</a></div>`);
     }}
 
-    // Verified numbered citations sorted strictly by citation index [1..181]
+    // Verified numbered citations sorted strictly by citation index [1..N]
     const resolvedCits = [...new Set(info.citKeys || [])]
       .map(k => ({{ key: k, idx: citIndex(k), c: citsByKey[k] || citsByKey[k.toLowerCase()] }}))
       .filter(x => x.c)
@@ -2895,7 +2902,7 @@ def build_html(st: dict) -> str:
   }});
 
   // =========================================================================
-  // 3. TOOLBAR CONTROLS: Pause, Δ '26, Compare v1, Tour, 181 Sources
+  // 3. TOOLBAR CONTROLS: Pause, Δ '26, Compare v1, Tour, Sources
   // =========================================================================
   function togglePlay() {{
     playing = !playing;
@@ -2939,10 +2946,10 @@ def build_html(st: dict) -> str:
   // Guided Tour (01 BASE -> 02 CORE -> 03 DATA -> 04 APPS -> OSS)
   const TOUR_STEPS = [
     {{ layer: "1", badge: "01 / 05", text: "01 BASE — German Ministries (BMWE, BMFTR, BMDS '25), EU Laws & Standards" }},
-    {{ layer: "2", badge: "02 / 05", text: "02 CORE — IDTA (142), AAS v3.2, ZVEI · VDMA · Bitkom & OPC UA Bridge" }},
-    {{ layer: "3", badge: "03 / 05", text: "03 DATA — Catena-X LIVE (1,069), Factory-X, Aerospace-X, energy data-X" }},
-    {{ layer: "4", badge: "04 / 05", text: "04 APPS — Research (22), Industry OT (30), Software IT (23) & Integrators (6)" }},
-    {{ layer: "oss", badge: "05 / 05", text: "OSS STACK — 15 Open-Source Tools (Validate runs BEFORE Host in CI/CD)" }},
+    {{ layer: "2", badge: "02 / 05", text: "02 CORE — IDTA ({st['idta_members']}), AAS v3.2, ZVEI · VDMA · Bitkom & OPC UA Bridge" }},
+    {{ layer: "3", badge: "03 / 05", text: "03 DATA — Catena-X LIVE ({st['catenax_orgs']}), Factory-X, Aerospace-X, energy data-X" }},
+    {{ layer: "4", badge: "04 / 05", text: "04 APPS — Research ({st['research_total']}), Industry OT ({st['ot_total']}), Software IT ({st['it_total']}) & Integrators ({st['integrators_total']})" }},
+    {{ layer: "oss", badge: "05 / 05", text: "OSS STACK — {st['oss_total']} Open-Source Tools (Validate runs BEFORE Host in CI/CD)" }},
   ];
   let tourIdx = -1;
   function applyTour(idx) {{
@@ -2965,7 +2972,7 @@ def build_html(st: dict) -> str:
   el("tour-next").addEventListener("click", () => applyTour((tourIdx + 1) % TOUR_STEPS.length));
   el("tour-done").addEventListener("click", () => applyTour(-1));
 
-  // 181 Sources Slide-Over Drawer
+  // Sources Slide-Over Drawer
   const sortedCits = [...(DATA.citations || [])]
     .map(c => ({{ c, idx: citIndex(c.key) || 999 }}))
     .sort((a, b) => a.idx - b.idx);

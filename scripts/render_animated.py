@@ -1192,7 +1192,7 @@ def build_animated_html(reg: Registry) -> str:
 
     <!-- Stats Bar -->
     <text x="960" y="93.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.6" font-weight="600" letter-spacing="0.95" fill="#94A3B8">
-      <tspan font-weight="800" fill="#FFFFFF">{total_entities}</tspan> ENTITIES   ·   <tspan font-weight="800" fill="#67E8F9">{total_standards}</tspan> STANDARDS &amp; LAWS   ·   <tspan font-weight="800" fill="#6EE7B7">{total_smts}</tspan> IDTA TEMPLATES   ·   <tspan font-weight="800" fill="#FDE68A">{total_tools}</tspan> OSS REPOS   ·   <tspan font-weight="800" fill="#DDD6FE">{total_citations}</tspan> CITATIONS   ·   <tspan fill="#64748B">VERIFIED 2026-12-05 · CC-BY-4.0</tspan>
+      <tspan font-weight="800" fill="#FFFFFF">{total_entities}</tspan> ENTITIES   ·   <tspan font-weight="800" fill="#67E8F9">{total_standards}</tspan> STANDARDS &amp; LAWS   ·   <tspan font-weight="800" fill="#6EE7B7">{total_smts}</tspan> IDTA TEMPLATES   ·   <tspan font-weight="800" fill="#FDE68A">{total_tools}</tspan> OSS REPOS   ·   <tspan font-weight="800" fill="#DDD6FE">{total_citations}</tspan> CITATIONS   ·   <tspan fill="#64748B">VERIFIED 2026-12-05 · CC BY 4.0</tspan>
     </text>
   </g>
 
@@ -1368,7 +1368,7 @@ def build_animated_html(reg: Registry) -> str:
       <tspan font-weight="400" fill="#94A3B8"> — Exact [N] indices synced 1:1 with citations/REFERENCES.md</tspan>
     </text>
     <text x="1885" y="1008.5" text-anchor="end" font-family="{FONT_MONO}" font-size="6.25" fill="#94A3B8">
-      Full {total_citations}-source BibTeX &amp; CFF pack in repo  ·  <tspan font-weight="700" fill="#E2E8F0">CC-BY-4.0</tspan>  ·  Verified <tspan font-weight="700" fill="#E2E8F0">2026-12-05</tspan>
+      Full {total_citations}-source BibTeX &amp; CFF pack in repo  ·  Verified <tspan font-weight="700" fill="#E2E8F0">2026-12-05</tspan>  ·  © 2026 <tspan font-weight="700" fill="#E2E8F0">Hadi Jannatabadi</tspan>  ·  github.com/hadijannat/german-digital-twin-ecosystem  ·  <tspan font-weight="700" fill="#E2E8F0">CC BY 4.0</tspan>
     </text>
     <line x1="33" y1="1012.5" x2="1885" y2="1012.5" stroke="#1E293B" stroke-width="0.7"/>
     {"".join(cit_cells)}

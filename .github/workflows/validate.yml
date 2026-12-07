@@ -1,0 +1,38 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Optional: lets validate.py also run full JSON Schema Draft 2020-12 checks.
+      - run: pip install jsonschema
+
+      - name: Validate data, citations and cross-references
+        run: python3 scripts/validate.py --strict-unused-citations --require-verified
+
+      - name: Self-tests (fixtures, negative cases, determinism)
+        run: make self-test
+
+      # The generated files are committed; rebuilding them must not change a byte.
+      - name: Generated files are up to date
+        run: |
+          make build
+          git diff --exit-code -- citations exports viz/data-bundle.js
+
+# The live URL audit (make check-urls) is not run here: ten publisher sites
+# answer automated clients with HTTP 403, so it needs a human to read the result.

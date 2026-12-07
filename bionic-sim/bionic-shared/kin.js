@@ -7,12 +7,12 @@ export const FPS = 60;
 
 // Verified German Digital Twin Ecosystem v2.0.0 facts (data/*.json, 2026-12-05)
 export const FACTS = {
-  entities: 147,
-  standards: 50,
+  entities: 151,
+  standards: 52,
   submodelIds: 58,
   submodelDirs: 56,
-  ossRepos: 15,
-  citations: 181,
+  ossRepos: 16,
+  citations: 194,
   idtaMembers: 142,
   catenaOrgsFrom: 182,
   catenaOrgsTo: 1069,
@@ -22,7 +22,7 @@ export const FACTS = {
     2: { id: 'heart', code: '02', verb: 'STANDARDIZE', title: 'Articulated Thoracic Core', subtitle: 'IDTA · AAS v3.2 · OPC UA Bridge', count: 9, accent: '#0284C7' },
     3: { id: 'spine', code: '03', verb: 'BUILD', title: 'Helical Vascular Spine', subtitle: 'IEC 62890 · Eclipse Digital Twin', count: 15, accent: '#059669' },
     4: { id: 'highway', code: '04', verb: 'EXCHANGE', title: 'Sovereign Vascular Membrane', subtitle: 'Manufacturing-X · DSP · Gaia-X 3.0', count: 39, accent: '#0891B2' },
-    5: { id: 'canopy', code: '05', verb: 'ADOPT', title: 'Bionic Canopy Petals', subtitle: '81 Verified Ecosystem Actors', count: 81, accent: '#D97706' },
+    5: { id: 'canopy', code: '05', verb: 'ADOPT', title: 'Bionic Canopy Petals', subtitle: '84 Verified Ecosystem Actors', count: 81, accent: '#D97706' },
   },
   submodels: [
     { id: '02006', name: 'Nameplate', color: '#0284C7' },
@@ -138,12 +138,12 @@ export const BEATS = [
     focus: 0,
     tag: 'LIVING ECOSYSTEM · 2026',
     headline: 'German Digital Twin',
-    sub: '5 articulated bionic layers · 147 verified entities',
+    sub: '5 articulated bionic layers · 151 verified entities',
     kpis: [
-      { v: '147', k: 'Entities' },
-      { v: '50', k: 'Standards' },
+      { v: '151', k: 'Entities' },
+      { v: '52', k: 'Standards' },
       { v: '58', k: 'IDTA Templates' },
-      { v: '181', k: 'Citations' },
+      { v: '194', k: 'Citations' },
     ],
   },
   {
@@ -182,7 +182,7 @@ export const BEATS = [
     headline: 'Helical Open-Source Spine',
     sub: 'Create → Validate → Host → View · Eclipse Digital Twin',
     kpis: [
-      { v: '15', k: 'OSS Repos' },
+      { v: '16', k: 'OSS Repos' },
       { v: 'IEC 62890', k: 'Type→Inst.' },
       { v: 'Pre-Host', k: 'Validate Gate' },
       { v: '6', k: 'Lifecycle Stages' },
@@ -197,7 +197,7 @@ export const BEATS = [
     sub: 'Catena-X LIVE · Factory-X · Aerospace-X · energy data-X',
     kpis: [
       { v: '1,069', k: 'Catena-X Orgs' },
-      { v: '39', k: 'Dataspace Nodes' },
+      { v: '40', k: 'Dataspace Nodes' },
       { v: 'DIS 26450', k: 'DSP Protocol' },
       { v: '3.0', k: 'Gaia-X Trust' },
     ],
@@ -208,11 +208,11 @@ export const BEATS = [
     focus: 5,
     tag: '05 · ADOPT · EXPLODED BLOOM',
     headline: 'Bionic Canopy & Return Flow',
-    sub: 'Research 22 · OT 30 · IT 23 · Integrators 6',
+    sub: 'Research 23 · OT 30 · IT 25 · Integrators 6',
     kpis: [
-      { v: '81', k: 'Adopter Actors' },
+      { v: '84', k: 'Adopter Actors' },
       { v: '30', k: 'OT Hardware' },
-      { v: '23', k: 'IT Enablers' },
+      { v: '25', k: 'IT Enablers' },
       { v: '6', k: 'Integrators' },
     ],
   },
@@ -222,12 +222,12 @@ export const BEATS = [
     focus: 0,
     tag: 'OPEN ARCHITECTURE · CC-BY-4.0',
     headline: 'One Sovereign Industrial Organism',
-    sub: '147 Entities · 50 Standards · 58 Templates · 181 Verified Citations',
+    sub: '151 Entities · 52 Standards · 58 Templates · 194 Verified Citations',
     kpis: [
-      { v: '147', k: 'Entities' },
-      { v: '50', k: 'Standards' },
+      { v: '151', k: 'Entities' },
+      { v: '52', k: 'Standards' },
       { v: '58', k: 'Templates' },
-      { v: '181', k: 'Citations' },
+      { v: '194', k: 'Citations' },
     ],
   },
 ];

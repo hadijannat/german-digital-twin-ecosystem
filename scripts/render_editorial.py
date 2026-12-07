@@ -1005,8 +1005,9 @@ def build_html(reg: Registry) -> str:
     cnt_ds_more = cnt_ds_total - 4         # 22 more dataspaces in repo
 
     # Sanity-assert expected Layer 4 sums
-    assert cnt_l4 == 81, f"Expected 81 Layer 4 actors, got {cnt_l4}"
-    assert total_entities == 147, f"Expected 147 entities, got {total_entities}"
+    n_l4_data = sum(1 for e in reg.ecosystem["entities"] if e["layer"] == "4-ecosystem-apps")
+    assert cnt_l4 == n_l4_data == 84, f"Expected 84 Layer 4 actors, districts={cnt_l4}, layer field={n_l4_data}"
+    assert total_entities == 151, f"Expected 151 entities, got {total_entities}"
 
     # Resolve all inline citations dynamically via Registry.cite() — NEVER hardcoded!
     c_pol = reg.cite("gov-org-erlass-2025", "gov-pi40")
@@ -1969,7 +1970,7 @@ def build_html(reg: Registry) -> str:
 
     <!-- Subtle repository & license credit -->
     <text x="557" y="1334.0" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.9" font-weight="600"
-          letter-spacing="0.3" fill="#64748B">Full BibTeX &amp; CITATION.cff in repository (citations/REFERENCES.md)  ·  Verified 2026-12-05  ·  CC-BY-4.0</text>
+          letter-spacing="0.3" fill="#64748B">Full BibTeX &amp; CITATION.cff in repository (citations/REFERENCES.md)  ·  Verified 2026-12-05  ·  © 2026 Hadi Jannatabadi  ·  github.com/hadijannat/german-digital-twin-ecosystem  ·  CC BY 4.0</text>
   </g>
 </svg>"""
 

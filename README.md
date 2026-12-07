@@ -1,142 +1,83 @@
-# The German Digital Twin Ecosystem — v2.0 (December 2026)
+<div align="center">
 
-**Verified Open Dataset · Citation Registry · Interactive 3D Bionic WebGL Cutaway & 60 fps Scored Films · Signature Modern 2026 CGI Redesign · 4 Companion Animated Suites · Pure-Vector Posters · 7-Tab Explorer**
+# The German Digital Twin Ecosystem · 2026
 
-`151 Entities` · `52 Standards & EU Laws` · `25 Curated Submodels (58 IDTA Base IDs)` · `16 OSS Repos` · `194 Verified Citations` · `215 Directed Relations` · `100% Citation Coverage` · `Dual License: MIT + CC BY 4.0`
+**A cited atlas of Germany's federated digital twin stack: an open dataset, a 194-entry bibliography, an interactive explorer, and a suite of posters and films built from that data.**
+
+[![Data & visuals: CC BY 4.0](https://img.shields.io/badge/data%20%26%20visuals-CC%20BY%204.0-ef9421)](LICENSE)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-2b6cb0)](LICENSE-CODE)
+[![Validate](https://github.com/hadijannat/german-digital-twin-ecosystem/actions/workflows/validate.yml/badge.svg)](https://github.com/hadijannat/german-digital-twin-ecosystem/actions/workflows/validate.yml)
+[![Citation coverage 100%](https://img.shields.io/badge/citation%20coverage-100%25-2f855a)](research/verification_report.md)
+[![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-555)](CHANGELOG.md)
+[![Live site](https://img.shields.io/badge/live-GitHub%20Pages-24292f?logo=github)](https://hadijannat.github.io/german-digital-twin-ecosystem/)
+
+<a href="https://hadijannat.github.io/german-digital-twin-ecosystem/viz/v3-live.html">
+  <img src="assets/german-digital-twin-ecosystem-2026-v3-live.gif" alt="Animated 2026 edition of the German Digital Twin Ecosystem poster: a signal walks from the policy bedrock up the digital thread into the Asset Administration Shell cube, along the Manufacturing-X pipelines to the dataspace domes, and up into the three industry districts." width="100%">
+</a>
+
+**[▶ Open the live poster](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/v3-live.html)** · [4K still](assets/german-digital-twin-ecosystem-2026-v3.png) · [Full HD MP4](assets/german-digital-twin-ecosystem-2026-v3-live.mp4) · [Explorer](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/) · [3D cutaway](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/bionic-3d.html) · [Dataset](data/)
+
+| **151** | **52** | **194** | **25** | **16** |
+| :---: | :---: | :---: | :---: | :---: |
+| verified entities | standards & EU laws | verified citations | curated IDTA submodels | open-source repos |
+
+</div>
+
+> Germany is not building a single centralised industrial cloud. It is building a **federated, open-standard digital twin stack**, anchored in German industrial policy and EU regulation, governed neutrally around the **Asset Administration Shell (AAS)**, run on **open-source infrastructure**, and exchanged peer-to-peer through **sovereign Manufacturing-X data spaces**.
+
+Every name on every poster comes from [`data/ecosystem.json`](data/ecosystem.json), and every record there links to at least one source in [`citations/REFERENCES.md`](citations/REFERENCES.md). The posters are rendered from the data by scripts in [`scripts/`](scripts/), so a correction to the data flows into every visual on the next build.
 
 ---
 
-> Germany is not building a single centralized industrial cloud. It is building a **federated, open-standard digital twin stack** anchored in German industrial policy and EU regulation, governed neutrally around the **Asset Administration Shell (AAS)**, executed on **open-source infrastructure**, and exchanged peer-to-peer through **sovereign Manufacturing-X data spaces**.
+## Gallery
 
-### #1 Flagship Hero: Signature Modern 2026 (`16:9` — Low-Text CGI, Animated & Interactive)
-
-![The German Digital Twin Ecosystem — Signature Modern 2026 CGI Redesign (Dec 2026)](assets/german-digital-twin-ecosystem-2026-signature.gif)
-
-*Pure raytraced glass/titanium 3D sculpture (`base-signature-3d.jpg`) engineered for instant **`640 px` feed legibility**: **`227` static words (`−80.3%` vs. dense diagrams)**, **`64` custom inline SVG brand marks, flags & icons**, **zero inline bracket clutter**, ultra-light **`1.20 MB` `0`-seam GIF** (`1440 × 810`, `20 fps`, `4.0 s`), and a full offline interactive app with **`91` hotspots (`88` unique targets)**, searchable **`181 Sources` slide-over drawer**, smart left/right popovers (`Copy BibTeX` / `Copy APA`), `Δ '26`, `Tour`, and draggable **`Compare v1` split-curtain**.*  
-**[▶ Launch Signature App (`viz/signature.html`)](viz/signature.html)** · **[Full HD MP4 (`2.11 MB`)](assets/german-digital-twin-ecosystem-2026-signature.mp4)** · **[4K Still (`3.70 MB`)](assets/german-digital-twin-ecosystem-2026-signature.png)** · **[3D Bionic WebGL (`viz/bionic-3d.html`)](viz/bionic-3d.html)** · **[Faithful v2.0 Live (`viz/v2-live.html`)](viz/v2-live.html)** · **[7-Tab Atlas (`viz/index.html`)](viz/index.html)**
-
-### Co-Flagship: Interactive 3D Bionic WebGL Cutaway & 60 fps Scored Films (`16:9` + `4:5` w/ 48 kHz Audio)
-
-![The German Digital Twin Ecosystem — Interactive 3D Bionic WebGL Teardown Preview (Dec 2026)](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)
-
-*Industrial biomimicry real-time Three.js WebGL cutaway built from reproducible source modules in [`bionic-sim/`](bionic-sim/) paired with a mastered **`48 kHz` procedural stereo score** (`113` cues synced to `timeline.json`, D Dorian → open Dadd9, **`-14.0 LUFS` / `-2.8 dBFS` true peak**, `+faststart`). Spin/zoom in your browser with **`Solid / Glass / Explode`**, **5 subsystem isolations**, **Auto Tour** with instant cursor handoff, and a live searchable **181-citation & BibTeX drawer** — or share native **`60 fps` `24.0 s` sound-on films** in both `16:9` widescreen and `4:5` mobile portrait.*  
-**[▶ Launch 3D Bionic Cutaway (`viz/bionic-3d.html`)](viz/bionic-3d.html)** · **[16:9 v2 Film (`25.0 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4)** · **[4:5 v2 Film (`23.0 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4)** · [16:9 original (`24.6 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4) · [4:5 original (`21.3 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4) · **[Preview GIF (`3.8 MiB`)](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)** · **[4K Hero Still (`1.24 MB`)](assets/german-digital-twin-ecosystem-2026-bionic-hero.png)**
-
-### 2026 Edition of the Original v1 Poster (`16:9` 4K Still & Animated)
-
-![The German Digital Twin Ecosystem 2026 — last year's v1 poster rebuilt with 2026 names (Dec 2026)](assets/german-digital-twin-ecosystem-2026-v3.png)
-
-*Last year's v1 layout rebuilt for 2026: bedrock, the hexagon around IDTA, the Manufacturing-X deck, three districts, the digital thread, steps 1–4 and side panels A–C. The 3D base has no text in it; every label is typed on top, and all `46` names come from the `featured_in_poster` entities in [`data/ecosystem.json`](data/ecosystem.json) (BMWE, BMFTR and BMDS for the ministries, Cumulocity for Software AG, EU Data Act, Battery Regulation and ESPR / DPP on the bedrock).*  
-**[4K Still (`5.43 MB`)](assets/german-digital-twin-ecosystem-2026-v3.png)** · [Original v1 (2025)](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg)
-
-*Animated edition: the 3D base stays fixed and only light moves. One signal walks the four stages in order: bedrock, up the digital thread into the AAS cube, along the four Manufacturing-X pipelines to the dataspace domes, then up into the three districts. Panel A's toolkit cards and panel C's lifecycle ring follow. A 4 s guided intro leads into a seamless 8 s loop, with a stage caption sized for the LinkedIn feed.*  
-**[▶ Live Page (`viz/v3-live.html`)](viz/v3-live.html)** · **[Full HD MP4 (`3.25 MB`, `12 s`)](assets/german-digital-twin-ecosystem-2026-v3-live.mp4)** · **[Loop GIF (`1.11 MB`, `8 s`)](assets/german-digital-twin-ecosystem-2026-v3-live.gif)**
-
-#### Companion Animated Editions
-
-| Faithful v2.0 Live `16:9` — Direct v1 Remake | Compact 3D Hybrid `16:9` — Diorama + Sidebars |
+| Signature 2026 · `16:9` | Faithful v1 remake · `16:9` |
 | :---: | :---: |
-| ![The German Digital Twin Ecosystem — Faithful v2.0 Live Remake (Dec 2026)](assets/german-digital-twin-ecosystem-2026-v2-live.gif) | ![The German Digital Twin Ecosystem — v2.0 Animated 3D Hybrid Architecture (Dec 2026)](assets/german-digital-twin-ecosystem-2026-animated-web.gif) |
-| **`1440 × 810` (`2.09 MB`, `4.0 s`)** · `55` `[N]` refs · [Interactive](viz/v2-live.html) · [HD MP4](assets/german-digital-twin-ecosystem-2026-v2-live.mp4) · [4K Still](assets/german-digital-twin-ecosystem-2026-v2-live.png) | **`1200 × 675` (`1.84 MB`, `4.0 s`)** · `55` `[N]` refs · [HD MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4) · [4K Still](assets/german-digital-twin-ecosystem-2026-hero-3d.png) |
+| [![Signature 2026: a low-text glass and titanium sculpture of the ecosystem](assets/german-digital-twin-ecosystem-2026-signature.gif)](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/signature.html) | [![The v1 layout rebuilt with 2026 data and 55 inline citations](assets/german-digital-twin-ecosystem-2026-v2-live.gif)](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/v2-live.html) |
+| [Interactive](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/signature.html) · [MP4](assets/german-digital-twin-ecosystem-2026-signature.mp4) · [4K](assets/german-digital-twin-ecosystem-2026-signature.png) | [Interactive](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/v2-live.html) · [MP4](assets/german-digital-twin-ecosystem-2026-v2-live.mp4) · [4K](assets/german-digital-twin-ecosystem-2026-v2-live.png) |
+| **3D bionic cutaway · WebGL** | **Isometric diorama · `16:9`** |
+| [![A real-time 3D bionic machine whose five subsystems stand for the five layers](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/bionic-3d.html) | [![An isometric 3D diorama with glass side panels and animated data flows](assets/german-digital-twin-ecosystem-2026-animated-web.gif)](assets/german-digital-twin-ecosystem-2026-animated.mp4) |
+| [Interactive](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/bionic-3d.html) · [16:9 film](assets/german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4) · [4:5 film](assets/german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4) | [MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4) · [4K](assets/german-digital-twin-ecosystem-2026-hero-3d.png) |
+| **Living Tree · `4:5`** | **Bright editorial · `4:5`** |
+| [![The ecosystem as a tree: regulation roots, an AAS trunk, dataspace boughs and an adopter canopy](assets/german-digital-twin-ecosystem-2026-living-tree.gif)](assets/german-digital-twin-ecosystem-2026-living-tree.mp4) | [![A bright, mobile-first system-flow poster of the five layers](assets/german-digital-twin-ecosystem-2026-editorial.gif)](assets/german-digital-twin-ecosystem-2026-editorial.mp4) |
+| [MP4](assets/german-digital-twin-ecosystem-2026-living-tree.mp4) · [2× still](assets/german-digital-twin-ecosystem-2026-living-tree.png) | [MP4](assets/german-digital-twin-ecosystem-2026-editorial.mp4) · [2× still](assets/german-digital-twin-ecosystem-2026-editorial.png) |
 
-| Living Tree `4:5` — Storytelling Animated | Bright Editorial `4:5` — System Flow Animated |
-| :---: | :---: |
-| ![The German Digital Twin Ecosystem — v2.0 Solarpunk Living Tree 4:5 Animated Poster (Dec 2026)](assets/german-digital-twin-ecosystem-2026-living-tree.gif) | ![The German Digital Twin Ecosystem — v2.0 Bright 4:5 Mobile-First Editorial Poster (Dec 2026)](assets/german-digital-twin-ecosystem-2026-editorial.gif) |
-| **`1080 × 1350` (`2.24 MB`, `4.0 s`)** · `35` `[N]` refs · [HD MP4](assets/german-digital-twin-ecosystem-2026-living-tree.mp4) · [2× Still](assets/german-digital-twin-ecosystem-2026-living-tree.png) | **`1080 × 1350` (`2.32 MB`, `4.0 s`)** · `32` `[N]` refs · [HD MP4](assets/german-digital-twin-ecosystem-2026-editorial.mp4) · [2× Still](assets/german-digital-twin-ecosystem-2026-editorial.png) |
-
-*All citations across every interactive app and poster edition sync 1:1 with [`citations/REFERENCES.md`](citations/REFERENCES.md). Prefer a flat printable schematic? See the [Pure-Vector 4K Poster](assets/german-digital-twin-ecosystem-2026.png) (`.png` / `.svg` / `.pdf`).*
-
-### Visual & Interactive Deliverables
-
-#### (a) Signature Modern 2026 CGI Redesign (`16:9` — #1 Flagship, Low-Text Logo-First)
-*Raytraced glass/titanium sculpture (`base-signature-3d.jpg`, `1376 × 768`) with `227` canvas words (`−80.3%` reduction), `64` custom inline SVG logos/flags/icons (`0` external hotlinks, `0` emojis), `0` inline bracket soup, and full progressive disclosure of all `181` verified citations inside `viz/signature.html`.*
-
-| Artifact | Format / Specs | Size | Best For |
-| :--- | :--- | :---: | :--- |
-| **[Interactive Signature App](viz/signature.html)** | Offline HTML/JS (`file://` & HTTP) · `91` hotspots (`88` unique) · `181 Sources` drawer · `Compare v1` · `Δ '26` · `Tour` | `170 KB` | Flagship interactive experience, instant citation search & BibTeX/APA copy |
-| **[Signature Animated GIF](assets/german-digital-twin-ecosystem-2026-signature.gif)** | `1440 × 810` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop, `max_mad=0` corners) | `1.20 MB` | Ultra-fast README hero, direct GIF sharing, newsletters |
-| **[Signature Full HD MP4](assets/german-digital-twin-ecosystem-2026-signature.mp4)** | `1920 × 1080` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `2.11 MB` | **#1 widescreen LinkedIn auto-loop video** (crisp `640 px` thumbnail legibility) |
-| **[Signature 4K Still (PNG)](assets/german-digital-twin-ecosystem-2026-signature.png)** | `3840 × 2160` RGB retina frame (`?capture=1&t=0.25`) | `3.70 MB` | Keynote covers, press kits, high-res print & slide decks |
-
-#### (b) Interactive 3D Bionic WebGL Cutaway & 60 fps Scored Films (`16:9` + `4:5` w/ 48 kHz Audio)
-*Real-time Three.js industrial biomimicry teardown driven by deterministic source modules in [`bionic-sim/`](bionic-sim/) (`bionic-shared/{kin,machine,stage,console}.js`, `bionic-film/{main.js,timeline.json}`, `bionic-live/main.js`, `capture-gpu.mjs`) and scored via pure Python 3 stdlib ([`bionic-sim/bionic-shared/score.py`](bionic-sim/bionic-shared/score.py), `113` timeline cues, `-14.0 LUFS` / `-2.8 dBFS` true peak).*  
-*The **v2 films** are a redesign of the same machine, beat times and score ([`bionic-sim/bionic-film-v2/`](bionic-sim/bionic-film-v2/)): dark studio look, plain-language headlines, larger leader-line labels and a segmented progress bar. The original pale-studio films, the preview GIF and the hero still are kept as they were.*
-
-| Artifact | Format / Specs | Size | Best For |
-| :--- | :--- | :---: | :--- |
-| **[Interactive 3D Bionic Cutaway](viz/bionic-3d.html)** | Offline single-file Three.js WebGL (`file://` & HTTP) · Orbit/Zoom · `Solid / Glass / Explode` · `5` subsystem isolations · Auto Tour w/ handoff · `181`-citation & BibTeX drawer | `831 KB` | Interactive 3D engineering teardown, live talks & hands-on exploration |
-| **[16:9 v2 Film — dark studio redesign (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4)** | `1920 × 1080` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`8.45 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) · text in a left column, machine on the right | `25.0 MiB` | **Recommended widescreen film** for LinkedIn / YouTube / keynotes |
-| **[4:5 v2 Film — dark studio redesign (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4)** | `1080 × 1350` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`7.75 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) · headline and figures under the machine | `23.0 MiB` | **Recommended mobile-first LinkedIn portrait film** |
-| **[16:9 60 fps Scored Film (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4)** | `1920 × 1080` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`8.32 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) | `24.6 MiB` | Widescreen sound-on LinkedIn / YouTube / keynote engineering film |
-| **[4:5 60 fps Scored Film (MP4)](assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4)** | `1080 × 1350` · **`60 fps`** (`1,440` frames, `24.0 s`) · H.264 High (`7.17 Mbps`) + AAC `48 kHz` stereo (`258 kbps`, `-14.0 LUFS / -2.8 dBFS`, `+faststart`) | `21.3 MiB` | **Mobile-first `4:5` sound-on LinkedIn portrait engineering film** |
-| **[Bionic Looping Preview GIF](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif)** | `768 × 432` · `10 fps` · `6.9 s` (`69` frames, `3.5×` full-tour loop, two-pass palette) | `3.8 MiB` | Inline README / newsletter / chat preview of the 3D tour |
-| **[Bionic 4K Hero Still (PNG)](assets/german-digital-twin-ecosystem-2026-bionic-hero.png)** | `3840 × 2160` RGB daylight bionic studio render | `1.24 MB` | Ultra-clean 4K title slide, press cover & carousel opener |
-
-#### (c) Faithful v2.0 Live Remake (`16:9` — Direct v1 Layout + Inline Citations)
-*Exact wide silhouette of the viral v1 graphic rebuilt atop a clean 3D monument (`base-v2-monument.jpg`, `1376 × 768`) with `55` synced `[N]` citations, direct rooftop pins, fixed v1 errata (incl. `Cumulocity`, `Adopters` header, `IDTA 02027` AIMC, Panel B → Layer 2 arrow, Step 4 spanning all 3 cities), and an offline-ready interactive canvas (`viz/v2-live.html`).*
-
-| Artifact | Format / Specs | Size | Best For |
-| :--- | :--- | :---: | :--- |
-| **[Interactive v2.0 Live Poster](viz/v2-live.html)** | Offline HTML/JS (`file://` & HTTP) · `60` hotspots · `Compare v1` curtain · `16` Δ pins · `Tour 1→4` | `186 KB` | Direct 1:1 v1→v2 swipe comparison & annotated BibTeX/APA popovers |
-| **[v2.0 Live Animated GIF](assets/german-digital-twin-ecosystem-2026-v2-live.gif)** | `1440 × 810` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `2.09 MB` | Annotated direct GIF sharing, talks |
-| **[v2.0 Live Full HD MP4](assets/german-digital-twin-ecosystem-2026-v2-live.mp4)** | `1920 × 1080` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `3.62 MB` | Direct "1-year later v1 → v2" LinkedIn HD auto-loop video |
-| **[v2.0 Live 4K Still (PNG)](assets/german-digital-twin-ecosystem-2026-v2-live.png)** | `3840 × 2160` RGB retina frame (`?capture=1&t=0.25`) | `4.83 MB` | Direct drop-in 2026 4K remake of the original v1 poster |
-
-#### (d) Solarpunk Living Tree `4:5` Animated Suite *(Storytelling Metaphor Edition)*
-*Organic ecosystem metaphor (`base-living-tree.jpg`, roots → trunk/pavilion → glowing boughs → sunlit canopy) layered with pixel-calibrated vector labels, `35` synced `[N]` citations, and 8 seamless periodic animations (root veins, water ripples, spiraling emerald OSS vine, pavilion crystal, golden footbridge orb, aqua bough flows, fireflies, and `IEC 62890` dewdrop return arc).*
-
-| Artifact | Format / Specs | Size | Best For |
-| :--- | :--- | :---: | :--- |
-| **[Living Tree HD MP4](assets/german-digital-twin-ecosystem-2026-living-tree.mp4)** | `1080 × 1350` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `3.65 MB` | Scroll-stopping LinkedIn portrait storytelling video |
-| **[Living Tree Animated GIF](assets/german-digital-twin-ecosystem-2026-living-tree.gif)** | `1080 × 1350` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `2.24 MB` | Direct portrait GIF sharing, newsletters, visual hook |
-| **[Living Tree 2× Retina Still (PNG)](assets/german-digital-twin-ecosystem-2026-living-tree.png)** | `2160 × 2700` RGB static frame (`4:5` portrait) | `3.81 MB` | High-res keynote covers & Slide 1 of `4:5` LinkedIn arcs |
-| **[Live Living Tree HTML](assets/poster/living-tree-4x5.html)** | Standalone `1080 × 1350` `60 fps` browser canvas (`?t=p` clock) | `106 KB` | Offline live demos & deterministic frame capture |
-
-#### (e) Bright `4:5` Portrait Editorial Animated Suite *(Mobile-First System Flow)*
-*ByteByteGo-inspired, zero-sidebar daylight architecture designed for effortless smartphone readability (zero pinch-zooming, 18 bespoke layered SVG icons, `32` synced `[N]` citations, seamless `4.0 s` loop).*
-
-| Artifact | Format / Specs | Size | Best For |
-| :--- | :--- | :---: | :--- |
-| **[Editorial HD MP4](assets/german-digital-twin-ecosystem-2026-editorial.mp4)** | `1080 × 1350` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `3.09 MB` | **#1 mobile portrait LinkedIn auto-loop video** |
-| **[Editorial Animated GIF](assets/german-digital-twin-ecosystem-2026-editorial.gif)** | `1080 × 1350` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `2.32 MB` | Direct portrait GIF sharing, newsletters, README preview |
-| **[Editorial 2× Retina Still (PNG)](assets/german-digital-twin-ecosystem-2026-editorial.png)** | `2160 × 2700` RGB static frame (`4:5` portrait) | `1.75 MB` | Crisp daylight mobile posts, carousels, light-mode decks |
-| **[Live Editorial HTML](assets/poster/editorial-4x5.html)** | Standalone `1080 × 1350` `60 fps` browser canvas (`?t=p` clock) | `156 KB` | Offline live demos & deterministic frame capture |
-
-#### (f) Compact Dark `16:9` Animated 3D Hybrid Suite *(Isometric Diorama + Sidebars)*
-*Combines a text-free 3D isometric architectural diorama (`base-diorama-3d.jpg`) with glassmorphic side panels, `55` synced `[N]` citations, and 9 seamlessly looping animated flow systems (marching-ants dashed arrows, glowing data packets, radar pulses).*
-
-| Artifact | Format / Specs | Size | Best For |
-| :--- | :--- | :---: | :--- |
-| **[Flagship Animated GIF](assets/german-digital-twin-ecosystem-2026-animated.gif)** | `1440 × 810` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `2.50 MB` | High-res widescreen GIF sharing, talks, embeds |
-| **[Web Animated GIF](assets/german-digital-twin-ecosystem-2026-animated-web.gif)** | `1200 × 675` · `20 fps` · `4.0 s` (`80` frames, `0`-seam loop) | `1.84 MB` | Lightweight inline web previews |
-| **[Full HD Animated MP4](assets/german-digital-twin-ecosystem-2026-animated.mp4)** | `1920 × 1080` · `30 fps` · `12.0 s` (`3×` loop, H.264 `+faststart`) | `2.99 MB` | Widescreen LinkedIn native auto-loop HD video |
-| **[4K 3D Hybrid Still (PNG)](assets/german-digital-twin-ecosystem-2026-hero-3d.png)** | `3840 × 2160` RGB static frame | `4.57 MB` | Slide decks, LinkedIn multi-image carousels, posters |
-| **[Live Animated HTML](assets/poster/animated-ecosystem.html)** | Standalone `60 fps` browser canvas (`?t=0..1` clock) | `130 KB` | Offline live demos & deterministic frame capture |
-
-#### (g) Pure-Vector Schematic Suite & Interactive Explorer
-
-| Artifact | Format / Specs | Size | Best For |
-| :--- | :--- | :---: | :--- |
-| **[Pure-Vector Poster (PNG)](assets/german-digital-twin-ecosystem-2026.png)** | `3840 × 2160` 4K raster (`58` synced `[N]` refs) | `3.07 MB` | Crisp architectural schematics & slide decks |
-| **[Pure-Vector Poster (SVG)](assets/german-digital-twin-ecosystem-2026.svg)** | Standalone scalable vector (`0` external URLs) | `225 KB` | Infinite zoom, web embedding, remixing |
-| **[Pure-Vector Poster (PDF)](assets/german-digital-twin-ecosystem-2026.pdf)** | Print vector PDF (`9,171` selectable chars) | `1.23 MB` | A1/A0 wall posters, academic publications |
-| **[v1 → v2 Delta Card (PNG)](assets/v1-to-v2-delta-card.png)** | Portrait `1920 × 2400` (`4:5`, `23` synced `[N]` refs) | `1.28 MB` | LinkedIn carousel slide / executive delta summary |
-| **[Interactive 7-Tab Explorer](viz/index.html)** | Offline-ready HTML/JS (`file://` & HTTP, dark/light) | — | Searching all 147 entities, graph arcs, AAS v3.2, 181 citations |
-| **[Original v1 Graphic (2025)](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg)** | Archived JPEG (`1024 × 558`) | `323 KB` | Historical provenance of the Dec 2025 graphic |
+Also available: the [pure-vector poster](assets/german-digital-twin-ecosystem-2026.svg) ([PNG](assets/german-digital-twin-ecosystem-2026.png), [PDF](assets/german-digital-twin-ecosystem-2026.pdf)), the [v1 → v2 delta card](assets/v1-to-v2-delta-card.png), the [square full-poster motion film](assets/german-digital-twin-full-poster-motion.mp4), the [atlas-routes film](assets/german-digital-twin-architecture-motion.mp4), and the [original December 2025 graphic](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg). Full specifications are in [All deliverables](#all-deliverables) below.
 
 ---
 
-## Why This Repository Exists
+## Share or reuse a visual
 
-In December 2025, the v1 infographic *The German Digital Twin Ecosystem* received **393 reactions and 54 comments** on LinkedIn [[104]](citations/REFERENCES.md#ref-104). The full thread review covered 39 reader entries and 15 author replies. It led to additions such as HTW Berlin, Coalition-X, MTP, DEXPI and Eclipse AASPortal. The feedback ledger records which suggestions changed the atlas and where the evidence remains incomplete.
+All images, films and data are licensed **CC BY 4.0**: you may post, print, adapt and use them commercially, as long as you credit the source. Copy one of these lines:
 
-Each entity, standard, submodel and tool links to at least one source in the 194-entry bibliography. The dataset contains 222 distinct URLs. The release audit reached 212. Ten returned HTTP 403 to the link checker. [Verification report](research/verification_report.md)
+**Social posts**
+
+```text
+Visual: "The German Digital Twin Ecosystem (2026)" by Hadi Jannatabadi, CC BY 4.0.
+Source, data and 194 references: https://github.com/hadijannat/german-digital-twin-ecosystem
+```
+
+**Slides and reports**
+
+```text
+Source: The German Digital Twin Ecosystem (2026), Hadi Jannatabadi, github.com/hadijannat/german-digital-twin-ecosystem, CC BY 4.0
+```
+
+If you change a visual, add "adapted from" before the title. For papers, use the citation below or GitHub's **Cite this repository** button. Details are in [`LICENSING.md`](LICENSING.md).
 
 ---
 
-## Architectural Overview (4 Layers + Cross-Cutting Open-Source Spine)
+## Why this repository exists
 
-Every inline badge **`[N]`** below matches the deterministic numbering shared identically across [`citations/REFERENCES.md`](citations/REFERENCES.md), [`citations/references.bib`](citations/references.bib), [`citations/references.json`](citations/references.json), [`exports/*.csv`](exports/), and [`viz/data-bundle.js`](viz/data-bundle.js).
+In December 2025, the v1 infographic *The German Digital Twin Ecosystem* received **393 reactions and 54 comments** on LinkedIn [[104]](citations/REFERENCES.md#ref-104). The full thread review covered 39 reader entries and 15 author replies, and led to additions such as HTW Berlin, Coalition-X, MTP, DEXPI and Eclipse AASPortal. The [feedback ledger](docs/feedback-resolution.md) records which of the 22 suggestions changed the atlas and where the evidence is still incomplete.
+
+Each entity, standard, submodel and tool links to at least one source in the 194-entry bibliography. The dataset contains 222 distinct URLs; the release audit reached 212, and ten returned HTTP 403 to the link checker. See the [verification report](research/verification_report.md).
+
+---
+
+## Architecture: four layers and an open-source spine
+
+Every **`[N]`** below uses the same numbering as [`citations/REFERENCES.md`](citations/REFERENCES.md), [`references.bib`](citations/references.bib), [`references.json`](citations/references.json), [`exports/`](exports/) and [`viz/data-bundle.js`](viz/data-bundle.js).
 
 | Stratum | Districts (Entity Count) | Poster Flagships | Core Role & Key Citations |
 | :--- | :--- | :---: | :--- |
@@ -146,11 +87,10 @@ Every inline badge **`[N]`** below matches the deterministic numbering shared id
 | **Layer 4: Ecosystem Applications & Adoption** | `academia-research` (19), `testbeds-networks` (4), `ot-adopters` (30), `it-enablers` (25), `consultants-integrators` (6) — **84 total** | **17** | Fraunhofer institutes (`IESE`, `IOSB`, `ISST`, `IPA`, `IPT`, `IPK`, `IFF`, `IEE`), universities (`RWTH Aachen`, `TUM`, `TU Dresden`, `HSU`, `KIT`, `OVGU`), `DFKI`, `acatech`, `ifak`, `DLR`; testbeds & SME transfer (`ARENA2036`, `SmartFactory-KL`, `LNI 4.0`, `Transfer-X`); dual-role leaders (`Siemens`, `Bosch`); OT adopters, IT enablers (`SAP`, `Microsoft`, `Cumulocity`, `XITASO`, `IndustryApps`, etc.), and 6 roster-verified system integrators (`Accenture`, `Capgemini`, `MHP`, `msg`, `BearingPoint`, `Deloitte`). |
 | **Cross-Cutting: Open-Source Spine** | `cross-cutting` (1) — **1 total** | **1** | **Eclipse Digital Twin Top-Level Project** [[172]](citations/REFERENCES.md#ref-172) elevated from v1's tiny sidebar box in response to LinkedIn feedback (`C-03`), anchoring the 16-repository **6-stage OSS developer toolkit** (`Create → SDK → Validate → Host → View → Exchange`). |
 
-For full deep-dive technical commentary, read **[`docs/architecture.md`](docs/architecture.md)**.
+For the full technical commentary, read [`docs/architecture.md`](docs/architecture.md).
 
----
-
-## What Changed: v1 (Dec 2025) → v2 (Dec 2026)
+<details>
+<summary><b>What changed from v1 (December 2025) to v2 (December 2026)</b></summary>
 
 | Area | v1 Infographic (`2025-12-16`) | v2.0 Repository & Visuals (`2026-12-05`) | Ref |
 | :--- | :--- | :--- | :---: |
@@ -167,213 +107,188 @@ For full deep-dive technical commentary, read **[`docs/architecture.md`](docs/ar
 | **Dual Roles & New Districts** | Single-bucket placements; no integrators; no SME transfer hubs | Dual-role `secondary_districts` for **Siemens** & **Bosch**; new **Consultants & Integrators** district (6 verified firms); added **Transfer-X**, **SCALE-MX**, **HCDP**, **Furniture-X**, **FAIRagro**, **IndustryApps** | [[34]](citations/REFERENCES.md#ref-34)–[[36]](citations/REFERENCES.md#ref-36), [[43]](citations/REFERENCES.md#ref-43), [[46]](citations/REFERENCES.md#ref-46), [[48]](citations/REFERENCES.md#ref-48), [[54]](citations/REFERENCES.md#ref-54) |
 | **Visual & Copy Defects** | `End-to-End. IoT` typo, `Harting`/`Trumpf` casing, distorted `02006` glyph, mispointed Panel B & Step 4 arrows, unexplained `3`/`4` labels | All catalogued and resolved across data & v2 poster design (see [`CHANGELOG.md`](CHANGELOG.md)) | [[104]](citations/REFERENCES.md#ref-104) |
 
-Full item-by-item history: **[`CHANGELOG.md`](CHANGELOG.md)**.
+The item-by-item history is in [`CHANGELOG.md`](CHANGELOG.md).
+
+</details>
 
 ---
 
-## Repository Structure
+## All deliverables
+
+Every poster suite is generated by a script in [`scripts/`](scripts/) from the data, so its counts and citations match the dataset. Each `16:9` and `4:5` suite ships an interactive or live HTML page, a looping GIF, a Full HD MP4 and a high-resolution still.
+
+<details>
+<summary><b>Animated v3 poster, the 2026 edition of the v1 layout</b> (hero above)</summary>
+
+Last year's v1 layout rebuilt for 2026: the bedrock, the hexagon around IDTA, the Manufacturing-X deck, three districts, the digital thread, steps 1–4 and side panels A–C. The 3D base has no text in it; every label is typed on top, and all 46 names are the `featured_in_poster` entities in [`data/ecosystem.json`](data/ecosystem.json). In the animated edition the base stays fixed and only light moves: one signal walks bedrock → digital thread → AAS cube → Manufacturing-X pipelines → dataspace domes → districts, followed by panel A's toolchain and panel C's lifecycle ring.
+
+| Artifact | Specs | Size |
+| :--- | :--- | ---: |
+| [Live page](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/v3-live.html) | HTML over the text-free base; fits any window, pauses on `Space`, still under reduced motion | — |
+| [Full HD MP4](assets/german-digital-twin-ecosystem-2026-v3-live.mp4) | `1920 × 1080`, `30 fps`, `12 s` (4 s guided intro + seamless 8 s loop) | 3.8 MB |
+| [Loop GIF](assets/german-digital-twin-ecosystem-2026-v3-live.gif) | `1280 × 720`, `15 fps`, the 8 s loop | 1.9 MB |
+| [4K still](assets/german-digital-twin-ecosystem-2026-v3.png) | `3840 × 2160` | 5.2 MB |
+
+</details>
+
+<details>
+<summary><b>Signature 2026</b>, a low-text CGI redesign</summary>
+
+A raytraced glass-and-titanium sculpture designed to read at feed size: 227 words on the canvas, 64 inline SVG marks and no inline bracket citations. The interactive page has 91 hotspots, a searchable sources drawer with BibTeX and APA copy, a `Δ '26` overlay, a guided tour and a draggable `Compare v1` curtain.
+
+| Artifact | Specs | Size |
+| :--- | :--- | ---: |
+| [Interactive app](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/signature.html) | Offline HTML/JS (`file://` and HTTP) | 170 KB |
+| [GIF](assets/german-digital-twin-ecosystem-2026-signature.gif) | `1440 × 810`, `20 fps`, `4 s` seamless loop | 1.2 MB |
+| [Full HD MP4](assets/german-digital-twin-ecosystem-2026-signature.mp4) | `1920 × 1080`, `30 fps`, `12 s` | 2.0 MB |
+| [4K still](assets/german-digital-twin-ecosystem-2026-signature.png) | `3840 × 2160` | 3.5 MB |
+
+</details>
+
+<details>
+<summary><b>3D bionic cutaway and scored films</b></summary>
+
+A real-time Three.js teardown built from the source modules in [`bionic-sim/`](bionic-sim/): orbit and zoom, `Solid / Glass / Explode`, five subsystem isolations, an auto tour and a searchable citation drawer. The films are captured at `60 fps` with a procedural `48 kHz` stereo score (113 cues, `-14 LUFS`). The v2 films are a dark-studio redesign of the same machine, timing and score; the originals are kept.
+
+| Artifact | Specs | Size |
+| :--- | :--- | ---: |
+| [Interactive cutaway](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/bionic-3d.html) | Single-file Three.js WebGL, works offline | 831 KB |
+| [16:9 film, v2](assets/german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4) | `1920 × 1080`, `60 fps`, `24 s`, AAC stereo | 25.0 MB |
+| [4:5 film, v2](assets/german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4) | `1080 × 1350`, `60 fps`, `24 s`, AAC stereo | 23.0 MB |
+| [16:9 film, original](assets/german-digital-twin-ecosystem-2026-bionic-16x9.mp4) | `1920 × 1080`, `60 fps`, `24 s`, AAC stereo | 24.6 MB |
+| [4:5 film, original](assets/german-digital-twin-ecosystem-2026-bionic-4x5.mp4) | `1080 × 1350`, `60 fps`, `24 s`, AAC stereo | 21.3 MB |
+| [Preview GIF](assets/german-digital-twin-ecosystem-2026-bionic-preview.gif) | `768 × 432`, `10 fps`, `6.9 s` | 3.8 MB |
+| [4K hero still](assets/german-digital-twin-ecosystem-2026-bionic-hero.png) | `3840 × 2160` | 1.2 MB |
+
+The four films were rendered from the v2.0.0 dataset, so their closing cards show its counts (147 entities, 181 citations). The interactive cutaway shows the current counts.
+
+</details>
+
+<details>
+<summary><b>Faithful v1 remake, isometric diorama, Living Tree and bright editorial</b></summary>
+
+| Suite | Interactive / live | GIF | MP4 | Still |
+| :--- | :--- | :--- | :--- | :--- |
+| **Faithful v1 remake** `16:9`, 55 inline `[N]` refs, `Compare v1` curtain, 16 Δ pins | [v2-live.html](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/v2-live.html) | [1440 × 810, 2.0 MB](assets/german-digital-twin-ecosystem-2026-v2-live.gif) | [1080p, 3.5 MB](assets/german-digital-twin-ecosystem-2026-v2-live.mp4) | [4K, 4.7 MB](assets/german-digital-twin-ecosystem-2026-v2-live.png) |
+| **Isometric diorama** `16:9`, 55 inline refs, glass side panels | [animated-ecosystem.html](assets/poster/animated-ecosystem.html) | [1440 × 810, 2.4 MB](assets/german-digital-twin-ecosystem-2026-animated.gif) · [1200 × 675, 1.8 MB](assets/german-digital-twin-ecosystem-2026-animated-web.gif) | [1080p, 2.9 MB](assets/german-digital-twin-ecosystem-2026-animated.mp4) | [4K, 4.4 MB](assets/german-digital-twin-ecosystem-2026-hero-3d.png) |
+| **Living Tree** `4:5`, 35 inline refs, storytelling metaphor | [living-tree-4x5.html](assets/poster/living-tree-4x5.html) | [1080 × 1350, 2.1 MB](assets/german-digital-twin-ecosystem-2026-living-tree.gif) | [1080 × 1350, 3.5 MB](assets/german-digital-twin-ecosystem-2026-living-tree.mp4) | [2160 × 2700, 3.6 MB](assets/german-digital-twin-ecosystem-2026-living-tree.png) |
+| **Bright editorial** `4:5`, 32 inline refs, mobile-first | [editorial-4x5.html](assets/poster/editorial-4x5.html) | [1080 × 1350, 2.2 MB](assets/german-digital-twin-ecosystem-2026-editorial.gif) | [1080 × 1350, 3.0 MB](assets/german-digital-twin-ecosystem-2026-editorial.mp4) | [2160 × 2700, 1.7 MB](assets/german-digital-twin-ecosystem-2026-editorial.png) |
+
+GIFs are `20 fps`, `4 s` seamless loops; MP4s are `30 fps`, `12 s`.
+
+</details>
+
+<details>
+<summary><b>Vector poster, motion films and explorer</b></summary>
+
+| Artifact | Specs | Size |
+| :--- | :--- | ---: |
+| [Pure-vector poster (SVG)](assets/german-digital-twin-ecosystem-2026.svg) | Standalone vector, no external URLs | 0.2 MB |
+| [Pure-vector poster (PNG)](assets/german-digital-twin-ecosystem-2026.png) | `3840 × 2160`, 58 inline refs | 2.9 MB |
+| [Pure-vector poster (PDF)](assets/german-digital-twin-ecosystem-2026.pdf) | Single-page vector, selectable text | 1.2 MB |
+| [v1 → v2 delta card](assets/v1-to-v2-delta-card.png) | `1920 × 2400` portrait | 1.2 MB |
+| [Full-poster motion film](https://hadijannat.github.io/german-digital-twin-ecosystem/assets/german-digital-twin-full-poster-motion.mp4) | Silent, `36 s`, `1440 × 1440`; the four layers lift and light up while arrows follow ECLASS, IDTA, Tractus-X, Catena-X and BMW Group | 7.1 MB |
+| [Atlas-routes film](assets/german-digital-twin-architecture-motion.mp4) | Silent, `16:9`; nine documented relationships across three routes | 0.8 MB |
+| [Interactive explorer](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/) | Seven tabs: all 151 entities, relation graph, AAS v3.2 anatomy, OSS toolkit, IEC 62890 lifecycle, dataspace maturity, feedback ledger and 194 citations; dark and light | — |
+| [Original v1 graphic (2025)](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg) | Archived JPEG, `1024 × 558` | 0.3 MB |
+
+The [animated architecture](https://hadijannat.github.io/german-digital-twin-ecosystem/viz/#architecture-motion) in the explorer traces three paths through the dataset (AAS semantics, factory connectivity, Manufacturing-X); select a station to inspect the entity and its sources.
+
+</details>
+
+---
+
+## Data and reproducibility
+
+The canonical data lives in six JSON files under [`data/`](data/), each with a JSON Schema (Draft 2020-12) in [`schemas/`](schemas/). Everything else is generated from them: the bibliography in three formats, CSV exports, the explorer's data bundle and the posters.
+
+| File | Contents |
+| :--- | :--- |
+| [`ecosystem.json`](data/ecosystem.json) | 151 entities in 4 layers + 1 cross-cutting spine, 215 directed relations, 46 poster flagships |
+| [`standards.json`](data/standards.json) | 52 standards, IDTA and dataspace specifications, and EU regulations |
+| [`submodels.json`](data/submodels.json) | 25 curated IDTA 02xxx submodel templates (from 56 published directories, 58 base IDs) |
+| [`toolkit.json`](data/toolkit.json) | 16 open-source repositories across 6 workflow stages |
+| [`citations.json`](data/citations.json) | 194 verified citations over 222 distinct URLs |
+| [`feedback.json`](data/feedback.json) | The 22-item community feedback ledger |
+
+The pipeline runs on the Python 3 standard library (tested on 3.12). If `jsonschema` is installed it also runs Draft 2020-12 validation.
+
+```bash
+make all                 # validate, then regenerate citations, CSVs and viz/data-bundle.js
+python3 scripts/validate.py --strict-unused-citations --require-verified
+make self-test           # fixtures: 1 valid + 9 negative integrity cases + a determinism check
+make check-urls          # live HTTP audit of all 222 URLs (slow; ten sites return 403 to bots)
+```
+
+The interactive pages work from `file://`, so you can double-click them, or serve the repository with `python3 -m http.server 8080` and open `http://localhost:8080/viz/`. Each poster suite re-renders with its own `python3 scripts/render_<suite>.py` (Playwright and ffmpeg); the signature, v2-live, animated, living-tree and editorial scripts also take `--html-only` or `--still-only` for a quick pass.
+
+<details>
+<summary><b>Repository layout</b></summary>
 
 ```text
 german-digital-twin-ecosystem/
-├── README.md                          # Project overview (this file)
-├── CITATION.cff                       # CFF 1.2.0 metadata (enables GitHub "Cite this repository")
-├── CHANGELOG.md                       # Exhaustive v1.0.0 (2025-12-16) → v2.0.0 (2026-12-05) diff
-├── LICENSE                            # Dual license: MIT (code) + CC BY 4.0 (data/docs/visuals)
-├── CONTRIBUTING.md                    # PR guide requiring verified citations & passing validate.py
-├── CODE_OF_CONDUCT.md                 # Contributor Covenant v2.1 summary
-├── Makefile                           # Targets: all, validate, build, check-urls, self-test, compile
-├── assets/
-│   ├── german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4 # 3D Bionic v2 film, dark studio redesign (1920×1080, 24.0s, 25.0 MiB)
-│   ├── german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4 # 3D Bionic v2 portrait film, dark studio redesign (1080×1350, 24.0s, 23.0 MiB)
-│   ├── german-digital-twin-ecosystem-2026-bionic-16x9.mp4   # 3D Bionic 60 fps scored film (1920×1080, 24.0s, 24.6 MiB)
-│   ├── german-digital-twin-ecosystem-2026-bionic-4x5.mp4    # 3D Bionic 60 fps portrait film (1080×1350, 24.0s, 21.3 MiB)
-│   ├── german-digital-twin-ecosystem-2026-bionic-preview.gif # 3D Bionic looping preview GIF (768×432, 6.9s, 3.8 MiB)
-│   ├── german-digital-twin-ecosystem-2026-bionic-hero.png   # 3D Bionic 4K daylight studio still (3840×2160, 1.24 MB)
-│   ├── german-digital-twin-ecosystem-2026-signature.gif     # #1 Flagship Signature CGI GIF (1440×810, 1.20 MB)
-│   ├── german-digital-twin-ecosystem-2026-signature.mp4     # #1 Flagship Signature CGI MP4 (1920×1080, 2.11 MB)
-│   ├── german-digital-twin-ecosystem-2026-signature.png     # #1 Flagship Signature 4K still (3840×2160, 3.70 MB)
-│   ├── german-digital-twin-ecosystem-2026-v2-live.gif       # Faithful v2.0 Live GIF (1440×810, 2.09 MB)
-│   ├── german-digital-twin-ecosystem-2026-v2-live.mp4       # Faithful v2.0 Live MP4 (1920×1080, 3.62 MB)
-│   ├── german-digital-twin-ecosystem-2026-v2-live.png       # Faithful v2.0 Live 4K still (3840×2160, 4.83 MB)
-│   ├── german-digital-twin-ecosystem-2026-living-tree.gif   # Living Tree 4:5 storytelling GIF (1080×1350, 2.24 MB)
-│   ├── german-digital-twin-ecosystem-2026-living-tree.mp4   # Living Tree 4:5 HD MP4 (1080×1350, 12.0s, 3.65 MB)
-│   ├── german-digital-twin-ecosystem-2026-living-tree.png   # Living Tree 4:5 2× retina still (2160×2700, 3.81 MB)
-│   ├── german-digital-twin-ecosystem-2026-editorial.gif     # Bright 4:5 mobile-first GIF (1080×1350, 20 fps, 4.0s, 2.32 MB)
-│   ├── german-digital-twin-ecosystem-2026-editorial.mp4     # Bright 4:5 portrait HD MP4 (1080×1350, 30 fps, 12.0s, 3.09 MB)
-│   ├── german-digital-twin-ecosystem-2026-editorial.png     # Bright 4:5 2× retina still (2160×2700, 1.75 MB)
-│   ├── german-digital-twin-ecosystem-2026-animated.gif      # Compact 3D hybrid GIF (1440×810, 20 fps, 4.0s, 2.50 MB)
-│   ├── german-digital-twin-ecosystem-2026-animated-web.gif  # Lightweight 1200×675 inline GIF (1.84 MB)
-│   ├── german-digital-twin-ecosystem-2026-animated.mp4      # Full HD 1920×1080 MP4 (30 fps, 12.0s, 2.99 MB)
-│   ├── german-digital-twin-ecosystem-2026-hero-3d.png       # 4K 3D hybrid static still (3840×2160, 4.57 MB)
-│   ├── german-digital-twin-ecosystem-2026.png               # 4K pure-vector schematic poster (3840×2160)
-│   ├── german-digital-twin-ecosystem-2026.svg               # Standalone scalable vector poster
-│   ├── german-digital-twin-ecosystem-2026.pdf               # Print-ready PDF poster
-│   ├── german-digital-twin-ecosystem-2026-v3.png            # 2026 edition of the v1 poster, 4K still (3840×2160, 5.43 MB)
-│   ├── german-digital-twin-ecosystem-2026-v3-live.mp4       # Animated v3 poster (1920×1080, 30 fps, 12.0s: 4s intro + 8s loop, 3.25 MB)
-│   ├── german-digital-twin-ecosystem-2026-v3-live.gif       # Animated v3 8s loop (1280×720, 15 fps, 1.11 MB)
-│   ├── v1-to-v2-delta-card.png                              # Portrait delta summary card (1920×2400)
-│   ├── poster/
-│   │   ├── base-signature-3d.jpg                            # Raytraced glass/titanium 3D CGI base (1376×768, 643 KB)
-│   │   ├── base-v2-monument.jpg                             # Clean wide v2 3D monument artwork (1376×768, 0.66 MB)
-│   │   ├── base-v3-plate.png                                # Text-free 3D base of the v3 poster (1376×768, 1.38 MB)
-│   │   ├── living-tree-4x5.html                             # Live 60 fps Living Tree 4:5 canvas (?t=p clock)
-│   │   ├── base-living-tree.jpg                             # Text-free Solarpunk Living Tree art (896×1200, 0.72 MB)
-│   │   ├── editorial-4x5.html                               # Live 60 fps bright 4:5 editorial canvas (?t=p clock)
-│   │   ├── animated-ecosystem.html                          # Live 60 fps 3D hybrid canvas (?t=0..1 clock)
-│   │   ├── base-diorama-3d.jpg                              # Text-free 3D isometric base diorama (1376×768)
-│   │   ├── poster-16x9.html                                 # Pure-vector 16:9 poster template
-│   │   └── delta-card.html                                  # Portrait 4:5 delta card template
-│   └── original-v1/
-│       └── german-digital-twin-ecosystem-v1-2025.jpg        # Archived Dec 2025 v1 graphic
-├── bionic-sim/                        # Reproducible Three.js WebGL 3D teardown & procedural audio source
-│   ├── capture-gpu.mjs                # Deterministic 60 fps Chromium GPU frame capture pipeline
-│   ├── bionic-shared/
-│   │   ├── kin.js                     # Shared kinematic state & beat choreography model
-│   │   ├── machine.js                 # Bionic 3D subsystem geometry (Solid / Glass / Explode)
-│   │   ├── stage.js                   # Daylight studio lighting, rig & camera presets
-│   │   ├── console.js                 # Live telemetry & HUD console module
-│   │   └── score.py                   # Pure Python 3 stdlib 48 kHz procedural score (113 cues, -14 LUFS)
-│   ├── bionic-film/
-│   │   ├── main.js                    # Film render entry point (16:9 & 4:5)
-│   │   └── timeline.json              # Canonical beat & cue timing table driving video + score.py
-│   ├── bionic-film-v2/
-│   │   ├── main.js                    # v2 film entry point (16:9 & 4:5): wording, camera path
-│   │   ├── look.js                    # Stage looks applied from outside: noir (dark, default) & ink (pale)
-│   │   └── hud.js                     # v2 overlay: progress bar, headline, figures, leader-line labels
-│   └── bionic-live/
-│       └── main.js                    # Interactive browser app entry point (bundled → viz/bionic-3d.html)
-├── data/                              # Canonical JSON sources (single source of truth)
-│   ├── ecosystem.json                 # 151 entities, 46 poster flagships, 215 relations
-│   ├── standards.json                 # 52 standards, IDTA/dataspace specs & EU regulations
-│   ├── submodels.json                 # 25 curated published IDTA 02xxx submodel templates
-│   ├── toolkit.json                   # 16 verified open-source repos (6 stages)
-│   ├── citations.json                 # 194 unique verified citations (222 unique dataset URLs)
-│   └── feedback.json                  # LinkedIn community feedback ledger (FB-01..FB-22)
-├── schemas/                           # JSON Schema Draft 2020-12 contracts for all 6 datasets
-├── scripts/                           # Pure Python 3 stdlib data pipeline + poster renderers
-│   ├── validate.py                    # Schema + integrity + citation + --check-urls + --self-test
-│   ├── generate_citations.py          # Deterministic BibTeX, CSL-JSON & REFERENCES.md builder
-│   ├── export_csv.py                  # Flat RFC 4180 CSV exporter for Excel/pandas/R
-│   ├── build_viz_data.py              # Offline-safe window.ECOSYSTEM_DATA JS bundler
-│   ├── render_poster.py               # Pure-vector PNG/SVG/PDF & delta card renderer
-│   ├── render_animated.py             # Dark 16:9 3D hybrid Playwright + ffmpeg GIF/MP4 builder
-│   ├── render_editorial.py            # Bright 4:5 mobile-first editorial GIF/MP4/PNG builder
-│   ├── render_living_tree.py          # Solarpunk Living Tree 4:5 animated GIF/MP4/PNG builder
-│   ├── render_v2_live.py              # Faithful v2.0 Live interactive HTML + GIF/MP4/PNG builder
-│   ├── render_v3_live.py              # Animated v3 poster: steps viz/v3-live.html frame by frame → MP4 + GIF
-│   └── render_signature.py            # Signature Modern 2026 CGI interactive + GIF/MP4/PNG builder
-├── citations/                         # Auto-generated bibliography (do not hand-edit)
-│   ├── REFERENCES.md                  # Numbered [1]–[194] table + IEEE + APA 7th lists
-│   ├── references.bib                 # Standard BibTeX (194 entries)
-│   └── references.json                # CSL-JSON 1.0.2 (Zotero / Pandoc / Citeproc)
-├── exports/                           # Auto-generated CSV tables (do not hand-edit)
-│   ├── entities.csv
-│   ├── standards.csv
-│   ├── submodels.csv
-│   ├── toolkit.csv
-│   ├── citations.csv
-│   └── feedback.csv
-├── viz/                               # Offline-ready interactive web apps (no build step)
-│   ├── bionic-3d.html                 # 3D Bionic WebGL cutaway (Solid/Glass/Explode, Auto Tour, 181 refs)
-│   ├── signature.html                 # #1 Flagship Signature CGI app (91 hotspots, 181 Sources drawer)
-│   ├── v2-live.html                   # Faithful v2.0 Live poster (60 hotspots, Compare v1, Tour 1→4)
-│   ├── v3-live.html                   # Animated v3 poster page (labels as HTML over the v3 base)
-│   ├── v3-live.js                     # Its light layer: window.setTime(t) clock, ?capture=1, Space pauses
-│   ├── index.html                     # Full 7-tab Architecture Explorer (all 147 entities)
-│   ├── styles.css
-│   ├── app.js
-│   └── data-bundle.js                 # Auto-generated by scripts/build_viz_data.py
-└── docs/                              # Technical documentation & release kit
-    ├── architecture.md                # Deep-dive architectural & regulatory reference
-    ├── feedback-resolution.md         # Community feedback ledger (54 comments and replies)
-    ├── methodology.md                 # Verification policy, source tiers & known live caveats
-    └── linkedin-post.md               # Ready-to-publish LinkedIn posts, carousel & alt text
+├── data/            Canonical JSON (single source of truth)
+├── schemas/         JSON Schema Draft 2020-12 for each data file
+├── citations/       Generated: REFERENCES.md (numbered, IEEE, APA), references.bib, references.json (CSL)
+├── exports/         Generated: RFC 4180 CSV tables
+├── scripts/         validate.py, generators, and one render_<suite>.py per poster suite
+├── viz/             Interactive pages: explorer (index.html), v3-live, signature, v2-live, bionic-3d
+├── bionic-sim/      Three.js source for the 3D cutaway and films, plus the procedural score
+├── assets/          Posters, GIFs, films and stills; assets/poster/ holds the text-free bases and live HTML
+├── docs/            Architecture guide, methodology, feedback resolution, LinkedIn kit
+├── research/        Verification report and the anonymised comment index
+├── LICENSE          CC BY 4.0 (data, documents, visuals)
+├── LICENSE-CODE     MIT (code)
+├── LICENSING.md     Which licence covers which file, and how to credit
+└── CITATION.cff     Citation metadata for GitHub's "Cite this repository"
 ```
 
----
-
-## Quickstart & Reproducibility
-
-The data validation and export pipeline runs on the **Python 3 standard library** (tested on Python `3.12.3`). If `jsonschema` is installed, Draft 2020-12 validation runs automatically alongside the built-in validator.
-
-```bash
-# Validate all 6 data/*.json files + regenerate citations, CSVs, and viz/data-bundle.js
-make all
-
-# Strict audit: require 0 unused citations & 100% verified=true
-python3 scripts/validate.py --strict-unused-citations --require-verified
-
-# Force pure-stdlib JSON Schema validator (zero external dependencies)
-python3 scripts/validate.py --stdlib-only
-
-# Run live HTTP reachability audit across all 222 unique URLs
-make check-urls
-
-# Run built-in fixture self-test suite (valid + 9 negative integrity cases + determinism check)
-make self-test
-```
-
-### Viewing the Interactive Apps (`viz/bionic-3d.html`, `viz/signature.html`, `viz/v2-live.html` & `viz/index.html`)
-
-- **Offline (zero server, zero CORS issues):** All four apps load the pre-bundled [`viz/data-bundle.js`](viz/data-bundle.js) (`window.ECOSYSTEM_DATA`), so double-click any file directly via `file://`:
-  - **[`viz/bionic-3d.html`](viz/bionic-3d.html)** *(3D WebGL Co-Flagship, `831 KB`)* — Offline single-file Three.js industrial biomimicry cutaway with Orbit/Zoom, `Solid / Glass / Explode` modes, `5` subsystem isolations, Auto Tour with instant cursor handoff, and a live searchable `181`-citation & BibTeX drawer.
-  - **[`viz/signature.html`](viz/signature.html)** *(Flagship CGI Diagram)* — Low-text, logo-first raytraced CGI 2026 redesign (`91` hotspots / `88` unique targets, `64` inline SVG marks, smart left/right popovers with BibTeX/APA copy, searchable `181 Sources` slide-over drawer, `Δ '26`, `Tour`, and draggable `Compare v1` split-curtain).
-  - **[`viz/v2-live.html`](viz/v2-live.html)** — Faithful animated v2.0 Live remake preserving the wide v1 layout (`60` clickable hotspots, `55` inline `[N]` citations, `16` `Δ v1→v2` pins, draggable `Compare v1` split-curtain, `Tour 1→4`).
-  - **[`viz/v3-live.html`](viz/v3-live.html)** — Animated 2026 edition of the v1 poster. It needs no data bundle, fits any window, pauses on `Space`, and shows the settled poster when the system asks for reduced motion. Re-export the MP4 and GIF with `python3 scripts/render_v3_live.py` (Playwright + ffmpeg).
-  - **[`viz/index.html`](viz/index.html)** — Full 7-tab Architecture Explorer (all `147` entities, relation graph arcs, AAS v3.2 anatomy, OSS toolkit, `IEC 62890` lifecycle, dataspace maturity matrix, feedback ledger, and `181` citations with dark/light toggle).
-- **Local HTTP server (or GitHub Pages):**
-  ```bash
-  python3 -m http.server 8080
-  # 3D Bionic WebGL cutaway:      http://localhost:8080/viz/bionic-3d.html
-  # #1 Flagship Signature CGI:    http://localhost:8080/viz/signature.html
-  # Faithful v2.0 Live poster:    http://localhost:8080/viz/v2-live.html
-  # Full 7-tab Explorer:          http://localhost:8080/viz/
-  ```
+</details>
 
 ---
 
-## Community Feedback & Transparency
+## Community feedback
 
-The signed-in discussion contained **54 distinct entries**. All 39 reader comments or replies and 15 author replies are indexed. The six public-preview entries keep their original identifiers. [Comment index](research/linkedin_feedback.md)
+The signed-in discussion contained 54 distinct entries: 39 reader comments or replies and 15 author replies, all indexed in the [anonymised comment index](research/linkedin_feedback.md). Of the 22 feedback items, 20 are addressed and 2 partly addressed: the discussion never identifies the food-industry exchange one reader had in mind, and the original v1 image prompt and sketch were unavailable. See the [resolution ledger](docs/feedback-resolution.md) and its [machine-readable form](data/feedback.json).
 
-The 22 feedback items include 20 addressed and two partially addressed. The historical discussion never identifies the specific food-industry exchange a reader had in mind, and the original v1 image prompt and sketch were unavailable. The v2 renderer and its input files are included. [Resolution ledger](docs/feedback-resolution.md) · [Machine-readable feedback](data/feedback.json) · [Verification report](research/verification_report.md)
+Corrections, missing primary sources, newly published IDTA submodels and dataspace maturity updates are welcome. Every record needs at least one verified primary citation and must pass `make all`; see [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ---
 
-## How to Cite
+## How to cite
 
-GitHub exposes a native **"Cite this repository"** button via [`CITATION.cff`](CITATION.cff) (CFF 1.2.0). For citing the **194 bibliography entries** directly in LaTeX, Zotero, Pandoc, or JabRef, import [`citations/references.bib`](citations/references.bib) or [`citations/references.json`](citations/references.json) (CSL-JSON).
+GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff). To cite the 194 sources themselves, import [`citations/references.bib`](citations/references.bib) or [`citations/references.json`](citations/references.json) (CSL-JSON) into LaTeX, Zotero, Pandoc or JabRef.
 
-### BibTeX
 ```bibtex
 @misc{jannatabadi2026german_dt_ecosystem,
   author       = {Jannatabadi, Hadi},
-  title        = {{The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization}},
+  title        = {{The German Digital Twin Ecosystem (2026): Verified Dataset, Taxonomy, and Technical Visualization}},
   year         = {2026},
   month        = {12},
-  version      = {2.0.0},
-  howpublished = {Open dataset and technical infographic},
+  version      = {2.1.0},
+  howpublished = {Open dataset and technical visualizations},
   url          = {https://github.com/hadijannat/german-digital-twin-ecosystem},
-  note         = {Dataset licensed under CC BY 4.0; code licensed under MIT. Released 2026-12-05. 151 entities, 52 standards/regulations, 25 curated IDTA submodels, 16 OSS repos, 194 verified citations.}
+  note         = {Data and visuals CC BY 4.0; code MIT. 151 entities, 52 standards and regulations, 25 curated IDTA submodels, 16 OSS repositories, 194 verified citations.}
 }
 ```
 
-### APA 7th
-> Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization* (Version 2.0.0) [Data set]. [https://github.com/hadijannat/german-digital-twin-ecosystem](https://github.com/hadijannat/german-digital-twin-ecosystem).
+**APA 7th:** Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (2026): Verified dataset, taxonomy, and technical visualization* (Version 2.1.0) [Data set]. https://github.com/hadijannat/german-digital-twin-ecosystem
 
-### IEEE
-> H. Jannatabadi, *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.0.0, Dec. 5, 2026. [Online]. Available: [https://github.com/hadijannat/german-digital-twin-ecosystem](https://github.com/hadijannat/german-digital-twin-ecosystem)
+**IEEE:** H. Jannatabadi, *The German Digital Twin Ecosystem (2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.1.0, Dec. 2026. [Online]. Available: https://github.com/hadijannat/german-digital-twin-ecosystem
 
 ---
 
-## Licensing & Provenance
+## Licence
 
-- **Dual License ([`LICENSE`](LICENSE)):**
-  - **MIT License** — code, JSON Schemas, build/validation scripts, `Makefile`, 3D teardown source, and interactive explorer source (`scripts/`, `schemas/`, `viz/`, `bionic-sim/`).
-  - **CC BY 4.0** — curated datasets, bibliography, documentation, CSV exports, posters, and archived graphics (`data/`, `citations/`, `docs/`, `exports/`, `assets/`).
-- **Third-Party Marks:** Organization names, standard designations (IEC, ISO, DIN, IDTA, ECLASS, OPC UA, Eclipse), and product names belong to their respective owners and are used solely for descriptive and scholarly identification.
-- **v1 Provenance:** The original December 2025 graphic is preserved verbatim at [`assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg`](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg).
+| What | Licence | File |
+| :--- | :--- | :--- |
+| Data, citations, exports, documents, and every image, GIF, film and PDF | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE`](LICENSE) |
+| Code: `.py`, `.js`, `.mjs`, `.html`, `.css`, JSON Schemas, `Makefile` | MIT | [`LICENSE-CODE`](LICENSE-CODE) |
 
-## Contributing
+[`LICENSING.md`](LICENSING.md) gives the file-by-file split and the credit lines. Organisation names, standard designations and product names belong to their owners and are used only to identify them. The original December 2025 graphic is preserved unchanged at [`assets/original-v1/`](assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg).
 
-Corrections, missing primary citations, newly published IDTA submodels, and updates to dataspace maturity are warmly welcomed. **Every record must include at least one verified primary citation and pass `make all`.** See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+<div align="center">
+
+© 2025–2026 Hadi Jannatabadi · [github.com/hadijannat/german-digital-twin-ecosystem](https://github.com/hadijannat/german-digital-twin-ecosystem)
+
+</div>

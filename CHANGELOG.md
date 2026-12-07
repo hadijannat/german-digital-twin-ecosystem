@@ -6,10 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
-## [Unreleased]
+## [2.1.0] — 2026-12-07
 
 ### Added
 
+- **Credit on every visual**: every poster suite and the v3 poster now carry `© 2026 Hadi Jannatabadi · github.com/hadijannat/german-digital-twin-ecosystem · CC BY 4.0` in the footer of their stills, GIFs and MP4s, so a reshared image still points back to the source (the bionic films do not).
+- **`LICENSING.md`**: which licence covers which file, and copy-paste credit lines for social posts, slides and papers.
+- **GitHub Pages landing page** with Open Graph and Twitter card tags, a `1280 × 640` social preview image, and a `validate.yml` workflow that runs the dataset checks on every push and pull request.
 - **Animated 2026 edition of the v1 poster** (`viz/v3-live.html` + `viz/v3-live.js`): the v3 poster with light moving over it while the 3D base stays fixed.
   - Exports: `assets/german-digital-twin-ecosystem-2026-v3-live.mp4` (`1920 × 1080`, `30 fps`, `12.0 s` = `4 s` guided intro + seamless `8 s` loop, `3.25 MB`) and `assets/german-digital-twin-ecosystem-2026-v3-live.gif` (the `8 s` loop, `1280 × 720`, `15 fps`, `1.11 MB`), made by `scripts/render_v3_live.py`.
   - Built from Antigravity's layered source: the text-free base (`assets/poster/base-v3-plate.png`, `1376 × 768`) with all labels as HTML. Motion plan gathered from Codex and Antigravity: one signal walks stages 1 → 4 (bedrock, digital thread into the AAS cube, the four pipelines to the dataspace domes, the three districts), then panel A's toolkit cards and panel C's lifecycle ring.
@@ -25,6 +28,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - New overlay: segmented progress bar with a layer counter, one plain-language headline and a row of figures per beat, and leader-line labels placed so that no label covers the part it names.
   - New camera path with a slow push-in and orbit on every beat; the capture size picks the layout (`900x1125` for `4:5`, `1600x900` for `16:9`, both at `--dpr 1.2`).
   - Only the Catena-X figure counts up (`182` → `1,069`); every other figure is shown at its dataset value on every frame.
+
+### Changed
+
+- **Licence files split** so GitHub recognises both licences: `LICENSE` is now the verbatim CC BY 4.0 text and `LICENSE-CODE` the MIT text (previously one combined file that GitHub reported as "Other"). `CITATION.cff` lists both.
+- **Merged the GitHub v2.0.0 release data** (151 entities, 52 standards, 194 citations, 22 feedback items) with the local poster suites. Every suite was re-rendered from it, and hard-coded counts in the render scripts and the 3D cutaway now match the data or are derived from it. The four bionic films keep the v2.0.0 counts on their closing cards.
+- **v3 poster labels** brought in line with the data: `energy data-X`, ZVEI *Electro & Digital*, OPC UA · I4AAS (OPC 30270), panel B `Shell & Asset ID` / `Submodels`, and panel A as the open AAS toolchain Create → Validate → Host → View.
+- **README** rewritten around the animated v3 poster, with a gallery, a credit block and folded specification tables.
 
 ---
 
