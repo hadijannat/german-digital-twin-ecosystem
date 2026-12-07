@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:01,200
+Bedrock: policy, EU law, standards
+
+2
+00:00:01,200 --> 00:00:02,600
+AAS core: IDTA governance
+and the OPC UA bridge
+
+3
+00:00:02,600 --> 00:00:04,400
+Dataspace highway:
+Manufacturing-X, Catena-X and more
+
+4
+00:00:04,400 --> 00:00:06,300
+Ecosystem city: research, testbeds,
+OT adopters, IT enablers
+
+5
+00:00:06,300 --> 00:00:08,000
+Toolkit & sync: open-source tools
+and the digital twin lifecycle

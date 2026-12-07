@@ -10,11 +10,14 @@ Ready-to-publish copy, carousel outline, first-comment links, and accessibility 
 
 Drafted with advice from Antigravity and an independent reviewer. Every figure comes from `data/*.json`.
 
-**Video:** [`assets/german-digital-twin-ecosystem-2026-v3-loop-8s.mp4`](../assets/german-digital-twin-ecosystem-2026-v3-loop-8s.mp4) (`1920 × 1080`, `30 fps`, `8.0 s`, silent, `1.5 MB`). It is the seamless 8 s loop of [`v3-live.mp4`](../assets/german-digital-twin-ecosystem-2026-v3-live.mp4) without the 4 s intro (frames 120–359), so LinkedIn's auto-loop never replays the intro. Made with:
+**Video:** [`assets/german-digital-twin-ecosystem-2026-v3-loop-8s.mp4`](../assets/german-digital-twin-ecosystem-2026-v3-loop-8s.mp4) (`1920 × 1080`, `30 fps`, `8.0 s`, silent, `7.8 MB`). It is the seamless 8 s loop of [`v3-live.html`](../viz/v3-live.html) without the 4 s intro (frames 120–359), so LinkedIn's auto-loop never replays the intro. It is encoded once, straight from the lossless PNG frames, so LinkedIn's own re-encode starts from a near-lossless master. Made with:
 
 ```bash
-ffmpeg -i assets/german-digital-twin-ecosystem-2026-v3-live.mp4 -vf "trim=start_frame=120:end_frame=360,setpts=PTS-STARTPTS" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart -an assets/german-digital-twin-ecosystem-2026-v3-loop-8s.mp4
+python3 scripts/render_v3_live.py --frames-dir /tmp/v3frames   # or reuse capture() alone, to leave the 12 s assets untouched
+ffmpeg -framerate 30 -start_number 120 -i /tmp/v3frames/f_%04d.png -frames:v 240 -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset veryslow -crf 10 -profile:v high -tune animation -g 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -an assets/german-digital-twin-ecosystem-2026-v3-loop-8s.mp4
 ```
+
+**Captions:** [`assets/german-digital-twin-ecosystem-2026-v3-loop-8s.en_US.srt`](../assets/german-digital-twin-ecosystem-2026-v3-loop-8s.en_US.srt), five cues timed to the on-screen stage card (`S` and `CAP_AT` in `viz/v3-live.js`). Add it in the video upload dialog on desktop.
 
 ### Post
 
