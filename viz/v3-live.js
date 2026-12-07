@@ -56,14 +56,28 @@
     { p: plate([[688, 322], [688, 250]]), c: AMBER },
     { p: plate([[690, 318], [703, 313], [713, 290], [740, 260], [783, 245], [830, 250], [867, 252], [913, 247], [953, 232]]), c: VIOLET },
   ];
-  const LEADERS = [ // one representative per district; points copied from the poster's SVG leaders
+  const LEADERS = [ // three per district (green, amber, violet); points copied from the poster's SVG leaders
     { label: 'Fraunhofer IOSB', p: path([[444, 238], [542, 238], [575, 294]]), c: GREEN },
+    { label: 'Fraunhofer IESE', p: path([[416, 278], [484, 278], [510, 328]]), c: GREEN },
+    { label: 'ARENA2036', p: path([[682, 238], [656, 238], [636, 336]]), c: GREEN },
     { label: 'Bosch', p: path([[945, 252], [945, 326]]), c: AMBER },
+    { label: 'Siemens', p: path([[846, 262], [878, 296], [892, 334]]), c: AMBER },
+    { label: 'Festo', p: path([[1044, 262], [1012, 296], [998, 334]]), c: AMBER },
     { label: 'SAP', p: path([[1442, 244], [1348, 244], [1320, 292]]), c: VIOLET },
+    { label: 'Microsoft', p: path([[1220, 248], [1244, 248], [1254, 322]]), c: VIOLET },
+    { label: 'Cumulocity', p: path([[1458, 288], [1394, 288], [1370, 328]]), c: VIOLET },
   ];
+  // Stage 4: each city's slab lights up both front rims from its front corner as its tube lands.
+  const CITY_RIMS = [[[341, 273], [178, 216]], [[341, 273], [501, 218]], [[688, 261], [533, 196]],
+    [[688, 261], [839, 197]], [[1035, 273], [871, 217]], [[1035, 273], [1197, 217]]].map(plate);
+  // Right flank: the bridge to the OPC pad, and the dashed relations Energy Data-X -> panel B -> panel C.
+  const BRIDGE = plate([[988, 488], [1193, 500]]), BRIDGE_BACK = plate([[1193, 500], [988, 488]]);
+  const OPC = { c: P([1249, 498]), rx: 36 * K, ry: 14 * K };
+  const DASH_EB = path([[1468, 592], [1636, 592]]), DASH_BC = path([[1761, 670], [1761, 764]]);
   const NODE = { c: P([688, 657]), rx: 36 * K, ry: 13 * K };
   const HUB = { c: P([688, 483]), rx: 72 * K, ry: 22 * K };
   const AAS = P([688, 430]);
+  const HUB_Y = P([688, 483])[1]; // where the thread pulse meets the hub
 
   // ---------- timing helpers ----------
   const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
@@ -73,6 +87,9 @@
   // Stage boundaries inside the loop; the intro plays the same stages faster.
   const S = [0, 1.2, 2.6, 4.4, 6.3]; // every stage's light has faded by its end
   const INTRO_KEYS = [0, 0.8, 1.6, 2.7, 4.0];
+  // Stage 3: when the pipe light reaches each dome (u); the icons time their big move to it.
+  const DECK_AT = S[2] + THREAD_DECK.len / 420;
+  const DOME_ARRIVE = PIPES.map((p, i) => DECK_AT - 0.05 + 0.15 * i + p.len / 380);
   function warp(t) {
     for (let i = 1; i < INTRO_KEYS.length; i++) {
       if (t <= INTRO_KEYS[i]) {
@@ -85,7 +102,9 @@
 
   // ---------- drawing (additive) ----------
   // 3-layer light: wide faint halo, mid glow, thin bright core.
-  const LAYERS = [[24, 0.16], [9, 0.42], [3, 1.0]];
+  const LAYERS = [[24, 0.16], [9, 0.42], [3, 1.0]]; // the main thread and the pipes
+  const THIN = [[14, 0.14], [5, 0.4], [1.8, 0.95]];  // secondary paths, rings and leaders
+  const HAIR = [[5, 0.1], [2, 0.28], [1, 0.5]];      // the title's sheen
 
   function comet(ctx, p, head, tail, c, alpha = 1, layers = LAYERS, headR = 26) {
     const a = Math.max(0, head - tail), b = Math.min(head, p.len);
@@ -109,6 +128,7 @@
   }
 
   function sprite(ctx, [x, y], r, c, alpha) {
+    if (alpha <= 0.003) return;
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, rgba(ICE, 0.95 * alpha));
     g.addColorStop(0.18, rgba(c, 0.75 * alpha));
@@ -121,15 +141,15 @@
   }
 
   // Constant-speed travel; returns the arrival time at the path's end.
-  function travel(ctx, p, u, start, speed, tail, c, alpha = 1) {
+  function travel(ctx, p, u, start, speed, tail, c, alpha = 1, layers = LAYERS, headR = 26) {
     const head = (u - start) * speed;
-    if (head > 0 && head - tail < p.len) comet(ctx, p, head, tail, c, alpha);
+    if (head > 0 && head - tail < p.len) comet(ctx, p, head, tail, c, alpha, layers, headR);
     return start + p.len / speed;
   }
 
-  function ellipse(ctx, e, c, a) {
+  function ellipse(ctx, e, c, a, layers = LAYERS) {
     if (a <= 0.002) return;
-    LAYERS.forEach(([w, al], li) => {
+    layers.forEach(([w, al], li) => {
       ctx.lineWidth = w * 0.8;
       ctx.strokeStyle = rgba(li === 2 ? ICE : c, al * a);
       ctx.beginPath();
@@ -140,7 +160,7 @@
 
   function arcComet(ctx, cx, cy, r, ang, span, c, alpha) {
     const n = 24;
-    LAYERS.forEach(([w, al], li) => {
+    THIN.forEach(([w, al], li) => {
       ctx.lineWidth = w * 0.7;
       for (let k = 0; k < n; k++) {
         const f = (k + 1) / n;
@@ -150,7 +170,25 @@
         ctx.stroke();
       }
     });
-    sprite(ctx, [cx + r * Math.cos(ang), cy + r * Math.sin(ang)], 16, c, alpha);
+    sprite(ctx, [cx + r * Math.cos(ang), cy + r * Math.sin(ang)], 12, c, alpha);
+  }
+
+  function shockwave(ctx, c, rx, ry, a) { // a thin bright ring with a soft halo
+    if (a <= 0.003) return;
+    [[7, 0.18, CYAN], [2.2, 0.55, CYAN], [1, 0.95, ICE]].forEach(([w, al, col]) => {
+      ctx.lineWidth = w;
+      ctx.strokeStyle = rgba(col, al * a);
+      ctx.beginPath();
+      ctx.ellipse(c[0], c[1], rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+  }
+
+  function pips(p, u, start, speed = 380) { // three small lights, 60 ms apart, walking a short path
+    for (let j = 0; j < 3; j++) {
+      const s = (u - start - 0.06 * j) * speed;
+      if (s > 0 && s < p.len) sprite(under, at(p, s), 6, CYAN, 0.9 * Math.min(1, s / 12, (p.len - s) / 12));
+    }
   }
 
   // Edge light on DOM boxes: outer glow plus a 1 px rim, never on the letters.
@@ -190,14 +228,18 @@
   root.insertBefore(cvUnder, document.querySelector('.header'));
   root.appendChild(cvOver);
 
+  // Feed caption: a slim glass pill, five stage dots and the stage name on one line.
   const caption = document.createElement('div');
-  caption.style.cssText = 'position:absolute;left:30px;top:150px;width:270px;z-index:40;opacity:0;pointer-events:none;';
-  caption.innerHTML =
-    '<div style="font-weight:700;font-size:15px;line-height:1;letter-spacing:.18em;color:#7DD3FC;text-transform:uppercase"></div>' +
-    '<div style="margin-top:8px;font-weight:800;font-size:46px;line-height:1.02;letter-spacing:-.02em;color:#F8FAFC"></div>';
+  caption.style.cssText = 'position:absolute;left:30px;top:150px;z-index:40;opacity:0;pointer-events:none;display:flex;' +
+    'align-items:center;gap:14px;padding:9px 20px 10px 16px;border-radius:999px;white-space:nowrap;' +
+    'background:rgba(8,15,26,.78);border:1px solid rgba(125,211,252,.38);backdrop-filter:blur(6px);';
+  caption.innerHTML = '<div style="display:flex;gap:6px">' +
+    '<i style="width:8px;height:8px;border-radius:50%"></i>'.repeat(5) + '</div>' +
+    '<div style="font-weight:800;font-size:28px;line-height:1;letter-spacing:-.01em;color:#F8FAFC"></div>';
   root.appendChild(caption);
-  const [capKicker, capMain] = caption.children;
-  const CAPTIONS = [['Stage 1 of 4', 'Bedrock'], ['Stage 2 of 4', 'AAS core'], ['Stage 3 of 4', 'Dataspace highway'], ['Stage 4 of 4', 'Ecosystem city']];
+  const capDots = [...caption.children[0].children], capMain = caption.children[1];
+  const CAPTIONS = ['Bedrock', 'AAS core', 'Dataspace highway', 'Ecosystem city', 'Toolkit & sync'];
+  const CAP_AT = [...S, 7.8]; // the fifth card covers panels A and C
 
   const rect = el => {
     const r = el.getBoundingClientRect();
@@ -242,12 +284,54 @@
   });
   const PIECE = {};
   const BANKS = DATA.banks.map(b => ({ ...b, img: null }));
+  const LATTICE = DATA.lattice ? { ...DATA.lattice, img: null } : null;
   const loaded = Promise.all([
+    LATTICE && loadImg(LATTICE.src).then(im => { LATTICE.img = im; }),
     ...Object.entries(DATA.icons).map(([k, v]) => loadImg(v.src).then(im => { PIECE[k] = im && { im, x: v.x, y: v.y }; })),
     ...BANKS.map(b => loadImg(b.src).then(im => { b.img = im; })),
   ]);
   const plateSpace = ctx => ctx.setTransform(DPR * K, 0, 0, DPR * KY, DPR * 225, DPR * 232);
   const pageSpace = ctx => ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  // Radar sweep: a band (sharp leading edge, 40 px tail) masked by the deck's wireframe matte, added to `under`.
+  // q 0 -> 1 moves the band across; centreOut sends two upright bands out from the thread instead of one slanted.
+  let sweepCv = null, sweep = null;
+  function radar(a, q, centreOut) {
+    if (a <= 0.003 || !LATTICE || !LATTICE.img) return;
+    const { img, x, y } = LATTICE, w = img.width, h = img.height, k = centreOut ? 0 : 0.35;
+    if (!sweepCv) {
+      sweepCv = document.createElement('canvas');
+      sweepCv.width = w; sweepCv.height = h;
+      sweep = sweepCv.getContext('2d');
+    }
+    sweep.setTransform(1, 0, 0, 1, 0, 0);
+    sweep.globalCompositeOperation = 'source-over';
+    sweep.clearRect(0, 0, w, h);
+    sweep.setTransform(1, 0, k, 1, 0, 0); // slant: x shifts by k * y
+    const band = (x0, dir) => {
+      const g = sweep.createLinearGradient(x0 - 40 * dir, 0, x0 + 3 * dir, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(0.93, 'rgba(0,0,0,1)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      sweep.fillStyle = g;
+      sweep.fillRect(Math.min(x0 - 40 * dir, x0 + 3 * dir), 0, 43, h);
+    };
+    if (centreOut) {
+      const cx = 688 - x, reach = Math.max(cx, w - cx) + 40;
+      band(cx + q * reach, 1);
+      band(cx - q * reach, -1);
+    } else {
+      band(-k * h - 3 + q * (w + 43 + k * h), 1);
+    }
+    sweep.setTransform(1, 0, 0, 1, 0, 0);
+    sweep.globalCompositeOperation = 'source-in'; // the matte's colour, where the band is
+    sweep.drawImage(img, 0, 0);
+    plateSpace(under);
+    under.globalAlpha = a;
+    under.drawImage(sweepCv, x, y);
+    under.globalAlpha = 1;
+    pageSpace(under);
+  }
   const blit = (ctx, p, dy = 0) => { if (p) ctx.drawImage(p.im, p.x, p.y + dy); };
   const lite = c => c.map((v, i) => Math.round((v + ICE[i]) / 2));
   const MINI = [[6, 0.22], [2.6, 0.5], [1.1, 1.0]]; // LAYERS at icon scale
@@ -361,45 +445,49 @@
   function livingIcons(t, u) { // t: idle clock; u: story clock (stage 4 arrival wave)
     const R = t < INTRO ? smooth(t / 1.5) : 1;
     const bob = phase => 2.2 * R * Math.sin(2 * Math.PI * t / 4 + phase); // plate px, 4 s
-    const carDy = bob(0), turbDy = bob(Math.PI);
+    const beat = i => env(u, DOME_ARRIVE[i], 0.06, 0.25, 0.6); // the stage-3 light reaches dome i
+    const carDy = bob(0) - 2.5 * env(u, DOME_ARRIVE[0], 0.12, 0.05, 0.35), turbDy = bob(Math.PI); // the car hops
     pageSpace(mid);
     mid.clearRect(0, 0, W, H);
 
     domeLayer(0, ['carPatch', 'carBody', 'carWheels'], ctx => {
       blit(ctx, PIECE.carPatch);
       blit(ctx, PIECE.carBody, carDy);
-      fadeIn(ctx, R, () => blit(ctx, PIECE.carWheels, carDy), () => WHEELS.forEach(w => wheel(ctx, w, carDy, 1.5 * Math.PI * t)));
+      const wheels = () => WHEELS.forEach(w => wheel(ctx, w, carDy, 1.5 * Math.PI * t));
+      fadeIn(ctx, R, () => blit(ctx, PIECE.carWheels, carDy), wheels);
+      if (beat(0) > 0.003) { ctx.globalAlpha = beat(0); wheels(); } // wheels flare as the light lands
     });
     let jaw = null;
     domeLayer(1, ['robotPatch', ...ARM_PARTS], ctx => {
       blit(ctx, PIECE.robotPatch);
-      jaw = arm(ctx, t, R);
+      jaw = arm(ctx, t - DOME_ARRIVE[1] + 1.5, R); // its 4 s cycle reaches and pinches as the light lands
     });
     domeLayer(2, ['turbinePatch', 'turbineCasing', 'turbineFace'], ctx => {
       blit(ctx, PIECE.turbinePatch);
       blit(ctx, PIECE.turbineCasing, turbDy);
-      fadeIn(ctx, R, () => blit(ctx, PIECE.turbineFace, turbDy), () => fan(ctx, turbDy, 2 * Math.PI * t / 1.6));
+      const blades = () => fan(ctx, turbDy, 2 * Math.PI * t / 1.6);
+      fadeIn(ctx, R, () => blit(ctx, PIECE.turbineFace, turbDy), blades);
+      if (beat(2) > 0.003) { ctx.globalAlpha = beat(2); blades(); } // the fan flares
     });
 
     // Additive light, page px: pylon surge, sparkles, lamps and beacons.
-    const tm = t % 2;
+    const tm = ((t - DOME_ARRIVE[3]) % 2 + 2) % 2; // a surge leaves the base as the stage-3 light lands
     PYLON_LEGS.forEach((p, i) => comet(under, p, (tm - LEG_LAG * i) / SURGE * p.len, 16, CYAN, 0.85 * R, MINI, 6));
     INSULATORS.forEach(([q, i]) => sprite(under, q, 6, CYAN, R * env(tm, LEG_LAG * i + crossAt(q[1]) - 0.04, 0.05, 0.05, 0.3)));
     sprite(under, PYLON_TIP, 8, CYAN, R * env(tm, SURGE + LEG_LAG - 0.04, 0.04, 0.03, 0.25));
-    // Four motes rise in each dome; the first one glints as a small four-point star at its brightest.
+    sprite(under, PYLON_TIP, 18, ICE, 0.8 * env(u, DOME_ARRIVE[3] + SURGE + LEG_LAG - 0.04, 0.04, 0.08, 0.5)); // hero flash
+    // Three faint motes rise in each dome (the star glint is kept for the stage-3 arrival).
     DOMES.forEach((d, i) => {
-      for (let k = 0; k < 4; k++) {
-        const tau = (t / 4 + k / 4 + i * 0.13) % 1, a = 0.6 * R * Math.sin(Math.PI * tau);
-        const x = d.c[0] + [-0.5, -0.12, 0.2, 0.45][k] * d.rx + 1.5 * Math.sin(2 * Math.PI * (tau + k * 0.3));
-        const p = [x, d.c[1] + 0.55 * d.ry - 16 * tau], c = i < 2 ? TEAL : CYAN;
-        sprite(under, p, 3.2, c, a);
-        if (k === 0) [[1, 0], [0, 1]].forEach(([dx, dy]) => glowLine(under, [[p[0] - 4 * dx, p[1] - 4 * dy], [p[0] + 4 * dx, p[1] + 4 * dy]], c, 0.6, a * a));
+      for (let k = 0; k < 3; k++) {
+        const tau = (t / 4 + k / 3 + i * 0.13) % 1, a = 0.35 * R * Math.sin(Math.PI * tau);
+        const x = d.c[0] + [-0.5, -0.05, 0.45][k] * d.rx + 1.5 * Math.sin(2 * Math.PI * (tau + k * 0.3));
+        sprite(under, [x, d.c[1] + 0.55 * d.ry - 16 * tau], 3.2, i < 2 ? TEAL : CYAN, a);
       }
     });
     plateSpace(under);
     BANKS.forEach(b => {
       if (!b.img) return;
-      const own = Math.max(b.lo, env(((t - b.s) % LOOP + LOOP) % LOOP, 0, 0.45, b.hold, 0.65));
+      const own = Math.max(Math.min(b.lo, 0.12), env(((t - b.s) % LOOP + LOOP) % LOOP, 0, 0.45, b.hold, 0.65));
       const a = Math.min(1, R * own + 0.6 * env(u, CITY_ARRIVE[b.d] + 0.45 * (1 - b.v), 0.12, 0.2, 0.55));
       if (a <= 0.003) return;
       under.globalAlpha = a;
@@ -418,16 +506,20 @@
   // The moment the stage-3 pipe light reaches each dome, its icon answers once.
   function arrival(i, a, st) {
     if (a <= 0.003) return;
+    const d = DOMES[i], q = [d.c[0] + 0.42 * d.rx, d.c[1] - 0.42 * d.ry], c = i < 2 ? TEAL : CYAN;
+    [[1, 0], [0, 1]].forEach(([dx, dy]) => glowLine(under, [[q[0] - 7 * dx, q[1] - 7 * dy], [q[0] + 7 * dx, q[1] + 7 * dy]], c, 0.8, a));
+    sprite(under, q, 4, c, a);
     if (i === 0) [[344, 335], [340, 340]].forEach(p => sprite(under, P([p[0], p[1] + st.carDy]), 7, TEAL, a));
     if (i === 1 && st.jaw) sprite(under, st.jaw, 8, TEAL, a);
     if (i === 2) sprite(under, P([FAN[0], FAN[1] + st.turbDy]), 10, CYAN, a);
-    if (i === 3) sprite(under, PYLON_TIP, 11, CYAN, a);
+    if (i === 3) sprite(under, P([1068, 352]), 11, CYAN, a); // at the base: the surge then climbs to the tip
   }
 
   // ---------- one frame ----------
   function draw(t) {
     const intro = t < INTRO;
     const u = intro ? warp(t) : (t - INTRO) % LOOP;
+    const R = intro ? smooth(t / 1.5) : 1; // idle and ambient light fade in, so t = 0 is the still poster
     under.clearRect(0, 0, W, H);
     over.clearRect(0, 0, W, H);
     const icons = livingIcons(t, u);
@@ -442,24 +534,51 @@
       under.fillRect(AAS[0] - 80, AAS[1] - 80, 160, 160);
     }
 
+    // Heartbeat (u = 0 and 4): a faint pulse climbs the thread; where it meets the hub a thin ring spreads
+    // across the platform. The loop opens on it, so something moves at the centre in the first second.
+    [0, 4].forEach(k => {
+      const hb = u - k;
+      if (hb <= 0 || hb > 1.6) return;
+      travel(under, THREAD_LOW, hb, 0, 300, 70, CYAN, 0.5 * R, THIN, 12);
+      const q = (hb - (THREAD_LOW.pts[0][1] - HUB_Y) / 300) / 0.85;
+      if (q > 0 && q < 1) shockwave(under, HUB.c, 38 * K + q * 127 * K, 12 * K + q * 40 * K, R * Math.pow(1 - q, 1.5));
+    });
+
+    // Radar: a band of light runs through the highway's own wireframe, left to right with the opening
+    // stage, then outward from the centre as the stage-3 pipe light leaves the deck.
+    radar(R * 0.55 * env(u, 0.35, 0.1, 1.0, 0.1), (u - 0.35) / 1.2, false);
+    radar(R * 0.9 * env(u, 2.75, 0.1, 1.0, 0.1), (u - 2.75) / 1.2, true);
+
+    // Right flank: a packet over the bridge rings the OPC pad (a fainter ping returns later); pips walk the
+    // dashed relations into panel B and on to panel C, which then runs its lifecycle lap.
+    travel(under, BRIDGE, u, 1.85, 430, 40, CYAN, 0.9, THIN, 12);
+    travel(under, BRIDGE_BACK, u, 5.7, 430, 40, CYAN, 0.45, THIN, 10);
+    const opcAt = 1.85 + BRIDGE.len / 430;
+    [0, 0.18].forEach(dl => {
+      const q = (u - opcAt - dl) / 0.6;
+      if (q > 0 && q < 1) ellipse(under, { c: OPC.c, rx: OPC.rx * (1 + 0.6 * q), ry: OPC.ry * (1 + 0.6 * q) }, CYAN, 0.7 * (1 - q), THIN);
+    });
+    pips(DASH_EB, u, 4.0);
+    pips(DASH_BC, u, 6.8);
+
     // Title: a single underline sweep at the very start.
     if (intro && t < 1.2) {
       const e = 1 - Math.pow(1 - Math.min(1, t / 0.75), 2); // power2.out
-      comet(under, TITLE_LINE, e * (TITLE_LINE.len + 260), 260, CYAN, 0.9); // under the header: no light on letters
+      comet(under, TITLE_LINE, e * (TITLE_LINE.len + 260), 260, CYAN, 0.8, HAIR, 6); // a hairline sheen, under the letters
     }
 
     // Step badges glow while their stage runs.
     badgeOrder.forEach((el, i) => glowEl(el, CORAL, env(u, S[i], 0.2, S[i + 1] - S[i] - 0.55, 0.35), 22));
 
     // 1 · Bedrock
-    travel(under, STEP1_ARROW, u, 0.05, 260, 60, CORAL);
-    travel(under, RAMI_EDGE, u, 0.35, 420, 50, CYAN);
+    travel(under, STEP1_ARROW, u, 0.05, 260, 60, CORAL, 1, THIN, 14);
+    travel(under, RAMI_EDGE, u, 0.35, 420, 50, CYAN, 1, THIN, 14);
     ellipse(under, NODE, CYAN, env(u, 0.8, 0.12, 0.08, 0.3));
 
     // 2 · Core & governance: up the thread into the AAS cube.
     const cubeAt = travel(under, THREAD_LOW, u, 1.25, 300, 110, CYAN);
     THREAD_PLAQUES.forEach(q => glowEl(q.el, CYAN, env(u, 1.25 + (THREAD_LOW.pts[0][1] - q.cy) / 300 - 0.1, 0.1, 0.1, 0.35), 16));
-    travel(under, CUBE_EDGE, u, cubeAt - 0.05, 520, 40, CYAN);
+    travel(under, CUBE_EDGE, u, cubeAt - 0.05, 520, 40, CYAN, 1, THIN, 14);
     ellipse(under, HUB, CYAN, env(u, cubeAt - 0.1, 0.12, 0.1, 0.35));
     glowEl(aasBox, CYAN, env(u, cubeAt, 0.15, 0.25, 0.3), 16);
     smIcons.forEach((el, i) => glowEl(el, CYAN, env(u, cubeAt + 0.12 + 0.14 * i, 0.08, 0.05, 0.18), 12));
@@ -469,21 +588,25 @@
     glowEl(THREAD_PILL.el, CYAN, env(u, S[2] + (THREAD_DECK.pts[0][1] - THREAD_PILL.cy) / 420 - 0.1, 0.1, 0.1, 0.35), 16);
     PIPES.forEach((p, i) => {
       const arr = travel(under, p, u, deckAt - 0.05 + 0.15 * i, 380, 90, CYAN);
-      ellipse(under, DOMES[i], CYAN, env(u, arr - 0.04, 0.06, 0.06, 0.14));
+      ellipse(under, DOMES[i], CYAN, env(u, arr - 0.04, 0.06, 0.06, 0.14), THIN);
       arrival(i, env(u, arr, 0.05, 0.12, 0.45), icons);
       glowEl(domeLabels[i], CYAN, env(u, arr - 0.04, 0.06, 0.06, 0.3), 16);
     });
 
     // 4 · Ecosystem city: up the tubes, then one leader + label per district (green -> amber -> violet).
     CITY_TUBES.forEach(({ p, c }) => travel(under, p, u, S[3], 520, 90, c));
-    LEADERS.forEach(({ p, c }, i) => {
-      const arr = travel(under, p, u, 5.0 + 0.18 * i, 420, 60, c);
+    CITY_RIMS.forEach((p, i) => { // a quick V of light up the slab's two front rims
+      const d = ['research', 'adopters', 'enablers'][i >> 1];
+      travel(under, p, u, CITY_ARRIVE[d] - 0.05, 300, 40, LAMP_COLOR[d], 0.9, MINI, 8);
+    });
+    LEADERS.forEach(({ p, c }, i) => { // districts 0.18 s apart, their three leaders 90 ms apart
+      const arr = travel(under, p, u, 5.0 + 0.18 * Math.floor(i / 3) + 0.09 * (i % 3), 420, 60, c, 1, THIN, 14);
       glowEl(leaderLabels[i], c, env(u, arr - 0.08, 0.1, 0.15, 0.3), 18);
     });
 
     // Panel A: highlight runs down Create -> Host -> Connect -> View.
     tkCards.forEach((el, i) => glowEl(el, CYAN, env(u, 6.3 + 0.25 * i, 0.1, 0.12, 0.3), 16));
-    tkArrows.forEach((p, i) => travel(over, p, u, 6.42 + 0.25 * i, 140, 14, CYAN));
+    tkArrows.forEach((p, i) => travel(over, p, u, 6.42 + 0.25 * i, 140, 14, CYAN, 1, THIN, 10));
 
     // Panel C: one lap of the lifecycle ring.
     const lap = (u - 7.1) / 0.6; // ends by 7.8, leaving a short rest before the seam
@@ -492,15 +615,15 @@
       arcComet(over, RING.cx, RING.cy, RING.r, ang, 1.4, CYAN, 1 - smooth((lap - 1) / 0.15));
     }
 
-    // Feed-size caption: one stage name, dips to 0 at each stage boundary to swap text.
-    const st = u < S[1] ? 0 : u < S[2] ? 1 : u < S[3] ? 2 : u < S[4] ? 3 : -1;
+    // Feed caption: one stage name, dips to 0 at each boundary to swap text; the dots show the stage.
+    const st = CAP_AT.findIndex((x, i) => i < CAPTIONS.length && u >= x && u < CAP_AT[i + 1]);
     if (st < 0) {
       caption.style.opacity = 0;
     } else {
-      const edge = Math.min(u - S[st], S[st + 1] - u);
+      const edge = Math.min(u - CAP_AT[st], CAP_AT[st + 1] - u);
       caption.style.opacity = smooth(edge / 0.18).toFixed(3);
-      capKicker.textContent = CAPTIONS[st][0];
-      capMain.textContent = CAPTIONS[st][1];
+      capMain.textContent = CAPTIONS[st];
+      capDots.forEach((el, i) => { el.style.background = i <= st ? '#7DD3FC' : 'rgba(125,211,252,.22)'; });
     }
   }
 
