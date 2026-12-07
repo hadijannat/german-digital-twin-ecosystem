@@ -953,7 +953,7 @@
       "status": "published",
       "publication_date": "2026-06-24",
       "summary": "Extends ISO 23247 in June 2026 to standardize the digital thread linking manufacturing digital twin data across lifecycle stages.",
-      "aas_relevance": "Aligns with the vertical Digital Thread and AAS cross-lifecycle synchronization (Role → Type → Batch → Instance).",
+      "aas_relevance": "Provides digital-thread context for the atlas example connecting AAS type, batch and instance records across the product lifecycle.",
       "related_standard_ids": [
         "iso-23247-1",
         "iso-23247-6"
@@ -962,7 +962,7 @@
         "iso"
       ],
       "v1_status": "added",
-      "url": "https://standards.iteh.ai/catalog/standards/iso/d17087ab-9836-40e5-a6a4-7f4b9de6565b/iso-23247-5-2026",
+      "url": "https://www.iso.org/standard/87425.html",
       "tags": [
         "iso-23247",
         "digital-thread",
@@ -993,7 +993,7 @@
         "iso"
       ],
       "v1_status": "added",
-      "url": "https://standards.iteh.ai/catalog/standards/iso/cf8cd11a-7f33-4a82-af4d-5425c18fb0d9/iso-23247-6-2026",
+      "url": "https://www.iso.org/standard/87426.html",
       "tags": [
         "iso-23247",
         "composition",
@@ -1253,6 +1253,9 @@
       ],
       "citation_keys": [
         "sem-iec-cdd"
+      ],
+      "feedback_refs": [
+        "FB-02"
       ]
     },
     {
@@ -1889,6 +1892,48 @@
       "citation_keys": [
         "tool-esmf-samm",
         "bb-omp-history"
+      ]
+    },
+    {
+      "id": "mtp-spec",
+      "code": "MTP 2.0",
+      "short_name": "MTP 2.0",
+      "title": "Module Type Package",
+      "category": "industry-specification",
+      "issuing_body": "PROFIBUS & PROFINET International",
+      "layer": "1-bedrock",
+      "version_or_edition": "2.0",
+      "status": "published",
+      "summary": "Describes the services and interfaces a process equipment assembly exposes for integration into a process orchestration layer.",
+      "aas_relevance": "Provides module integration context for process-industry twins. An AAS mapping requires its own specification or implementation evidence.",
+      "v1_status": "added",
+      "url": "https://www.profibus.com/technologies/mtp",
+      "citation_keys": [
+        "update-mtp"
+      ],
+      "feedback_refs": [
+        "FB-18"
+      ]
+    },
+    {
+      "id": "dexpi-spec",
+      "code": "DEXPI 2.0.1",
+      "short_name": "DEXPI 2.0.1",
+      "title": "Data Exchange in the Process Industry",
+      "category": "industry-specification",
+      "issuing_body": "DEXPI e.V.",
+      "layer": "1-bedrock",
+      "version_or_edition": "2.0.1",
+      "status": "published",
+      "summary": "Exchanges process and plant engineering models, including block flow, process flow and piping and instrumentation diagrams.",
+      "aas_relevance": "Engineering information can supply type and plant context. Exchanging a DEXPI model alone does not create an AAS.",
+      "v1_status": "added",
+      "url": "https://dexpi.org/specifications/",
+      "citation_keys": [
+        "update-dexpi"
+      ],
+      "feedback_refs": [
+        "FB-18"
       ]
     }
   ]

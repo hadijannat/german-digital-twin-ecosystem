@@ -6,7 +6,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 
 - **Dataset version**: `2.0.0`
 - **Last updated**: `2026-12-05`
-- **Total references**: **181** (181 verified)
+- **Total references**: **194** (194 verified)
 - **Machine-readable exports**: [BibTeX (`references.bib`)](references.bib) · [CSL-JSON (`references.json`)](references.json)
 
 ### Source Tier Breakdown
@@ -14,9 +14,9 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 | Source Tier | Count |
 | --- | ---: |
 | `community-post` | 1 |
-| `industry-consortium` | 45 |
-| `open-source-repo` | 22 |
-| `primary-official` | 66 |
+| `industry-consortium` | 46 |
+| `open-source-repo` | 25 |
+| `primary-official` | 75 |
 | `standards-body` | 47 |
 
 ---
@@ -68,7 +68,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 | <a id="ref-41"></a><a id="key-ds-railway-x"></a>[41] | `ds-railway-x` | Railway-X Consortium | 2026 | [Railway-X — Federated Data Ecosystem for Rail](https://www.railway-x.net) | — | `industry-consortium` | ✓ | 2026-12-05 | 1 |
 | <a id="ref-42"></a><a id="key-ds-rox"></a>[42] | `ds-rox` | RoX Consortium (ABB, Siemens, DLR, Fraunhofer IPA) | 2026 | [RoX — Digital Ecosystem for AI-Based Robotics](https://www.project-rox.ai) | — | `industry-consortium` | ✓ | 2026-12-05 | 5 |
 | <a id="ref-43"></a><a id="key-ds-scale-mx"></a>[43] | `ds-scale-mx` | VDMA e.V. & ZVEI e.V. | 2026 | [SCALE-MX — Manufacturing-X Transfer & Scaling Initiative](https://www.scale-mx.org/) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
-| <a id="ref-44"></a><a id="key-ds-semiconductor-x"></a>[44] | `ds-semiconductor-x` | Semiconductor-X Consortium (Intel DE & Fraunhofer IFF) | 2026 | [Semiconductor-X Project Overview](https://www.semiconductor-x.com) | — | `industry-consortium` | ✓ | 2026-12-05 | 4 |
+| <a id="ref-44"></a><a id="key-ds-semiconductor-x"></a>[44] | `ds-semiconductor-x` | Fraunhofer IFF | 2026 | [Semiconductor-X project profile and partners](https://www.iff.fraunhofer.de/de/geschaeftsbereiche/logistik-fabriksysteme/semiconductor-x.html) | — | `primary-official` | ✓ | 2026-12-05 | 4 |
 | <a id="ref-45"></a><a id="key-ds-sphin-x"></a>[45] | `ds-sphin-x` | sphin-X e.V. | 2026 | [sphin-X e.V. — One Data Space for Health](https://sphin-x.de) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-46"></a><a id="key-ds-transfer-x"></a>[46] | `ds-transfer-x` | Fraunhofer IML / Transfer-X Consortium | 2025 | [Transfer-X — Transformation Hub & Free Learning Modules](https://transfer-x.de) | — | `industry-consortium` | ✓ | 2026-12-05 | 3 |
 | <a id="ref-47"></a><a id="key-ds-wind-x"></a>[47] | `ds-wind-x` | Wind-X Consortium | 2026 | [Wind-X — Cloud-Edge Data Space for Wind Energy](https://wind-x.eu) | — | `industry-consortium` | ✓ | 2026-12-05 | 1 |
@@ -128,7 +128,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 | <a id="ref-101"></a><a id="key-liaison-pi40-rri"></a>[101] | `liaison-pi40-rri` | Plattform Industrie 4.0 | 2025 | [10 Years of Cooperation: Plattform Industrie 4.0 & RRI](https://www.plattform-i40.de/IP/Redaktion/EN/PressReleases/2025/10yPI40RRI_e.html) | — | `industry-consortium` | ✓ | 2026-12-05 | 1 |
 | <a id="ref-102"></a><a id="key-liaison-rri"></a>[102] | `liaison-rri` | RRI (Japan) | 2026 | [Robot Revolution & Industrial IoT Initiative (RRI) — English](https://www.jmfrri.gr.jp/english/) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-103"></a><a id="key-liaison-smartfactory"></a>[103] | `liaison-smartfactory` | SmartFactory-KL | 2026 | [Technologie-Initiative SmartFactory KL e.V.](https://smartfactory.de/) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
-| <a id="ref-104"></a><a id="key-linkedin-v1-post-2025"></a>[104] | `linkedin-v1-post-2025` | Jannatabadi, Hadi | 2025 | [Decoded: The Architecture of Germany's Federated Digital Twin Ecosystem (v1 Infographic Post)](https://www.linkedin.com/posts/hadijannat_digitaltwin-industrie40-manufacturingx-activity-7406612634361561088-JVST) | — | `community-post` | ✓ | 2026-12-05 | 9 |
+| <a id="ref-104"></a><a id="key-linkedin-v1-post-2025"></a>[104] | `linkedin-v1-post-2025` | Jannatabadi, Hadi | 2025 | [Decoded: The Architecture of Germany's Federated Digital Twin Ecosystem (v1 Infographic Post)](https://www.linkedin.com/posts/hadijannat_digitaltwin-industrie40-manufacturingx-activity-7406612634361561088-JVST) | — | `community-post` | ✓ | 2026-12-05 | 22 |
 | <a id="ref-105"></a><a id="key-mx-bmwe-program"></a>[105] | `mx-bmwe-program` | Federal Ministry for Economic Affairs and Energy (BMWE / formerly BMWK) | 2026 | [Manufacturing-X Funding Programme & Governance](https://www.bundeswirtschaftsministerium.de) | — | `primary-official` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-106"></a><a id="key-mx-guidance-board"></a>[106] | `mx-guidance-board` | Manufacturing-X Guidance Board | 2026 | [Manufacturing-X Guidance Board (MXGB)](https://www.mx-guidanceboard.org/) | — | `industry-consortium` | ✓ | 2026-12-05 | 9 |
 | <a id="ref-107"></a><a id="key-res-acatech"></a>[107] | `res-acatech` | acatech | 2026 | [acatech — National Academy of Science and Engineering](https://www.acatech.de) | — | `primary-official` | ✓ | 2026-12-05 | 1 |
@@ -179,8 +179,8 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 | <a id="ref-152"></a><a id="key-std-iso-13584-42"></a>[152] | `std-iso-13584-42` | ISO (TC 184 / SC 4) | 2010 | [ISO 13584-42:2010 — Parts library – Part 42: Description methodology: Methodology for structuring parts families](https://standards.iteh.ai/catalog/standards/iso/c88f80d0-f8f5-427d-8694-5772fee824c6/iso-13584-42-2010) | `ISO 13584-42:2010` | `standards-body` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-153"></a><a id="key-std-iso-23247-1"></a>[153] | `std-iso-23247-1` | ISO (TC 184 / SC 4) | 2021 | [ISO 23247-1:2021 — Automation systems and integration — Digital twin framework for manufacturing — Part 1: Overview and general principles](https://www.dinmedia.de/en/standard/iso-23247-1/347264480) | `ISO 23247-1:2021` | `standards-body` | ✓ | 2026-12-05 | 4 |
 | <a id="ref-154"></a><a id="key-std-iso-23247-2"></a>[154] | `std-iso-23247-2` | ISO (TC 184 / SC 4) | 2021 | [ISO/TC 184/SC 4 Committee Portal (ISO 23247-1..4:2021)](https://committee.iso.org/home/tc184sc4) | `ISO 23247:2021` | `standards-body` | ✓ | 2026-12-05 | 4 |
-| <a id="ref-155"></a><a id="key-std-iso-23247-5"></a>[155] | `std-iso-23247-5` | ISO (TC 184 / SC 4) | 2026 | [ISO 23247-5:2026 — Digital twin framework for manufacturing — Part 5: Digital thread for digital twin](https://standards.iteh.ai/catalog/standards/iso/d17087ab-9836-40e5-a6a4-7f4b9de6565b/iso-23247-5-2026) | `ISO 23247-5:2026` | `standards-body` | ✓ | 2026-12-05 | 2 |
-| <a id="ref-156"></a><a id="key-std-iso-23247-6"></a>[156] | `std-iso-23247-6` | ISO (TC 184 / SC 4) | 2026 | [ISO 23247-6:2026 — Digital twin framework for manufacturing — Part 6: Digital twin composition](https://standards.iteh.ai/catalog/standards/iso/cf8cd11a-7f33-4a82-af4d-5425c18fb0d9/iso-23247-6-2026) | `ISO 23247-6:2026` | `standards-body` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-155"></a><a id="key-std-iso-23247-5"></a>[155] | `std-iso-23247-5` | ISO (TC 184 / SC 4) | 2026 | [ISO 23247-5:2026 — Digital twin framework for manufacturing — Part 5: Digital thread for digital twin](https://www.iso.org/standard/87425.html) | `ISO 23247-5:2026` | `standards-body` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-156"></a><a id="key-std-iso-23247-6"></a>[156] | `std-iso-23247-6` | ISO (TC 184 / SC 4) | 2026 | [ISO 23247-6:2026 — Digital twin framework for manufacturing — Part 6: Digital twin composition](https://www.iso.org/standard/87426.html) | `ISO 23247-6:2026` | `standards-body` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-157"></a><a id="key-std-jtc24-dpp"></a>[157] | `std-jtc24-dpp` | CEN / CENELEC | 2026 | [CEN & CENELEC — Labelling, Traceability & Digital Product Passport (CEN/CLC/JTC 24)](https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/ecodesign-labelling-and-traceability-of-products/labelling-and-traceability-of-products/) | `Mandate M/604` | `standards-body` | ✓ | 2026-12-05 | 9 |
 | <a id="ref-158"></a><a id="key-std-opc-30270"></a>[158] | `std-opc-30270` | OPC Foundation, VDMA, ZVEI, IDTA | 2021 | [OPC 30270 — OPC UA for Asset Administration Shell (I4AAS), Version 1.00](https://reference.opcfoundation.org/specs/OPC-30270) | `OPC 30270 v1.00` | `standards-body` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-159"></a><a id="key-std-roadmap-i40-v5"></a>[159] | `std-roadmap-i40-v5` | DIN / DKE / SCI 4.0 | 2023 | [German Standardization Roadmap Industrie 4.0 — Version 5](https://www.dke.de/en/areas-of-work/industry/standardization-roadmap-industry-40) | — | `standards-body` | ✓ | 2026-12-05 | 3 |
@@ -206,6 +206,19 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 | <a id="ref-179"></a><a id="key-tool-mnestix-gh"></a>[179] | `tool-mnestix-gh` | Eclipse Foundation / XITASO | 2026 | [Eclipse Mnestix AAS Browser (eclipse-mnestix/mnestix-browser)](https://github.com/eclipse-mnestix/mnestix-browser) | — | `open-source-repo` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-180"></a><a id="key-tool-tractusx-dtr"></a>[180] | `tool-tractusx-dtr` | Eclipse Foundation | 2026 | [Eclipse Tractus-X Digital Twin Registry (sldt-digital-twin-registry)](https://github.com/eclipse-tractusx/sldt-digital-twin-registry) | — | `open-source-repo` | ✓ | 2026-12-05 | 2 |
 | <a id="ref-181"></a><a id="key-tool-tractusx-portal"></a>[181] | `tool-tractusx-portal` | Eclipse Foundation | 2026 | [Eclipse Tractus-X Developer Portal](https://eclipse-tractusx.github.io/) | — | `open-source-repo` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-182"></a><a id="key-update-aasportal"></a>[182] | `update-aasportal` | Eclipse Foundation | n.d. | [Eclipse AASPortal source repository](https://github.com/eclipse-aasportal/AASPortal) | — | `open-source-repo` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-183"></a><a id="key-update-aasportal-origin"></a>[183] | `update-aasportal-origin` | Eclipse Foundation | n.d. | [Eclipse AASPortal project proposal](https://projects.eclipse.org/proposals/eclipse-aasportal) | — | `open-source-repo` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-184"></a><a id="key-update-activedb"></a>[184] | `update-activedb` | bill-X GmbH | n.d. | [ActiveDB](https://www.bill-x.de/en/activedb_en/) | — | `primary-official` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-185"></a><a id="key-update-basyx-enterprise"></a>[185] | `update-basyx-enterprise` | objective partner AG | n.d. | [BaSyx Enterprise – Asset Administration Shell Management](https://objective-partner.de/en/basyx-enterprise/) | — | `primary-official` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-186"></a><a id="key-update-basyx-htw"></a>[186] | `update-basyx-htw` | HTW Berlin | n.d. | [BaSys4Transfer](https://et-master.htw-berlin.de/forschung/basys4transfer) | — | `primary-official` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-187"></a><a id="key-update-coalition-x"></a>[187] | `update-coalition-x` | Fraunhofer IBP | 2026 | [Coalition-X: pilot partners for building data exchange](https://www.ibp.fraunhofer.de/de/presse-medien/kurzmeldungen/km_2026_06_coalition-x.html) | — | `primary-official` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-188"></a><a id="key-update-dexpi"></a>[188] | `update-dexpi` | DEXPI e.V. | n.d. | [DEXPI Specifications](https://dexpi.org/specifications/) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-189"></a><a id="key-update-fiware"></a>[189] | `update-fiware` | FIWARE community | n.d. | [NGSI-LD FAQ](https://fiware.github.io/data-models/specs/ngsi-ld_faq.html) | — | `open-source-repo` | ✓ | 2026-12-05 | 1 |
+| <a id="ref-190"></a><a id="key-update-mtp"></a>[190] | `update-mtp` | PROFIBUS & PROFINET International | n.d. | [Module Type Package (MTP)](https://www.profibus.com/technologies/mtp) | — | `industry-consortium` | ✓ | 2026-12-05 | 2 |
+| <a id="ref-191"></a><a id="key-update-ptc-divestiture"></a>[191] | `update-ptc-divestiture` | PTC Inc. | 2026 | [Form 10-Q for the quarter ended June 30, 2026](https://www.sec.gov/Archives/edgar/data/857005/000119312526328444/ptc-20260630.htm) | — | `primary-official` | ✓ | 2026-12-05 | 1 |
+| <a id="ref-192"></a><a id="key-update-unity"></a>[192] | `update-unity` | Unity | n.d. | [Unity Asset Transformer](https://unity.com/products/unity-asset-transformer) | — | `primary-official` | ✓ | 2026-12-05 | 1 |
+| <a id="ref-193"></a><a id="key-update-vela"></a>[193] | `update-vela` | VelaContext | n.d. | [VelaContext platform](https://velacontext.com/) | — | `primary-official` | ✓ | 2026-12-05 | 1 |
+| <a id="ref-194"></a><a id="key-update-virtual-plc"></a>[194] | `update-virtual-plc` | Siemens | n.d. | [SIMATIC S7-1500V virtual PLC](https://www.siemens.com/en-us/products/simatic/s7-1500v/) | — | `primary-official` | ✓ | 2026-12-05 | 1 |
 
 ---
 
@@ -297,7 +310,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 
 <a id="ieee-43"></a>**[43]** VDMA e.V. & ZVEI e.V., "SCALE-MX — Manufacturing-X Transfer & Scaling Initiative," 2026. [Online]. Available: https://www.scale-mx.org/ (accessed Dec. 5, 2026).
 
-<a id="ieee-44"></a>**[44]** Semiconductor-X Consortium (Intel DE & Fraunhofer IFF), "Semiconductor-X Project Overview," 2026. [Online]. Available: https://www.semiconductor-x.com (accessed Dec. 5, 2026).
+<a id="ieee-44"></a>**[44]** Fraunhofer IFF, "Semiconductor-X project profile and partners," 2026. [Online]. Available: https://www.iff.fraunhofer.de/de/geschaeftsbereiche/logistik-fabriksysteme/semiconductor-x.html (accessed Dec. 5, 2026).
 
 <a id="ieee-45"></a>**[45]** sphin-X e.V., "sphin-X e.V. — One Data Space for Health," 2026. [Online]. Available: https://sphin-x.de (accessed Dec. 5, 2026).
 
@@ -519,9 +532,9 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 
 <a id="ieee-154"></a>**[154]** ISO (TC 184 / SC 4), *ISO/TC 184/SC 4 Committee Portal (ISO 23247-1..4:2021)*, ISO 23247:2021, Oct. 2021. [Online]. Available: https://committee.iso.org/home/tc184sc4 (accessed Dec. 5, 2026).
 
-<a id="ieee-155"></a>**[155]** ISO (TC 184 / SC 4), *ISO 23247-5:2026 — Digital twin framework for manufacturing — Part 5: Digital thread for digital twin*, ISO 23247-5:2026, Jun. 24, 2026. [Online]. Available: https://standards.iteh.ai/catalog/standards/iso/d17087ab-9836-40e5-a6a4-7f4b9de6565b/iso-23247-5-2026 (accessed Dec. 5, 2026).
+<a id="ieee-155"></a>**[155]** ISO (TC 184 / SC 4), *ISO 23247-5:2026 — Digital twin framework for manufacturing — Part 5: Digital thread for digital twin*, ISO 23247-5:2026, Jun. 24, 2026. [Online]. Available: https://www.iso.org/standard/87425.html (accessed Dec. 5, 2026).
 
-<a id="ieee-156"></a>**[156]** ISO (TC 184 / SC 4), *ISO 23247-6:2026 — Digital twin framework for manufacturing — Part 6: Digital twin composition*, ISO 23247-6:2026, Jul. 14, 2026. [Online]. Available: https://standards.iteh.ai/catalog/standards/iso/cf8cd11a-7f33-4a82-af4d-5425c18fb0d9/iso-23247-6-2026 (accessed Dec. 5, 2026).
+<a id="ieee-156"></a>**[156]** ISO (TC 184 / SC 4), *ISO 23247-6:2026 — Digital twin framework for manufacturing — Part 6: Digital twin composition*, ISO 23247-6:2026, Jul. 14, 2026. [Online]. Available: https://www.iso.org/standard/87426.html (accessed Dec. 5, 2026).
 
 <a id="ieee-157"></a>**[157]** CEN / CENELEC, "CEN & CENELEC — Labelling, Traceability & Digital Product Passport (CEN/CLC/JTC 24)," Mandate M/604, 2026. [Online]. Available: https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/ecodesign-labelling-and-traceability-of-products/labelling-and-traceability-of-products/ (accessed Dec. 5, 2026).
 
@@ -573,6 +586,32 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 
 <a id="ieee-181"></a>**[181]** Eclipse Foundation, "Eclipse Tractus-X Developer Portal," 2026. [Online]. Available: https://eclipse-tractusx.github.io/ (accessed Dec. 5, 2026).
 
+<a id="ieee-182"></a>**[182]** Eclipse Foundation, *Eclipse AASPortal source repository*, n.d.. [Online]. Available: https://github.com/eclipse-aasportal/AASPortal (accessed Dec. 5, 2026).
+
+<a id="ieee-183"></a>**[183]** Eclipse Foundation, "Eclipse AASPortal project proposal," n.d.. [Online]. Available: https://projects.eclipse.org/proposals/eclipse-aasportal (accessed Dec. 5, 2026).
+
+<a id="ieee-184"></a>**[184]** bill-X GmbH, "ActiveDB," n.d.. [Online]. Available: https://www.bill-x.de/en/activedb_en/ (accessed Dec. 5, 2026).
+
+<a id="ieee-185"></a>**[185]** objective partner AG, "BaSyx Enterprise – Asset Administration Shell Management," n.d.. [Online]. Available: https://objective-partner.de/en/basyx-enterprise/ (accessed Dec. 5, 2026).
+
+<a id="ieee-186"></a>**[186]** HTW Berlin, "BaSys4Transfer," n.d.. [Online]. Available: https://et-master.htw-berlin.de/forschung/basys4transfer (accessed Dec. 5, 2026).
+
+<a id="ieee-187"></a>**[187]** Fraunhofer IBP, "Coalition-X: pilot partners for building data exchange," 2026. [Online]. Available: https://www.ibp.fraunhofer.de/de/presse-medien/kurzmeldungen/km_2026_06_coalition-x.html (accessed Dec. 5, 2026).
+
+<a id="ieee-188"></a>**[188]** DEXPI e.V., *DEXPI Specifications*, n.d.. [Online]. Available: https://dexpi.org/specifications/ (accessed Dec. 5, 2026).
+
+<a id="ieee-189"></a>**[189]** FIWARE community, "NGSI-LD FAQ," n.d.. [Online]. Available: https://fiware.github.io/data-models/specs/ngsi-ld_faq.html (accessed Dec. 5, 2026).
+
+<a id="ieee-190"></a>**[190]** PROFIBUS & PROFINET International, *Module Type Package (MTP)*, n.d.. [Online]. Available: https://www.profibus.com/technologies/mtp (accessed Dec. 5, 2026).
+
+<a id="ieee-191"></a>**[191]** PTC Inc., *Form 10-Q for the quarter ended June 30, 2026*, 2026. [Online]. Available: https://www.sec.gov/Archives/edgar/data/857005/000119312526328444/ptc-20260630.htm (accessed Dec. 5, 2026).
+
+<a id="ieee-192"></a>**[192]** Unity, "Unity Asset Transformer," n.d.. [Online]. Available: https://unity.com/products/unity-asset-transformer (accessed Dec. 5, 2026).
+
+<a id="ieee-193"></a>**[193]** VelaContext, "VelaContext platform," n.d.. [Online]. Available: https://velacontext.com/ (accessed Dec. 5, 2026).
+
+<a id="ieee-194"></a>**[194]** Siemens, "SIMATIC S7-1500V virtual PLC," n.d.. [Online]. Available: https://www.siemens.com/en-us/products/simatic/s7-1500v/ (accessed Dec. 5, 2026).
+
 ---
 
 ## Alphabetical Bibliography (APA 7th Style)
@@ -585,6 +624,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[108]` ARENA2036 e.V. / Univ. of Stuttgart (2026). *ARENA2036 Research Campus Stuttgart*. Retrieved 2026-12-05, from https://arena2036.de/
 - `[49]` BearingPoint GmbH (2026). *BearingPoint Corporate Portal*. Retrieved 2026-12-05, from https://www.bearingpoint.com/en/
 - `[1]` Beckhoff Automation GmbH & Co. KG (2026). *Beckhoff Automation Corporate Portal*. Retrieved 2026-12-05, from https://www.beckhoff.com
+- `[184]` bill-X GmbH (n.d.). *ActiveDB*. Retrieved 2026-12-05, from https://www.bill-x.de/en/activedb_en/
 - `[75]` Bitkom e.V. (2026). *Bitkom — Germany's Digital Association (English)*. Retrieved 2026-12-05, from https://www.bitkom.org/EN
 - `[88]` Bundeskanzler / Bundesministerium der Justiz (BGBl.) (2025). *Organisationserlass des Bundeskanzlers vom 6. Mai 2025* (BGBl. 2025 I Nr. 131 / BAnz AT 12.05.2025 B2). Retrieved 2026-12-05, from https://www.recht.bund.de/bgbl/1/2025/131/VO.html
 - `[76]` Bundesministerium für Digitales und Staatsmodernisierung (BMDS) (2026). *Federal Ministry for Digital Transformation and Government Modernisation (BMDS)*. Retrieved 2026-12-05, from https://bmds.bund.de/en/
@@ -603,6 +643,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[17]` Data Spaces Support Centre (2026). *Data Spaces Support Centre (DSSC) — Data Spaces Blueprint v3.0*. Retrieved 2026-12-05, from https://dssc.eu
 - `[29]` DataSpace4Health Consortium (LNDS et al.) (2026). *DataSpace4Health / Dataspace4Luxembourg*. Retrieved 2026-12-05, from https://www.dataspace4health.lu/
 - `[53]` Deloitte GmbH (2026). *Deloitte Germany Portal*. Retrieved 2026-12-05, from https://www.deloitte.com/de/de.html
+- `[188]` DEXPI e.V. (n.d.). *DEXPI Specifications*. Retrieved 2026-12-05, from https://dexpi.org/specifications/
 - `[109]` DFKI GmbH (2026). *German Research Center for Artificial Intelligence (DFKI)*. Retrieved 2026-12-05, from https://www.dfki.de
 - `[89]` Die Bundesregierung (2025). *Organisationserlass des Bundeskanzlers (Official PDF)* (2025-05-06-organisationserlass). Retrieved 2026-12-05, from https://www.bundesregierung.de/resource/blob/992814/2345476/cdff731d8650c3ea9281853dedf46d2c/2025-05-06-organisationserlass-data.pdf
 - `[99]` Digital Twin Consortium (2021). *Digital Twin Consortium & IDTA Liaison Announcement*. Retrieved 2026-12-05, from https://www.digitaltwinconsortium.org/press-room/12-02-21/
@@ -633,6 +674,8 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[176]` Eclipse Foundation (2026). *Eclipse ESMF SDK (eclipse-esmf/esmf-sdk)*. Retrieved 2026-12-05, from https://github.com/eclipse-esmf/esmf-sdk
 - `[181]` Eclipse Foundation (2026). *Eclipse Tractus-X Developer Portal*. Retrieved 2026-12-05, from https://eclipse-tractusx.github.io/
 - `[180]` Eclipse Foundation (2026). *Eclipse Tractus-X Digital Twin Registry (sldt-digital-twin-registry)* [Version 0.13.0]. Retrieved 2026-12-05, from https://github.com/eclipse-tractusx/sldt-digital-twin-registry
+- `[183]` Eclipse Foundation (n.d.). *Eclipse AASPortal project proposal*. Retrieved 2026-12-05, from https://projects.eclipse.org/proposals/eclipse-aasportal
+- `[182]` Eclipse Foundation (n.d.). *Eclipse AASPortal source repository*. Retrieved 2026-12-05, from https://github.com/eclipse-aasportal/AASPortal
 - `[165]` Eclipse Foundation / Bosch Rexroth (2026). *Eclipse BaSyx .NET SDK*. Retrieved 2026-12-05, from https://github.com/eclipse-basyx/basyx-dotnet
 - `[169]` Eclipse Foundation / Fraunhofer IESE (2026). *Eclipse BaSyx Official Portal & Documentation*. Retrieved 2026-12-05, from https://eclipse.dev/basyx/
 - `[173]` Eclipse Foundation / Fraunhofer IOSB (2025). *Eclipse FA³ST Transition Repo (eclipse-fa3st/fa3st-service)*. Retrieved 2026-12-05, from https://github.com/eclipse-fa3st/fa3st-service
@@ -654,9 +697,12 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[34]` FAIRagro Consortium (NFDI) (2026). *FAIRagro — NFDI Consortium for Agrosystems Research Data*. Retrieved 2026-12-05, from https://fairagro.net
 - `[105]` Federal Ministry for Economic Affairs and Energy (BMWE / formerly BMWK) (2026). *Manufacturing-X Funding Programme & Governance*. Retrieved 2026-12-05, from https://www.bundeswirtschaftsministerium.de
 - `[4]` Festo SE & Co. KG (2026). *Festo Corporate Portal*. Retrieved 2026-12-05, from https://www.festo.com
+- `[189]` FIWARE community (n.d.). *NGSI-LD FAQ*. Retrieved 2026-12-05, from https://fiware.github.io/data-models/specs/ngsi-ld_faq.html
+- `[187]` Fraunhofer IBP (2026). *Coalition-X: pilot partners for building data exchange*. Retrieved 2026-12-05, from https://www.ibp.fraunhofer.de/de/presse-medien/kurzmeldungen/km_2026_06_coalition-x.html
 - `[111]` Fraunhofer IEE (2026). *Fraunhofer IEE — Energy Economics & Energy Systems*. Retrieved 2026-12-05, from https://www.iee.fraunhofer.de
 - `[112]` Fraunhofer IESE (2026). *Fraunhofer IESE — Experimental Software Engineering*. Retrieved 2026-12-05, from https://www.iese.fraunhofer.de
 - `[113]` Fraunhofer IFF (2026). *Fraunhofer IFF — Factory Operation & Automation*. Retrieved 2026-12-05, from https://www.iff.fraunhofer.de
+- `[44]` Fraunhofer IFF (2026). *Semiconductor-X project profile and partners*. Retrieved 2026-12-05, from https://www.iff.fraunhofer.de/de/geschaeftsbereiche/logistik-fabriksysteme/semiconductor-x.html
 - `[46]` Fraunhofer IML / Transfer-X Consortium (2025). *Transfer-X — Transformation Hub & Free Learning Modules*. Retrieved 2026-12-05, from https://transfer-x.de
 - `[177]` Fraunhofer IOSB (2026). *FA³ST Service (FraunhoferIOSB/FAAAST-Service)* [Version 1.3.0]. Retrieved 2026-12-05, from https://github.com/FraunhoferIOSB/FAAAST-Service
 - `[114]` Fraunhofer IOSB (2026). *Fraunhofer IOSB & Branch IOSB-INA (Lemgo)*. Retrieved 2026-12-05, from https://www.iosb.fraunhofer.de
@@ -670,6 +716,7 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[36]` HCDP / German Hospital GPOs / BVMed Forum eStandards (2026). *Healthcare Content Data Portal (HCDP) Official Portal*. Retrieved 2026-12-05, from https://hcdp.eu/
 - `[37]` HealthTrack-X Consortium (Roche Pharma AG) (2026). *HealthTrack-X Healthcare Supply Chain Dataspace*. Retrieved 2026-12-05, from https://www.healthtrack-x.de
 - `[119]` Helmut Schmidt University (2026). *Helmut Schmidt University — Institute of Automation Technology*. Retrieved 2026-12-05, from https://www.hsu-hh.de
+- `[186]` HTW Berlin (n.d.). *BaSys4Transfer*. Retrieved 2026-12-05, from https://et-master.htw-berlin.de/forschung/basys4transfer
 - `[63]` IBM Corporation (2024). *IBM Completes Acquisition of StreamSets and webMethods (€2.13B, Jul 1, 2024)*. Retrieved 2026-12-05, from https://www.ibm.com
 - `[19]` IDSA e.V. (2026). *International Data Spaces Association (IDSA) — Rulebook & Standardization*. Retrieved 2026-12-05, from https://internationaldataspaces.org
 - `[131]` IDTA (admin-shell-io) (2025). *Specification of the Asset Administration Shell Part 3a: Data Specification – IEC 61360 (v3.1.1)* (IDTA-01003-a-3-1-1). Retrieved 2026-12-05, from https://github.com/admin-shell-io/aas-specs-iec61360
@@ -705,8 +752,8 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[152]` ISO (TC 184 / SC 4) (2010). *ISO 13584-42:2010 — Parts library – Part 42: Description methodology: Methodology for structuring parts families* (ISO 13584-42:2010). Retrieved 2026-12-05, from https://standards.iteh.ai/catalog/standards/iso/c88f80d0-f8f5-427d-8694-5772fee824c6/iso-13584-42-2010
 - `[153]` ISO (TC 184 / SC 4) (2021). *ISO 23247-1:2021 — Automation systems and integration — Digital twin framework for manufacturing — Part 1: Overview and general principles* (ISO 23247-1:2021). Retrieved 2026-12-05, from https://www.dinmedia.de/en/standard/iso-23247-1/347264480
 - `[154]` ISO (TC 184 / SC 4) (2021). *ISO/TC 184/SC 4 Committee Portal (ISO 23247-1..4:2021)* (ISO 23247:2021). Retrieved 2026-12-05, from https://committee.iso.org/home/tc184sc4
-- `[155]` ISO (TC 184 / SC 4) (2026). *ISO 23247-5:2026 — Digital twin framework for manufacturing — Part 5: Digital thread for digital twin* (ISO 23247-5:2026). Retrieved 2026-12-05, from https://standards.iteh.ai/catalog/standards/iso/d17087ab-9836-40e5-a6a4-7f4b9de6565b/iso-23247-5-2026
-- `[156]` ISO (TC 184 / SC 4) (2026). *ISO 23247-6:2026 — Digital twin framework for manufacturing — Part 6: Digital twin composition* (ISO 23247-6:2026). Retrieved 2026-12-05, from https://standards.iteh.ai/catalog/standards/iso/cf8cd11a-7f33-4a82-af4d-5425c18fb0d9/iso-23247-6-2026
+- `[155]` ISO (TC 184 / SC 4) (2026). *ISO 23247-5:2026 — Digital twin framework for manufacturing — Part 5: Digital thread for digital twin* (ISO 23247-5:2026). Retrieved 2026-12-05, from https://www.iso.org/standard/87425.html
+- `[156]` ISO (TC 184 / SC 4) (2026). *ISO 23247-6:2026 — Digital twin framework for manufacturing — Part 6: Digital twin composition* (ISO 23247-6:2026). Retrieved 2026-12-05, from https://www.iso.org/standard/87426.html
 - `[104]` Jannatabadi, H. (2025). *Decoded: The Architecture of Germany's Federated Digital Twin Ecosystem (v1 Infographic Post)*. LinkedIn. Retrieved 2026-12-05, from https://www.linkedin.com/posts/hadijannat_digitaltwin-industrie40-manufacturingx-activity-7406612634361561088-JVST
 - `[121]` KIT (2026). *Karlsruhe Institute of Technology (KIT)*. Retrieved 2026-12-05, from https://www.kit.edu
 - `[6]` KUKA AG (2026). *KUKA Robotics Portal*. Retrieved 2026-12-05, from https://www.kuka.com
@@ -723,20 +770,23 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[40]` NAMUR / VCI / ZVEI (2025). *Process-X — Data Space for the Process Industry*. Retrieved 2026-12-05, from https://www.namur.net
 - `[59]` Neoception GmbH (2026). *Neoception — AXON AAS & Digital Product Passports*. Retrieved 2026-12-05, from https://www.neoception.com
 - `[38]` north.io / IONOS / Marispace-X Consortium (2025). *Marispace-X — Smart Maritime Sensor Data Space*. Retrieved 2026-12-05, from https://cloud.ionos.de/gaia-x/marispace-x
+- `[185]` objective partner AG (n.d.). *BaSyx Enterprise – Asset Administration Shell Management*. Retrieved 2026-12-05, from https://objective-partner.de/en/basyx-enterprise/
 - `[87]` OPC Foundation (2026). *OPC UA FX (Field eXchange) — Field Level Communications (FLC) Initiative*. Retrieved 2026-12-05, from https://opcfoundation.org/flc/
 - `[158]` OPC Foundation, VDMA, ZVEI, IDTA (2021). *OPC 30270 — OPC UA for Asset Administration Shell (I4AAS), Version 1.00* (OPC 30270 v1.00). Retrieved 2026-12-05, from https://reference.opcfoundation.org/specs/OPC-30270
 - `[122]` OVGU Magdeburg (2026). *Otto von Guericke University Magdeburg*. Retrieved 2026-12-05, from https://www.ovgu.de
 - `[91]` Plattform Industrie 4.0 (2020). *Weiche Schale, harter Kern – Gründung der Nutzerorganisation Industrial Digital Twin Association (IDTA)*. Retrieved 2026-12-05, from https://www.plattform-i40.de/IP/Redaktion/DE/Pressemitteilungen/2020/2020-09-24-Weiche-Schale-harter-Kern_Gruendung-Nutzerorganisation.html
 - `[101]` Plattform Industrie 4.0 (2025). *10 Years of Cooperation: Plattform Industrie 4.0 & RRI*. Retrieved 2026-12-05, from https://www.plattform-i40.de/IP/Redaktion/EN/PressReleases/2025/10yPI40RRI_e.html
 - `[90]` Plattform Industrie 4.0 (BMWE / BMFTR) (2026). *Plattform Industrie 4.0 — Official English Homepage*. Retrieved 2026-12-05, from https://www.plattform-i40.de/IP/Navigation/EN/Home/home.html
+- `[190]` PROFIBUS & PROFINET International (n.d.). *Module Type Package (MTP)*. Retrieved 2026-12-05, from https://www.profibus.com/technologies/mtp
+- `[191]` PTC Inc. (2026). *Form 10-Q for the quarter ended June 30, 2026*. Retrieved 2026-12-05, from https://www.sec.gov/Archives/edgar/data/857005/000119312526328444/ptc-20260630.htm
 - `[41]` Railway-X Consortium (2026). *Railway-X — Federated Data Ecosystem for Rail*. Retrieved 2026-12-05, from https://www.railway-x.net
 - `[10]` Rittal / EPLAN / ZVEI (2025). *ZVEI PCF@Control Cabinet Showcase & Rittal / EPLAN*. Retrieved 2026-12-05, from https://www.rittal.com
 - `[42]` RoX Consortium (ABB, Siemens, DLR, Fraunhofer IPA) (2026). *RoX — Digital Ecosystem for AI-Based Robotics*. Retrieved 2026-12-05, from https://www.project-rox.ai
 - `[102]` RRI (Japan) (2026). *Robot Revolution & Industrial IoT Initiative (RRI) — English*. Retrieved 2026-12-05, from https://www.jmfrri.gr.jp/english/
 - `[123]` RWTH Aachen University (2026). *Cluster of Excellence "Internet of Production" (IoP)*. Retrieved 2026-12-05, from https://www.iop.rwth-aachen.de
 - `[60]` SAP SE (2026). *SAP Business Network, Green Token & Digital Twin*. Retrieved 2026-12-05, from https://www.sap.com
-- `[44]` Semiconductor-X Consortium (Intel DE & Fraunhofer IFF) (2026). *Semiconductor-X Project Overview*. Retrieved 2026-12-05, from https://www.semiconductor-x.com
 - `[11]` SICK AG (2026). *SICK Corporate Portal*. Retrieved 2026-12-05, from https://www.sick.com
+- `[194]` Siemens (n.d.). *SIMATIC S7-1500V virtual PLC*. Retrieved 2026-12-05, from https://www.siemens.com/en-us/products/simatic/s7-1500v/
 - `[61]` Siemens AG (2026). *Siemens Xcelerator & Industrial Operations X*. Retrieved 2026-12-05, from https://www.siemens.com
 - `[103]` SmartFactory-KL (2026). *Technologie-Initiative SmartFactory KL e.V.*. Retrieved 2026-12-05, from https://smartfactory.de/
 - `[62]` Software AG (2025). *Software AG Restructuring (ARIS & Adabas & Natural Standalone Entities)*. Retrieved 2026-12-05, from https://www.softwareag.com
@@ -749,9 +799,11 @@ Every inline citation badge **`[N]`** in the interactive visualization (`viz/ind
 - `[65]` Tomorrow Things GmbH (2026). *Tomorrow Things — Things OS & IIoT Onboarding*. Retrieved 2026-12-05, from https://www.tomorrowthings.com
 - `[12]` TRUMPF SE + Co. KG (2026). *TRUMPF Corporate Portal*. Retrieved 2026-12-05, from https://www.trumpf.com
 - `[67]` Twinsity Technologies GmbH (2026). *Twinsity — AI Drone 3D Digital Twin Inspection Platform*. Retrieved 2026-12-05, from https://www.twinsity.com
+- `[192]` Unity (n.d.). *Unity Asset Transformer*. Retrieved 2026-12-05, from https://unity.com/products/unity-asset-transformer
 - `[93]` VDMA / umati (2026). *umati — universal machine tool interface*. Retrieved 2026-12-05, from https://umati.org/
 - `[94]` VDMA e.V. (2026). *VDMA — Mechanical Engineering Industry Association*. Retrieved 2026-12-05, from https://www.vdma.eu/de/
 - `[43]` VDMA e.V. & ZVEI e.V. (2026). *SCALE-MX — Manufacturing-X Transfer & Scaling Initiative*. Retrieved 2026-12-05, from https://www.scale-mx.org/
+- `[193]` VelaContext (n.d.). *VelaContext platform*. Retrieved 2026-12-05, from https://velacontext.com/
 - `[13]` WAGO GmbH & Co. KG (2026). *WAGO Corporate Portal*. Retrieved 2026-12-05, from https://www.wago.com
 - `[47]` Wind-X Consortium (2026). *Wind-X — Cloud-Edge Data Space for Wind Energy*. Retrieved 2026-12-05, from https://wind-x.eu
 - `[68]` XITASO GmbH (2026). *XITASO — Mnestix Digital Twin Solutions*. Retrieved 2026-12-05, from https://xitaso.com

@@ -9,8 +9,8 @@
 ## 1. Core Evidence Principles
 
 1. **Zero-fabrication policy:** No standard number, DOI, CELEX identifier, publication date, release tag, member count, funding volume, headquarters city, or URL is ever guessed or synthesized from memory. Attributes that cannot be confirmed from a live primary source are explicitly marked `[UNVERIFIED]` in internal notes and omitted from normative claims.
-2. **100% citation coverage:** Every single record across `data/ecosystem.json` (`147`), `data/standards.json` (`50`), `data/submodels.json` (`25`), and `data/toolkit.json` (`15`) **must** carry a non-empty `citation_keys` array referencing entries in `data/citations.json`. This is enforced mechanically by `scripts/validate.py` (`minItems: 1`).
-3. **Canonical live-verified URLs:** Redirect proxy links, tracking parameters (`utm_*`), and link shorteners are stripped or resolved to canonical official URLs. In the `v2.0.0` release, all **`209` unique dataset URLs** were audited live via `validate.py --check-urls` (upgrading three dossier links discovered during independent verification: `opcfoundation.org/flc/` replacing a 404 legacy path, apex `arena2036.de/` replacing a self-signed `www.` certificate, and `committee.iso.org/home/tc184sc4` replacing an erroneous `iso.org/committee/54134.html` 404), and `data/citations.json` holds **`181` strictly unique normalized URLs** (`0` duplicates).
+2. **100% citation coverage:** Every single record across `data/ecosystem.json` (`151`), `data/standards.json` (`52`), `data/submodels.json` (`25`), and `data/toolkit.json` (`16`) **must** carry a non-empty `citation_keys` array referencing entries in `data/citations.json`. This is enforced mechanically by `scripts/validate.py` (`minItems: 1`).
+3. **Canonical live-verified URLs:** Redirect proxy links, tracking parameters (`utm_*`), and link shorteners are stripped or resolved to canonical official URLs. In the `v2.0.0` release, all **`222` unique dataset URLs** were audited live via `validate.py --check-urls` (upgrading three dossier links discovered during independent verification: `opcfoundation.org/flc/` replacing a 404 legacy path, apex `arena2036.de/` replacing a self-signed `www.` certificate, and `committee.iso.org/home/tc184sc4` replacing an erroneous `iso.org/committee/54134.html` 404), and `data/citations.json` holds **`194` strictly unique normalized URLs** (`0` duplicates).
 4. **Neutrality & non-promotional tone:** Descriptions explain architectural function, standardization scope, license, and governance roles objectively without marketing superlatives.
 5. **Respect for platform & access boundaries:** No CAPTCHA, anti-bot gate, paywall, or login wall is bypassed. Where automated probes receive HTTP `403` / `429` or LinkedIn gates comments behind authentication, that restriction is recorded transparently rather than circumvented.
 
@@ -22,14 +22,14 @@ Every entry in [`data/citations.json`](../data/citations.json) carries a `source
 
 | Tier (`source_tier`) | Scope & Examples | Citation Count (`v2.0.0`) | Role in Verification |
 | :--- | :--- | :---: | :--- |
-| `primary-official` | EUR-Lex (`eli/`), `recht.bund.de` (`BGBl.`), German federal ministries (`BMWE`, `BMFTR`, `BMDS`), official corporate portals & legal imprints | **66** | Authoritative for laws, decrees, corporate status, HQs & product names |
+| `primary-official` | EUR-Lex (`eli/`), `recht.bund.de` (`BGBl.`), German federal ministries (`BMWE`, `BMFTR`, `BMDS`), official corporate portals & legal imprints | **75** | Authoritative for laws, decrees, corporate status, HQs & product names |
 | `standards-body` | IEC Webstore, ISO, DIN Media, DKE, SCI 4.0, CEN/CENELEC, IDTA (`industrialdigitaltwin.org` / `.io`), ECLASS, OPC Foundation | **47** | Authoritative for standard numbers, editions, status & specifications |
-| `industry-consortium` | Plattform Industrie 4.0, MXGB, IDSA, Gaia-X, DSSC, VDMA, ZVEI, Bitkom, sectoral X-consortium portals | **45** | Authoritative for consortium governance, timelines, partners & funding |
-| `open-source-repo` | Eclipse Foundation project records, `github.com/eclipse-*`, `github.com/FraunhoferIOSB`, `github.com/admin-shell-io`, `github.com/factory-x-contributions` | **22** | Authoritative for SPDX licenses, release tags, push dates & archive status |
+| `industry-consortium` | Plattform Industrie 4.0, MXGB, IDSA, Gaia-X, DSSC, VDMA, ZVEI, Bitkom, sectoral X-consortium portals | **46** | Authoritative for consortium governance, timelines, partners & funding |
+| `open-source-repo` | Eclipse Foundation project records, `github.com/eclipse-*`, `github.com/FraunhoferIOSB`, `github.com/admin-shell-io`, `github.com/factory-x-contributions` | **25** | Authoritative for SPDX licenses, release tags, push dates & archive status |
 | `community-post` | Original LinkedIn v1 infographic post [[104]](../citations/REFERENCES.md#ref-104) | **1** | Used strictly for v1 provenance & community feedback attribution — **never** as sole proof of a technical standard |
 | `peer-reviewed` / `secondary-reputable` | Supported by schema (`schemas/citations.schema.json`) for future PRs | **0** | Peer-reviewed papers (with DOI) encouraged; secondary press supporting only |
 
-*(Total: `66 + 47 + 45 + 22 + 1 = 181` unique verified citations; `181 / 181` marked `verified: true`, `181 / 181` actively cited, `0` unused.)*
+*(Total: `75 + 47 + 46 + 25 + 1 = 194` unique verified citations; `194 / 194` marked `verified: true`, `194 / 194` actively cited, `0` unused.)*
 
 ---
 
@@ -39,10 +39,10 @@ During the v2.0.0 merge, two independent domain research tracks were consolidate
 - **69** canonical citations covering policy, EU regulations, standards, semantics, IDTA governance, AAS core specs, and `IDTA 02xxx` submodels.
 - **131** canonical citations covering Manufacturing-X, dataspace building blocks, 27 sectoral dataspaces, 80 Layer 4 entities, and 15 open-source repositories.
 - **20** overlapping root-URL aliases (e.g., generic `https://industrialdigitaltwin.org` entries duplicated alongside specific IDTA press-release/member-directory URLs, duplicate `admin-shell-io/submodel-templates`, `smartfactory.de`, `lni40.de`, `plattform-i40.de`) were folded into their **most specific canonical primary key**, appending the merged verification notes inside `notes` so zero provenance is lost.
-- **1** community provenance citation (`linkedin-v1-post-2025` [[104]](../citations/REFERENCES.md#ref-104)) was added for the v1 thread (`69 + 131 - 20 + 1 = 181`).
+- **1** community provenance citation (`linkedin-v1-post-2025` [[104]](../citations/REFERENCES.md#ref-104)) was added for the v1 thread (`69 + 131 - 20 + 1 = 181`). The full comment review added 13 evidence sources. Their keys sort after the original 181, preserving the earlier numbering and bringing the registry to 194.
 
 ### Deterministic `[N]` Assignment
-All three downstream generators (`generate_citations.py`, `export_csv.py`, and `build_viz_data.py`) sort `data/citations.json` strictly by **`key.lower()`** and assign 1-based integers **`[1] .. [181]`**. Because `key` is a unique lowercase BibTeX-safe slug (`^[a-z0-9][a-z0-9_-]*[a-z0-9]$`), this total order is deterministic and ensures **`[N]` matches 1-to-1 across**:
+All three downstream generators (`generate_citations.py`, `export_csv.py`, and `build_viz_data.py`) sort `data/citations.json` strictly by **`key.lower()`** and assign 1-based integers **`[1] .. [194]`**. Because `key` is a unique lowercase BibTeX-safe slug (`^[a-z0-9][a-z0-9_-]*[a-z0-9]$`), this total order is deterministic and ensures **`[N]` matches 1-to-1 across**:
 - [`citations/REFERENCES.md`](../citations/REFERENCES.md) (anchors `#ref-N` and `#key-<key>`)
 - [`citations/references.bib`](../citations/references.bib) (`Ref [N]` inside `note`)
 - [`citations/references.json`](../citations/references.json) (`citation-label: "[N]"`)
@@ -77,7 +77,7 @@ Live verification on **`2026-12-05`** used:
 
 | Item | Observed Condition | Handling in Repository | Ref |
 | :--- | :--- | :--- | :---: |
-| **`semiconductor-x.com`** | Returned **HTTP 500** on `2026-12-05` | Preserved canonical official URL with explicit `notes` field pointing to `mx-guidanceboard.org` fallback; project verified via BMWE/Fraunhofer/MXGB. | [[44]](../citations/REFERENCES.md#ref-44), [[106]](../citations/REFERENCES.md#ref-106) |
+| **`semiconductor-x.com`** | Returned **HTTP 500** on `2026-12-05` | The citation now opens the Fraunhofer IFF project profile. The 2026 ministry programme names Intel Deutschland as coordinator and reports €30.4m total project volume and a 56.1% federal share. | [[44]](../citations/REFERENCES.md#ref-44), [[106]](../citations/REFERENCES.md#ref-106) |
 | **`validation-service.admin-shell-io.com`** | Hosted online validator returned **HTTP 502** on `2026-12-05` | Toolkit links canonical GitHub repo `admin-shell-io/aas-test-engines` (PyPI `1.0.3`), documenting the online HTTP 502 outage in `notes`. | [[160]](../citations/REFERENCES.md#ref-160) |
 | **`factoryx-edc` repository** | **Archived** on GitHub on **`2026-06-29`** after initial Factory-X project phase ended | Retained in `data/toolkit.json` with `maturity: "archived"` and explicit note explaining lifecycle status. | [[178]](../citations/REFERENCES.md#ref-178) |
 | **`IEC PAS 63088:2017` (RAMI 4.0)** | **Withdrawn** on **`2024-09-27`** on the IEC Webstore | Kept in `data/standards.json` with `status: "withdrawn"` so readers do not mis-cite it; paired with valid `DIN SPEC 91345:2016-04`. | [[143]](../citations/REFERENCES.md#ref-143), [[151]](../citations/REFERENCES.md#ref-151) |
@@ -87,7 +87,7 @@ Live verification on **`2026-12-05`** used:
 | **OPC UA FX URL update** | Legacy path `opcfoundation.org/about/opc-technologies/opc-ua/fx/` returned HTTP 404 | Updated `gov-opc-fx` and `opc-ua-fx` to live HTTP 200 **`https://opcfoundation.org/flc/`**. | [[87]](../citations/REFERENCES.md#ref-87) |
 | **ARENA2036 TLS canonicalization** | `www.arena2036.de` served a self-signed certificate on `2026-12-05` | Canonicalized `res-arena2036` and `uni-stuttgart-arena2036` to apex **`https://arena2036.de/`** (valid TLS, HTTP 200). | [[108]](../citations/REFERENCES.md#ref-108) |
 | **ISO/TC 184/SC 4 URL fix** | Erroneous committee ID `iso.org/committee/54134.html` returned HTTP 404 | Updated `std-iso-23247-2`, `iso`, and `iso-23247-2/-3/-4` to official **`https://committee.iso.org/home/tc184sc4`** (HTTP 200). | [[154]](../citations/REFERENCES.md#ref-154) |
-| **Gated LinkedIn comments** | **48 of 54 comments (`C-07`–`C-54`)** behind LinkedIn login wall on `2026-12-05` | Clearly documented in `data/feedback.json` and [`docs/feedback-resolution.md`](feedback-resolution.md); appendable once retrieved with auth. | [[104]](../citations/REFERENCES.md#ref-104) |
+| **LinkedIn coverage** | Signed-in review covered 54 distinct comments and replies. Six were visible in the public preview. | Local IDs and paraphrases appear in the [source index](../research/linkedin_feedback.md) and [feedback ledger](feedback-resolution.md). | [[104]](../citations/REFERENCES.md#ref-104) |
 | **IDTA public roster nuances** | `Beckhoff`, `Cumulocity`, `Tomorrow Things`, `Cybus`, and `sovity` lacked confirmed direct public IDTA member-directory listings on `2026-12-05` | Flagged explicitly in each entity's `notes` as `[UNVERIFIED]` IDTA roster status rather than mislabeling them as members. | [[86]](../citations/REFERENCES.md#ref-86) |
 | **Excluded non-existent `-X` terms** | `Textile-X`, `Ship-X`, `MedTech-X`, and `Green-X` | Verified no standalone Manufacturing-X projects exist under these names; excluded to prevent hallucination. | [[38]](../citations/REFERENCES.md#ref-38), [[106]](../citations/REFERENCES.md#ref-106) |
 

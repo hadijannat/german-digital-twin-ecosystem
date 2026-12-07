@@ -1,6 +1,6 @@
 # v1 Infographic Inventory — *The German Digital Twin Ecosystem* (Dec 2025)
 
-- **Source Image Path:** `/Users/aeroshariati/.gemini/antigravity/brain/21f19e7e-ad09-4ad4-8963-1bc895f40948/.user_uploaded/media_1796491853485_5a17049e.jpg`
+- **Source image** · [Archived v1 graphic](../assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg)
 - **Resolution & Format:** `1024 × 558` px, RGB JPEG
 - **Published Context:** Shared on LinkedIn by Hadi Jannatabadi on `2025-12-16` (`https://www.linkedin.com/posts/hadijannat_digitaltwin-industrie40-manufacturingx-activity-7406612634361561088-JVST`)
 - **Visual Style:** Dark-slate isometric 4-layer architectural cutaway diagram (AI-assisted/generated infographic style) flanked by three boxed annotation panels (`A`, `B`, `C`), a vertical left-side narrative path (`Red Thread`, steps `1`–`4`), and a central glowing cyan spine (`Digital Thread`).

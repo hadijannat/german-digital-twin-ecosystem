@@ -1997,7 +1997,8 @@ button.cite-chip:hover {
   line-height: 1.48;
   overflow-x: auto;
   max-width: 100%;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--c-core-bright);
 }
 [data-theme="light"] .mm-inspector-code { color: #0F4C75; }

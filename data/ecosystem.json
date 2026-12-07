@@ -3,7 +3,7 @@
   "dataset_version": "2.0.0",
   "last_updated": "2026-12-05",
   "title": "The German Digital Twin Ecosystem (v2 — December 2026)",
-  "description": "Canonical verified dataset of 147 distinct organizations, federal ministries, EU regulations, standards bodies, semantic dictionaries, open-source foundations, dataspace building blocks, Manufacturing-X & sibling dataspaces, academic institutes, testbeds, OT adopters, IT enablers, and system integrators. 46 flagship entities are marked featured_in_poster=true for the crisp static poster layout.",
+  "description": "Canonical verified dataset of 151 distinct organizations, federal ministries, EU regulations, standards bodies, semantic dictionaries, open-source foundations, dataspace building blocks, Manufacturing-X & sibling dataspaces, academic institutes, testbeds, OT adopters, IT enablers, and system integrators. 46 flagship entities are marked featured_in_poster=true for the crisp static poster layout.",
   "layers": [
     {
       "id": "1-bedrock",
@@ -1036,6 +1036,10 @@
           "type": "partners_with",
           "label": "Reference open-source AAS implementations"
         }
+      ],
+      "feedback_refs": [
+        "FB-21",
+        "FB-22"
       ]
     },
     {
@@ -1433,7 +1437,7 @@
       "layer": "cross-cutting",
       "district": "cross-cutting",
       "v1_status": "added",
-      "role_summary": "Consolidates the core reference open-source implementations of the AAS and semantic aspect ecosystem under neutral Eclipse Foundation AISBL governance. Elevated out of the v1 sidebar into a cross-cutting architectural spine per LinkedIn community feedback (C-03, top-voted comment).",
+      "role_summary": "Consolidates the core reference open-source implementations of the AAS and semantic aspect ecosystem under neutral Eclipse Foundation AISBL governance. Elevated out of the v1 sidebar into a cross-cutting architectural spine per LinkedIn community feedback (C-03).",
       "key_contributions": [
         "Hosts 8 core projects: BaSyx, AASPE, AAS4J, AAS Core Works, FA³ST, Mnestix, AAS Web Client & ESMF",
         "Maintained collaboratively by Fraunhofer, Bosch, SAP, Siemens, XITASO & global contributors",
@@ -1597,7 +1601,8 @@
       "entity_type": "consortium",
       "maturity": "production",
       "feedback_refs": [
-        "FB-07"
+        "FB-07",
+        "FB-21"
       ],
       "country": "INT",
       "founded_or_launched": "2023-07",
@@ -2088,7 +2093,8 @@
       "v1_label": "Aerospace-X — Aviation",
       "v1_note": "Updated with grant 13MX004A, ~€56M total volume, and June 2026 initial phase completion.",
       "feedback_refs": [
-        "FB-05"
+        "FB-05",
+        "FB-19"
       ],
       "hq_location": "Hamburg",
       "country": "DE",
@@ -2120,18 +2126,18 @@
       "id": "semiconductor-x",
       "name": "Semiconductor-X",
       "short_name": "Semiconductor-X",
-      "tagline": "Semiconductor & electronics dataspace (~€28.6–30M; initial phase ended Sep 2026).",
+      "tagline": "Semiconductor and electronics dataspace project, May 2024 to September 2026.",
       "layer": "3-dataspace-infra",
       "district": "manufacturing-x-dataspaces",
       "v1_status": "added",
-      "role_summary": "Core BMWE Manufacturing-X project (May 2024 – Sep 2026, ~€28.6–30M total volume, ~54.7% federal share via EU DARP) co-led by Intel Deutschland and Fraunhofer IFF with 20+ partners including Infineon, Bosch Dresden, Siemens, SAP, Merck Electronics, and Elmos.",
+      "role_summary": "Intel Deutschland coordinated this Manufacturing-X project with Fraunhofer IFF and industry partners. The 2026 BMWE funding programme reports €30.4 million in total project volume and a 56.1% federal funding share.",
       "key_contributions": [
-        "Co-led by Intel Deutschland & Fraunhofer IFF (20+ partners)",
-        "Resilient electronics supply chains, PCF & Catena-X/Gaia-X architecture",
-        "Initial R&D phase concluded September 2026"
+        "Project partners included Fraunhofer IFF, Infineon, Bosch, Siemens, SAP, Merck and Elmos",
+        "Resilient electronics supply chains and product carbon footprints",
+        "Initial funding period ended September 2026"
       ],
       "aas_alignment": "dataspace-protocol",
-      "url": "https://www.semiconductor-x.com",
+      "url": "https://www.iff.fraunhofer.de/de/geschaeftsbereiche/logistik-fabriksysteme/semiconductor-x.html",
       "citation_keys": [
         "ds-semiconductor-x",
         "mx-guidance-board"
@@ -2161,7 +2167,7 @@
           "label": "Coordinated via MXGB"
         }
       ],
-      "notes": "Official domain semiconductor-x.com returned HTTP 500 on 2026-12-05; alternative reference: https://www.mx-guidanceboard.org/."
+      "notes": "The original project domain semiconductor-x.com returned HTTP 500 on 2026-12-05. The partner project page and federal funding programme provide the source record."
     },
     {
       "id": "chem-x",
@@ -2185,7 +2191,8 @@
       "entity_type": "dataspace",
       "maturity": "completed",
       "feedback_refs": [
-        "FB-05"
+        "FB-05",
+        "FB-15"
       ],
       "country": "DE",
       "founded_or_launched": "2024-12",
@@ -3127,7 +3134,8 @@
       "maturity": "production",
       "v1_label": "Fraunhofer IOSB — (FA³ST Tools)",
       "feedback_refs": [
-        "FB-06"
+        "FB-06",
+        "FB-20"
       ],
       "hq_location": "Karlsruhe & Lemgo",
       "country": "DE",
@@ -3426,13 +3434,13 @@
       "id": "fraunhofer-iff",
       "name": "Fraunhofer IFF",
       "short_name": "Fraunhofer IFF",
-      "tagline": "Factory operation & automation; co-lead of Semiconductor-X.",
+      "tagline": "Factory operation and automation research, including Semiconductor-X.",
       "layer": "4-ecosystem-apps",
       "district": "academia-research",
       "v1_status": "added",
-      "role_summary": "Fraunhofer Institute for Factory Operation and Automation in Magdeburg; co-leads the Semiconductor-X Manufacturing-X consortium alongside Intel Deutschland.",
+      "role_summary": "Fraunhofer Institute for Factory Operation and Automation in Magdeburg participated in the Intel Deutschland-led Semiconductor-X consortium.",
       "key_contributions": [
-        "Co-leads Semiconductor-X (~€28.6–30M consortium)"
+        "Semiconductor supply-chain research within Semiconductor-X."
       ],
       "aas_alignment": "dataspace-protocol",
       "url": "https://www.iff.fraunhofer.de",
@@ -3452,8 +3460,8 @@
       "relations": [
         {
           "target_id": "semiconductor-x",
-          "type": "governs",
-          "label": "Co-lead of Semiconductor-X"
+          "type": "participates_in",
+          "label": "Semiconductor-X research partner"
         }
       ]
     },
@@ -3893,7 +3901,8 @@
       ],
       "maturity": "completed",
       "feedback_refs": [
-        "FB-09"
+        "FB-09",
+        "FB-21"
       ],
       "country": "DE",
       "founded_or_launched": "2022-10",
@@ -3943,7 +3952,8 @@
       "v1_label": "Siemens — (End-to-End. IoT)",
       "v1_note": "Fixed v1 typo ('End-to-End. IoT' stray period) and tagged dual-role (both ot-adopters & it-enablers).",
       "feedback_refs": [
-        "FB-07"
+        "FB-07",
+        "FB-16"
       ],
       "hq_location": "Munich & Berlin",
       "country": "DE",
@@ -4019,7 +4029,8 @@
       "v1_note": "Expanded to dual-role (ot-adopters + it-enablers) per LinkedIn feedback C-03 & C-04.",
       "feedback_refs": [
         "FB-06",
-        "FB-07"
+        "FB-07",
+        "FB-22"
       ],
       "hq_location": "Gerlingen (Stuttgart)",
       "country": "DE",
@@ -4499,7 +4510,7 @@
         "Consortium lead speaker for RoX"
       ],
       "aas_alignment": "native-implementer",
-      "url": "https://global.abb",
+      "url": "https://www.abb.com/global/en",
       "citation_keys": [
         "gov-zvei-idta-founding",
         "ds-rox"
@@ -4541,7 +4552,7 @@
         "Partner in energy data-X"
       ],
       "aas_alignment": "native-implementer",
-      "url": "https://www.se.com",
+      "url": "https://www.se.com/ww/en/",
       "citation_keys": [
         "gov-zvei-idta-founding",
         "gov-idta-agm-2026",
@@ -5132,7 +5143,7 @@
         "Core Factory-X partner & Aerospace-X associated partner"
       ],
       "aas_alignment": "native-implementer",
-      "url": "https://www.dmgmori.com",
+      "url": "https://en.dmgmori.com/",
       "citation_keys": [
         "ds-factory-x",
         "ds-aerospace-x"
@@ -5305,7 +5316,10 @@
           "label": "Independent MBO announced Jan 2025"
         }
       ],
-      "notes": "Direct listing on public IDTA member roster marked [UNVERIFIED]."
+      "notes": "Direct listing on public IDTA member roster marked [UNVERIFIED].",
+      "feedback_refs": [
+        "FB-15"
+      ]
     },
     {
       "id": "xitaso",
@@ -5331,7 +5345,8 @@
       "maturity": "production",
       "v1_label": "XITASO",
       "feedback_refs": [
-        "FB-06"
+        "FB-06",
+        "FB-19"
       ],
       "hq_location": "Augsburg",
       "country": "DE",
@@ -5947,6 +5962,9 @@
       "tags": [
         "hyperscaler",
         "cloud"
+      ],
+      "feedback_refs": [
+        "FB-15"
       ]
     },
     {
@@ -6257,6 +6275,109 @@
           "type": "member_of",
           "label": "Catena-X member"
         }
+      ]
+    },
+    {
+      "id": "bill-x",
+      "name": "bill-X GmbH",
+      "short_name": "bill-X",
+      "tagline": "Industrial digital twin software provider.",
+      "layer": "4-ecosystem-apps",
+      "district": "it-enablers",
+      "entity_type": "company",
+      "v1_status": "added",
+      "role_summary": "ActiveDB is a commercial platform for modeling and connecting digital twins. Its inclusion identifies a vendor example. The available source does not establish support for every standard in the atlas.",
+      "key_contributions": [
+        "Develops ActiveDB for linking operational data to industrial digital twins."
+      ],
+      "aas_alignment": "adjacent-ecosystem",
+      "url": "https://www.bill-x.de/en/activedb_en/",
+      "citation_keys": [
+        "update-activedb"
+      ],
+      "featured_in_poster": false,
+      "feedback_refs": [
+        "FB-10"
+      ]
+    },
+    {
+      "id": "htw-berlin",
+      "name": "Hochschule für Technik und Wirtschaft Berlin",
+      "short_name": "HTW Berlin",
+      "tagline": "BaSyx research and AAS Web UI development.",
+      "layer": "4-ecosystem-apps",
+      "district": "academia-research",
+      "entity_type": "research-org",
+      "v1_status": "added",
+      "role_summary": "HTW Berlin identifies the AAS Web UI among its BaSyx contributions and names Fraunhofer IESE as consortium lead in BaSys4Transfer.",
+      "key_contributions": [
+        "Developed components of the BaSyx AAS Web UI."
+      ],
+      "aas_alignment": "native-implementer",
+      "url": "https://et-master.htw-berlin.de/forschung/basys4transfer",
+      "citation_keys": [
+        "update-basyx-htw"
+      ],
+      "featured_in_poster": false,
+      "relations": [
+        {
+          "target_id": "fraunhofer-iese",
+          "type": "partners_with",
+          "label": "BaSys4Transfer research consortium",
+          "citation_keys": [
+            "update-basyx-htw"
+          ]
+        }
+      ],
+      "feedback_refs": [
+        "FB-12"
+      ]
+    },
+    {
+      "id": "objective-partner",
+      "name": "objective partner AG",
+      "short_name": "objective partner",
+      "tagline": "Commercial BaSyx Enterprise software provider.",
+      "layer": "4-ecosystem-apps",
+      "district": "it-enablers",
+      "entity_type": "company",
+      "v1_status": "added",
+      "role_summary": "The company offers BaSyx Enterprise for managing Asset Administration Shells. Its product is distinct from the Eclipse BaSyx open-source project.",
+      "key_contributions": [
+        "Offers commercial tooling for AAS management."
+      ],
+      "aas_alignment": "native-implementer",
+      "url": "https://objective-partner.de/en/basyx-enterprise/",
+      "citation_keys": [
+        "update-basyx-enterprise"
+      ],
+      "featured_in_poster": false,
+      "feedback_refs": [
+        "FB-12"
+      ]
+    },
+    {
+      "id": "coalition-x",
+      "name": "Coalition-X",
+      "short_name": "Coalition-X",
+      "tagline": "Pilot exchange of building sustainability data.",
+      "layer": "3-dataspace-infra",
+      "district": "sibling-dataspaces",
+      "entity_type": "initiative",
+      "v1_status": "added",
+      "role_summary": "Fraunhofer IBP reports real-world pilot participation by property owners, service providers, lenders and technology firms. The pilot addresses exchange and traceability of ESG building data.",
+      "key_contributions": [
+        "Tests standardized ESG data exchange across the real-estate value chain."
+      ],
+      "aas_alignment": "adjacent-ecosystem",
+      "url": "https://www.ibp.fraunhofer.de/de/presse-medien/kurzmeldungen/km_2026_06_coalition-x.html",
+      "citation_keys": [
+        "update-coalition-x"
+      ],
+      "featured_in_poster": false,
+      "maturity": "pilot-lighthouse",
+      "feedback_refs": [
+        "FB-11"
       ]
     }
   ]

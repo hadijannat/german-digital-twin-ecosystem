@@ -1,0 +1,36 @@
+.edge-signal {
+  display: none;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.85 99.15;
+  pointer-events: none;
+}
+
+.edge-signal-out { stroke: color-mix(in srgb, var(--c-dataspace) 65%, var(--text-primary)); }
+.edge-signal-in { stroke: color-mix(in srgb, var(--c-eu-gold) 65%, var(--text-primary)); }
+
+@keyframes atlas-edge-travel {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-atlas-motion] #view-atlas:not([hidden]) .edge-signal {
+    display: inline;
+    animation: atlas-edge-travel var(--signal-duration) linear var(--signal-delay) infinite paused;
+  }
+
+  html[data-atlas-motion="playing"] #view-atlas:not([hidden])
+  .atlas-stage-wrap:not([data-page-hidden]) .edge-signal {
+    animation-play-state: running;
+  }
+}
+
+html[data-atlas-motion="paused"] #view-atlas .crystal-pulse,
+.atlas-stage-wrap[data-page-hidden] .crystal-pulse {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-atlas .crystal-pulse { animation: none; }
+}

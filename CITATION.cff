@@ -18,13 +18,8 @@ authors:
     # TODO: Uncomment and populate verified ORCID & affiliation before public release:
     # orcid: "https://orcid.org/0000-0000-0000-0000"
     # affiliation: "RWTH Aachen University"
-# TODO: Uncomment and replace with the canonical published repository URL & DOI:
-# repository-code: "https://github.com/OWNER/german-digital-twin-ecosystem"
-# url: "https://OWNER.github.io/german-digital-twin-ecosystem/viz/"
-# identifiers:
-#   - type: doi
-#     value: "10.5281/zenodo.XXXXXXX"
-#     description: "Concept/version DOI assigned upon Zenodo archival"
+repository-code: "https://github.com/hadijannat/german-digital-twin-ecosystem"
+url: "https://hadijannat.github.io/german-digital-twin-ecosystem/viz/"
 keywords:
   - Digital Twin
   - Asset Administration Shell
@@ -54,14 +49,14 @@ abstract: >-
   interactive explorer documenting the federated German Digital Twin
   (Industrie 4.0 / Asset Administration Shell / Manufacturing-X) ecosystem as
   of December 2026 (v2.0). Superseding the December 2025 v1 infographic, this
-  release comprises 147 verified entities across four architectural layers plus
-  an elevated cross-cutting open-source spine (Eclipse Digital Twin), 214
-  directed cross-layer relations, 50 international/European/national standards
+  release comprises 151 verified entities across four architectural layers plus
+  an elevated cross-cutting open-source spine (Eclipse Digital Twin), 215
+  directed entity relations, 52 international/European/national standards
   and EU regulations (including ESPR/DPP, Batteries Regulation, Data Act, CRA,
   IEC 63278-4:2026, ISO 23247-5/6:2026, IDTA AAS v3.2, and Eclipse DSP/DCP),
   25 curated published IDTA 02xxx submodel templates (drawn from 56 published
-  template directories covering 58 unique base IDs), 15 canonical open-source
-  developer toolkit repositories across six workflow stages, 181 unique
+  template directories covering 58 unique base IDs), 16 canonical open-source
+  developer toolkit repositories across six workflow stages, 194 unique
   verified citations (100% record coverage; exported to BibTeX, CSL-JSON, and
   numbered IEEE/APA Markdown), and a community feedback resolution ledger
   tracking responses to the original v1 release.

@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "dataset_version": "2.0.0",
   "last_updated": "2026-12-05",
-  "description": "15 canonical verified open-source tools across 6 developer workflow stages, anchored by the Eclipse Digital Twin Top-Level Project and IDTA (admin-shell-io). Corrects v1 Panel A ordering by positioning Validate BEFORE/ALONGSIDE Host (and in CI/CD).",
+  "description": "16 canonical verified open-source tools across 6 developer workflow stages, anchored by the Eclipse Digital Twin Top-Level Project and IDTA (admin-shell-io). Corrects v1 Panel A ordering by positioning Validate BEFORE/ALONGSIDE Host (and in CI/CD).",
   "stages": [
     {
       "id": "create",
@@ -392,7 +392,8 @@
       "repo_url": "https://github.com/eclipse-basyx/basyx-aas-web-ui",
       "v1_status": "added",
       "feedback_refs": [
-        "FB-06"
+        "FB-06",
+        "FB-12"
       ],
       "featured_in_poster": false,
       "tags": [
@@ -576,6 +577,35 @@
         "tool-factoryx-gh"
       ],
       "notes": "Archived on 2026-06-29 following completion of Factory-X's initial funded project phase."
+    },
+    {
+      "id": "eclipse-aasportal",
+      "name": "Eclipse AASPortal",
+      "short_name": "AASPortal",
+      "stage": "view",
+      "maintainer": "Eclipse AASPortal project",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "languages": [
+        "TypeScript"
+      ],
+      "summary": "Web portal for visualizing and managing Asset Administration Shells. The Eclipse proposal traces the original contribution to the FraunhoferIOSB repository.",
+      "aas_spec_support": "AAS visualization and management. Check the repository for release-specific interoperability.",
+      "url": "https://github.com/eclipse-aasportal/AASPortal",
+      "repo_url": "https://github.com/eclipse-aasportal/AASPortal",
+      "v1_status": "added",
+      "featured_in_poster": false,
+      "tags": [
+        "viewer",
+        "portal"
+      ],
+      "citation_keys": [
+        "update-aasportal",
+        "update-aasportal-origin"
+      ],
+      "feedback_refs": [
+        "FB-20"
+      ]
     }
   ]
 }

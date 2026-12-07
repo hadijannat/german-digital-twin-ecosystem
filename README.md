@@ -2,7 +2,7 @@
 
 **Verified Open Dataset · Citation Registry · Interactive 3D Bionic WebGL Cutaway & 60 fps Scored Films · Signature Modern 2026 CGI Redesign · 4 Companion Animated Suites · Pure-Vector Posters · 7-Tab Explorer**
 
-`147 Entities` · `50 Standards & EU Laws` · `25 Curated Submodels (58 IDTA Base IDs)` · `15 OSS Repos` · `181 Verified Citations` · `214 Cross-Layer Relations` · `100% Citation Coverage` · `Dual License: MIT + CC BY 4.0`
+`151 Entities` · `52 Standards & EU Laws` · `25 Curated Submodels (58 IDTA Base IDs)` · `16 OSS Repos` · `194 Verified Citations` · `215 Directed Relations` · `100% Citation Coverage` · `Dual License: MIT + CC BY 4.0`
 
 ---
 
@@ -128,9 +128,9 @@
 
 ## Why This Repository Exists
 
-In December 2025, the v1 infographic *The German Digital Twin Ecosystem* received **393 reactions and 54 comments** on LinkedIn [[104]](citations/REFERENCES.md#ref-104). Across the broader thread and publicly accessible comments (`C-01`–`C-06`), readers praised the clarity of its federated model while raising concrete technical critiques — calling for semantic foundations (`ECLASS`), explicit operational maturity distinctions (`production` vs. `R&D/PoC`), prominent open-source representation, system integrators, SME transfer networks, and 2025–2026 updates. Alongside these community points, v2.0 proactively delivers full primary-source citation backing for every single record.
+In December 2025, the v1 infographic *The German Digital Twin Ecosystem* received **393 reactions and 54 comments** on LinkedIn [[104]](citations/REFERENCES.md#ref-104). The full thread review covered 39 reader entries and 15 author replies. It led to additions such as HTW Berlin, Coalition-X, MTP, DEXPI and Eclipse AASPortal. The feedback ledger records which suggestions changed the atlas and where the evidence remains incomplete.
 
-**v2.0 (`2026-12-05`)** turns that single graphic into an **auditable, reproducible, schema-validated open repository** in which every entity, standard, submodel, and repository is backed by at least one primary verified source (**181 unique citations**, **209 unique verified URLs**, **0% uncited records**).
+Each entity, standard, submodel and tool links to at least one source in the 194-entry bibliography. The dataset contains 222 distinct URLs. The release audit reached 212. Ten returned HTTP 403 to the link checker. [Verification report](research/verification_report.md)
 
 ---
 
@@ -142,9 +142,9 @@ Every inline badge **`[N]`** below matches the deterministic numbering shared id
 | :--- | :--- | :---: | :--- |
 | **Layer 1: Policy, Regulation & Standards Bedrock** | `policy-strategy` (5), `eu-regulation` (4), `international-standards` (6), `semantic-foundations` (2) — **17 total** | **12** | Post-May 2025 federal ministries (**BMWE** [[78]](citations/REFERENCES.md#ref-78), **BMFTR** [[77]](citations/REFERENCES.md#ref-77), **BMDS** [[76]](citations/REFERENCES.md#ref-76)) [[88]](citations/REFERENCES.md#ref-88); **Plattform Industrie 4.0** [[90]](citations/REFERENCES.md#ref-90) & **RAMI 4.0** (`DIN SPEC 91345:2016-04`) [[143]](citations/REFERENCES.md#ref-143); EU **ESPR/DPP** [[73]](citations/REFERENCES.md#ref-73), **Batteries Reg.** [[69]](citations/REFERENCES.md#ref-69), **Data Act** [[71]](citations/REFERENCES.md#ref-71), **CRA** [[70]](citations/REFERENCES.md#ref-70); **IEC 63278** [[149]](citations/REFERENCES.md#ref-149)[[150]](citations/REFERENCES.md#ref-150), **ISO 23247** [[153]](citations/REFERENCES.md#ref-153)–[[156]](citations/REFERENCES.md#ref-156), **IEC 61406** [[145]](citations/REFERENCES.md#ref-145)[[146]](citations/REFERENCES.md#ref-146), **DIN/DKE/SCI 4.0** [[79]](citations/REFERENCES.md#ref-79)[[80]](citations/REFERENCES.md#ref-80)[[92]](citations/REFERENCES.md#ref-92); **ECLASS 17.0** [[127]](citations/REFERENCES.md#ref-127) & **IEC CDD** [[128]](citations/REFERENCES.md#ref-128). |
 | **Layer 2: Core AAS Governance & Associations** | `core-hub` (1), `industry-associations` (6), `transport-bridge` (2) — **9 total** | **5** | **IDTA e.V.** (`142` members + `17` partners, `VR 16747`) [[83]](citations/REFERENCES.md#ref-83)[[85]](citations/REFERENCES.md#ref-85)[[86]](citations/REFERENCES.md#ref-86) maintaining **AAS v3.2** [[129]](citations/REFERENCES.md#ref-129)–[[134]](citations/REFERENCES.md#ref-134); founding associations **ZVEI** [[95]](citations/REFERENCES.md#ref-95), **VDMA** [[94]](citations/REFERENCES.md#ref-94), **Bitkom** [[75]](citations/REFERENCES.md#ref-75) [[96]](citations/REFERENCES.md#ref-96); global liaisons (**DTC** [[99]](citations/REFERENCES.md#ref-99), **RRI Japan** [[102]](citations/REFERENCES.md#ref-102), **CESMII USA** [[98]](citations/REFERENCES.md#ref-98)); **OPC Foundation** (`IEC 62541` [[147]](citations/REFERENCES.md#ref-147), `OPC 30270` I4AAS [[158]](citations/REFERENCES.md#ref-158), `OPC UA FX` [[87]](citations/REFERENCES.md#ref-87)) & **umati** [[93]](citations/REFERENCES.md#ref-93). |
-| **Layer 3: Sovereign Dataspace Infrastructure** | `dataspace-building-blocks` (13), `manufacturing-x-dataspaces` (14), `sibling-dataspaces` (12) — **39 total** | **11** | **Manufacturing-X** [[105]](citations/REFERENCES.md#ref-105), **MXGB** [[106]](citations/REFERENCES.md#ref-106), **IMX Council** [[90]](citations/REFERENCES.md#ref-90); **IDSA** [[19]](citations/REFERENCES.md#ref-19), **Eclipse DSP** (`ISO/IEC DIS 26450`) [[16]](citations/REFERENCES.md#ref-16), **DCP** (`ISO/IEC DIS 26451`) [[15]](citations/REFERENCES.md#ref-15), **Gaia-X Danube 3.0** [[18]](citations/REFERENCES.md#ref-18), **DSSC v3.0** [[17]](citations/REFERENCES.md#ref-17), **Eclipse EDC** [[174]](citations/REFERENCES.md#ref-174), **Tractus-X** [[180]](citations/REFERENCES.md#ref-180)[[181]](citations/REFERENCES.md#ref-181), **Simpl** [[21]](citations/REFERENCES.md#ref-21), **8ra/IPCEI-CIS** [[14]](citations/REFERENCES.md#ref-14); **26** sectoral dataspaces & data pools (plus `Transfer-X` in Layer 4 = **27** surveyed) differentiated by operational maturity. |
-| **Layer 4: Ecosystem Applications & Adoption** | `academia-research` (18), `testbeds-networks` (4), `ot-adopters` (30), `it-enablers` (23), `consultants-integrators` (6) — **81 total** | **17** | Fraunhofer institutes (`IESE`, `IOSB`, `ISST`, `IPA`, `IPT`, `IPK`, `IFF`, `IEE`), universities (`RWTH Aachen`, `TUM`, `TU Dresden`, `HSU`, `KIT`, `OVGU`), `DFKI`, `acatech`, `ifak`, `DLR`; testbeds & SME transfer (`ARENA2036`, `SmartFactory-KL`, `LNI 4.0`, `Transfer-X`); dual-role leaders (`Siemens`, `Bosch`); OT adopters, IT enablers (`SAP`, `Microsoft`, `Cumulocity`, `XITASO`, `IndustryApps`, etc.), and 6 roster-verified system integrators (`Accenture`, `Capgemini`, `MHP`, `msg`, `BearingPoint`, `Deloitte`). |
-| **Cross-Cutting: Open-Source Spine** | `cross-cutting` (1) — **1 total** | **1** | **Eclipse Digital Twin Top-Level Project** [[172]](citations/REFERENCES.md#ref-172) elevated from v1's tiny sidebar box in response to top-voted LinkedIn feedback (`C-03`), anchoring the 15-repository **6-stage OSS developer toolkit** (`Create → SDK → Validate → Host → View → Exchange`). |
+| **Layer 3: Sovereign Dataspace Infrastructure** | `dataspace-building-blocks` (13), `manufacturing-x-dataspaces` (14), `sibling-dataspaces` (13) — **40 total** | **11** | **Manufacturing-X** [[105]](citations/REFERENCES.md#ref-105), **MXGB** [[106]](citations/REFERENCES.md#ref-106), **IMX Council** [[90]](citations/REFERENCES.md#ref-90); **IDSA** [[19]](citations/REFERENCES.md#ref-19), **Eclipse DSP** (`ISO/IEC DIS 26450`) [[16]](citations/REFERENCES.md#ref-16), **DCP** (`ISO/IEC DIS 26451`) [[15]](citations/REFERENCES.md#ref-15), **Gaia-X Danube 3.0** [[18]](citations/REFERENCES.md#ref-18), **DSSC v3.0** [[17]](citations/REFERENCES.md#ref-17), **Eclipse EDC** [[174]](citations/REFERENCES.md#ref-174), **Tractus-X** [[180]](citations/REFERENCES.md#ref-180)[[181]](citations/REFERENCES.md#ref-181), **Simpl** [[21]](citations/REFERENCES.md#ref-21), **8ra/IPCEI-CIS** [[14]](citations/REFERENCES.md#ref-14); **27** sectoral dataspaces & data pools (plus `Transfer-X` in Layer 4 = **28** surveyed) differentiated by operational maturity. |
+| **Layer 4: Ecosystem Applications & Adoption** | `academia-research` (19), `testbeds-networks` (4), `ot-adopters` (30), `it-enablers` (25), `consultants-integrators` (6) — **84 total** | **17** | Fraunhofer institutes (`IESE`, `IOSB`, `ISST`, `IPA`, `IPT`, `IPK`, `IFF`, `IEE`), universities (`RWTH Aachen`, `TUM`, `TU Dresden`, `HSU`, `KIT`, `OVGU`), `DFKI`, `acatech`, `ifak`, `DLR`; testbeds & SME transfer (`ARENA2036`, `SmartFactory-KL`, `LNI 4.0`, `Transfer-X`); dual-role leaders (`Siemens`, `Bosch`); OT adopters, IT enablers (`SAP`, `Microsoft`, `Cumulocity`, `XITASO`, `IndustryApps`, etc.), and 6 roster-verified system integrators (`Accenture`, `Capgemini`, `MHP`, `msg`, `BearingPoint`, `Deloitte`). |
+| **Cross-Cutting: Open-Source Spine** | `cross-cutting` (1) — **1 total** | **1** | **Eclipse Digital Twin Top-Level Project** [[172]](citations/REFERENCES.md#ref-172) elevated from v1's tiny sidebar box in response to LinkedIn feedback (`C-03`), anchoring the 16-repository **6-stage OSS developer toolkit** (`Create → SDK → Validate → Host → View → Exchange`). |
 
 For full deep-dive technical commentary, read **[`docs/architecture.md`](docs/architecture.md)**.
 
@@ -161,9 +161,9 @@ For full deep-dive technical commentary, read **[`docs/architecture.md`](docs/ar
 | **AAS Specifications & Anatomy** | Legacy `Header` / `Body` metaphor; no spec versions; unnumbered PCF & Technical Data | **AAS v3.2 / Release 26-01** (`IDTA-01001..01005`, incl. new `01003-b` Units); normative `Environment` metamodel; expanded `AssetKind` (`Role` v3.1, **`Batch` v3.2**); **25 curated templates** from **56 published dirs / 58 unique base IDs** | [[129]](citations/REFERENCES.md#ref-129)–[[141]](citations/REFERENCES.md#ref-141) |
 | **Submodel ID Fix (`AIMC`)** | Draft notes often misattributed AIMC to `02024` | Verified *Asset Interfaces Mapping Configuration (AIMC)* is **`IDTA 02027` (v2.0)**, **not** `IDTA 02024` | [[141]](citations/REFERENCES.md#ref-141) |
 | **Governance & OPC UA** | `ZVEI — Electronics`; `OPC Foundation (Transport Layer)` | **IDTA**: 23 founders (confirming **Bitkom** as co-founder) → **142 members + 17 partners**; **ZVEI** 2021 rebrand (*Electro & Digital Industry*); **OPC UA** corrected to full modeling/security/comm architecture (`OPC 30270` I4AAS, `OPC UA FX`, `umati`) | [[86]](citations/REFERENCES.md#ref-86), [[87]](citations/REFERENCES.md#ref-87), [[95]](citations/REFERENCES.md#ref-95), [[96]](citations/REFERENCES.md#ref-96), [[147]](citations/REFERENCES.md#ref-147), [[158]](citations/REFERENCES.md#ref-158) |
-| **Dataspace Stack & Scale** | 4 hubs (`Catena-X`, `Factory-X`, `Aerospace-X`, `Energy Data-X`) + bare `EDC`; no maturity tiers | Added **IDSA, DSP (`DIS 26450`), DCP (`DIS 26451`), Gaia-X 3.0, DSSC v3.0, Tractus-X, Simpl, 8ra, MX-Port, MXGB, IMX**; **27 surveyed initiatives** with explicit `maturity` tiers; **Catena-X** scaled **182 → 1,069 active companies** (Dec 2025 – Sep 2026) | [[14]](citations/REFERENCES.md#ref-14)–[[47]](citations/REFERENCES.md#ref-47), [[106]](citations/REFERENCES.md#ref-106) |
+| **Dataspace Stack & Scale** | 4 hubs (`Catena-X`, `Factory-X`, `Aerospace-X`, `Energy Data-X`) + bare `EDC`; no maturity tiers | Added **IDSA, DSP (`DIS 26450`), DCP (`DIS 26451`), Gaia-X 3.0, DSSC v3.0, Tractus-X, Simpl, 8ra, MX-Port, MXGB, IMX**; **28 surveyed initiatives** with explicit `maturity` tiers; **Catena-X** scaled **182 → 1,069 active companies** (Dec 2025 – Sep 2026) | [[14]](citations/REFERENCES.md#ref-14)–[[47]](citations/REFERENCES.md#ref-47), [[106]](citations/REFERENCES.md#ref-106) |
 | **Corporate Restructuring** | `Software AG` listed centrally in IT Enablers | Documented 2024–2025 breakup post-Silver Lake buyout (`split_or_divested`): **Cumulocity** (Düsseldorf) spun out via Jan 2025 MBO; webMethods/StreamSets → IBM (`€2.13B`); TrendMiner → Proemion; Alfabet → Bizzdesign | [[52]](citations/REFERENCES.md#ref-52), [[62]](citations/REFERENCES.md#ref-62), [[63]](citations/REFERENCES.md#ref-63) |
-| **Open-Source Elevation** | Small disconnected Panel A (4 tools; `Validate` placed last) | Elevated **Eclipse Digital Twin** cross-cutting spine; **15 verified OSS repos** across 6 stages with **`Validate` before/alongside `Host`**; tracked `eclipse-aas4j/aas4j` redirect & `factoryx-edc` archive (`2026-06-29`) | [[160]](citations/REFERENCES.md#ref-160)–[[181]](citations/REFERENCES.md#ref-181) |
+| **Open-Source Elevation** | Small disconnected Panel A (4 tools; `Validate` placed last) | Elevated **Eclipse Digital Twin** cross-cutting spine; **16 verified OSS repos** across 6 stages with **`Validate` before/alongside `Host`**; tracked `eclipse-aas4j/aas4j` redirect & `factoryx-edc` archive (`2026-06-29`) | [[160]](citations/REFERENCES.md#ref-160)–[[181]](citations/REFERENCES.md#ref-181) |
 | **Dual Roles & New Districts** | Single-bucket placements; no integrators; no SME transfer hubs | Dual-role `secondary_districts` for **Siemens** & **Bosch**; new **Consultants & Integrators** district (6 verified firms); added **Transfer-X**, **SCALE-MX**, **HCDP**, **Furniture-X**, **FAIRagro**, **IndustryApps** | [[34]](citations/REFERENCES.md#ref-34)–[[36]](citations/REFERENCES.md#ref-36), [[43]](citations/REFERENCES.md#ref-43), [[46]](citations/REFERENCES.md#ref-46), [[48]](citations/REFERENCES.md#ref-48), [[54]](citations/REFERENCES.md#ref-54) |
 | **Visual & Copy Defects** | `End-to-End. IoT` typo, `Harting`/`Trumpf` casing, distorted `02006` glyph, mispointed Panel B & Step 4 arrows, unexplained `3`/`4` labels | All catalogued and resolved across data & v2 poster design (see [`CHANGELOG.md`](CHANGELOG.md)) | [[104]](citations/REFERENCES.md#ref-104) |
 
@@ -243,12 +243,12 @@ german-digital-twin-ecosystem/
 │   └── bionic-live/
 │       └── main.js                    # Interactive browser app entry point (bundled → viz/bionic-3d.html)
 ├── data/                              # Canonical JSON sources (single source of truth)
-│   ├── ecosystem.json                 # 147 entities, 46 poster flagships, 214 relations
-│   ├── standards.json                 # 50 standards, IDTA/dataspace specs & EU regulations
+│   ├── ecosystem.json                 # 151 entities, 46 poster flagships, 215 relations
+│   ├── standards.json                 # 52 standards, IDTA/dataspace specs & EU regulations
 │   ├── submodels.json                 # 25 curated published IDTA 02xxx submodel templates
-│   ├── toolkit.json                   # 15 verified open-source repos (6 stages)
-│   ├── citations.json                 # 181 unique verified citations (209 unique dataset URLs)
-│   └── feedback.json                  # LinkedIn community feedback ledger (FB-01..FB-09)
+│   ├── toolkit.json                   # 16 verified open-source repos (6 stages)
+│   ├── citations.json                 # 194 unique verified citations (222 unique dataset URLs)
+│   └── feedback.json                  # LinkedIn community feedback ledger (FB-01..FB-22)
 ├── schemas/                           # JSON Schema Draft 2020-12 contracts for all 6 datasets
 ├── scripts/                           # Pure Python 3 stdlib data pipeline + poster renderers
 │   ├── validate.py                    # Schema + integrity + citation + --check-urls + --self-test
@@ -263,8 +263,8 @@ german-digital-twin-ecosystem/
 │   ├── render_v3_live.py              # Animated v3 poster: steps viz/v3-live.html frame by frame → MP4 + GIF
 │   └── render_signature.py            # Signature Modern 2026 CGI interactive + GIF/MP4/PNG builder
 ├── citations/                         # Auto-generated bibliography (do not hand-edit)
-│   ├── REFERENCES.md                  # Numbered [1]–[181] table + IEEE + APA 7th lists
-│   ├── references.bib                 # Standard BibTeX (181 entries)
+│   ├── REFERENCES.md                  # Numbered [1]–[194] table + IEEE + APA 7th lists
+│   ├── references.bib                 # Standard BibTeX (194 entries)
 │   └── references.json                # CSL-JSON 1.0.2 (Zotero / Pandoc / Citeproc)
 ├── exports/                           # Auto-generated CSV tables (do not hand-edit)
 │   ├── entities.csv
@@ -285,7 +285,7 @@ german-digital-twin-ecosystem/
 │   └── data-bundle.js                 # Auto-generated by scripts/build_viz_data.py
 └── docs/                              # Technical documentation & release kit
     ├── architecture.md                # Deep-dive architectural & regulatory reference
-    ├── feedback-resolution.md         # Community feedback ledger (C-01..C-06; C-07..C-54 pending)
+    ├── feedback-resolution.md         # Community feedback ledger (54 comments and replies)
     ├── methodology.md                 # Verification policy, source tiers & known live caveats
     └── linkedin-post.md               # Ready-to-publish LinkedIn posts, carousel & alt text
 ```
@@ -294,7 +294,7 @@ german-digital-twin-ecosystem/
 
 ## Quickstart & Reproducibility
 
-All pipeline scripts run on **pure Python 3 standard library** (tested on Python `3.12.3`) — no `pip install` is required. If `jsonschema` is installed, Draft 2020-12 validation runs automatically alongside the built-in validator.
+The data validation and export pipeline runs on the **Python 3 standard library** (tested on Python `3.12.3`). If `jsonschema` is installed, Draft 2020-12 validation runs automatically alongside the built-in validator.
 
 ```bash
 # Validate all 6 data/*.json files + regenerate citations, CSVs, and viz/data-bundle.js
@@ -306,7 +306,7 @@ python3 scripts/validate.py --strict-unused-citations --require-verified
 # Force pure-stdlib JSON Schema validator (zero external dependencies)
 python3 scripts/validate.py --stdlib-only
 
-# Run live HTTP reachability audit across all 209 unique URLs
+# Run live HTTP reachability audit across all 222 unique URLs
 make check-urls
 
 # Run built-in fixture self-test suite (valid + 9 negative integrity cases + determinism check)
@@ -334,16 +334,15 @@ make self-test
 
 ## Community Feedback & Transparency
 
-v2.0 incorporates a formal **Feedback Resolution Ledger** ([`data/feedback.json`](data/feedback.json) · rendered in [`docs/feedback-resolution.md`](docs/feedback-resolution.md)) mapping responses from the original LinkedIn v1 thread (`393` reactions, `54` total comments) [[104]](citations/REFERENCES.md#ref-104):
+The signed-in discussion contained **54 distinct entries**. All 39 reader comments or replies and 15 author replies are indexed. The six public-preview entries keep their original identifiers. [Comment index](research/linkedin_feedback.md)
 
-- **Integrated (`6 / 54` publicly accessible comments, `C-01`–`C-06`):** Mapped into **`9` ledger items (`FB-01`–`FB-09`)** — **`8 addressed`**, **`1 partially_addressed`** (`FB-04`, food data space mapped to verified German agri-food ecosystems `FAIRagro` and `Agri-Gaia`). Individual commenter names are anonymized (`Community commenter (C-xx)`); official organization accounts (e.g., `Transfer-X`) are named.
-- **Pending retrieval (`48 / 54` comments, `C-07`–`C-54`):** Gated behind LinkedIn's authentication wall on `2026-12-05`. In strict compliance with platform boundaries, no login gate was bypassed; remaining comments can be appended directly to `data/feedback.json` and rebuilt with `make all` once retrieved from an authenticated session.
+The 22 feedback items include 20 addressed and two partially addressed. The historical discussion never identifies the specific food-industry exchange a reader had in mind, and the original v1 image prompt and sketch were unavailable. The v2 renderer and its input files are included. [Resolution ledger](docs/feedback-resolution.md) · [Machine-readable feedback](data/feedback.json) · [Verification report](research/verification_report.md)
 
 ---
 
 ## How to Cite
 
-GitHub exposes a native **"Cite this repository"** button via [`CITATION.cff`](CITATION.cff) (CFF 1.2.0). For citing the **181 underlying primary sources** directly in LaTeX, Zotero, Pandoc, or JabRef, import [`citations/references.bib`](citations/references.bib) or [`citations/references.json`](citations/references.json) (CSL-JSON).
+GitHub exposes a native **"Cite this repository"** button via [`CITATION.cff`](CITATION.cff) (CFF 1.2.0). For citing the **194 bibliography entries** directly in LaTeX, Zotero, Pandoc, or JabRef, import [`citations/references.bib`](citations/references.bib) or [`citations/references.json`](citations/references.json) (CSL-JSON).
 
 ### BibTeX
 ```bibtex
@@ -353,16 +352,17 @@ GitHub exposes a native **"Cite this repository"** button via [`CITATION.cff`](C
   year         = {2026},
   month        = {12},
   version      = {2.0.0},
-  howpublished = {Open-source repository, dataset, and technical infographic (replace with canonical repository URL / DOI)},
-  note         = {Dataset licensed under CC BY 4.0; code licensed under MIT. Released 2026-12-05. 147 entities, 50 standards/regulations, 25 curated IDTA submodels, 15 OSS repos, 181 verified citations.}
+  howpublished = {Open dataset and technical infographic},
+  url          = {https://github.com/hadijannat/german-digital-twin-ecosystem},
+  note         = {Dataset licensed under CC BY 4.0; code licensed under MIT. Released 2026-12-05. 151 entities, 52 standards/regulations, 25 curated IDTA submodels, 16 OSS repos, 194 verified citations.}
 }
 ```
 
 ### APA 7th
-> Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization* (Version 2.0.0) [Data set]. (Insert canonical repository URL or DOI).
+> Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization* (Version 2.0.0) [Data set]. [https://github.com/hadijannat/german-digital-twin-ecosystem](https://github.com/hadijannat/german-digital-twin-ecosystem).
 
 ### IEEE
-> H. Jannatabadi, *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.0.0, Dec. 5, 2026. [Online]. Available: `<repository-url>`
+> H. Jannatabadi, *The German Digital Twin Ecosystem (v2.0, 2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.0.0, Dec. 5, 2026. [Online]. Available: [https://github.com/hadijannat/german-digital-twin-ecosystem](https://github.com/hadijannat/german-digital-twin-ecosystem)
 
 ---
 

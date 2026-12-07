@@ -150,6 +150,7 @@
     'semantic-standard': 'Semantic Standard',
     'transport-protocol': 'OPC UA / Transport',
     'national-standard': 'DIN / DKE Standard',
+    'industry-specification': 'Industry specification',
     'technical-report': 'Technical Report'
   };
 
@@ -259,8 +260,8 @@
       document.body.appendChild(ta);
       ta.select();
       try {
-        document.execCommand('copy');
-        showToast(label || 'Copied to clipboard');
+        const copied = document.execCommand('copy');
+        showToast(copied ? label || 'Copied to clipboard' : 'Copy failed — select manually');
       } catch (_) {
         showToast('Copy failed — select manually');
       }
@@ -361,6 +362,10 @@
       rows.push(cols.map(k => q(c[k])).join(','));
     }
     return rows.join('\n') + '\n';
+  }
+
+  function commentIds(finding) {
+    return finding.source_comment_ids?.length ? finding.source_comment_ids : [finding.source_comment_id];
   }
 
   function extractFunding(entity) {
@@ -477,7 +482,7 @@
       layer: '4-ecosystem-apps',
       title: 'Step 4 · The City — Full Ecosystem & Applications Tier',
       text: 'Research institutes, testbeds, hardware/OT adopters, software/IT enablers, and system integrators build and operate industrial digital twins across the ENTIRE application layer — powered vertically by the Eclipse Digital Twin OSS spine.',
-      note: 'v2 Visual Fix: Unlike v1 (where Step 4 arrow pointed only at Academia), Step 4 now spans all 5 Layer 4 districts equally (81 entities).'
+      note: `The tour covers all five application districts (${DATA.stats.by_layer['4-ecosystem-apps']} entities).`
     }
   };
 
@@ -490,9 +495,10 @@
     const navCount = document.getElementById('nav-citation-count');
     if (navCount) navCount.textContent = String(s.citations_total);
 
+    const crossLayer = DATA.edges.filter(edge => entitiesById.get(edge.source).layer !== entitiesById.get(edge.target).layer).length;
     const kpis = [
       { val: s.entities_total, lbl: 'Entities', color: 'var(--c-core)', action: () => { setAtlasMode('full'); } },
-      { val: s.relations_total, lbl: 'Relations', color: 'var(--c-dataspace)', action: () => { lockEntityOnAtlas('idta', false); } },
+      { val: s.relations_total, lbl: 'Relations', title: `${s.relations_total} directed relations: ${crossLayer} between layers and ${s.relations_total - crossLayer} within a layer`, color: 'var(--c-dataspace)', action: () => { lockEntityOnAtlas('idta', false); } },
       { val: s.standards_total, lbl: 'Standards', color: 'var(--c-bedrock)', action: () => { state.aasSubTab = 'standards'; switchView('aas'); } },
       { val: `${s.submodels_total}/58`, lbl: 'IDTA 02xxx', color: 'var(--c-eu-gold)', action: () => { state.aasSubTab = 'submodels'; switchView('aas'); } },
       { val: s.tools_total, lbl: 'OSS Repos', color: 'var(--c-oss)', action: () => switchView('toolkit') },
@@ -505,7 +511,7 @@
     wrap.innerHTML = kpis
       .map(
         (k, i) => `
-        <button type="button" class="kpi-pill" data-kpi-idx="${i}" style="--kpi-color:${k.color}">
+        <button type="button" class="kpi-pill" data-kpi-idx="${i}" ${k.title ? `title="${esc(k.title)}"` : ''} style="--kpi-color:${k.color}">
           <span class="kpi-val">${esc(k.val)}</span>
           <span class="kpi-lbl">${esc(k.lbl)}</span>
         </button>`
@@ -519,6 +525,15 @@
     });
 
     // Update filter control counters dynamically
+    const deltas = s.by_v1_status;
+    const changed = ['renamed', 'split_or_divested', 'updated', 'contextualized']
+      .reduce((total, value) => total + (deltas[value] || 0), 0);
+    for (const option of document.querySelectorAll('#filter-v1 option')) {
+      if (option.value !== 'all') {
+        const count = option.value === 'changed' ? changed : deltas[option.value] || 0;
+        option.textContent += ` (${count})`;
+      }
+    }
     const cp = document.getElementById('count-poster');
     const cf = document.getElementById('count-full');
     const cd = document.getElementById('count-dual');
@@ -576,8 +591,7 @@
     const firstCite = e.citation_indices && e.citation_indices.length ? e.citation_indices[0] : null;
     const isCatena = e.id === 'catena-x';
     const isDivested = e.v1_status === 'split_or_divested';
-    const matClass = e.maturity ? `mat-${e.maturity}` : 'mat-production';
-    const matTitle = MATURITY_LABELS[e.maturity] || 'Verified';
+    const matTitle = MATURITY_LABELS[e.maturity] || 'Maturity unclassified';
 
     return `
       <button type="button"
@@ -587,7 +601,7 @@
         title="${esc(e.name)} — ${esc(matTitle)} (${relCnt} relations)">
         <span class="node-top">
           <span class="node-name-wrap">
-            <i class="mat-dot ${matClass}" aria-hidden="true"></i>
+            ${e.maturity ? `<i class="mat-dot mat-${esc(e.maturity)}" aria-hidden="true"></i>` : ''}
             <span class="node-name">${esc(e.short_name || e.name)}</span>
           </span>
           <span class="node-markers">
@@ -732,6 +746,7 @@
       <button type="button"
         class="core-hub-bay${!ok ? ' is-dimmed' : ''}${state.lockedEntityId === 'idta' ? ' is-selected' : ''}"
         data-entity-id="idta"
+        ${ok ? '' : 'data-filtered'}
         title="Inspect IDTA — Central Open AAS Governance Hub (${relCnt} relations)">
         <svg class="core-crystal-svg" viewBox="0 0 80 80" aria-hidden="true">
           <defs>
@@ -1032,14 +1047,17 @@
   }
 
   // ==========================================================================
-  // DYNAMIC SVG CROSS-LAYER RELATION ARCS OVERLAY
+  // DYNAMIC SVG RELATION ARCS OVERLAY
   // ==========================================================================
   let edgeRaf = null;
   function scheduleEdgeRedraw() {
     if (edgeRaf) window.cancelAnimationFrame(edgeRaf);
     edgeRaf = window.requestAnimationFrame(() => {
       edgeRaf = null;
-      drawRelationArcs(state.hoveredEntityId || state.lockedEntityId);
+      const focused = document.activeElement;
+      const keyboardId = focused?.matches('#atlas-stage-wrap [data-entity-id]:focus-visible')
+        ? focused.dataset.entityId : null;
+      drawRelationArcs(keyboardId || state.hoveredEntityId || state.lockedEntityId);
     });
   }
 
@@ -1050,21 +1068,19 @@
     if (!svg || !stage) return;
 
     const allNodeEls = stage.querySelectorAll('[data-entity-id]');
-    if (!activeId) {
-      svg.innerHTML = '';
-      allNodeEls.forEach(el => {
-        el.classList.remove('is-dimmed', 'is-connected', 'is-selected');
-      });
-      if (hud) hud.hidden = true;
-      return;
-    }
-
     const nodeMap = new Map();
-    allNodeEls.forEach(el => nodeMap.set(el.dataset.entityId, el));
-
+    if (activeId) {
+      allNodeEls.forEach(el => {
+        if (!el.hasAttribute('data-filtered')) nodeMap.set(el.dataset.entityId, el);
+      });
+    }
     const anchorEl = nodeMap.get(activeId);
     if (!anchorEl) {
       svg.innerHTML = '';
+      allNodeEls.forEach(el => {
+        el.classList.toggle('is-dimmed', el.hasAttribute('data-filtered'));
+        el.classList.remove('is-connected', 'is-selected');
+      });
       if (hud) hud.hidden = true;
       return;
     }
@@ -1136,6 +1152,8 @@
     ];
 
     const labelParts = [];
+    const signals = [];
+    const signalCount = { in: 0, out: 0 };
     const placedBoxes = [];
     const overlaps = box =>
       placedBoxes.some(
@@ -1187,6 +1205,17 @@
       parts.push(
         `<path d="${d}" class="edge-path ${isOut ? 'edge-path-out' : 'edge-path-in'}${isDashed ? ' edge-path-dashed' : ''}" marker-end="url(#${isOut ? 'arrow-out' : 'arrow-in'})" opacity="${visibleEdges.length > 16 ? '0.68' : '0.9'}"/>`
       );
+      // Keep the graph legible at busy hubs. The curve already runs from the
+      // recorded source to the target, including when the selected node is a target.
+      if (signalCount[item.dir] < 3) {
+        const duration = Math.min(7, Math.max(2.4, dist / 145));
+        const phase = (signals.length + 0.5) / 6;
+        signals.push(
+          `<path d="${d}" pathLength="100" class="edge-signal edge-signal-${item.dir}"
+            style="--signal-duration:${duration.toFixed(2)}s;--signal-delay:-${(phase * duration).toFixed(2)}s"/>`
+        );
+        signalCount[item.dir]++;
+      }
 
       // Compute midpoint on cubic Bezier t = 0.5 for label pill (limit clutter, prevent overlap)
       if (labelParts.length < 10) {
@@ -1208,7 +1237,7 @@
       }
     });
 
-    svg.innerHTML = parts.join('') + labelParts.join('');
+    svg.innerHTML = parts.join('') + signals.join('') + labelParts.join('');
 
     // Relation HUD (shown when locked, so hover doesn't shift page layout!)
     if (hud) {
@@ -1252,7 +1281,7 @@
   }
 
   // ==========================================================================
-  // VIEW 2: AAS v3.2 ANATOMY, SUBMODELS & ALL 50 STANDARDS
+  // VIEW 2: AAS v3.2 ANATOMY, SUBMODELS & STANDARDS
   // ==========================================================================
   const METAMODEL_BLOCKS = {
     environment: {
@@ -1336,11 +1365,11 @@
     },
     sme: {
       title: 'SubmodelElement Hierarchy',
-      stereo: '«Referable · HasSemantics» · 11 concrete types',
+      stereo: '«Referable · HasSemantics» · 14 concrete types',
       color: 'var(--c-ot)',
       specId: 'idta-01001',
-      desc: 'Typed recursive tree of data, documents, topology, live telemetry, and operations inside a Submodel: Property, MultiLanguageProperty, Range, File, Blob, SubmodelElementCollection, SubmodelElementList, Entity, RelationshipElement, Capability, Operation, BasicEventElement.',
-      normative: 'Every leaf Property maps an XSD value type plus a global `semanticId` IRDI (e.g. ECLASS `0173-1#02-...` or IEC CDD `0112/2///61360_4#...`) guaranteeing unambiguous unit & multilingual semantics.',
+      desc: 'Typed recursive tree of data, documents, topology, live telemetry, and operations inside a Submodel: Property, MultiLanguageProperty, Range, File, Blob, SubmodelElementCollection, SubmodelElementList, Entity, ReferenceElement, RelationshipElement, AnnotatedRelationshipElement, Capability, Operation, BasicEventElement.',
+      normative: 'A Property declares its XSD value type. IDTA recommends a semanticId so the receiver can look up the meaning and any unit in the referenced concept definition.',
       snippet: `{
   "modelType": "Property",
   "idShort": "PCFCO2eq",
@@ -1391,7 +1420,7 @@
       return true;
     });
 
-    // Filtered standards (all 50)
+    // Filtered standards
     const qStd = state.stdSearch.trim().toLowerCase();
     const filteredStandards = DATA.standards.filter(s => {
       if (state.stdCat !== 'all' && s.category !== state.stdCat) return false;
@@ -1409,7 +1438,7 @@
         <div>
           <div class="plate-kicker">PLATE II · NORMATIVE INFORMATION MODEL · RELEASE 26-01</div>
           <h1 class="plate-title">AAS v3.2 Anatomy, Submodels &amp; Standards</h1>
-          <p class="plate-desc">Normative <code>IDTA-01001-3-2-0</code> metamodel replacing v1’s deprecated "Header/Body" metaphor, plus 25 curated published <code>IDTA 02xxx</code> Submodel Templates and the complete 50-entry standards &amp; EU regulation registry.</p>
+          <p class="plate-desc">Normative <code>IDTA-01001-3-2-0</code> metamodel replacing v1’s deprecated "Header/Body" metaphor, plus ${DATA.submodels.length} curated published <code>IDTA 02xxx</code> Submodel Templates and the ${DATA.standards.length}-entry standards &amp; EU regulation registry.</p>
         </div>
         <div class="plate-actions">
           <div class="segmented" role="group" aria-label="Compare metamodel version">
@@ -1520,7 +1549,9 @@
                     <span class="mm-field">SubmodelElementList</span>
                     <span class="mm-field">File / Blob</span>
                     <span class="mm-field">Entity</span>
+                    <span class="mm-field">ReferenceElement</span>
                     <span class="mm-field">RelationshipElement</span>
+                    <span class="mm-field">AnnotatedRelationshipElement</span>
                     <span class="mm-field">Capability</span>
                     <span class="mm-field">Operation</span>
                     <span class="mm-field">BasicEventElement</span>
@@ -1598,7 +1629,7 @@
           .join('')}
       </div>
 
-      <!-- Sub-tab switcher: 25 Submodels vs All 50 Standards -->
+      <!-- Sub-tab switcher: Submodels and standards -->
       <div class="section-subhead" id="aas-catalog-anchor">
         <div class="segmented" role="group" aria-label="Catalog section">
           <button type="button" class="seg-btn${state.aasSubTab === 'submodels' ? ' is-active' : ''}" data-aas-subtab="submodels">
@@ -1707,7 +1738,7 @@
             <span class="filter-label">Category</span>
             <select id="std-cat-select" class="filter-select">
               <option value="all">All categories (${DATA.standards.length})</option>
-              ${Object.entries(STD_CAT_LABELS)
+              ${Object.keys(DATA.stats.by_standard_category).map(k => [k, STD_CAT_LABELS[k] || k])
                 .map(([k, lbl]) => `<option value="${k}"${state.stdCat === k ? ' selected' : ''}>${lbl} (${DATA.stats.by_standard_category[k] || 0})</option>`)
                 .join('')}
             </select>
@@ -1938,13 +1969,17 @@
       telemetry: 'Receives aggregated field failure patterns, maintenance frequencies, real energy profiles, and recycling disassembly yield from Instance & Circular phases to improve the next product generation.',
       standardIds: ['iec-62890', 'iec-63278-1', 'idta-01001', 'iso-23247-1', 'eclass-17-0', 'iec-cdd', 'iec-61360'],
       json: `{
-  "assetKind": "Type",
-  "globalAssetId": "https://id.oem.de/01/04099887766554",
-  "specificAssetIds": [
-    { "name": "productFamily", "value": "AX-Drive-Gen4" },
-    { "name": "eclassIRDI", "value": "0173-1#01-AKJ123#014" }
-  ],
-  "submodels": [
+  "assetInformation": {
+    "assetKind": "Type",
+    "globalAssetId": "https://example.org/01/04099887766554",
+    "specificAssetIds": [
+      {
+        "name": "productFamily",
+        "value": "AX-Drive-Gen4"
+      }
+    ]
+  },
+  "relatedTemplates": [
     "TechnicalData (02003)",
     "HandoverDoc (02004)",
     "3DModels (02026)",
@@ -1964,14 +1999,22 @@
       telemetry: 'Links mes/recipe parameters, material genealogy, and test-bench QA measurements from shop-floor production lines into sovereign supply-chain dataspaces.',
       standardIds: ['idta-01001', 'iec-62890', 'iec-63278-4', 'eu-espr-2024-1781', 'eu-battery-reg-2023-1542', 'iso-23247-5'],
       json: `{
-  "assetKind": "Batch", // ★ Added in IDTA-01001 v3.2.0
-  "globalAssetId": "https://id.oem.de/01/04099887766554/10/B2026-441",
-  "assetType": "https://id.oem.de/01/04099887766554",
-  "specificAssetIds": [
-    { "name": "batchId", "value": "B2026-441" },
-    { "name": "productionPlant", "value": "DE-STG-02" }
-  ],
-  "submodels": [
+  "assetInformation": {
+    "assetKind": "Batch",
+    "globalAssetId": "https://example.org/01/04099887766554/10/B2026-441",
+    "assetType": "https://example.org/01/04099887766554",
+    "specificAssetIds": [
+      {
+        "name": "batchId",
+        "value": "B2026-441"
+      },
+      {
+        "name": "productionPlant",
+        "value": "DE-STG-02"
+      }
+    ]
+  },
+  "relatedTemplates": [
     "CarbonFootprint (02023)",
     "DPP (02099-1)",
     "BatteryPassport (02035)"
@@ -1990,14 +2033,18 @@
       telemetry: 'Streams real-time operational condition, anomalies, energy usage, and cyber-security vulnerability patches (CRA) both to plant operators and back to Type engineering.',
       standardIds: ['iec-61406-1', 'iec-61406-2', 'iec-62541-opc-ua', 'opc-30270-i4aas', 'eu-data-act-2023-2854', 'eu-cra-2024-2847'],
       json: `{
-  "assetKind": "Instance",
-  "globalAssetId": "https://id.oem.de/01/04099887766554/21/SN-90042817",
-  "assetType": "https://id.oem.de/01/04099887766554",
-  "specificAssetIds": [
-    { "name": "serialNumber", "value": "SN-90042817" },
-    { "name": "iec61406Link", "value": "QR+DataMatrix" }
-  ],
-  "submodels": [
+  "assetInformation": {
+    "assetKind": "Instance",
+    "globalAssetId": "https://example.org/01/04099887766554/21/SN-90042817",
+    "assetType": "https://example.org/01/04099887766554",
+    "specificAssetIds": [
+      {
+        "name": "serialNumber",
+        "value": "SN-90042817"
+      }
+    ]
+  },
+  "relatedTemplates": [
     "Nameplate (02006)",
     "TimeSeries (02008)",
     "AID (02017)",
@@ -2009,7 +2056,7 @@
       key: 'circular',
       order: '04',
       title: 'CIRCULAR DPP · End-of-Life & Reuse',
-      assetKind: 'Instance / DPP',
+      assetKind: 'Instance',
       color: 'var(--c-eu-gold)',
       hex: '#E6B84C',
       subPhases: ['end-of-life-recycling', 'service-repair', 'cross-lifecycle'],
@@ -2017,15 +2064,19 @@
       telemetry: 'Feeds material recovery metrics, component longevity, and teardown friction straight back into Type R&D (eco-design durability by design, FB-01).',
       standardIds: ['eu-espr-2024-1781', 'eu-battery-reg-2023-1542', 'eu-dpp-decision-2026-1736', 'din-dke-spec-99100', 'iec-62890'],
       json: `{
-  "assetKind": "Instance",
-  "globalAssetId": "https://id.oem.de/01/04099887766554/21/SN-90042817",
-  "dppStatus": "second-life-eligible",
-  "sohPercent": 86.4,
-  "submodels": [
+  "assetInformation": {
+    "assetKind": "Instance",
+    "globalAssetId": "https://example.org/01/04099887766554/21/SN-90042817"
+  },
+  "relatedTemplates": [
     "DigitalProductPassport (02099-1)",
     "BatteryPassport (02035 · 7 parts)",
     "CarbonFootprint (02023)"
-  ]
+  ],
+  "exampleCondition": {
+    "dppStatus": "second-life-eligible",
+    "sohPercent": 86.4
+  }
 }`
     }
   };
@@ -2170,7 +2221,7 @@
             <div class="drw-diff-box" style="margin-bottom:10px;">
               <strong>↺ Bidirectional Telemetry Feedback:</strong> ${esc(ph.telemetry)}
             </div>
-            <div class="drw-section-title">ILLUSTRATIVE AAS v3.2 ASSETINFORMATION PAYLOAD</div>
+            <div class="drw-section-title">Example lifecycle record · asset information and related templates</div>
             <pre class="mm-inspector-code"><code>${esc(ph.json)}</code></pre>
           </div>
 
@@ -2506,9 +2557,10 @@
         <div>
           <div class="plate-kicker">PLATE VI · PROVENANCE, ERRATA &amp; COMMUNITY ACCOUNTABILITY</div>
           <h1 class="plate-title">v1 (Dec 2025) → v2 (Dec 2026) Diff &amp; Feedback</h1>
-          <p class="plate-desc">Full audit trail connecting the viral December 2025 v1 graphic (<strong>38 mapped entries</strong>, 393 LinkedIn reactions, 54 comments) to the expanded, 100% source-verified v2.0 ecosystem dataset (<strong>${DATA.entities.length} entities</strong>).</p>
+          <p class="plate-desc">Full audit trail connecting the December 2025 graphic (<strong>38 mapped entries</strong>) to the expanded dataset (<strong>${DATA.entities.length} entities</strong>) and the community feedback ledger.</p>
         </div>
         <div class="plate-actions">
+          <a class="btn-ghost-sm" href="../docs/feedback-resolution.md">Full feedback ledger and sources</a>
           <a class="btn-ghost-sm" href="${esc(safeUrl(DATA.feedback_meta.source_post_url))}" target="_blank" rel="noopener noreferrer">Original LinkedIn Post ↗</a>
         </div>
       </div>
@@ -2535,7 +2587,7 @@
 
         <div class="blueprint-card">
           <div class="blueprint-card-head">
-            <h2 class="blueprint-card-title">v2.0 Dataset Delta Breakdown (147 Entities)</h2>
+            <h2 class="blueprint-card-title">v2.0 Dataset Delta Breakdown (${DATA.entities.length} Entities)</h2>
             <span style="font-family:var(--font-mono);font-size:0.64rem;color:var(--c-oss);">100% accounted</span>
           </div>
           <div class="delta-stat-grid">
@@ -2597,7 +2649,6 @@
 
       <div class="diff-cards-grid">
         ${sortedDiff
-          .slice(0, state.diffStatus === 'added' ? 147 : 60)
           .map(
             e => `
           <button type="button" class="diff-card" style="--dc-c:${v1Color(e.v1_status)}" data-open-kind="entity" data-open-id="${esc(e.id)}">
@@ -2618,8 +2669,9 @@
         <h2>LinkedIn Community Feedback Ledger (${DATA.feedback_items.length} Items)</h2>
         <div class="ctrl-group">
           <button type="button" class="chip-toggle${state.fbStatus === 'all' ? ' is-active' : ''}" data-fb-status="all">All (${DATA.feedback_items.length})</button>
-          <button type="button" class="chip-toggle${state.fbStatus === 'addressed' ? ' is-active' : ''}" data-fb-status="addressed">Addressed (${DATA.stats.by_feedback_status.addressed || 0})</button>
-          <button type="button" class="chip-toggle${state.fbStatus === 'partially_addressed' ? ' is-active' : ''}" data-fb-status="partially_addressed">Partially Addressed (${DATA.stats.by_feedback_status.partially_addressed || 0})</button>
+          ${Object.entries(DATA.stats.by_feedback_status).map(([status, count]) => `
+            <button type="button" class="chip-toggle${state.fbStatus === status ? ' is-active' : ''}" data-fb-status="${esc(status)}">${esc(status.replace(/_/g, ' '))} (${count})</button>
+          `).join('')}
         </div>
       </div>
 
@@ -2636,7 +2688,7 @@
               <div class="fb-head">
                 <span style="display:inline-flex;align-items:center;gap:6px;">
                   <span class="fb-id">${esc(f.id)}</span>
-                  <span class="phase-tag">${esc(f.source_comment_id)}</span>
+                  <span class="phase-tag">${esc(commentIds(f)[0])}${commentIds(f).length > 1 ? ` +${commentIds(f).length - 1}` : ''}</span>
                   <span class="phase-tag">${esc(f.theme)}</span>
                 </span>
                 <span class="fb-status fb-status-${esc(f.status)}">${esc(f.status.replace(/_/g, ' '))}</span>
@@ -2706,13 +2758,13 @@
   }
 
   // ==========================================================================
-  // VIEW 7: CITATIONS REGISTRY (181 VERIFIED SOURCES)
+  // VIEW 7: CITATIONS REGISTRY
   // ==========================================================================
   function renderCitationsView() {
     const sec = document.getElementById('view-citations');
     if (!sec) return;
 
-    const q = state.citSearch.trim().toLowerCase().replace(/^\[(\d+)\]$/, '$1');
+    const q = state.citSearch.trim().toLowerCase();
     const allTypes = [...new Set(DATA.citations.map(c => c.type).filter(Boolean))].sort();
 
     let rows = DATA.citations.filter(c => {
@@ -2744,7 +2796,7 @@
         <div>
           <div class="plate-kicker">PLATE VII · CANONICAL BIBLIOGRAPHY · 1-TO-1 SYNC WITH REFERENCES.MD</div>
           <h1 class="plate-title">Verified Citations Registry (${DATA.citations.length})</h1>
-          <p class="plate-desc">Every numbered index <code>[1]..[${DATA.citations.length}]</code> matches <code>citations/REFERENCES.md</code>, <code>references.bib</code>, and <code>references.json</code> byte-for-byte. <strong>${DATA.stats.citations_verified}/${DATA.stats.citations_total} verified</strong> · 0 orphan references · client-side BibTeX, APA &amp; IEEE export.</p>
+          <p class="plate-desc">Every numbered index <code>[1]..[${DATA.citations.length}]</code> uses the same numbering as <code>citations/REFERENCES.md</code> and the repository bibliography. <strong>${DATA.stats.citations_verified}/${DATA.stats.citations_total} verified</strong> · 0 orphan references · BibTeX and CSV downloads · copy individual citations in BibTeX, APA or IEEE format.</p>
         </div>
         <div class="plate-actions">
           <button type="button" class="btn-accent-sm" id="dl-bib-btn">↓ Download .bib (${DATA.citations.length})</button>
@@ -2946,7 +2998,7 @@
           <div class="drw-meta-cell"><div class="drw-meta-k">HQ / Region</div><div class="drw-meta-v">${esc(e.hq_location || e.country || '—')}</div></div>
           <div class="drw-meta-cell"><div class="drw-meta-k">Founded / Launched</div><div class="drw-meta-v">${esc(e.founded_or_launched || '—')}</div></div>
           <div class="drw-meta-cell"><div class="drw-meta-k">Entity Type</div><div class="drw-meta-v">${esc((e.entity_type || '—').replace(/-/g, ' '))}</div></div>
-          <div class="drw-meta-cell"><div class="drw-meta-k">Poster Status</div><div class="drw-meta-v">${e.featured_in_poster ? '★ Flagship (46)' : 'Full Atlas (147)'}</div></div>
+          <div class="drw-meta-cell"><div class="drw-meta-k">Poster Status</div><div class="drw-meta-v">${e.featured_in_poster ? `★ Flagship (${DATA.stats.entities_featured})` : `Full Atlas (${DATA.entities.length})`}</div></div>
         </div>
 
         <div>
@@ -3146,7 +3198,7 @@
       const f = feedbackById.get(id);
       if (!f) return;
       accentCol = f.status === 'addressed' ? 'var(--c-oss)' : 'var(--c-ot)';
-      crumb.textContent = `COMMUNITY FEEDBACK · ${f.id} (${f.source_comment_id})`;
+      crumb.textContent = `COMMUNITY FEEDBACK · ${f.id}`;
       title.textContent = `${f.id} · ${f.theme.replace(/-/g, ' ')}`;
       subtitle.textContent = `${f.contributor_label} · Priority: ${f.severity_or_priority}`;
       subtitle.hidden = false;
@@ -3154,7 +3206,7 @@
       body.innerHTML = `
         <div class="drw-badges">
           <span class="fb-status fb-status-${esc(f.status)}">${esc(f.status.replace(/_/g, ' '))}</span>
-          <span class="drw-badge">Comment: ${esc(f.source_comment_id)}</span>
+          ${commentIds(f).map(id => `<span class="drw-badge">${esc(id)}</span>`).join('')}
         </div>
         <div>
           <h3 class="drw-section-title">Community Comment Summary</h3>
@@ -3183,6 +3235,7 @@
     accent.style.background = accentCol;
     backdrop.hidden = false;
     window.requestAnimationFrame(() => {
+      if (!state.drawerCurrent) return;
       backdrop.classList.add('is-open');
       drawer.classList.add('is-open');
       drawer.setAttribute('aria-hidden', 'false');
@@ -3252,7 +3305,7 @@
   }
 
   // ==========================================================================
-  // SPOTLIGHT GLOBAL SEARCH INDEX (427 RECORDS)
+  // SPOTLIGHT GLOBAL SEARCH INDEX
   // ==========================================================================
   const SEARCH_INDEX = [
     ...DATA.entities.map(e => ({
@@ -3288,7 +3341,7 @@
       id: f.id,
       title: `${f.id} (${f.source_comment_id}) — ${f.theme}`,
       sub: f.summary,
-      hay: `${f.id} ${f.source_comment_id} ${f.theme} ${f.summary} ${f.action_taken}`.toLowerCase()
+      hay: `${f.id} ${commentIds(f).join(' ')} ${f.theme} ${f.summary} ${f.action_taken}`.toLowerCase()
     })),
     ...DATA.citations.map(c => ({
       kind: 'citation',
@@ -3480,6 +3533,11 @@
     // Atlas Hover Relation Arcs
     const stageWrap = document.getElementById('atlas-stage-wrap');
     if (stageWrap) {
+      stageWrap.addEventListener('focusin', scheduleEdgeRedraw);
+      stageWrap.addEventListener('focusout', scheduleEdgeRedraw);
+      const syncVisibility = () => stageWrap.toggleAttribute('data-page-hidden', document.hidden);
+      document.addEventListener('visibilitychange', syncVisibility);
+      syncVisibility();
       stageWrap.addEventListener('mouseover', e => {
         const node = e.target.closest('[data-entity-id]');
         const id = node ? node.dataset.entityId : null;
@@ -3820,6 +3878,7 @@
   // ==========================================================================
   const savedTheme = storageGet('dt-atlas-theme');
   applyTheme(savedTheme || 'dark');
+  document.querySelector('.search-trigger-label').textContent = `Search ${SEARCH_INDEX.length} records…`;
   renderHeroKPIs();
   bindEvents();
   renderAtlas();

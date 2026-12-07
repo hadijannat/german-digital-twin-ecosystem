@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime
+import http.client
 import json
 import re
 import subprocess
@@ -81,10 +82,7 @@ DISTRICT_TO_LAYER: dict[str, str] = {
 VALID_STAGES = {"create", "sdk", "host", "view", "validate", "exchange"}
 
 ISO_DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
-USER_AGENT = (
-    "GermanDigitalTwinEcosystem-Validator/2.0 "
-    "(+https://github.com/german-digital-twin-ecosystem)"
-)
+USER_AGENT = "GermanDigitalTwinEcosystem-Validator/2.0"
 
 
 class StdlibSchemaValidator:
@@ -702,85 +700,48 @@ def validate_datasets(
 
 
 def _probe_single_url(url: str, timeout: float) -> dict[str, Any]:
-    """Perform a polite HTTP HEAD (fallback GET on 400/403/405/406/501) reachability check."""
+    """Check reachability, confirming ambiguous HEAD results with a small GET."""
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
     }
-
-    def attempt(method: str, extra_headers: dict[str, str] | None = None) -> tuple[int, str]:
-        req_headers = dict(headers)
-        if extra_headers:
-            req_headers.update(extra_headers)
-        req = urllib.request.Request(url, headers=req_headers, method=method)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            status = getattr(resp, "status", resp.getcode())
-            final_url = resp.geturl()
-            if method == "GET":
-                resp.read(512)
-            return int(status), str(final_url)
-
-    try:
-        status, final_url = attempt("HEAD")
-        return {
-            "url": url,
-            "final_url": final_url,
-            "status": status,
-            "method": "HEAD",
-            "category": "OK" if 200 <= status < 400 else "BROKEN",
-            "detail": f"HTTP {status}",
-        }
-    except urllib.error.HTTPError as head_err:
-        if head_err.code in (400, 403, 405, 406, 501):
-            try:
-                status, final_url = attempt("GET", {"Range": "bytes=0-1023"})
+    for method in ("HEAD", "GET"):
+        request = urllib.request.Request(url, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                if method == "GET":
+                    response.read(512)
+                status = int(response.status)
                 return {
                     "url": url,
-                    "final_url": final_url,
+                    "final_url": response.geturl(),
                     "status": status,
-                    "method": "GET",
+                    "method": method,
                     "category": "OK" if 200 <= status < 400 else "BROKEN",
-                    "detail": f"HTTP {status} (fallback GET)",
+                    "detail": f"HTTP {status}",
                 }
-            except urllib.error.HTTPError as get_err:
-                code = int(get_err.code)
-                cat = "WARN_RESTRICTED" if code in (401, 403, 429) else "BROKEN"
-                return {
-                    "url": url,
-                    "final_url": url,
-                    "status": code,
-                    "method": "GET",
-                    "category": cat,
-                    "detail": f"HTTP {code}: {get_err.reason}",
-                }
-            except Exception as get_exc:  # noqa: BLE001
-                return {
-                    "url": url,
-                    "final_url": url,
-                    "status": None,
-                    "method": "GET",
-                    "category": "BROKEN",
-                    "detail": f"{type(get_exc).__name__}: {get_exc}",
-                }
-        code = int(head_err.code)
-        cat = "WARN_RESTRICTED" if code in (401, 403, 429) else "BROKEN"
+        except urllib.error.HTTPError as error:
+            status = int(error.code)
+            error.close()
+            if method == "HEAD" and (status in (400, 403, 405, 406) or status >= 500):
+                continue
+            category = "WARN_RESTRICTED" if status in (401, 403, 429) else "BROKEN"
+            detail = f"HTTP {status}: {error.reason}"
+        except (OSError, ValueError, http.client.HTTPException) as error:
+            if method == "HEAD":
+                continue
+            status = None
+            category = "BROKEN"
+            detail = f"{type(error).__name__}: {error}"
         return {
             "url": url,
             "final_url": url,
-            "status": code,
-            "method": "HEAD",
-            "category": cat,
-            "detail": f"HTTP {code}: {head_err.reason}",
+            "status": status,
+            "method": method,
+            "category": category,
+            "detail": detail,
         }
-    except Exception as exc:  # noqa: BLE001
-        return {
-            "url": url,
-            "final_url": url,
-            "status": None,
-            "method": "HEAD",
-            "category": "BROKEN",
-            "detail": f"{type(exc).__name__}: {exc}",
-        }
+    raise AssertionError("URL probe ended without a result")
 
 
 def audit_urls(

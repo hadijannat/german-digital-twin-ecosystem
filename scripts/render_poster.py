@@ -15,7 +15,12 @@ Outputs (owned paths only):
 
 Usage:
   python3 scripts/render_poster.py                 # build all SVG, HTML, PNG, PDF & verify
-  python3 scripts/render_poster.py --no-browser    # regenerate SVG + HTML & verify only
+  python3 scripts/render_poster.py --no-browser    # regenerate SVG + HTML with the standard library
+
+For PNG/PDF export, install Playwright in the same Python environment:
+  python3 -m pip install playwright
+  python3 -m playwright install chromium
+OS fonts and Chromium versions can affect rasterization and text metrics.
 """
 
 from __future__ import annotations
@@ -25,6 +30,7 @@ import html
 import json
 import math
 import re
+import struct
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -338,40 +344,61 @@ def draw_fluted_pillar(x: float, y_top: float, y_bot: float, radius: float = 11.
     </g>"""
 
 
-def draw_qr_iec61406(x: float, y: float, size: float = 34.0) -> str:
-    """Crisp geometric deterministic QR / IEC 61406 Identification Link badge (never noisy AI blur)."""
-    # 13x13 crisp binary matrix with authentic 3 finder squares + timing + clean pattern
-    grid = [
-        "1111101011111",
-        "1000100110001",
-        "1010101010101",
-        "1000101110001",
-        "1111101011111",
-        "0000001100000",
-        "1011011010110",
-        "0000000101001",
-        "1111101011010",
-        "1000101100101",
-        "1010100111011",
-        "1000101010100",
-        "1111100101111",
-    ]
-    pad = 3.0
-    cell = (size - pad * 2) / len(grid)
-    rects = [
-        f'<rect x="{x - 2:.1f}" y="{y - 2:.1f}" width="{size + 4:.1f}" height="{size + 4:.1f}" rx="4" fill="#1B1408" stroke="#FBBF24" stroke-width="1.3"/>',
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="2.5" fill="#FEF3C7"/>',
-    ]
-    for r, row in enumerate(grid):
-        for c, ch in enumerate(row):
-            if ch == "1":
-                rx = x + pad + c * cell
-                ry = y + pad + r * cell
-                rects.append(
-                    f'<rect x="{rx:.2f}" y="{ry:.2f}" width="{cell + 0.08:.2f}" height="{cell + 0.08:.2f}" fill="#0F172A"/>'
-                )
-    return "\n".join(rects)
-
+def draw_qr_iec61406(x: int, y: int) -> str:
+    """Vector QR of Siemens' published SIMATIC Drive Controller ID Link example."""
+    # Equipment Manual A5E46600370-AD, section 3.7, page 44:
+    # https://cache.industry.siemens.com/dl/files/666/109766666/att_1007125/v2/simatic_drive_controller_manual_en-US_en-US.pdf
+    # Fixed v4-L matrix keeps text-only builds independent of image libraries.
+    url = "https://i.siemens.com/1P6ES7615-4DF10-0AB0+ST-R79000214+23S001FF88D08DB"
+    rows = (
+        "111111101001100111111110101111111",
+        "100000100110000010111001101000001",
+        "101110100010100110110010101011101",
+        "101110100000100010101011101011101",
+        "101110100101001111001101001011101",
+        "100000100010100111100111101000001",
+        "111111101010101010101010101111111",
+        "000000001011010110111011100000000",
+        "110110100111010011100011101000001",
+        "011110000100110010001111000110110",
+        "010001101011010101111011010000011",
+        "011100011111110000010011001111100",
+        "110110100101110100011000101100011",
+        "100000000000011010111010100100000",
+        "111001110111110110111011110010000",
+        "000010000101000110000110110100101",
+        "110100101000001101000101001111011",
+        "010001001111111001111001101110011",
+        "111101110111000110101000000010001",
+        "010011010110101001110001010100111",
+        "101111111110111110110110000100000",
+        "110100000100001001101010100111010",
+        "100011110000101111011100001000011",
+        "101001000010001001110001111000100",
+        "111010101000011001111001111111010",
+        "000000001000100010101100100010010",
+        "111111100100001110100001101011100",
+        "100000100010111100101000100010111",
+        "101110101111100111101001111111011",
+        "101110101111000001110000110000010",
+        "101110100000111100100100010011011",
+        "100000101101010011011010000111111",
+        "111111101011010110001011101111000",
+    )
+    quiet_zone = 4
+    size = len(rows) + 2 * quiet_zone
+    runs = []
+    for row_index, row in enumerate(rows):
+        for run in re.finditer("1+", row):
+            left = quiet_zone + run.start()
+            top = quiet_zone + row_index
+            length = run.end() - run.start()
+            runs.append(f"M{left},{top}h{length}v1h-{length}z")
+    return f'''<g transform="translate({x} {y})" shape-rendering="crispEdges">
+      <title>Siemens SIMATIC digital nameplate example: {esc(url)}</title>
+      <rect width="{size}" height="{size}" fill="#FFF"/>
+      <path d="{' '.join(runs)}" fill="#0A1016"/>
+    </g>'''
 
 def draw_rami40_3axis(cx: float, cy: float) -> str:
     """True 3-axis RAMI 4.0 coordinate miniature diagram (Layers x Life Cycle x Hierarchy)."""
@@ -889,8 +916,8 @@ def build_hero_svg(reg: Registry) -> str:
       <rect x="1101" y="827" width="22" height="16" rx="2" fill="#1D4ED8" stroke="#60A5FA" stroke-width="0.6"/>
       <text x="1112" y="838" text-anchor="middle" font-family="{FONT_DISPLAY}" font-size="8.4" font-weight="700" fill="#FFFFFF">ISO</text>
       <text x="1129" y="838" font-family="{FONT_MONO}" font-size="7.5" font-weight="700" letter-spacing="0.8" fill="#7DD3FC">INTL. STANDARDS</text>
-      <text x="1077" y="858" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" fill="#F8FAFC">IEC 63278-1/-4:2026 <tspan font-family="{FONT_SANS}" font-size="7.3" font-weight="500" fill="#94A3B8">AAS</tspan> <tspan font-size="6.5" fill="#38BDF8">{c_63278_1}{c_63278_4}</tspan></text>
-      <text x="1077" y="876.5" font-family="{FONT_MONO}" font-size="7.7" font-weight="700" fill="#F8FAFC">ISO 23247-1..6:2026 <tspan font-size="6.1" fill="#38BDF8">{c_23247_1}{c_23247}{c_23247_6}</tspan></text>
+      <text x="1077" y="858" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" fill="#F8FAFC">IEC 63278-1:2023 · -4:2026 <tspan font-size="6.5" fill="#38BDF8">{c_63278_1}{c_63278_4}</tspan></text>
+      <text x="1077" y="876.5" font-family="{FONT_MONO}" font-size="7.7" font-weight="700" fill="#F8FAFC">ISO 23247: 1–4 (’21) · 5–6 (’26) <tspan font-size="6.1" fill="#38BDF8">{c_23247_1}{c_23247}{c_23247_6}</tspan></text>
       <text x="1077" y="895" font-family="{FONT_MONO}" font-size="7.9" font-weight="700" fill="#E2E8F0">IEC 61406 <tspan font-family="{FONT_SANS}" font-size="7.1" font-weight="500" fill="#94A3B8">ID Link {c_61406}</tspan> · 62890 <tspan font-family="{FONT_SANS}" font-size="6.9" font-weight="500" fill="#94A3B8">{c_62890}</tspan></text>
       <line x1="1077" y1="904" x2="1292" y2="904" stroke="#334155" stroke-width="0.7"/>
       <text x="1077" y="917.5" font-family="{FONT_SANS}" font-size="8.6" font-weight="700" fill="#E0F2FE">CEN/CLC JTC 24 <tspan font-family="{FONT_MONO}" font-size="6.6" fill="#38BDF8">{c_jtc24}{c_jtc24_std}</tspan></text>
@@ -1204,10 +1231,8 @@ def build_hero_svg(reg: Registry) -> str:
         </g>""")
 
     # Secondary Sectoral Dataspace Pill-Hubs with explicit Maturity Rings
-    # Count exact unique dataspaces shown from manufacturing-x-dataspaces (14) + sibling-dataspaces (12) = 26
-    # Flagships (4): catena-x, factory-x, aerospace-x, energy-data-x
-    # Secondary dataspaces (10): hcdp, mds, rox, construct-x, furniture-x, process-x, semiconductor-x, chem-x, robot-x, scale-mx, battery-pass -> 11!
-    ds_shown_count = 4 + 11  # 15 of 26 (Transfer-X is a Layer 4 testbeds-networks SME hub noted here)
+    # Transfer-X accompanies these sector dataspaces as a Layer 4 SME hub.
+    ds_shown_count = len(flagship_hubs) + 11
     ds_remaining = ds_total - ds_shown_count
 
     def draw_ds_pill_row(pills: list[tuple[str, str, str | None]], y: float, x_left: float, x_right: float) -> str:
@@ -1272,8 +1297,8 @@ def build_hero_svg(reg: Registry) -> str:
             ("completed", "Battery Pass", "€12M"),
         ], 521, 1058, 1494),
         draw_ds_pill_row([
-            ("completed", "Transfer-X", f"SME Hub {c_tx}"),
-            ("more", f"+{ds_remaining} more dataspaces in repo", None),
+            ("completed", "Transfer-X", f"L4 SME hub {c_tx}"),
+            ("more", f"+{ds_remaining} of {ds_total} L3 sectors in atlas", None),
         ], 542, 1058, 1474),
     ])
 
@@ -1379,10 +1404,10 @@ def build_hero_svg(reg: Registry) -> str:
         # Floating valid-geometry IEC 61406 Digital Nameplate QR callout with crisp dark pill backing!
         '<path d="M1098,219 Q1112,202 1126,198" fill="none" stroke="#FBBF24" stroke-width="1.15" stroke-dasharray="2.5,2"/>',
         '<circle cx="1098" cy="219" r="2.1" fill="#FDE68A"/>',
-        draw_qr_iec61406(1128, 179, 28.0),
+        draw_qr_iec61406(1122, 168),
         '<rect x="1113" y="211" width="58" height="19" rx="3" fill="#171005" fill-opacity="0.94" stroke="#FBBF24" stroke-opacity="0.7" stroke-width="0.65"/>',
         f'<text x="1142" y="219.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.6" font-weight="700" fill="#FDE68A">IEC 61406 {c_61406}</text>',
-        f'<text x="1142" y="226.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="4.9" fill="#FCD34D">Digital Nameplate</text>',
+        f'<text x="1142" y="226.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="4.9" fill="#FCD34D">Siemens Nameplate</text>',
     ])
 
     # Skyline 4c: IT Enablers · Software (Luminous indigo-violet tapered skyscrapers)
@@ -1672,12 +1697,17 @@ def build_hero_svg(reg: Registry) -> str:
     c_mnestix = c("tool-mnestix-gh")
     c_smt = c("spec-idta-submodels-repo")
 
+    other_viewers = " · ".join(
+        f"{tool['short_name']} {c(tool['citation_keys'][0])}"
+        for tool in reg.toolkit["tools"]
+        if tool["stage"] == "view" and tool["id"] != "eclipse-mnestix-browser"
+    )
     toolkit_stages = [
         ("1", "CREATE", "#38BDF8", None, "Eclipse AASPE", f"AASX Package Explorer {c_aaspe}", "Desktop GUI editor & .aasx authoring"),
         ("2", "SDK", "#818CF8", None, "AAS Core Works", f"eclipse-aascw {c_aascw}", "Eclipse AAS4J · BaSyx Python · ESMF"),
         ("3", "VALIDATE", "#2DD4A0", "PRE-DEPLOY · CI", "IDTA AAS Test Engines", f"v1.0.3 {c_ate}", f"CLI/CI conformance · 58 SMTs {c_smt}"),
         ("4", "HOST", "#14E0D4", None, "Eclipse BaSyx v2", f"FA³ST v1.3 {c_basyx}{c_faaast}", "Middleware servers · AASX Server"),
-        ("5", "VIEW", "#FBBF24", None, "Eclipse Mnestix", f"v2.4.1 {c_mnestix}", "BaSyx Web UI · AAS & DPP browsers"),
+        ("5", "VIEW", "#FBBF24", None, "Eclipse Mnestix", f"v2.4.1 {c_mnestix}", other_viewers),
         ("6", "EXCHANGE", "#FB7185", None, "Eclipse EDC v0.18.2", f"Tractus-X DTR {c_edc}{c_trx}", "DSP/DCP connectors · Factory-X EDC"),
     ]
     tk_cards = []
@@ -1752,7 +1782,7 @@ def build_hero_svg(reg: Registry) -> str:
       <text x="153" y="957" font-family="{FONT_SANS}" font-size="7.1" fill="#E2E8F0">Digital Thread</text>
       <rect x="224" y="950.5" width="12" height="6" rx="1.5" fill="#2DD4A0"/>
       <text x="241" y="957" font-family="{FONT_SANS}" font-size="7.1" fill="#E2E8F0">OSS Spine (C-03)</text>
-      <text x="36" y="972.5" font-family="{FONT_MONO}" font-size="6.2" fill="#94A3B8">Inline <tspan fill="#38BDF8">[N]</tspan> tags map 1:1 to 181-source registry</text>
+      <text x="36" y="972.5" font-family="{FONT_MONO}" font-size="6.2" fill="#94A3B8">Inline <tspan fill="#38BDF8">[N]</tspan> tags map 1:1 to {total_citations}-source registry</text>
     </g>"""
 
     # -----------------------------------------------------------------------
@@ -1845,7 +1875,7 @@ def build_hero_svg(reg: Registry) -> str:
 
       <!-- Submodel footer pill -->
       <rect x="1592" y="633" width="292" height="19" rx="3.5" fill="#071B2A" stroke="#14E0D4" stroke-opacity="0.4" stroke-width="0.7" stroke-dasharray="2.5,2"/>
-      <text x="1738" y="645.2" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.4" fill="#99F6E4">+ {total_smt_ids - 8} more published IDTA 02xxx templates in repo {c_smt}</text>
+      <text x="1738" y="645.2" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.4" fill="#99F6E4">{len(reg.submodels["submodels"])} curated in this atlas · {total_smt_ids} IDs in IDTA catalogue {c_smt}</text>
 
       <!-- Vertical dashed connector Panel B -> Panel C -->
       <line x1="1738" y1="662" x2="1738" y2="680" stroke="#38BDF8" stroke-width="1.35" stroke-dasharray="3,2.5"/>
@@ -1954,7 +1984,7 @@ def build_hero_svg(reg: Registry) -> str:
       <!-- Verified Stats Bar -->
       <rect x="444" y="94" width="1032" height="18" rx="9" fill="#050D17" stroke="#1E3A5F" stroke-width="0.75"/>
       <text x="960" y="106.2" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.7" font-weight="600" letter-spacing="0.9" fill="#94A3B8">
-        <tspan font-weight="800" fill="#F8FAFC">{total_entities}</tspan> ENTITIES   ·   <tspan font-weight="800" fill="#67E8F9">{total_standards}</tspan> STANDARDS &amp; LAWS   ·   <tspan font-weight="800" fill="#6EE7B7">{total_smt_ids}</tspan> IDTA TEMPLATES   ·   <tspan font-weight="800" fill="#FDE68A">{total_tools}</tspan> OSS REPOS   ·   <tspan font-weight="800" fill="#DDD6FE">{total_citations}</tspan> CITATIONS   ·   <tspan fill="#64748B">OPEN DATA · CC-BY-4.0</tspan>
+        <tspan font-weight="800" fill="#F8FAFC">{total_entities}</tspan> ENTITIES   ·   <tspan font-weight="800" fill="#67E8F9">{total_standards}</tspan> STANDARDS &amp; LAWS   ·   <tspan font-weight="800" fill="#6EE7B7">{total_smt_ids}</tspan> UPSTREAM IDTA IDS   ·   <tspan font-weight="800" fill="#FDE68A">{total_tools}</tspan> OSS REPOS   ·   <tspan font-weight="800" fill="#DDD6FE">{total_citations}</tspan> CITATIONS   ·   <tspan fill="#64748B">OPEN DATA · CC-BY-4.0</tspan>
       </text>
     </g>"""
 
@@ -2015,7 +2045,7 @@ def build_hero_svg(reg: Registry) -> str:
       </text>
       <line x1="34" y1="1005.5" x2="1884" y2="1005.5" stroke="#1E293B" stroke-width="0.7"/>
       {"".join(cit_cells)}
-      {trailing_note}
+{trailing_note}
     </g>"""
 
     # -----------------------------------------------------------------------
@@ -2847,9 +2877,9 @@ def build_delta_card_html(reg: Registry) -> str:
       </div>
       <h1>WHAT CHANGED: v1 → v2.0 (2026)</h1>
       <div class="hdr-sub">
-        From a single viral LinkedIn graphic (<strong>393 reactions · 54 comments</strong> <span class="cit">{c_v1}</span>) to a
-        <strong>fully verified, schema-validated, open-source knowledge base</strong> with razor-sharp vector diagrams and
-        <strong>{total_citations} inline citations</strong>.
+        From a single viral LinkedIn graphic (<strong>393 reactions · 54 comments</strong> <span class="cit">{c_v1}</span>) to an
+        <strong>open, schema-validated atlas</strong> with an interactive explorer and
+        <strong>{total_citations} numbered sources</strong>.
       </div>
     </div>
 
@@ -2866,8 +2896,8 @@ def build_delta_card_html(reg: Registry) -> str:
         <div class="kpi-bar"><span class="old" style="width:12%"></span><span class="new" style="width:88%"></span></div>
       </div>
       <div class="kpi" style="--acc:#2DD4A0;">
-        <div class="kpi-val"><span class="kpi-old">3</span><span class="arr">→</span>58</div>
-        <div class="kpi-lbl">IDTA 02xxx SMTs</div>
+        <div class="kpi-val"><span class="kpi-old">3</span><span class="arr">→</span>{len(reg.submodels["submodels"])}</div>
+        <div class="kpi-lbl">Curated IDTA Templates</div>
         <div class="kpi-bar"><span class="old" style="width:5%"></span><span class="new" style="width:95%"></span></div>
       </div>
       <div class="kpi" style="--acc:#F59E0B;">
@@ -2946,7 +2976,7 @@ def build_delta_card_html(reg: Registry) -> str:
             </tr>
             <tr>
               <td><span class="bad">AAS Header / Body</span></td>
-              <td class="good">Normative tree: Environment → AAS → Submodel → Elements <span class="cit">{c_aas}</span></td>
+              <td class="good">Environment holds shells and submodels. Shells reference submodels. <span class="cit">{c_aas}</span></td>
             </tr>
             <tr>
               <td><span class="bad">Panel B arrow → Layer 3</span></td>
@@ -2980,7 +3010,7 @@ def build_delta_card_html(reg: Registry) -> str:
       <div class="sec">
         <div class="sec-hdr">
           <div class="sec-title"><span class="sec-num" style="--scol:#2DD4A0;--sbg:#063A2C;">3</span>COMMUNITY FEEDBACK ADDRESSED</div>
-          <div class="sec-meta">LINKEDIN v1 THREAD</div>
+          <div class="sec-meta">6 EXAMPLES</div>
         </div>
         <div class="fb-list">
           <div class="fb-row">
@@ -2993,7 +3023,7 @@ def build_delta_card_html(reg: Registry) -> str:
           </div>
           <div class="fb-row">
             <span class="fb-id top">C-03 ★</span>
-            <div><strong>Top-Voted Critique: Elevate OSS</strong> — <span class="note">Promoted <strong>Eclipse Digital Twin</strong> ({total_tools} repos) from a minor sidebar into a vertical cross-layer <strong>Open-Source Spine</strong> <span class="cit">{c_edt}</span>.</span></div>
+            <div><strong>Make open source visible</strong> — <span class="note">Added an <strong>Open-Source Spine</strong> through the layers and a toolkit of {total_tools} repositories, including <strong>Eclipse Digital Twin</strong> projects <span class="cit">{c_edt}</span>.</span></div>
           </div>
           <div class="fb-row">
             <span class="fb-id">C-04</span>
@@ -3009,7 +3039,7 @@ def build_delta_card_html(reg: Registry) -> str:
           </div>
         </div>
         <div class="fb-caveat">
-          TRANSPARENCY NOTE: 6 of 54 LinkedIn comments (C-01–C-06) were publicly accessible without login on 2026-12-05; the remaining 48 of 54 gated comments are explicitly flagged in <code>data/feedback.json</code> &amp; <code>docs/feedback-resolution.md</code>.
+          All 54 comments and replies were reviewed. This card shows six examples. See <code>docs/feedback-resolution.md</code> for the full review.
         </div>
       </div>
     </div>
@@ -3113,7 +3143,16 @@ def verify_svg_xml(svg_path: Path) -> None:
 # ---------------------------------------------------------------------------
 
 def render_with_playwright() -> None:
-    from playwright.sync_api import sync_playwright
+    try:
+        from playwright.sync_api import sync_playwright
+    except ModuleNotFoundError as exc:
+        if exc.name != "playwright":
+            raise
+        raise SystemExit(
+            "PNG/PDF export requires Playwright. In this Python environment, run "
+            "'python3 -m pip install playwright' and 'python3 -m playwright install chromium'. "
+            "Use --no-browser for the SVG and HTML outputs."
+        ) from exc
 
     with sync_playwright() as p:
         launch_kwargs: dict[str, Any] = {"headless": True}
@@ -3134,7 +3173,7 @@ def render_with_playwright() -> None:
         )
         page = ctx_hero.new_page()
         page.goto(OUT_POSTER_HTML.as_uri(), wait_until="load")
-        page.wait_for_timeout(250)
+        page.evaluate("document.fonts.ready")
         page.screenshot(path=str(OUT_PNG), full_page=False, type="png")
         page.emulate_media(media="print")
         page.pdf(
@@ -3154,7 +3193,7 @@ def render_with_playwright() -> None:
         )
         dpage = ctx_delta.new_page()
         dpage.goto(OUT_DELTA_HTML.as_uri(), wait_until="load")
-        dpage.wait_for_timeout(250)
+        dpage.evaluate("document.fonts.ready")
         ftr_bottom = dpage.evaluate(
             "() => document.querySelector('.ftr')?.getBoundingClientRect().bottom || 0"
         )
@@ -3166,17 +3205,15 @@ def render_with_playwright() -> None:
 
         browser.close()
 
-    # Check exact pixel dimensions if Pillow is installed
-    try:
-        from PIL import Image
-        with Image.open(OUT_PNG) as im:
-            assert im.size == (3840, 2160), f"Unexpected hero PNG size: {im.size}"
-            print(f"  [OK] {OUT_PNG.name}: {im.size[0]}x{im.size[1]} px ({OUT_PNG.stat().st_size:,} bytes)")
-        with Image.open(OUT_DELTA_PNG) as im:
-            assert im.size == (1920, 2400), f"Unexpected delta PNG size: {im.size}"
-            print(f"  [OK] {OUT_DELTA_PNG.name}: {im.size[0]}x{im.size[1]} px ({OUT_DELTA_PNG.stat().st_size:,} bytes)")
-    except ImportError:
-        print(f"  [OK] Exported {OUT_PNG.name} and {OUT_DELTA_PNG.name} (install Pillow for pixel assertions)")
+    for path, expected in ((OUT_PNG, (3840, 2160)), (OUT_DELTA_PNG, (1920, 2400))):
+        with path.open("rb") as stream:
+            header = stream.read(24)
+        if header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR":
+            raise ValueError(f"{path.name} is missing its PNG header")
+        dimensions = struct.unpack(">II", header[16:24])
+        if dimensions != expected:
+            raise ValueError(f"{path.name}: expected {expected}, found {dimensions}")
+        print(f"  [OK] {path.name}: {dimensions[0]}x{dimensions[1]} px ({path.stat().st_size:,} bytes)")
     print(f"  [OK] {OUT_PDF.name}: {OUT_PDF.stat().st_size:,} bytes")
 
 

@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The German Digital Twin Ecosystem — v2.0 Interactive Architecture Atlas (Dec 2026)</title>
-  <meta name="description" content="Interactive federated architecture atlas of the German Digital Twin Ecosystem (v2.0, Dec 2026): 147 entities, 214 verified relations, 50 standards & EU regulations, 25 curated IDTA 02xxx submodels, 15 OSS repos, and 181 cited sources.">
+  <meta name="description" content="Interactive federated architecture atlas of the German Digital Twin Ecosystem (v2.0, Dec 2026): governance, standards, dataspaces, submodels, open-source tools, and cited sources.">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090E14'/%3E%3Cpolygon points='16,3 28,16 16,29 4,16' fill='none' stroke='%2338BDF8' stroke-width='2'/%3E%3Cpolygon points='16,8 23,16 16,24 9,16' fill='%2314E0D4' fill-opacity='0.28' stroke='%2314E0D4' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23E6B84C'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./architecture-motion.css">
+  <link rel="stylesheet" href="./relation-motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -58,10 +60,10 @@
           <span class="tab-key">6</span>
           <span class="tab-label">v1→v2 Diff</span>
         </button>
-        <button type="button" role="tab" class="nav-tab" data-view="citations" id="tab-citations" aria-selected="false" aria-controls="view-citations" title="181 Verified Citations & BibTeX Export (Shortcut: 7)">
+        <button type="button" role="tab" class="nav-tab" data-view="citations" id="tab-citations" aria-selected="false" aria-controls="view-citations" title="Citations & BibTeX Export (Shortcut: 7)">
           <span class="tab-key">7</span>
           <span class="tab-label">Citations</span>
-          <span class="tab-count" id="nav-citation-count">181</span>
+          <span class="tab-count" id="nav-citation-count"></span>
         </button>
       </nav>
 
@@ -71,7 +73,7 @@
             <circle cx="8.8" cy="8.8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
             <line x1="13.2" y1="13.2" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
-          <span class="search-trigger-label">Search 427 records…</span>
+          <span class="search-trigger-label">Search records…</span>
           <kbd class="kbd-hint">⌘K</kbd>
         </button>
 
@@ -123,15 +125,43 @@
         </div>
       </div>
 
+      <section class="motion-atlas" id="architecture-motion" aria-labelledby="motion-title" hidden>
+        <div class="motion-head">
+          <div>
+            <h2 id="motion-title">Architecture in motion</h2>
+            <a class="motion-film" href="../assets/german-digital-twin-full-poster-motion.mp4">Watch the full poster (36s)</a>
+          </div>
+          <div class="motion-routes" id="motion-routes" role="group" aria-label="Choose an architecture route"></div>
+        </div>
+        <div class="motion-board">
+          <svg id="motion-map" role="group" aria-label="Documented relationships. Select a station to inspect its sources."></svg>
+        </div>
+        <span class="sr-only" id="motion-announcement" role="status"></span>
+        <div class="motion-foot">
+          <div class="motion-description">
+            <span class="motion-counter" id="motion-counter"></span>
+            <div>
+              <strong id="motion-pair"></strong>
+              <p id="motion-caption"></p>
+            </div>
+          </div>
+          <div class="motion-controls" role="group" aria-label="Relationship playback">
+            <button type="button" class="motion-step" id="motion-prev" aria-label="Previous relationship" title="Previous relationship">←</button>
+            <button type="button" id="motion-play"><span id="motion-play-icon" aria-hidden="true"></span><span id="motion-play-text"></span></button>
+            <button type="button" class="motion-step" id="motion-next" aria-label="Next relationship" title="Next relationship">→</button>
+          </div>
+        </div>
+      </section>
+
       <!-- Interactive Controls Bar -->
       <div class="atlas-controls" id="atlas-controls" aria-label="Atlas filters and display controls">
         <div class="ctrl-group ctrl-mode">
           <div class="segmented" role="group" aria-label="Atlas density mode">
             <button type="button" class="seg-btn is-active" id="mode-poster" data-mode="poster">
-              Poster Mode <span class="seg-count" id="count-poster">46</span>
+              Poster Mode <span class="seg-count" id="count-poster"></span>
             </button>
             <button type="button" class="seg-btn" id="mode-full" data-mode="full">
-              Full Atlas <span class="seg-count" id="count-full">147</span>
+              Full Atlas <span class="seg-count" id="count-full"></span>
             </button>
           </div>
         </div>
@@ -141,13 +171,13 @@
             <span class="filter-label">v1→v2</span>
             <select id="filter-v1" class="filter-select" aria-label="Filter by v1 to v2 change status">
               <option value="all">All statuses</option>
-              <option value="changed">All v1 deltas (19)</option>
-              <option value="renamed">Renamed (2)</option>
-              <option value="split_or_divested">Divested (1)</option>
-              <option value="updated">Updated (15)</option>
-              <option value="contextualized">Contextualized (1)</option>
-              <option value="retained">Retained (19)</option>
-              <option value="added">Added in v2 (109)</option>
+              <option value="changed">All v1 deltas</option>
+              <option value="renamed">Renamed</option>
+              <option value="split_or_divested">Divested</option>
+              <option value="updated">Updated</option>
+              <option value="contextualized">Contextualized</option>
+              <option value="retained">Retained</option>
+              <option value="added">Added in v2</option>
             </select>
           </label>
 
@@ -164,11 +194,11 @@
           </label>
 
           <button type="button" class="chip-toggle" id="filter-dual-role" aria-pressed="false" title="Show entities spanning two districts (e.g. OT + IT)">
-            <span class="chip-glyph">⇄</span> Dual-Role <span class="chip-num" id="count-dual">9</span>
+            <span class="chip-glyph">⇄</span> Dual-Role <span class="chip-num" id="count-dual"></span>
           </button>
 
           <button type="button" class="chip-toggle" id="filter-feedback" aria-pressed="false" title="Show entities linked to LinkedIn community feedback">
-            <span class="chip-glyph chip-glyph-fb">FB</span> Community <span class="chip-num" id="count-fb-ent">50</span>
+            <span class="chip-glyph chip-glyph-fb">FB</span> Community <span class="chip-num" id="count-fb-ent"></span>
           </button>
 
           <button type="button" class="chip-toggle chip-red-thread" id="toggle-red-thread" aria-pressed="false" title="Launch 4-step Red Thread guided storytelling walkthrough">
@@ -177,7 +207,7 @@
         </div>
 
         <div class="ctrl-group ctrl-status">
-          <span class="match-readout" id="atlas-match-readout">Showing <strong>46</strong> / 147</span>
+          <span class="match-readout" id="atlas-match-readout"></span>
           <button type="button" class="btn-ghost-sm" id="reset-atlas-filters" hidden>Reset</button>
         </div>
       </div>
@@ -209,7 +239,7 @@
 
       <!-- Main 2.5D Federated Architectural Atlas Stage -->
       <div class="atlas-stage-wrap" id="atlas-stage-wrap">
-        <!-- Dynamic Cross-Layer SVG Relation Arcs Overlay -->
+        <!-- Directed SVG Relation Arcs Overlay -->
         <svg id="atlas-edges-svg" class="atlas-edges-svg" aria-hidden="true"></svg>
 
         <div class="atlas-grid" id="atlas-grid">
@@ -288,7 +318,7 @@
       <!-- Rendered dynamically by app.js -->
     </section>
 
-    <!-- VIEW 7: CITATIONS REGISTRY (181 VERIFIED SOURCES) -->
+    <!-- VIEW 7: CITATIONS REGISTRY -->
     <section id="view-citations" class="view-section" role="tabpanel" aria-labelledby="tab-citations" hidden>
       <!-- Rendered dynamically by app.js -->
     </section>
@@ -352,7 +382,7 @@
       </div>
       <div class="search-footer">
         <span><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> inspect · <kbd>Esc</kbd> close</span>
-        <span id="search-count-hint">427 verified records indexed</span>
+        <span id="search-count-hint">Search the atlas</span>
       </div>
     </div>
   </div>
@@ -376,5 +406,6 @@
   <!-- Classic Script Loading for Universal Offline file:// & HTTP Compatibility -->
   <script src="./data-bundle.js"></script>
   <script src="./app.js"></script>
+  <script src="./architecture-motion.js"></script>
 </body>
 </html>
