@@ -73,4 +73,4 @@ Not ready to edit JSON directly? Open an issue describing:
 
 ## Licensing of Contributions
 
-By submitting a pull request, you agree that code/script/visualization contributions are licensed under the **MIT License** and dataset/documentation contributions are licensed under **CC BY 4.0** (see [LICENSE](LICENSE)).
+By submitting a pull request, you agree that code/script/visualization contributions are licensed under the **MIT License** and dataset/documentation contributions are licensed under **CC BY 4.0** (see [LICENSING.md](LICENSING.md), [LICENSE](LICENSE) and [LICENSE-CODE](LICENSE-CODE)).

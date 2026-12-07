@@ -1,0 +1,39 @@
+# Licensing and credit
+
+This repository has two licences. Which one applies depends on the kind of file, not the folder.
+
+| What | Licence | Text |
+| --- | --- | --- |
+| Data, citations, exports, documentation, research notes, and every image, GIF, MP4 and PDF | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE`](LICENSE) |
+| Source code: `.py`, `.js`, `.mjs`, `.html`, `.css`, JSON Schemas and the `Makefile`, wherever they sit (`scripts/`, `schemas/`, `viz/`, `bionic-sim/`, `assets/poster/`) | [MIT](https://opensource.org/license/mit) | [`LICENSE-CODE`](LICENSE-CODE) |
+
+Both licences allow commercial use and adaptation. CC BY 4.0 requires credit wherever the visuals or data are shared.
+
+## How to credit
+
+CC BY 4.0 asks for the creator, the source, the licence, and a note if you changed anything. Copy the line that fits:
+
+**LinkedIn or other social posts**
+
+```text
+Visual: "The German Digital Twin Ecosystem (2026)" by Hadi Jannatabadi, CC BY 4.0.
+Source, data and 194 references: https://github.com/hadijannat/german-digital-twin-ecosystem
+```
+
+**Slides, newsletters, captions**
+
+```text
+Source: The German Digital Twin Ecosystem (2026), Hadi Jannatabadi, github.com/hadijannat/german-digital-twin-ecosystem, CC BY 4.0
+```
+
+**Papers and reports:** use [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button gives APA and BibTeX.
+
+If you crop, translate or redraw a visual, add "adapted from" before the credit and say what you changed.
+
+## Third-party names
+
+Organisation names, logos, trademarks and standard designations (for example IEC, ISO, DIN, IDTA, ECLASS, OPC UA, Eclipse, Catena-X) belong to their owners. They appear only to identify who does what. Their use does not imply endorsement, and these licences grant no rights to them.
+
+## Poster artwork
+
+The 3D base artwork of the posters was generated with AI image tools and then composed, labelled and animated by the author. The licences above cover this work to the extent that copyright applies to it.
