@@ -19,28 +19,28 @@ ffmpeg -i assets/german-digital-twin-ecosystem-2026-v3-live.mp4 -vf "trim=start_
 ### Post
 
 ```text
-Last December, my map of the German Digital Twin ecosystem drew 393 reactions and 54 comments, many of them corrections from practitioners.
-This 2026 edition answers them, with 168 verified entities, 234 relations and 218 cited sources.
+Last December, my map of the German Digital Twin ecosystem drew 393 reactions and 54 comments and replies, which I consolidated into 20 corrections and requests from practitioners.
+The 2026 edition answers them: 168 verified entities, 234 relations, 218 cited sources.
 
-In the loop, light climbs the stack from bottom to top:
-– Policy, EU law and standards
-– Core governance around the Asset Administration Shell and its OPC UA bridge
-– Federated data spaces (Manufacturing-X, Catena-X)
-– Research, OT adopters and IT enablers
+The video walks through the structure in four layers, bottom to top:
+– Bedrock: policy, EU law and standards
+– AAS core: governance around the Asset Administration Shell and its OPC UA bridge
+– Dataspace highway: Manufacturing-X, Catena-X
+– Ecosystem city: research, OT adopters, IT enablers
 
-What changed for 2026:
-– Federal ministries renamed: BMWE, BMFTR, BMDS
-– EU law added: Data Act, Battery Regulation passport, ESPR / Digital Product Passport, AI Act, Machinery Regulation
-– Industrial-AI submodels: IDTA 02058 AI Dataset, 02059 AI Deployment, 02060 AI Model Nameplate
+What changed since last year:
+– Ministries: BMWK → BMWE, BMBF → BMFTR, plus the new BMDS
+– EU law: Data Act, Battery Regulation (battery passport), ESPR / Digital Product Passport, AI Act, Machinery Regulation
+– Industrial AI: IDTA 02058 AI Dataset, 02059 AI Deployment, 02060 AI Model Nameplate
 – Bodies the first map missed: NAMUR, PI (PROFIBUS & PROFINET International), SCI 4.0
 
-Behind the poster is an open, auditable dataset: 59 standards and EU laws, 17 open-source toolkit repositories, 218 primary sources. Data and visuals are CC BY 4.0 (DOI 10.5281/zenodo.24922243). Third-party names and logos belong to their owners; IDTA's logo identifies the organisation and implies no endorsement.
+Everything behind it is open and citable: 59 standards and EU laws, 17 open-source repositories, CC BY 4.0 with a Zenodo DOI. Links are in the first comment.
 
-Links are in the first comment.
+Work with AAS, Manufacturing-X, OPC UA, NAMUR/MTP or the DPP? Tell me what is outdated or missing, with a primary source, and it goes into the next revision.
 
-If you work with AAS, Manufacturing-X, OPC UA, NAMUR/MTP or the DPP and see something outdated or missing, comment with a primary source and I'll fix it in the next revision.
+Names and logos belong to their owners; no endorsement is implied.
 
-#Industrie40 #AssetAdministrationShell #ManufacturingX #DigitalProductPassport #DigitalTwin
+#DigitalTwin #Industrie40 #Industry40 #AssetAdministrationShell #Verwaltungsschale #ManufacturingX #CatenaX #DigitalProductPassport #OPCUA #OpenSource
 ```
 
 ### First comment
@@ -59,24 +59,30 @@ Everything is open to inspect, cite and reuse (data and visuals CC BY 4.0, code 
 
 | Tag | Reaches |
 | :--- | :--- |
-| `#Industrie40` | The shared DACH / EU tag across factory, process, policy and standards people |
-| `#AssetAdministrationShell` | IDTA, Eclipse BaSyx and AAS implementers |
-| `#ManufacturingX` | The federated data-space programme (Factory-X, Catena-X and the others) |
-| `#DigitalProductPassport` | ESPR and battery-passport compliance teams |
 | `#DigitalTwin` | Broad reach beyond Germany |
+| `#Industrie40` | The shared DACH / EU tag across factory, process, policy and standards people |
+| `#Industry40` | The English spelling, for readers outside DACH |
+| `#AssetAdministrationShell` | IDTA, Eclipse BaSyx and AAS implementers |
+| `#Verwaltungsschale` | German-speaking AAS practitioners |
+| `#ManufacturingX` | The federated data-space programme (Factory-X and the others) |
+| `#CatenaX` | Automotive data-space participants |
+| `#DigitalProductPassport` | ESPR and battery-passport compliance teams |
+| `#OPCUA` | OT and automation engineers |
+| `#OpenSource` | Eclipse BaSyx, Tractus-X and toolkit developers |
 
-Alternates, swap in one or two: `#Verwaltungsschale` (German term), `#OPCUA`, `#CatenaX`, `#NAMUR`, `#IDTA`.
+Swap bank, by audience: `#IDTA` `#NAMUR` `#PROFINET` `#DataSpaces` `#ESPR` `#BatteryPassport` `#EUDataAct` `#IndustrialAI` `#DigitalerZwilling` `#EclipseFoundation`. Every post tag names something in the post or video (`#Verwaltungsschale` as the German term for the AAS); ambiguous acronyms (`#AAS`, `#DPP`, `#PI`, `#MTP`) are left out.
 
 ### LinkedIn video rules (LinkedIn Help, checked 7 December 2026)
 
 - Native video autoplays without sound; videos under 30 s loop automatically ([a565326](https://www.linkedin.com/help/linkedin/answer/a565326)).
 - 3 s to 15 min, 75 KB to 5 GB, MP4, aspect ratio 1:2.4 to 2.4:1, one video per post, no GIFs ([a7486279](https://www.linkedin.com/help/linkedin/answer/a7486279), [a548372](https://www.linkedin.com/help/linkedin/answer/a548372/)).
 - A custom thumbnail and an `.srt` caption file can be added only when uploading from desktop ([a7486279](https://www.linkedin.com/help/linkedin/answer/a7486279)).
-- Not stated by LinkedIn: whether 16:9 or 4:5 gets more reach.
+- Not stated by LinkedIn: whether 16:9 or 4:5 gets more reach, or any limit or optimum for the number of hashtags (not checked against LinkedIn Help).
 
 ### Rules of thumb (not LinkedIn rules)
 
 - Post Tuesday to Thursday, 07:45–09:15 or 11:30–13:00 CET; before the mid-December slowdown.
+- Keep about 10 hashtags; many more starts to read as spam.
 - Upload from desktop to set a thumbnail. Don't edit the post soon after publishing.
 - Reply to early technical comments in depth during the first hour.
 - Tag only people from last year's thread who sent corrections. Tagging IDTA is the author's call, since its logo is used without endorsement.
