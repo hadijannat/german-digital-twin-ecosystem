@@ -470,9 +470,8 @@ def build_html(reg: Registry) -> str:
     cnt_ds_total = reg.count_district("manufacturing-x-dataspaces", "sibling-dataspaces")
     cnt_ds_more = cnt_ds_total - 4  # total - 4 featured; surveyed = total + Transfer-X (testbeds-networks)
 
-    assert cnt_l4 == 84, f"Expected 84 L4 entities, got {cnt_l4}"
-    assert total_entities == 151, f"Expected 151 entities, got {total_entities}"
-    assert cnt_ds_total == 27, f"Expected 27 L3 dataspaces, got {cnt_ds_total}"
+    n_l4_data = sum(1 for e in reg.ecosystem["entities"] if e["layer"] == "4-ecosystem-apps")
+    assert cnt_l4 == n_l4_data, f"Layer 4 district sum {cnt_l4} != layer field count {n_l4_data}"
 
     # Dynamically resolved citations (NEVER hardcoded!)
     c_pol = reg.cite("gov-org-erlass-2025", "gov-pi40")

@@ -4,8 +4,12 @@ This repository has two licences. Which one applies depends on the kind of file,
 
 | What | Licence | Text |
 | --- | --- | --- |
-| Data, citations, exports, documentation, research notes, and every image, GIF, MP4 and PDF | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE`](LICENSE) |
+| Data, citations, exports, documentation, research notes, and every image, SVG, GIF, MP4 and PDF | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE`](LICENSE) |
 | Source code: `.py`, `.js`, `.mjs`, `.html`, `.css`, JSON Schemas and the `Makefile`, wherever they sit (`scripts/`, `schemas/`, `viz/`, `bionic-sim/`, `assets/poster/`) | [MIT](https://opensource.org/license/mit) | [`LICENSE-CODE`](LICENSE-CODE) |
+
+MIT covers the program logic. Data, images and poster text that are embedded in a code file (for example the dataset in `viz/data-bundle.js`, the icons in `viz/v3-icons.js`, or the labels and layout of the poster pages) stay under CC BY 4.0.
+
+Third-party code bundled into the pages keeps its own licence; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 Both licences allow commercial use and adaptation. CC BY 4.0 requires credit wherever the visuals or data are shared.
 

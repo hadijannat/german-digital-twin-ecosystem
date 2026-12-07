@@ -10,20 +10,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- **Credit on every visual**: every poster suite and the v3 poster now carry `© 2026 Hadi Jannatabadi · github.com/hadijannat/german-digital-twin-ecosystem · CC BY 4.0` in the footer of their stills, GIFs and MP4s, so a reshared image still points back to the source (the bionic films do not).
+- **Credit on the visuals**: every poster suite, the v3 poster, the vector poster and the delta card now carry `© 2026 Hadi Jannatabadi · github.com/hadijannat/german-digital-twin-ecosystem · CC BY 4.0` in the footer of their stills, GIFs and MP4s, so a reshared image still points back to the source (the bionic media and the two silent motion films do not yet).
 - **`LICENSING.md`**: which licence covers which file, and copy-paste credit lines for social posts, slides and papers.
-- **GitHub Pages landing page** with Open Graph and Twitter card tags, a `1280 × 640` social preview image, and a `validate.yml` workflow that runs the dataset checks on every push and pull request.
+- **GitHub Pages landing page** with Open Graph and Twitter card tags, a `1280 × 640` social preview image, and a `validate.yml` workflow that runs the dataset checks on every push to `main` and every pull request.
+- **`THIRD_PARTY_NOTICES.md`**: the MIT notice of three.js (r186), which is bundled into `viz/bionic-3d.html`.
 - **Animated 2026 edition of the v1 poster** (`viz/v3-live.html` + `viz/v3-live.js`): the v3 poster with light moving over it while the 3D base stays fixed.
-  - Exports: `assets/german-digital-twin-ecosystem-2026-v3-live.mp4` (`1920 × 1080`, `30 fps`, `12.0 s` = `4 s` guided intro + seamless `8 s` loop, `3.25 MB`) and `assets/german-digital-twin-ecosystem-2026-v3-live.gif` (the `8 s` loop, `1280 × 720`, `15 fps`, `1.11 MB`), made by `scripts/render_v3_live.py`.
+  - Exports: `assets/german-digital-twin-ecosystem-2026-v3-live.mp4` (`1920 × 1080`, `30 fps`, `12.0 s` = `4 s` guided intro + seamless `8 s` loop, `4.0 MB`) and `assets/german-digital-twin-ecosystem-2026-v3-live.gif` (the `8 s` loop, `1280 × 720`, `15 fps`, `2.0 MB`), made by `scripts/render_v3_live.py`.
   - Built from Antigravity's layered source: the text-free base (`assets/poster/base-v3-plate.png`, `1376 × 768`) with all labels as HTML. Motion plan gathered from Codex and Antigravity: one signal walks stages 1 → 4 (bedrock, digital thread into the AAS cube, the four pipelines to the dataspace domes, the three districts), then panel A's toolkit cards and panel C's lifecycle ring.
   - Light is additive only (3-layer strokes on canvas, edge glows on cards and labels); the base and the letters are never moved or blurred. A stage caption stays readable at `640 × 360` feed size. The live page pauses on `Space` and stays still under reduced motion.
   - Checked: the frame at `t = 12 s` matches `t = 4 s` (seamless loop), repeat captures are pixel-identical, and every light path sits on its pipe, tube or leader line.
-- **2026 edition of the v1 poster** (`assets/german-digital-twin-ecosystem-2026-v3.png`, `3840 × 2160`, `5.43 MB`): last year's v1 layout rebuilt with 2026 names.
+- **2026 edition of the v1 poster** (`assets/german-digital-twin-ecosystem-2026-v3.png`, `3840 × 2160`, `5.5 MB`): last year's v1 layout rebuilt with 2026 names.
   - Made in Antigravity from the v1 image (`assets/original-v1/german-digital-twin-ecosystem-v1-2025.jpg`): a newly generated 3D base with no text in it, with every label typed on top. The text-free base is now in the repo as `assets/poster/base-v3-plate.png` and the label page as `viz/v3-live.html`.
   - All `46` names are the `featured_in_poster` entities of `data/ecosystem.json`, including the 2026 changes (BMWE, BMFTR, BMDS; Cumulocity for Software AG; EU Data Act, EU Battery Regulation, ESPR / DPP; Transfer-X; Mobility Data Space as a sibling data space).
   - Checked at full size: no label overlaps, no fake logos or QR codes, no garbled text on building facades.
 - **Bionic films v2 — dark studio redesign** (`bionic-sim/bionic-film-v2/{main.js,look.js,hud.js}`): new `16:9` (`assets/german-digital-twin-ecosystem-2026-bionic-16x9-v2.mp4`, `1920 × 1080`, `25.0 MiB`) and `4:5` (`assets/german-digital-twin-ecosystem-2026-bionic-4x5-v2.mp4`, `1080 × 1350`, `23.0 MiB`) films, both `60 fps`, `24.0 s`, `1,440` frames, `-14.0 LUFS` / `-2.8 dBFS`.
-  - Same machine, pose maths, beat times and procedural score as the original films; `bionic-shared/` and `bionic-film/` are unchanged, and the original films are kept.
+  - Same machine, pose maths, beat times and procedural score as the original films; the redesign did not touch `bionic-shared/` or `bionic-film/`, and the original films are kept.
   - New look applied from outside the shared stage (dark navy studio, strip-light reflections, rim light, light bloom, dithered backdrop); a pale `ink` look is available via `globalThis.__LOOK = 'ink'`.
   - New overlay: segmented progress bar with a layer counter, one plain-language headline and a row of figures per beat, and leader-line labels placed so that no label covers the part it names.
   - New camera path with a slow push-in and orbit on every beat; the capture size picks the layout (`900x1125` for `4:5`, `1600x900` for `16:9`, both at `--dpr 1.2`).
@@ -39,6 +40,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ---
 
 ## [2.0.0] — 2026-12-05
+
+> **Note:** the GitHub v2.0.0 release published the dataset, bibliography, vector posters and explorer. The animated poster suites listed under *Added* below (signature, v2-live, diorama, Living Tree, editorial and the 3D bionic cutaway and films) were built on the same data but first published with 2.1.0.
 
 The final comment review accounted for all 54 entries on the original post. It added Coalition-X, HTW Berlin, objective partner, bill-X, MTP, DEXPI and Eclipse AASPortal. Sources for the additions start at [reference 182](citations/REFERENCES.md#ref-182), preserving the original citation numbers. The [feedback ledger](docs/feedback-resolution.md) records 22 items, including two with evidence still missing.
 

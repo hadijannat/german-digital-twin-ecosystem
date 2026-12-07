@@ -20,9 +20,9 @@ export const FACTS = {
   layers: {
     1: { id: 'roots', code: '01', verb: 'GOVERN', title: 'Trabecular Root Foundation', subtitle: 'Policy, EU Laws & Standards', count: 17, accent: '#2563EB' },
     2: { id: 'heart', code: '02', verb: 'STANDARDIZE', title: 'Articulated Thoracic Core', subtitle: 'IDTA · AAS v3.2 · OPC UA Bridge', count: 9, accent: '#0284C7' },
-    3: { id: 'spine', code: '03', verb: 'BUILD', title: 'Helical Vascular Spine', subtitle: 'IEC 62890 · Eclipse Digital Twin', count: 15, accent: '#059669' },
-    4: { id: 'highway', code: '04', verb: 'EXCHANGE', title: 'Sovereign Vascular Membrane', subtitle: 'Manufacturing-X · DSP · Gaia-X 3.0', count: 39, accent: '#0891B2' },
-    5: { id: 'canopy', code: '05', verb: 'ADOPT', title: 'Bionic Canopy Petals', subtitle: '84 Verified Ecosystem Actors', count: 81, accent: '#D97706' },
+    3: { id: 'spine', code: '03', verb: 'BUILD', title: 'Helical Vascular Spine', subtitle: 'IEC 62890 · Eclipse Digital Twin', count: 16, accent: '#059669' },
+    4: { id: 'highway', code: '04', verb: 'EXCHANGE', title: 'Sovereign Vascular Membrane', subtitle: 'Manufacturing-X · DSP · Gaia-X 3.0', count: 40, accent: '#0891B2' },
+    5: { id: 'canopy', code: '05', verb: 'ADOPT', title: 'Bionic Canopy Petals', subtitle: '84 Verified Ecosystem Actors', count: 84, accent: '#D97706' },
   },
   submodels: [
     { id: '02006', name: 'Nameplate', color: '#0284C7' },
@@ -32,9 +32,9 @@ export const FACTS = {
     { id: '02027', name: 'Asset Interfaces', short: 'AIMC', color: '#7C3AED' },
   ],
   canopySectors: [
-    { id: 'research', label: 'Research & Testbeds', count: 22, detail: '18 Academia · 4 Testbeds', color: '#059669', az: Math.PI * 0.25 },
+    { id: 'research', label: 'Research & Testbeds', count: 23, detail: '19 Academia · 4 Testbeds', color: '#059669', az: Math.PI * 0.25 },
     { id: 'ot', label: 'OT Hardware', count: 30, detail: 'HARTING · TRUMPF · IEC 61406', color: '#C26D3A', az: -Math.PI * 0.25 },
-    { id: 'it', label: 'IT Enablers', count: 23, detail: 'Cumulocity MBO · SAP · Cloud', color: '#4F46E5', az: Math.PI * 0.75 },
+    { id: 'it', label: 'IT Enablers', count: 25, detail: 'Cumulocity MBO · SAP · Cloud', color: '#4F46E5', az: Math.PI * 0.75 },
     { id: 'integrators', label: 'Integrators', count: 6, detail: 'C-05 System Integrators', color: '#D97706', az: -Math.PI * 0.75 },
   ],
 };
@@ -486,9 +486,9 @@ export function computePose(t, opts = {}) {
       { id: 'energy', label: 'energy data-X',    sub: 'Grid Telemetry Pylon',    pos: padPos('energy', 0.36), side: 'left' },
     ],
     5: [
-      { id: 'res',    label: 'Research (22)',    sub: '18 Academia · 4 Testbeds', pos: [0.85, DIM.canopyHubY + layerY[4] + 0.35, 0.85], side: 'right' },
+      { id: 'res',    label: 'Research (23)',    sub: '19 Academia · 4 Testbeds', pos: [0.85, DIM.canopyHubY + layerY[4] + 0.35, 0.85], side: 'right' },
       { id: 'ot',     label: 'OT Hardware (30)', sub: 'HARTING · TRUMPF · IEC 61406', pos: [-0.85, DIM.canopyHubY + layerY[4] + 0.35, 0.85], side: 'left' },
-      { id: 'it',     label: 'IT Enablers (23)', sub: 'Cumulocity MBO · SAP',    pos: [0.85, DIM.canopyHubY + layerY[4] + 0.30, -0.85], side: 'right' },
+      { id: 'it',     label: 'IT Enablers (25)', sub: 'Cumulocity MBO · SAP',    pos: [0.85, DIM.canopyHubY + layerY[4] + 0.30, -0.85], side: 'right' },
       { id: 'int',    label: 'Integrators (6)',  sub: 'C-05 System Integrators', pos: [-0.85, DIM.canopyHubY + layerY[4] + 0.30, -0.85], side: 'left' },
     ],
   };

@@ -2041,7 +2041,7 @@ def build_hero_svg(reg: Registry) -> str:
         <tspan font-weight="400" fill="#94A3B8"> — Exact [N] numbers match citations/REFERENCES.md (BibTeX · CSL-JSON · CITATION.cff)</tspan>
       </text>
       <text x="1884" y="1001" text-anchor="end" font-family="{FONT_MONO}" font-size="6.55" fill="#94A3B8">
-        DATA VERIFIED <tspan font-weight="700" fill="#E2E8F0">2026-12-05</tspan>  ·  SOURCE: <tspan fill="#5EEAD4">german-digital-twin-ecosystem</tspan>  ·  LICENSE: <tspan font-weight="700" fill="#E2E8F0">CC-BY-4.0</tspan>
+        DATA VERIFIED <tspan font-weight="700" fill="#E2E8F0">2026-12-05</tspan>  ·  <tspan fill="#E2E8F0">© 2026 Hadi Jannatabadi</tspan>  ·  <tspan fill="#5EEAD4">github.com/hadijannat/german-digital-twin-ecosystem</tspan>  ·  <tspan font-weight="700" fill="#E2E8F0">CC BY 4.0</tspan>
       </text>
       <line x1="34" y1="1005.5" x2="1884" y2="1005.5" stroke="#1E293B" stroke-width="0.7"/>
       {"".join(cit_cells)}
@@ -3079,7 +3079,7 @@ def build_delta_card_html(reg: Registry) -> str:
     <div class="ftr">
       <div class="ftr-top">
         <span>INLINE CITATION KEY ({len(used_delta)} SHOWN OF {total_citations} VERIFIED SOURCES IN citations/REFERENCES.md)</span>
-        <span>DATA VERIFIED 2026-12-05 · CC-BY-4.0</span>
+        <span>DATA VERIFIED 2026-12-05 · © 2026 Hadi Jannatabadi · github.com/hadijannat/german-digital-twin-ecosystem · CC BY 4.0</span>
       </div>
       <div>{footer_refs}</div>
     </div>

@@ -124,6 +124,8 @@ def load_dynamic_stats() -> dict:
         "oss_total": len(tk["tools"]),
         "citations_total": len(cits["citations"]),
         "research_total": research_total,
+        "academia_total": dc["academia-research"],
+        "testbeds_total": dc["testbeds-networks"],
         "research_more": research_total - research_shown,
         "ot_total": ot_total,
         "ot_more": ot_total - ot_shown,
@@ -2652,7 +2654,7 @@ def build_html(st: dict) -> str:
       return {{
         accent: "#34D399", kicker: `Research & Testbeds · +${{items.length}} More`, status: "added",
         title: `Additional Research Institutes & Testbeds (${{items.length}})`,
-        sub: `${{STATS.research_total}} total verified entities (18 Academia + 4 Testbeds)`,
+        sub: `${{STATS.research_total}} total verified entities (${{STATS.academia_total}} Academia + ${{STATS.testbeds_total}} Testbeds)`,
         tagline: "Click any organization below to view full details & verified citations.",
         drills: items.map(x => ({{ id: x.id, label: x.short_name || x.name }})),
         citKeys: []

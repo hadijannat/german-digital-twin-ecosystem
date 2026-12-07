@@ -1896,7 +1896,7 @@
 (function() {
   "use strict";
 
-  const STATS = {"entities_total": 151, "standards_total": 52, "smt_unique_total": 58, "smt_dirs_total": 56, "smt_curated_total": 25, "smt_more": 53, "oss_total": 16, "citations_total": 194, "research_total": 23, "research_more": 15, "ot_total": 30, "ot_more": 22, "it_total": 25, "it_more": 18, "integrators_total": 6, "dataspaces_total": 27, "dataspaces_more": 23, "idta_members": 142, "catenax_orgs": "1,069", "fx_vol": "\u20ac153M", "ax_vol": "\u20ac56M", "ex_vol": "\u20ac9.5M", "jtc24_count": 6};
+  const STATS = {"entities_total": 151, "standards_total": 52, "smt_unique_total": 58, "smt_dirs_total": 56, "smt_curated_total": 25, "smt_more": 53, "oss_total": 16, "citations_total": 194, "research_total": 23, "academia_total": 19, "testbeds_total": 4, "research_more": 15, "ot_total": 30, "ot_more": 22, "it_total": 25, "it_more": 18, "integrators_total": 6, "dataspaces_total": 27, "dataspaces_more": 23, "idta_members": 142, "catenax_orgs": "1,069", "fx_vol": "\u20ac153M", "ax_vol": "\u20ac56M", "ex_vol": "\u20ac9.5M", "jtc24_count": 6};
   const params = new URLSearchParams(window.location.search);
   const isCapture = params.get("capture") === "1";
   const initialT = parseFloat(params.get("t"));
@@ -2331,7 +2331,7 @@
       return {
         accent: "#34D399", kicker: `Research & Testbeds · +${items.length} More`, status: "added",
         title: `Additional Research Institutes & Testbeds (${items.length})`,
-        sub: `${STATS.research_total} total verified entities (18 Academia + 4 Testbeds)`,
+        sub: `${STATS.research_total} total verified entities (${STATS.academia_total} Academia + ${STATS.testbeds_total} Testbeds)`,
         tagline: "Click any organization below to view full details & verified citations.",
         drills: items.map(x => ({ id: x.id, label: x.short_name || x.name })),
         citKeys: []

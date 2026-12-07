@@ -35,3 +35,6 @@ research/*.private.md
 # Intermediate 3D WebGL bionic teardown renders (~66 MB silent MP4s, WAV, sheets, frames)
 bionic-sim/out/
 
+
+# Local agent state
+.omc/

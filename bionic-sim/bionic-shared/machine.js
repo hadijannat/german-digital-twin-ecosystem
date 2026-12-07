@@ -1227,7 +1227,7 @@ export function buildBionicMachine() {
 
       // Unique Sector Signature Hardware inside each canopy petal:
       if (sec.id === 'research') {
-        // Research (22): Jade optical glass prism array
+        // Research (23): Jade optical glass prism array
         for (const ox of [-0.11, 0, 0.11]) {
           const prism = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.044, 0.18, 3), mat.jadeGlass);
           prism.position.set(ox, 0.10, 0.46 + Math.abs(ox) * 0.4);
@@ -1246,7 +1246,7 @@ export function buildBionicMachine() {
         qr.rotation.x = 0.22;
         pivot.add(qr);
       } else if (sec.id === 'it') {
-        // IT Enablers (23): Anodized indigo crystal blade array
+        // IT Enablers (25): Anodized indigo crystal blade array
         for (let b = -2; b <= 2; b++) {
           const blade = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.15, 0.085), mat.indigoAnodized);
           blade.position.set(b * 0.068, 0.12, 0.45 + Math.abs(b) * 0.03);

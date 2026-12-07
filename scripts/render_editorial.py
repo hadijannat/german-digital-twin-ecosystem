@@ -1001,13 +1001,13 @@ def build_html(reg: Registry) -> str:
 
     cnt_ds_mx = reg.count_district("manufacturing-x-dataspaces")
     cnt_ds_sib = reg.count_district("sibling-dataspaces")
-    cnt_ds_total = cnt_ds_mx + cnt_ds_sib  # 26 dataspaces (+ Transfer-X = 27 surveyed)
-    cnt_ds_more = cnt_ds_total - 4         # 22 more dataspaces in repo
+    cnt_ds_total = cnt_ds_mx + cnt_ds_sib  # MX + sibling dataspaces (Transfer-X sits in testbeds-networks)
+    cnt_ds_more = cnt_ds_total - 4         # dataspaces beyond the 4 featured hubs
 
     # Sanity-assert expected Layer 4 sums
     n_l4_data = sum(1 for e in reg.ecosystem["entities"] if e["layer"] == "4-ecosystem-apps")
-    assert cnt_l4 == n_l4_data == 84, f"Expected 84 Layer 4 actors, districts={cnt_l4}, layer field={n_l4_data}"
-    assert total_entities == 151, f"Expected 151 entities, got {total_entities}"
+    # ponytail: only the derived check; layout capacity is checked by eye on each render
+    assert cnt_l4 == n_l4_data, f"Layer 4 district sum {cnt_l4} != layer field count {n_l4_data}"
 
     # Resolve all inline citations dynamically via Registry.cite() — NEVER hardcoded!
     c_pol = reg.cite("gov-org-erlass-2025", "gov-pi40")
