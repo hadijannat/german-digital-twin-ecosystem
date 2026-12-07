@@ -8,6 +8,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-2b6cb0)](LICENSE-CODE)
 [![Validate](https://github.com/hadijannat/german-digital-twin-ecosystem/actions/workflows/validate.yml/badge.svg)](https://github.com/hadijannat/german-digital-twin-ecosystem/actions/workflows/validate.yml)
 [![Citation coverage 100%](https://img.shields.io/badge/citation%20coverage-100%25-2f855a)](research/verification_report.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24922243.svg)](https://doi.org/10.5281/zenodo.24922243)
 [![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-555)](CHANGELOG.md)
 [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-24292f?logo=github)](https://hadijannat.github.io/german-digital-twin-ecosystem/)
 
@@ -257,7 +258,7 @@ Corrections, missing primary sources, newly published IDTA submodels and dataspa
 
 ## How to cite
 
-GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff). To cite the 194 sources themselves, import [`citations/references.bib`](citations/references.bib) or [`citations/references.json`](citations/references.json) (CSL-JSON) into LaTeX, Zotero, Pandoc or JabRef.
+Archived on Zenodo: DOI [10.5281/zenodo.24922243](https://doi.org/10.5281/zenodo.24922243) always resolves to the latest version; v2.1.0 itself is [10.5281/zenodo.24922244](https://doi.org/10.5281/zenodo.24922244). GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff). To cite the 194 sources themselves, import [`citations/references.bib`](citations/references.bib) or [`citations/references.json`](citations/references.json) (CSL-JSON) into LaTeX, Zotero, Pandoc or JabRef.
 
 ```bibtex
 @misc{jannatabadi2026german_dt_ecosystem,
@@ -266,15 +267,16 @@ GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff). T
   year         = {2026},
   month        = {12},
   version      = {2.1.0},
+  doi          = {10.5281/zenodo.24922244},
   howpublished = {Open dataset and technical visualizations},
   url          = {https://github.com/hadijannat/german-digital-twin-ecosystem},
   note         = {Data and visuals CC BY 4.0; code MIT. 151 entities, 52 standards and regulations, 25 curated IDTA submodels, 16 OSS repositories, 194 verified citations.}
 }
 ```
 
-**APA 7th:** Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (2026): Verified dataset, taxonomy, and technical visualization* (Version 2.1.0) [Data set]. https://github.com/hadijannat/german-digital-twin-ecosystem
+**APA 7th:** Jannatabadi, H. (2026). *The German Digital Twin Ecosystem (2026): Verified dataset, taxonomy, and technical visualization* (Version 2.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24922244
 
-**IEEE:** H. Jannatabadi, *The German Digital Twin Ecosystem (2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.1.0, Dec. 2026. [Online]. Available: https://github.com/hadijannat/german-digital-twin-ecosystem
+**IEEE:** H. Jannatabadi, *The German Digital Twin Ecosystem (2026): Verified Dataset, Taxonomy, and Technical Visualization*, version 2.1.0, Dec. 2026. [Online]. Available: https://doi.org/10.5281/zenodo.24922244
 
 ---
 
