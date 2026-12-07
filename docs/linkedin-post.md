@@ -38,7 +38,7 @@ Everything behind it is open and citable: 59 standards and EU laws, 17 open-sour
 
 Work with AAS, Manufacturing-X, OPC UA, NAMUR/MTP or the DPP? Tell me what is outdated or missing, with a primary source, and it goes into the next revision.
 
-Names and logos belong to their owners; no endorsement is implied.
+Disclaimer: This post and the repository are for information and education only, not legal or compliance advice. They draw on publicly available sources, each cited in the repository. Names and logos belong to their owners; no endorsement is implied.
 
 #DigitalTwin #Industrie40 #Industry40 #AssetAdministrationShell #Verwaltungsschale #ManufacturingX #CatenaX #DigitalProductPassport #OPCUA #OpenSource
 ```
